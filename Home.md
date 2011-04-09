@@ -10,4 +10,7 @@ Based on the inputs the final SQL query/statement is generated. The parameters a
 
 * a list of **result class** instances (or data transfer objects or the **output values**). Each result class instance is created using the Reflection API, again without any Java plumbing code. 
 
-The project has been hosted up to now at [[http://code.google.com/p/sql-processor/]], where you can find more information. In a couple of week the most important tutorials will be moved to github.
+## News
+### April 9th, 2011 - Migration to GitHub
+
+The migration of the SQL Processor to from [[http://code.google.com/p/sql-processor/]] has been started. On that site you can find more information. In a couple of week the most important tutorials will be migrated to GitHub.
