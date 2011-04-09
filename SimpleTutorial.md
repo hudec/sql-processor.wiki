@@ -193,4 +193,4 @@ The **optional features** can alter the behavior of the SQL Processor Engine. Th
 
 
 
-The sample Simple is available in GIT http://sql-processor.googlecode.com/svn/trunk/sql-samples/simple-jdbc/. 
+The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]. 
