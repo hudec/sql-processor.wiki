@@ -193,4 +193,6 @@ The **optional features** can alter the behavior of the SQL Processor Engine. Th
 
 
 
+***
+
 The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]. 
