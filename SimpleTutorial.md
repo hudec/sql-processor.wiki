@@ -108,7 +108,7 @@ To create an instance of the SQL Processor engine (in the case it runs on top of
 SqlEngineFactory sqlFactory = new JdbcEngineFactory();
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("ALL_PEOPLE");
 ```
-In the process of `JdbcEngineFactory` instantiation the default properties file queries.properties is read and all the META SQL statements and mapping rules are pre-compiled. The `SqlQueryEngine` is the SQL Processor engine itself. It contains the pre-compiled META SQL query, the mapping rule, the optional features and the optional ordering directive. For more info please see the Javadoc http://sql-processor.googlecode.com/svn/tags/v1.4.0/sql-processor/javadoc/index.html.
+In the process of `JdbcEngineFactory` instantiation the default properties file `queries.properties` is read and all the META SQL statements and mapping rules are pre-compiled. The `SqlQueryEngine` is the SQL Processor engine itself. It contains the pre-compiled META SQL query, the mapping rule, the optional features and the optional ordering directive. For more info please see the Javadoc [[http://sql-processor.googlecode.com/svn/tags/v1.4.0/sql-processor/javadoc/index.html]].
 
 Next we need an `SqlSession` instance. For the case of the JDBC stack it's just a wrapper around a database connection:
 ```java
@@ -133,7 +133,7 @@ The first parameter into the `query()` method is an SQL Processor session. The s
 ```sql
 select p.ID id, p.NAME name from PERSON p where UPPER(name)=? order by NAME DESC
 ```
-To obtain a list of people, which have in their name a text fragment `an` and have this list sorted by the name in descending order, we have the next META SQL query in the queries.properties:
+To obtain a list of people, which have in their name a text fragment `an` and have this list sorted by the name in descending order, we have the next META SQL query in the `queries.properties`:
 ```properties
 SET_LIKE_STRING=like
 SET_WILDCARD_CHARACTER=%
@@ -164,33 +164,33 @@ select p.ID id, p.NAME name from PERSON p where UPPER(name) like ? order by NAME
 ```
 ## META SQL
 
-**META SQL** is an extension of ANSI SQL. Extended query elements begin with a curly bracket {. The input values from a search form begin with a character : or $. The mapping rules for the output values (implicitly defined) begin with a character @. In the previously used META SQL query QRY_ALL_PEOPLE:
+**META SQL** is an extension of ANSI SQL. Extended query elements begin with a curly bracket `{`. The input values from a search form begin with a character `:` or `$`. The mapping rules for the output values (implicitly defined) begin with a character `@`. In the previously used META SQL query `QRY_ALL_PEOPLE`:
 
-* select p.ID @id, p.NAME @name from PERSON p is a standard SQL fragment. From this fragment the character @ is removed. It it used to correlate the aliases of query results with the attributes in the result class.
-* {= where is a marker for the WHERE fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword WHERE will become a prefix of this fragment, and potential leading AND/OR keywords will be stripped.
-* {& id=:id} is a conditional SQL fragment of type AND. Everything between {& and } will become a part of the final SQL query only in the case that all the input values in this conditional fragment are non-empty. In this case the only input value here is :id, so if a search form attribute id is not null, the final SQL query will contain the next fragment AND id=:id and value of id attribute will be seeded into a prepared statement. In the case a search form attribute id is null, the final SQL query won't contain anything from this conditional SQL query fragment.
-* {& UPPER(name)=:+name} is a conditional SQL fragment of type AND. Everything between {& and } will become a part of the final SQL query only in the case that all the input values in this conditional fragment are non-empty. In this case the only input value here is :+name, so if a search form attribute name is not empty, the final SQL query will contain the next fragment AND UPPER(name)=:name and upper-case value of name attribute will be seeded into a prepared statement. The character + in :+name means upper-case conversion. In the case a search form attribute name is null or empty string, the final SQL query won't contain anything from this conditional SQL query fragment.
-* {#1 order by ID} is an ordering SQL fragment with the ordering id = 1. In the case the method query() has as a parameter ordering directive SqlOrder.getAscOrder(1), the final SQL query will contain a fragment order by ID ASC. In the case the method query() has as a parameter ordering directive SqlOrder.getDesOrder(1), the final SQL query will contain a fragment order by ID DESC.
-* {#2 order by NAME} is an ordering SQL fragment with the ordering id = 2. In the case the method query() has as a parameter ordering directive SqlOrder.getAscOrder(2), the final SQL query will contain a fragment order by NAME ASC. In the case the method query() has as a parameter ordering directive SqlOrder.getDesOrder(2), the final SQL query will contain a fragment order by NAME DESC. The ordering directives can be combined, like the next one: SqlOrder.getDescOrder(1).addAscOrder(2). 
+* `select p.ID @id, p.NAME @name from PERSON p` is a standard SQL fragment. From this fragment the character `@` is removed. It it used to correlate the aliases of query results with the attributes in the result class.
+* `{= where` is a marker for the _WHERE_ fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND_/_OR_ keywords will be stripped.
+* `{& id=:id}` is a conditional SQL fragment of type _AND_. Everything between `{&` and `}` will become a part of the final SQL query only in the case that all the input values in this conditional fragment are non-empty. In this case the only input value here is `:id`, so if a search form attribute id is not null, the final SQL query will contain the next fragment `AND id=:id` and value of `id` attribute will be seeded into a prepared statement. In the case a search form attribute `id` is null, the final SQL query won't contain anything from this conditional SQL query fragment.
+* `{& UPPER(name)=:+name}` is a conditional SQL fragment of type _AND_. Everything between `{&` and `}` will become a part of the final SQL query only in the case that all the input values in this conditional fragment are non-empty. In this case the only input value here is `:+name`, so if a search form attribute name is not empty, the final SQL query will contain the next fragment `AND UPPER(name)=:name` and upper-case value of `name` attribute will be seeded into a prepared statement. The character `+` in `:+name` means upper-case conversion. In the case a search form attribute `name` is null or empty string, the final SQL query won't contain anything from this conditional SQL query fragment.
+* `{#1 order by ID}` is an ordering SQL fragment with the ordering `id = 1`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getAscOrder(1)`, the final SQL query will contain a fragment `order by ID ASC`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDesOrder(1)`, the final SQL query will contain a fragment `order by ID DESC`.
+* `{#2 order by NAME}` is an ordering SQL fragment with the ordering `id = 2`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getAscOrder(2)`, the final SQL query will contain a fragment `order by NAME ASC`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDesOrder(2)`, the final SQL query will contain a fragment `order by NAME DESC`. The ordering directives can be combined, like the next one: `SqlOrder.getDescOrder(1).addAscOrder(2)`. 
 
 ## Mapping rules
 
-The mapping rule is a prescription, how to fill the instances of a result class with the output values from an SQL query execution. In fact it's a list of database columns or aliases, values of which are seeded into the instances of result class. The names of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe a mapping between them. The types of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe also a translation between them. In the previously used mapping rule OUT_ALL_PEOPLE:
+The **mapping rule** is a prescription, how to fill the instances of a result class with the output values from an SQL query execution. In fact it's a list of database columns or aliases, values of which are seeded into the instances of result class. The names of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe a mapping between them. The types of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe also a translation between them. In the previously used mapping rule `OUT_ALL_PEOPLE`:
 
-* id is the name of a database column and at the same time the name of a result class attribute
-* name is the name of a database column and at the same time the name of a result class attribute 
+* `id` is the name of a database column and at the same time the name of a result class attribute
+* `name` is the name of a database column and at the same time the name of a result class attribute 
 
-In the case of embedded mapping rule, there's no OUT_ALL_PEOPLE, but in the META SQL query QRY_ALL_PEOPLE all aliases with prefix @ have the same role.
+In the case of embedded mapping rule, there's no `OUT_ALL_PEOPLE`, but in the META SQL query `QRY_ALL_PEOPLE` all aliases with prefix `@` have the same role.
 
 ## Optional features
 
-The optional features can alter the behavior of the SQL Processor Engine. They can be defined in queries.properties file. For example the SQL Processor supports the special searching feature based on text fragments. This feature is used in the previously presented META SQL query QRY_LIKE_PEOPLE:
+The **optional features** can alter the behavior of the SQL Processor Engine. They can be defined in `queries.properties` file. For example the SQL Processor supports the special searching feature based on text fragments. This feature is used in the previously presented META SQL query `QRY_LIKE_PEOPLE`:
 
-* SET_SURROUND_QUERY_LIKE=true – it activates this feature, so every new instance of SqlQueryEngine supports this behavior
-* SET_LIKE_STRING=like – in every SQL query with the keyword like the input values are treated in a special way
-* SET_SURROUND_QUERY_MIN_LEN=2 – the minimal length of the input values to participate in this special treatment
-* SET_WILDCARD_CHARACTER=% - the SQL query wild-card character. This character is added to the related input values as a prefix and/or suffix for all queries with the like command. 
+* `SET_SURROUND_QUERY_LIKE=true` – this activates a feature, so every new instance of `SqlQueryEngine` supports this behavior
+* `SET_LIKE_STRING=like` – in every SQL query with the keyword `like` the input values are treated in a special way
+* `SET_SURROUND_QUERY_MIN_LEN=2` – the minimal length of the input values to participate in this special treatment
+* `SET_WILDCARD_CHARACTER=%` - the SQL query wild-card character. This character is added to the related input values as a prefix and/or suffix for all queries with the like command. 
 
 
 
-The sample Simple is available in SVN http://sql-processor.googlecode.com/svn/trunk/sql-samples/simple-jdbc/. 
+The sample Simple is available in GIT http://sql-processor.googlecode.com/svn/trunk/sql-samples/simple-jdbc/. 
