@@ -9,3 +9,5 @@ The **SQL Processor** is an engine producing the ANSI SQL statements and providi
 Based on the inputs the final SQL query/statement is generated. The parameters are bounded and finally this query/statement is executed. This process is known as a **Data Driven Query**. The binding of the input values is done using the Reflection API, without any Java plumbing code. The output of the SQL Processor is
 
 * a list of **result class** instances (or data transfer objects or the **output values**). Each result class instance is created using the Reflection API, again without any Java plumbing code. 
+
+The project has been hosted up to now at [[http://code.google.com/p/sql-processor/]], where you can find more information. In a couple of week the most important tutorials will be moved to github.
