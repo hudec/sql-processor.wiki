@@ -13,4 +13,4 @@ Based on the inputs the final SQL query/statement is generated. The parameters a
 ## News
 ### April 9th, 2011 - Migration to GitHub
 
-The migration of the SQL Processor to from [[http://code.google.com/p/sql-processor/]] has been started. On that site you can find more information. In a couple of week the most important tutorials will be migrated to GitHub.
+The migration of the SQL Processor from [[http://code.google.com/p/sql-processor/]] has been started. On that site you can find more information. In a couple of week the most important tutorials will be migrated to GitHub.
