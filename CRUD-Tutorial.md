@@ -10,6 +10,7 @@ CRUD_INSERT_PERSON= \
   insert into PERSON (name) \
   {= values (:name) }
 ```
+
 The `ID` column in the database table `PERSON` is an auto-generated identity. We have to indicate this feature, like in the next example:
 ```properties
 SET_SEL1=call identity()
@@ -18,6 +19,7 @@ CRUD_INSERT_PERSON= \
   insert into PERSON (name) \
   {= values (:id^long^idsel=SEL1, :name) }
 ```
+
 In the case the SQL SELECT query `SEL1=call identity()` is used to obtain the value of the auto-generated identity. This query is executed immediately after the INSERT statement. This is done automatically, behind the surface.
 
 Another possibility is to use the sequence, like in the next example:
@@ -28,6 +30,7 @@ CRUD_INSERT_PERSON= \
   insert into PERSON (id, name) \
   {= values (:id^long^seq=SEQ1, :name) }
 ```
+
 In the previously used META SQL statement `CRUD_INSERT_PERSON`:
 
 * `insert into PERSON (id, name)` is a standard SQL fragment for the insert statement.
@@ -55,7 +58,8 @@ person = new Person();
 person.setName("Jan");
 int count = sqlEngine.insert(session, person);
 ```
-The `SqlCrudEngine` is the SQL Processor engine itself. It contains a pre-compiled META SQL statement and the optional features. For more info please see the Javadoc [[http://sql-processor.googlecode.com/svn/tags/v1.4.0/sql-processor/javadoc/index.html]].
+
+The `SqlCrudEngine` is the SQL Processor engine itself. It contains a pre-compiled META SQL statement and the optional features.
 
 The first parameter into the `insert()` method is an SQL Processor session. The second parameter is a POJO class, which carries all dynamic input values. The return value is the number of inserted rows, which can be used to verify, that the insert statement was successful.
 
@@ -70,6 +74,7 @@ CRUD_GET_PERSON= \
   from PERSON \
   {= where id=:id}
 ```
+
 In the previously used META SQL query `CRUD_GET_PERSON`:
 
 * `select @id, @name from PERSON` is a standard SQL fragment. From this fragment the character `@` is removed. It it used to correlate the aliases of query results with the attributes in the result class.
@@ -88,6 +93,7 @@ Person person = new Person();
 person.setId(1);
 Person p = sqlEngine.get(session, Person.class, person);
 ```
+
 The first parameter into the `get()` method is an SQL Processor session. The second parameter is a result class, so the SQL Processor knows, how to construct the instance of output values. The third parameter is a search form, which carries all dynamic input values (in this case only the `id`).
 
 ##Update statement
@@ -99,6 +105,7 @@ CRUD_UPDATE_PERSON= \
   {= set name = :name} \
   {= where {& id = :id^long^notnull}}
 ```
+
 In the previously used META SQL statement `CRUD_UPDATE_PERSON`:
 
 * `update PERSON` is a standard SQL fragment for an update statement.
@@ -120,6 +127,7 @@ person.setId(1);
 person.setName("Bozena");
 int count = sqlEngine.update(session, person);
 ```
+
 The first parameter into the `update()` method is an SQL Processor session. The second parameter is a POJO class, which carries all dynamic input values. The return value is the number of updated rows, which can be used to verify, that the update statement was successful.
 
 ##Delete statement
@@ -130,6 +138,7 @@ CRUD_DELETE_PERSON= \
   delete from PERSON \
   {= where {& id = :id^long^notnull}}
 ```
+
 In the previously used META SQL statement `CRUD_DELETE_PERSON`:
 
 * `delete from PERSON` is a standard SQL fragment for a delete statement.
@@ -148,6 +157,7 @@ Person person = new Person();
 person.setId(1);
 int count = sqlEngine.delete(session, person);
 ```
+
 The first parameter into the `delete()` method is an SQL Processor session. The second parameter is a search form, which carries all dynamic input values. The return value is the number of deleted rows, which can be used to verify, that the delete statement was successful.
 
 ***
