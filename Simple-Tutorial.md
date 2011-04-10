@@ -113,7 +113,7 @@ SqlEngineFactory sqlFactory = new JdbcEngineFactory();
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("ALL_PEOPLE");
 ```
 
-In the process of `JdbcEngineFactory` instantiation the default properties file `queries.properties` is read and all the META SQL statements and mapping rules are pre-compiled. The `SqlQueryEngine` is the SQL Processor engine itself. It contains the pre-compiled META SQL query, the mapping rule, the optional features and the optional ordering directive. For more info please see the Javadoc [[http://sql-processor.googlecode.com/svn/tags/v1.4.0/sql-processor/javadoc/index.html]].
+In the process of `JdbcEngineFactory` instantiation the default properties file `queries.properties` is read and all the META SQL statements and mapping rules are pre-compiled. The `SqlQueryEngine` is the SQL Processor engine itself. It contains the pre-compiled META SQL query, the mapping rule, the optional features and the optional ordering directive.
 
 Next we need an `SqlSession` instance. For the case of the JDBC stack it's just a wrapper around a database connection:
 ```java
