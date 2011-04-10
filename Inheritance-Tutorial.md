@@ -183,8 +183,7 @@ QRY_ALL_PEOPLE_LIBRARY= \
    {& UPPER(name) like :+name} \
   } \
   {#1 order by p.NAME, m.TITLE}
-```  
-
+```
 We can see the next META SQL extensions:
 
 * `@id^long^id` is an embedded mapping rule. It tells the output value from the column `p.ID` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the main identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `Person` has to be created.
