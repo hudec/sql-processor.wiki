@@ -10,7 +10,7 @@ Based on the inputs the final SQL query/statement is generated. The parameters a
 
 * a list of **result class** instances (or data transfer objects or the **output values**). Each result class instance is created using the Reflection API, again without any Java plumbing code. 
 
-###Important resources
+###Available resources
 The SQL Processor is available from the next Maven repos:
 
 * [[https://oss.sonatype.org/content/groups/public/org/sqlproc/]]
@@ -29,7 +29,10 @@ The SQL Processor Javadoc is available at
 * [[CRUD Tutorial]] - a simple CRUD usage demo
 * [[Associations Tutorial]] - a simple associations usage demo
 * [[Inheritance Tutorial]] - a simple inheritance usage demo
-* [[Custom types Tutorial]] - a simple custom types usage demo
+* [[Coding Standards]] - coding standards for Eclipse IDE
+* [[Catalog (JPA) Sample]] - a simple web application on top of JPA and Hibernate ORM
+* [[Catalog (Hibernate) Sample]] - a simple web application on top of Hibernate ORM
+* [[Catalog (Spring) Sample]] - a simple web application on top of Spring DAO
 
 ## News
 ### April 10th, 2011 - Version 1.4.2
