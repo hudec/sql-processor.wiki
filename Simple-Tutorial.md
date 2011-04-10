@@ -36,6 +36,7 @@ CREATE TABLE PERSON
 , NAME VARCHAR(100) NOT NULL
 );
 ```
+
 The related model is the Java class `Person,` which can be also used as a search form:
 ```java
 package org.sqlproc.sample.simple.model;
@@ -74,6 +75,7 @@ public class Person {
     }
 }
 ```
+
 We'd like to have a list of all people in this table. The result class is again the Java class `Person`. The META SQL query with the name `ALL_PEOPLE` and the mapping rule with the same name are defined in the queries file queries.properties:
 ```properties
 QRY_ALL_PEOPLE= \
@@ -87,6 +89,7 @@ QRY_ALL_PEOPLE= \
   {#2 order by NAME}
 OUT_ALL_PEOPLE=id name
 ```
+
 Every META SQL has the key `QRY_xxx` , where `xxx` is the name.
 Every explicitly defined mapping rule has the key `OUT_xxx`, where `xxx` is the name.
 Except the META SQL queries and mapping rules there are also the optional features, which are used to control the SQL Processor behavior. These features have the key `SET_xxx`.
@@ -103,11 +106,13 @@ QRY_ALL_PEOPLE= \
   {#1 order by ID} \
   {#2 order by NAME}
 ```
+
 To create an instance of the SQL Processor engine (in the case it runs on top of the JDBC stack):
 ```java
 SqlEngineFactory sqlFactory = new JdbcEngineFactory();
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("ALL_PEOPLE");
 ```
+
 In the process of `JdbcEngineFactory` instantiation the default properties file `queries.properties` is read and all the META SQL statements and mapping rules are pre-compiled. The `SqlQueryEngine` is the SQL Processor engine itself. It contains the pre-compiled META SQL query, the mapping rule, the optional features and the optional ordering directive. For more info please see the Javadoc [[http://sql-processor.googlecode.com/svn/tags/v1.4.0/sql-processor/javadoc/index.html]].
 
 Next we need an `SqlSession` instance. For the case of the JDBC stack it's just a wrapper around a database connection:
@@ -115,24 +120,29 @@ Next we need an `SqlSession` instance. For the case of the JDBC stack it's just 
 Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
 SqlSession session = new JdbcSimpleSession(connection);
 ```
+
 To obtain a list of all people:
 ```java
 List<Person> list = sqlEngine.query(session, Person.class);
 ```
+
 The first parameter into the `query()` method is an SQL Processor session. The second parameter is a result class, so the SQL Processor knows, how to construct the instances of output values. In the runtime the next ANSI SQL query is generated and executed:
 ```sql
 select p.ID id, p.NAME name from PERSON p 
 ```
+
 The class `Person` can be used as a search form at the same time. To obtain a list of all people, which have the name `Jan` and have this list sorted by the name in descending order:
 ```java
 Person person = new Person();
 person.setName("Jan");
 List<Person> list = sqlEngine.query(session, Person.class, person, SqlOrder.getDescOrder(2));
 ```
+
 The first parameter into the `query()` method is an SQL Processor session. The second parameter is a result class, so the SQL Processor knows, how to construct the instances of output values. The third parameter is an instance of a search form, which contains the input values. The last parameter is an ordering directive. In the runtime the next ANSI SQL query is generated and executed:
 ```sql
 select p.ID id, p.NAME name from PERSON p where UPPER(name)=? order by NAME DESC
 ```
+
 To obtain a list of people, which have in their name a text fragment `an` and have this list sorted by the name in descending order, we have the next META SQL query in the `queries.properties`:
 ```properties
 SET_LIKE_STRING=like
@@ -150,6 +160,7 @@ QRY_LIKE_PEOPLE= \
   {#1 order by ID} \
   {#2 order by NAME}
 ```
+
 To obtain this list:
 ```java
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("LIKE_PEOPLE");
@@ -158,10 +169,12 @@ Person person = new Person();
 person.setName("an");
 List<Person> list = sqlEngine.query(session, Person.class, person, SqlOrder.getAscOrder(2));
 ```
+
 In the runtime the next ANSI SQL query is generated and executed:
 ```sql
 select p.ID id, p.NAME name from PERSON p where UPPER(name) like ? order by NAME ASC
 ```
+
 ## META SQL
 
 **META SQL** is an extension of ANSI SQL. Extended query elements begin with a curly bracket `{`. The input values from a search form begin with a character `:` or `$`. The mapping rules for the output values (implicitly defined) begin with a character `@`. In the previously used META SQL query `QRY_ALL_PEOPLE`:
