@@ -20,6 +20,7 @@ The SQL Processor is available from the next Maven repos:
 
 * [[Simple Tutorial]] - an introduction to the SQL Processor and a simple usage demo
 * [[Stacks Tutorial]] - an overview of the SQL Processor collaborators
+* [[CRUD Tutorial]] - a simple CRUD usage demo
 
 ## News
 ### April 10th, 2011 - Version 1.4.2
