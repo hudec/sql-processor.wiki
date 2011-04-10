@@ -56,6 +56,7 @@ public final class PhoneNumber {
         return 10007 * (area + 1009 * exch) + ext;
     }
 ```
+
 On the other side, these phone numbers are stored in the database in the format _aaa-bbb-cccc_, where _aaa_ is the three digit area code, _bbb_ is the three digit exchange and _cccc_ is the four digit extension. In all queries or CRUD statements there must be special Java plumbing code, which provides the transformation between the Java class based phone numbers, and the phone numbers stored in the database.
 
 For this purposes the SQL Processor enables, in version 1.3, the registration of custom META types. The custom META type is any Java class, which extends `SqlInternalType`. There are the next methods, which can be overriden:
@@ -211,11 +212,13 @@ public class PhoneNumberType extends SqlInternalType {
     }
 }
 ```
+
 This custom META type has to be registered in the SQL Processor:
 ```java
 JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
 sqlFactory.addCustomType(new PhoneNumberType());
 ```
+
 To use it, the table `CONTACT` from the [[CRUD Tutorial]] has to be extended:
 ```sql
 CREATE TABLE CONTACT
@@ -226,6 +229,7 @@ CREATE TABLE CONTACT
 , PHONE_NUMBER VARCHAR(100)
 );
 ```
+
 and the class `Contact` has to have an attribute of type `PhoneNumber`:
 ```java
 public class Contact {
@@ -242,12 +246,14 @@ public class Contact {
 ...
 }
 ```
+
 To insert a new contact with the home phone number, we can use the following META SQL statement:
 ```properties
 CRUD_INSERT_CONTACT_CUSTOM= \
   insert into CONTACT (id, person_id, address, phone_number) \
   {= values (:id^long^seq=SEQ1, :personId, :address, :homePhone^phone) }
 ```
+
 We can see there's a new META type usage `^phone`. This is the name we used in `PhoneNumberType.getMetaTypes()`. The following usage is straightforward:
 ```java
 SqlCrudEngine sqlInsertContact = sqlFactory.getCrudEngine("INSERT_CONTACT_CUSTOM");
@@ -259,6 +265,7 @@ Contact contact = new Contact("Pepa address 1", new PhoneNumber(111, 222, 3333))
 contact.setPersonId(1);
 sqlInsertContact.insert(session, contact);
 ```
+
 The usage of the custom META types in the queries is a similar one:
 ```properties
 QRY_ALL_PEOPLE_AND_CONTACTS_CUSTOM= \
@@ -271,6 +278,7 @@ QRY_ALL_PEOPLE_AND_CONTACTS_CUSTOM= \
   } \
   {#1 order by p.NAME, c.ADDRESS}
 ```
+
 We can see there's again a new META type usage `^phone`.
 
 ***
