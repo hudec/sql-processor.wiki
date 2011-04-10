@@ -123,7 +123,7 @@ A **logical value** of  an input value (dynamic or static) depends on the Java t
 
 The `isTrue()` method in the `SqlUtils` method is responsible for this detection.
 
-The first **alternative SQ**L fragment will become a part of the final SQL statement in the case that the boolean expression is evaluated as true. The optional second alternative SQL fragment will become part of the final SQL statement in the case that the boolean expression is evaluated as false.
+The first **alternative SQL** fragment will become a part of the final SQL statement in the case that the boolean expression is evaluated as true. The optional second alternative SQL fragment will become part of the final SQL statement in the case that the boolean expression is evaluated as false.
 
 Let's have a query
 ```properties
@@ -184,7 +184,7 @@ QRY_QUERY= \
 * otherwise in the case the input value `:fname` is not empty, the condition `AND UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
 ###Conditional SQL fragment OR
-An SQL fragment disjunction is an ANSI SQL query fragment with embedded input values (static or dynamic ones). It's treated based on the emptiness of these input values. This fragment is divided into segments. Each segment is finished with one input value. If this input value is non-empty, the related segment will become a part of the final SQL statement. The conditional fragment itself is embedded into the final SQL statement with the prefix _OR_. So this fragment can only be embedded into the WHERE part of the final SQL statement.
+An SQL fragment disjunction is an ANSI SQL query fragment with embedded input values (static or dynamic ones). It's treated based on the emptiness of these input values. This fragment is divided into segments. Each segment is finished with one input value. If this input value is non-empty, the related segment will become a part of the final SQL statement. The conditional fragment itself is embedded into the final SQL statement with the prefix _OR_. So this fragment can only be embedded into the _WHERE_ part of the final SQL statement.
 
 Let's have a query
 ```properties
@@ -311,7 +311,7 @@ QRY_QUERY= \
 * in the case the ordering directive is (for example) `SqlOrder.getDescOrder(2)`, the ordering command `order by p. NAME_LAST DESC` will become a part of the final SQL query
 * in the case the ordering directive is combined (for example) `SqlOrder.getDescOrder(2).addAscOrder(1)`, the ordering command `order by p. NAME_LAST DESC, p.ID ASC` will become a part of the final SQL query
 
-###Collections for input values
+###Collections of input values
 Dynamic or static input values can also be an instances of any collection.
 
 Let's have a query
