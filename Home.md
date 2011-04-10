@@ -25,7 +25,7 @@ The SQL Processor Javadoc is available at
 ###Tutorials
 
 * [[Simple Tutorial]] - an introduction to the SQL Processor and a simple usage demo
-* [[Stacks Tutorial]] - an overview of the SQL Processor collaborators
+* [[Stacks Tutorial]] - an overview of the SQL Processor collaborators (JDBC, Hibernate, Spring)
 * [[CRUD Tutorial]] - a simple CRUD usage demo
 * [[Associations Tutorial]] - a simple associations usage demo
 * [[Inheritance Tutorial]] - a simple inheritance usage demo
