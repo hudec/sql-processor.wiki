@@ -36,6 +36,7 @@ ALTER TABLE BOOK ADD CONSTRAINT FK_BOOK_MEDIA
         FOREIGN KEY (MEDIA_ID) REFERENCES MEDIA (ID) ON DELETE CASCADE
 ;
 ```
+
 The table `MEDIA` is represented by the abstract class `Media`:
 ```java
 package org.sqlproc.sample.simple.model;
@@ -74,6 +75,7 @@ public abstract class Media {
     }
 }
 ```
+
 The table `MOVIE` is represented by the child class `Movie`:
 ```java
 package org.sqlproc.sample.simple.model;
@@ -115,6 +117,7 @@ public class Movie extends Media {
     }
 }
 ```
+
 The table `BOOK`is represented by the child class `Book`:
 ```java
 package org.sqlproc.sample.simple.model;
@@ -145,6 +148,7 @@ public class Book extends Media {
     }
 }
 ```
+
 This example also presents a many-to-many relationship. The database is extended in the following way:
 ```sql
 CREATE TABLE PERSON_LIBRARY
@@ -162,6 +166,7 @@ ALTER TABLE PERSON_LIBRARY ADD CONSTRAINT FK_PERSON_LIBRARY_2
         FOREIGN KEY (MEDIA_ID) REFERENCES MEDIA (ID)
 ;
 ```
+
 The table `PERSON_LIBRARY` provides the many-to-many relationship - every person can own a lot-of media, which are entities itself. It is presented by the attribute `List<Media> library` in the class `Person`.
 
 Let's say we'd like to have a list of all people with their books and movies in their library. The result class is the Java class `Person`. The attribute for the library is a list `List<Media> library` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the media, as it's an abstract class. The META SQL query with the name `QRY_ALL_PEOPLE_LIBRARY` is defined in the queries file `queries.properties`:
@@ -184,6 +189,7 @@ QRY_ALL_PEOPLE_LIBRARY= \
   } \
   {#1 order by p.NAME, m.TITLE}
 ```
+
 We can see the next META SQL extensions:
 
 * `@id^long^id` is an embedded mapping rule. It tells the output value from the column `p.ID` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the main identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `Person` has to be created.
@@ -203,6 +209,7 @@ moreResultClasses.put("movie", Movie.class);
 moreResultClasses.put("book", Book.class);
 List<Person> list = sqlEngine.query(session, Person.class, moreResultClasses);
 ```
+
 The map `moreResultClasses` provides the relationship between the generic type names in the META SQL query and the real result sub-classes of the class `Media`.
 
 ***
