@@ -28,6 +28,7 @@ ALTER TABLE CONTACT ADD CONSTRAINT FK_CONTACT_PERSON
         FOREIGN KEY (PERSON_ID) REFERENCES PERSON (ID) ON DELETE CASCADE
 ;
 ```
+
 This model enable a one-to-many association – one person can have multiple contacts. The related model consists of the Java classes `Person` and `Contact`:
 ```java
 package org.sqlproc.sample.simple.model;
@@ -132,6 +133,7 @@ public class Contact {
 
 }
 ```
+
 We'd like to have a list of all people with their contact cumulated in a list. The result class is the Java class `Person`. The attribute for the contacts is a list `List<Contact> contacts` - the usage of generics in this list can help the SQL Processor to identify the correct result class for the contacts. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS` is defined in the queries file `queries.properties`:
 ```properties
 SET_LIKE_STRING=like
@@ -148,6 +150,7 @@ QRY_ALL_PEOPLE_AND_CONTACTS= \
   } \
   {#1 order by p.NAME, c.ADDRESS}
 ```
+
 We can see the next META SQL extensions:
 
 * `@id^long^id` is an embedded mapping rule. It tells the output value from the column `p.ID` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the main identifier of the result row and helps the SQL Processor to detect when the new instance of the result class `Person` has to be created.
@@ -163,6 +166,7 @@ SqlSession session = new JdbcSimpleSession(connection);
 
 List<Person> list = sqlEngine.query(session, Person.class);
 ```
+
 ***
 
 The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]].
