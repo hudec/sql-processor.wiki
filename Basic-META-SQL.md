@@ -184,9 +184,10 @@ QRY_QUERY= \
 * otherwise in the case the input value `:fname` is not empty, the condition `AND UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
 ###Conditional SQL fragment OR
-An SQL fragment disjunction is an ANSI SQL query fragment with embedded input values (static or dynamic ones). It's treated based on the emptiness of these input values. This fragment is divided into segments. Each segment is finished with one input value. If this input value is non-empty, the related segment will become a part of the final SQL statement. The conditional fragment itself is embedded into the final SQL statement with the prefix 'OR'. So this fragment can only be embedded into the WHERE part of the final SQL statement.
+An SQL fragment disjunction is an ANSI SQL query fragment with embedded input values (static or dynamic ones). It's treated based on the emptiness of these input values. This fragment is divided into segments. Each segment is finished with one input value. If this input value is non-empty, the related segment will become a part of the final SQL statement. The conditional fragment itself is embedded into the final SQL statement with the prefix _OR_. So this fragment can only be embedded into the WHERE part of the final SQL statement.
 
 Let's have a query
+```properties
 QRY_QUERY= \
   select m.id, m.TITLE, e.ROLE, p.NAME_FIRST first, p.NAME_LAST last \
   from MEDIA m left join ENGAGEMENT e on e.MEDIA = m.ID \
@@ -195,14 +196,16 @@ QRY_QUERY= \
    {| UPPER(p.NAME_LAST) = :+lname} \
    {| UPPER(p.NAME_FIRST) = :+fname} \
   }
+```
 
-in the case the input value ':lname' is not empty, the condition 'OR UPPER(p.NAME_LAST) = :+lname' will become a part of the final WHERE
-in the case the input value ':fname' is not empty, the condition 'OR UPPER(p.NAME_FIRST) = :+fname' will become a part of the final WHERE
+* in the case the input value `:lname` is not empty, the condition `OR UPPER(p.NAME_LAST) = :+lname` will become a part of the final _WHERE_
+* in the case the input value `:fname` is not empty, the condition `OR UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
-Advanced conditional SQL fragment OR
-A SQL fragment disjunction can consists from several alternative fragments separated with a BOR (a vertical bar). In this case, the first fragment, which has at least one input value non-empty, will be embedded in the final SQL statement.
+###Advanced conditional SQL fragment OR
+A SQL fragment disjunction can consists from several alternative fragments separated with a _BOR_ (a vertical bar). In this case, the first fragment, which has at least one input value _non-empty_, will be embedded in the final SQL statement.
 
 Let's have a query
+```properties
 QRY_QUERY= \
   select m.id, m.TITLE, e.ROLE, p.NAME_FIRST first, p.NAME_LAST last \
   from MEDIA m left join ENGAGEMENT e on e.MEDIA = m.ID \
@@ -210,40 +213,46 @@ QRY_QUERY= \
   {= where \
    {| UPPER(p.NAME_LAST) = :+lname | UPPER(p.NAME_FIRST) = :+fname} \
   }
+```
 
-in the case the input value ':lname' is not empty, the condition 'OR UPPER(p.NAME_LAST) = :+lname' will become a part of the final WHERE
-otherwise in the case the input value ':fname' is not empty, the condition 'OR UPPER(p.NAME_FIRST) = :+fname' will become a part of the final WHERE
+* in the case the input value `:lname` is not empty, the condition `OR UPPER(p.NAME_LAST) = :+lname` will become a part of the final _WHERE_
+* otherwise in the case the input value `:fname` is not empty, the condition `OR UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
-Conditional SQL fragment OPT
-An optional SQL fragment is an ANSI SQL fragment with embedded input values (static or dynamic ones). It's treated based on the emptiness of these input values. This fragment is divided into segments. Each segment is finished with one input value. If this input value is non-empty, the related segment will become a part of the final SQL statement. This fragment can be embedded into the SELECT, WHERE or any other part of the final SQL statement.
+###Conditional SQL fragment OPT
+An optional SQL fragment is an ANSI SQL fragment with embedded input values (static or dynamic ones). It's treated based on the emptiness of these input values. This fragment is divided into segments. Each segment is finished with one input value. If this input value is _non-empty_, the related segment will become a part of the final SQL statement. This fragment can be embedded into the _SELECT_, _WHERE_ or any other part of the final SQL statement.
 
 Let's have a query
+```properties
 QRY_QUERY= \
     select m.id, m.TITLE, e.ROLE, p.NAME_FIRST first, p.NAME_LAST last \
   from MEDIA m left join ENGAGEMENT e on e.MEDIA = m.ID \
   left join PERSON p on e.PERSON = p.ID \
   {=where { UPPER(p.NAME_LAST) = :+lname}}
+```
 
-in the case the input value ':lname' is not empty, the WHERE part of the final query will become 'UPPER(p.NAME_LAST) = :+lname'
+* in the case the input value `:lname` is not empty, the _WHERE_ part of the final query will become `UPPER(p.NAME_LAST) = :+lname`
 
-Advanced conditional fragment OPT
-An optional SQL fragment can consists from several alternative fragments separated with a BOR (a vertical bar). In this case, the first fragment, which has at least one input value non-empty, will be embedded in the final SQL statement.
+###Advanced conditional fragment OPT
+An optional SQL fragment can consists from several alternative fragments separated with a _BOR_ (a vertical bar). In this case, the first fragment, which has at least one input value _non-empty_, will be embedded in the final SQL statement.
 
 Let's have a query
+```properties
 QRY_QUERY= \
     select m.id, m.TITLE, e.ROLE, p.NAME_FIRST first, p.NAME_LAST last \
   from MEDIA m left join ENGAGEMENT e on e.MEDIA = m.ID \
   left join PERSON p on e.PERSON = p.ID \
   {= where { UPPER(p.NAME_LAST) = :+lname | UPPER(p.NAME_FIRST) = :+fname}}
+```
 
-in the case the input value ':lname' is not empty, the WHERE part of the final query will become 'UPPER(p.NAME_LAST) = :+lname'
-otherwise in the case the input value ':fname' is not empty, the WHERE part of the final query will become 'UPPER(p.NAME_FIRST) = :+fname'
-otherwise there's no WHERE fragment in the final query
+* in the case the input value `:lname` is not empty, the _WHERE_ part of the final query will become `UPPER(p.NAME_LAST) = :+lname`
+* otherwise in the case the input value `:fname` is not empty, the _WHERE_ part of the final query will become `UPPER(p.NAME_FIRST) = :+fname`
+* otherwise there's no _WHERE_ fragment in the final query
 
-Special fragment WHERE
-Special fragment WHERE is used to delimit an SQL command WHERE and switch a special handling of input values in it. At the same time the keyword WHERE will become a prefix of this fragment, and potential leading AND/OR keywords will be stripped. This can help for example with the embedded conditional fragments of type AND and OR. 
+###Special fragment WHERE
+Special fragment **WHERE** is used to delimit an SQL command _WHERE_ and switch a special handling of input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND_/_OR_ keywords will be stripped. This can help for example with the embedded conditional fragments of type **AND** and **OR**. 
 
 Let's have a query
+```properties
 QRY_QUERY= \
   select m.id, m.TITLE, e.ROLE, p.NAME_FIRST first, p.NAME_LAST last \
   from MEDIA m left join ENGAGEMENT e on e.MEDIA = m.ID \
@@ -252,52 +261,61 @@ QRY_QUERY= \
    {& UPPER(p.NAME_LAST) = :+lname} \
    {& UPPER(p.NAME_FIRST) = :+fname} \
   }
+```
 
-in the case the input value ':lname' is not empty, the condition 'AND UPPER(p.NAME_LAST) = :+lname' will become a part of the final WHERE. Without embedding in '{= where … }', the AND follows immediately after the command WHERE. 
-in the case the input value ':fname' is not empty, the condition 'AND UPPER(p.NAME_FIRST) = :+fname' will become a part of the final WHERE. In the case  ':lname' is empty and without being embedding in '{= where … }', the AND follows immediately after the command WHERE. 
+* in the case the input value `:lname` is not empty, the condition `AND UPPER(p.NAME_LAST) = :+lname` will become a part of the final _WHERE_. Without embedding in `{= where … }`, the _AND_ follows immediately after the command _WHERE_. 
+* in the case the input value `:fname` is not empty, the condition `AND UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_. In the case  `:lname` is empty and without being embedding in `{= where … }`, the _AND_ follows immediately after the command _WHERE_. 
 
-Special fragment VALUES
-Special fragment VALUES is used to delimit an SQL command VALUES for the INSERT SQL command and switches a special handling of the input values in it. At the same time the keyword VALUES will become a prefix of this fragment, and potential leading and trailing commas will be stripped. The special handling of the input values means the emptiness of the input values is suppressed. In this way also null input values can be bounded to the final SQL prepared statement.
+###Special fragment VALUES
+Special fragment **VALUES** is used to delimit an SQL command _VALUES_ for the _INSERT_ SQL command and switches a special handling of the input values in it. At the same time the keyword _VALUES_ will become a prefix of this fragment, and potential leading and trailing commas will be stripped. The special handling of the input values means the emptiness of the input values is suppressed. In this way also null input values can be bounded to the final SQL prepared statement.
 
 Let's have a statement
+```properties
 CRUD_INSERT_PERSON= \
   insert into PERSON (id, name) \
   {= values (:id^long^seq=SEQ1, :name) }
+```
 
-the generated input value ':id' is inserted into column 'id'. The sequence 'SEQ1' is used to generate this value. This sequence has to be defined as an optional feature 'SET_SEQ1=… . 
-the input value ':name' is inserted into column 'name' regardless if it's empty or not. 
+* the generated input value `:id` is inserted into column `id`. The sequence `SEQ1` is used to generate this value. This sequence has to be defined as an optional feature `SET_SEQ1=…`. 
+* the input value `:name` is inserted into column `name` regardless if it's empty or not. 
 
-Special fragment SET
-Special fragment SET is used to delimit an SQL command SET for the UPDATE SQL command and switches a special handling of the input values in it. At the same time the keyword SET will become a prefix of this fragment, and potential leading and trailing commas will be stripped. The special handling of the input values means the emptiness of the input values is suppressed. In this way also null input values can be bounded to the final SQL prepared statement.
+###Special fragment SET
+Special fragment **SET** is used to delimit an SQL command _SET_ for the _UPDATE_ SQL command and switches a special handling of the input values in it. At the same time the keyword _SET_ will become a prefix of this fragment, and potential leading and trailing commas will be stripped. The special handling of the input values means the emptiness of the input values is suppressed. In this way also null input values can be bounded to the final SQL prepared statement.
 
 Let's have a statement
+```properties
 CRUD_UPDATE_PERSON= \
   update PERSON \
   {= set name = :name} \
   {= where {& id = :id^long^notnull}}
+```
 
-the input value ':name' is inserted into the column 'name' regardless if it's empty or not. 
+* the input value `:name` is inserted into the column `name`' regardless if it's empty or not. 
 
-Ordering SQL fragment
+###Ordering SQL fragment
 An ordering query fragment is identified with the number, which is at the begin of it. If this number is used in ordering directives (as a parameter to the SQL Processor Engine), the related ordering fragment will become a part of the final SQL query.  The ordering directives can be
-SqlOrder.getAscOrder(number) – the related ordering query fragment will be embedded into the final SQL query with a suffix 'ASC'
-SqlOrder.getDescOrder(number) – the related ordering query fragment will be embedded into the final SQL query with a suffix 'DESC'
+
+* `SqlOrder.getAscOrder(number)` – the related ordering query fragment will be embedded into the final SQL query with a suffix _ASC_
+* `SqlOrder.getDescOrder(number)` – the related ordering query fragment will be embedded into the final SQL query with a suffix _DESC_
 
 Let's have a query
+```properties
 QRY_QUERY= \
   select p.ID, p.NAME_FIRST first, p.NAME_LAST last, p.SSN_NUMBER ssn \
   from PERSON p \
   {#1 order by p.ID} \
   {#2 order by p.NAME_LAST}
+```
 
-in the case the ordering directive is (for example) SqlOrder.getAscOrder(1), the ordering command 'order by p.ID ASC' will become a part of the final SQL query
-in the case the ordering directive is (for example) SqlOrder.getDescOrder(2), the ordering command 'order by p. NAME_LAST DESC' will become a part of the final SQL query
-in the case the ordering directive is combined (for example) SqlOrder.getDescOrder(2).addAscOrder(1), the ordering command 'order by p. NAME_LAST DESC, p.ID ASC' will become a part of the final SQL query
+* in the case the ordering directive is (for example) `SqlOrder.getAscOrder(1)`, the ordering command `order by p.ID ASC` will become a part of the final SQL query
+* in the case the ordering directive is (for example) `SqlOrder.getDescOrder(2)`, the ordering command `order by p. NAME_LAST DESC` will become a part of the final SQL query
+* in the case the ordering directive is combined (for example) `SqlOrder.getDescOrder(2).addAscOrder(1)`, the ordering command `order by p. NAME_LAST DESC, p.ID ASC` will become a part of the final SQL query
 
-Collections for input values
+###Collections for input values
 Dynamic or static input values can also be an instances of any collection.
 
 Let's have a query
+```properties
 QRY_QUERY= \
     select p.ID, p.NAME_FIRST first, p.NAME_LAST last \
   from PERSON p \
@@ -306,5 +324,6 @@ QRY_QUERY= \
    {& p.NAME_LAST in (:nameSet)} \
   } \
   {#1 order by id}
+```
 
-In this example ':nameSet' and '$idSet' are a collections. The next fragments 'p.ID in (...)' and 'p. NAME_LAST in (? ? ...)' will become a part of the final SQL query. Between round brackets there will be a comma separated list of all values in the collection for static input values. Or there will be a list of question marks for all values in the collection for dynamic input values. This is true only in the case these collections are not null and not empty.
+In this example `:nameSet` and `$idSet` are a collections. The next fragments `p.ID in (...)` and `p. NAME_LAST in (? ? ...)` will become a part of the final SQL query. Between round brackets there will be a comma separated list of all values in the collection for static input values. Or there will be a list of question marks for all values in the collection for dynamic input values. This is true only in the case these collections are not null and not empty.
