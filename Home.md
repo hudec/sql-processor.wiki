@@ -29,6 +29,7 @@ The SQL Processor Javadoc is available at
 * [[CRUD Tutorial]] - a simple CRUD usage demo
 * [[Associations Tutorial]] - a simple associations usage demo
 * [[Inheritance Tutorial]] - a simple inheritance usage demo
+* [[Custom Types Tutorial]] - a simple custom types usage demo
 * [[Coding Standards]] - coding standards for Eclipse IDE
 * [[Catalog (JPA) Sample]] - a simple web application on top of JPA and Hibernate ORM
 * [[Catalog (Hibernate) Sample]] - a simple web application on top of Hibernate ORM
