@@ -1,5 +1,3 @@
-###Catalog (Hibernate) Sample
-
 This simple web application is used to present the very basic features of the SQL Processor.
 
 Catalog itself is based on _Wicket+Spring+Hibernate+Maven+Jetty_. In this version there's used Oracle or HSQLDB as a database. It's a simple web application, which enable you to do all CRUD operations on the database table `ITEM` using the SQL Processor. At he same time the SQL Processor is used for all queries execution. It produces a list of pets based on a search criteria.
