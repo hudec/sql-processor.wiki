@@ -21,6 +21,7 @@ In the SQL Processor core package the JDBC API is used to provide all database r
 ###Hibernate stack
 
 Another possibility is to use the SQL Processor alongside the Hibernate ORM. There are several ways, how to split the job between them:
+
 * all CRUD operations can be done using the Hibernate JPA and all the queries can be done using the SQL Processor
 * the SQL Processor can handle all database related operations, the usage of the Hibernate is restricted to the first or second level cache, the advanced data transformation and so on 
 
@@ -58,6 +59,7 @@ To run the SQL Processor on top of the Spring DAO stack, the following configura
 ###JDBC stack
 
 The basic factory is the `JdbcEngineFactory`. In the process of the factory initialization the next is done:
+
 * the META type factory `JdbcTypeFactory` is instantiated
 * the optional features SET_JDBC is set to true
 * the default queries.properties file is read and all META statements are pre-compiled 
@@ -73,9 +75,9 @@ For this case the sample Simple is available in GIT [[https://github.com/hudec/s
 
 The basic factory is the `HibernateEngineFactory`. In the process of the factory initialization the next is done:
 
-    * the META type factory `HibernateTypeFactory` is instantiated
-    * the optional features SET_JDBC is set to false
-    * the default queries.properties file is read and all META statements are pre-compiled 
+* the META type factory `HibernateTypeFactory` is instantiated
+* the optional features SET_JDBC is set to false
+* the default queries.properties file is read and all META statements are pre-compiled 
 
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
 ```java
@@ -88,9 +90,9 @@ For this case the sample Simple is available in GIT [[https://github.com/hudec/s
 
 The basic factory is the `JdbcEngineFactory`. In the process of the factory initialization the next is done:
 
-    * the META type factory `JdbcTypeFactory` is instantiated
-    * the optional features SET_JDBC is set to true
-    * the default queries.properties file is read and all META statements are pre-compiled 
+* the META type factory `JdbcTypeFactory` is instantiated
+* the optional features SET_JDBC is set to true
+* the default queries.properties file is read and all META statements are pre-compiled 
 
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
 ```java
