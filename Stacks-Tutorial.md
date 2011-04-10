@@ -55,6 +55,7 @@ To run the SQL Processor on top of the Spring DAO stack, the following configura
             <version>1.4.0</version>
         </dependency>
 ```
+
 ##Engine factories
 ###JDBC stack
 
@@ -69,6 +70,7 @@ Using the setters a lot of factory attributes can be set before the initializati
 JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
 ```
+
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc/]].
 
 ###Hibernate stack
@@ -84,6 +86,7 @@ Using the setters a lot of factory attributes can be set before the initializati
 HibernateEngineFactory sqlFactory = new HibernateEngineFactory();
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
 ```
+
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-hibernate/]].
 
 ###Spring DAO stack
@@ -99,11 +102,13 @@ Using the setters a lot of factory attributes can be set before the initializati
 JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
 ```
+
 Another possibility is to use the Spring DI:
 ```java
 ApplicationContext context = new ClassPathXmlApplicationContext("applicationContext.xml");
 SqlEngineFactory sqlFactory = context.getBean("sqlFactory", SqlEngineFactory.class);
 ```
+
 with the following snippet in the applicationContext.xml:
 ```xml
     <bean id="sqlQueries" class="org.springframework.beans.factory.config.PropertiesFactoryBean">
@@ -121,6 +126,7 @@ with the following snippet in the applicationContext.xml:
         </property>
     </bean>
 ```
+
 In the previous configuration also the custom META type `PhoneNumberType` was injected into the engine factory.
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-spring/]].
 
@@ -133,12 +139,14 @@ DriverManager.registerDriver(new org.hsqldb.jdbcDriver());
 Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
 SqlSession session = new JdbcSimpleSession(connection);
 ```
+
 The `JdbcSimpleSession` is a simple wrapper around the JDBC Connection. Another possibility is to use a dynamic proxy `JdbcSession` for the JDBC Connection:
 ```java
 DriverManager.registerDriver(new org.hsqldb.jdbcDriver());
 Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
 SqlSession session = JdbcSession.generateProxy(connection);
 ```
+
 In both cases the database connection should be open.
 
 ###Hibernate stack
@@ -149,6 +157,7 @@ Configuration configuration = new Configuration().configure("hibernate.cfg.xml")
 SqlEngineFactory sessionFactory = configuration.buildSessionFactory();
 SqlSession session = HibernateSession.generateProxy(sessionFactory.openSession());
 ```
+
 with the following snippet in the `hibernate.cfg.xml`:
 ```xml
 <hibernate-configuration>
@@ -163,6 +172,7 @@ with the following snippet in the `hibernate.cfg.xml`:
     <property name="hibernate.connection.autocommit">true</property>
 </hibernate-configuration>
 ```
+
 The `HibernateSession` is a dynamic proxy for the Hibernate Session. Another possibility is to use a simple wrapper `HibernateSimpleSession` around the Hibernate Session
 
 ###Spring DAO stack
@@ -172,6 +182,7 @@ To call any method of the SQL Processor engine the instance of the `SqlSession` 
 JdbcTemplate jdbcTemplate = context.getBean("jdbcTemplate", JdbcTemplate.class);
 SqlSession session = new SpringSimpleSession(jdbcTemplate);
 ```
+
 with the following snippet in the `applicationContext.xml`:
 ```xml
     <bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
@@ -186,4 +197,5 @@ with the following snippet in the `applicationContext.xml`:
         <property name="dataSource" ref="dataSource" />
     </bean>
 ```
+
 The `SpringSimpleSession` is a simple wrapper around the Spring `JdbcTemplate`. 
