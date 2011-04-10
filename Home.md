@@ -10,10 +10,16 @@ Based on the inputs the final SQL query/statement is generated. The parameters a
 
 * a list of **result class** instances (or data transfer objects or the **output values**). Each result class instance is created using the Reflection API, again without any Java plumbing code. 
 
+###Maven repos
 The SQL Processor is available from the next Maven repos:
 
 * [[https://oss.sonatype.org/content/groups/public/org/sqlproc/]]
 * [[http://repo2.maven.org/maven2/org/sqlproc/]]
+
+###Tutorials
+
+* [[Simple Tutorial]] - an introduction to the SQL Processor and a simple usage demo
+* [[Stacks Tutorial]] - an overview of the SQL Processor collaborators
 
 ## News
 ### April 10th, 2011 - Version 1.4.2
