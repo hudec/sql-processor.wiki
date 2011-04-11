@@ -113,11 +113,11 @@ The schema of a static input value (=constant) with an extended META type is sho
 * the second _CARET_ is a character caret `^` - it is used to separate a META type definition from a supplement information definition
 * _IDENT_ or _NUMBER_ after the second CARET – any text or numeric value, which is used as a supplement information
 * * **id** – to identify the identity column. For the usage please see the tutorial [[Associations Tutorial]] or [[Inheritance Tutorial]].
-* * **any** – to detect "emptiness" and "true value", please see below
-* * **null** – to detect "emptiness" and "true value", please see below
-* * **notnull** – to detect "emptiness" and "true value", please see below
+* * **any** – to detect the _empty_ value and _true_ value, please see below
+* * **null** – to detect the _empty_ value and _true_ value, please see below
+* * **notnull** – to detect the _empty_ value and _true_ value, please see below
 * in the case the supplement information is in form _IDENT EQUALS IDENT_, the first _IDENT_ is a key, and the second _IDENT_ is a value. In this version of SQL Processor the next supplement keys are supported
-* * **seq** – for a sequence usage inside an insert statement. For the usage please see the tutorial [[CRUD Tutorial]].
+* * **seq** – for a sequence usage inside an INSERT statement. For the usage please see the tutorial [[CRUD Tutorial]].
 * * **idsel** – for a _SELECT_ query to obtain the value of the auto-generated identity. For the usage please see the tutorial [[CRUD Tutorial]].
 * * **gtype** – to identify the generic type of the output value in the explicit mapping rule
 * * **type** – to identify the type of the output value in the explicit mapping rule
@@ -161,3 +161,8 @@ QRY_QUERY= \
 * in the case the input value `:version` is `1`, the condition `AND (p.VERSION = 1 OR p.VERSION is null)` will become a part of the final _WHERE_
 
 Mainly the supplement information null can help with databases, for which null value can't be bounded to the final SQL query prepared statement.
+
+###Custom types
+Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. 
+
+For the explanation and the usage example please see the tutorial [[Custom META types]].
