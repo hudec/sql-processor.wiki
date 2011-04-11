@@ -46,3 +46,21 @@ To prevent special control characters treatment, they can be escaped. In this ca
 * _RBRACE_ `}` 
 * _HASH_ `#` 
 * _BOR_ `|` 
+
+
+###Collections of input values
+Dynamic or static input values can also be an instances of any collection.
+
+Let's have a query
+```properties
+QRY_QUERY= \
+    select p.ID, p.NAME_FIRST first, p.NAME_LAST last \
+  from PERSON p \
+  {= where \
+   {& p.ID in $idSet} \
+   {& p.NAME_LAST in (:nameSet)} \
+  } \
+  {#1 order by id}
+```
+
+In this example `:nameSet` and `$idSet` are a collections. The next fragments `p.ID in (...)` and `p. NAME_LAST in (? ? ...)` will become a part of the final SQL query. Between round brackets there will be a comma separated list of all values in the collection for static input values. Or there will be a list of question marks for all values in the collection for dynamic input values. This is true only in the case these collections are not null and not empty.
