@@ -17,87 +17,91 @@ The schema of a static input value (=constant) with a META type is shown here:
 * _IDENT_ after the _CARET_ is an identifier of a META type or an Hibernate type
 
 ###META types
-The SQL Processor has defined a list of already provided META types. Every META type has the name(s) (=IDENT in the previous schema) and the related Java type(s). In the case the META type isn't defined explicitly, it's implicitly derived from a Java type.
+The SQL Processor has defined a list of already provided META types on top of the JDBC stack. Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and a JDBC type. These types are inside the package `org.sqlproc.engine.jdbc.type` and they have to implements the contracta `SqlProviderType` and `JdbcSqlType`.
+
+**In the case the META type isn't defined explicitly in the META SQL statement, it's implicitly derived from a Java type of input value.**
 
 The META types enumeration 
+
 1. INT
-IDENT: 'int', 'integer'
-Java type:  Integer.class, int.class
+* IDENT: 'int', 'integer'
+* Java type:  Integer.class, int.class
+* JDBC type: Types.INTEGER
 2. LONG
-IDENT: 'long'
-Java type:  Long.class, long.class
+* IDENT: 'long'
+* Java type:  Long.class, long.class
 3. BYTE
-IDENT: 'byte'
-Java type:  Byte.class, byte.class
+* IDENT: 'byte'
+* Java type:  Byte.class, byte.class
 4. BYTE_ARRAY
-IDENT: 'bytearr', 'bytearray', 'bytes'
-Java type:  byte[].class, Byte[].class
+* IDENT: 'bytearr', 'bytearray', 'bytes'
+* Java type:  byte[].class, Byte[].class
 5. SHORT
-IDENT: 'short'
-Java type:  Short.class, short.class
+* IDENT: 'short'
+* Java type:  Short.class, short.class
 6. STRING
-IDENT: 'string', 'str'
-Java type: String.class
+* IDENT: 'string', 'str'
+* Java type: String.class
 7. CHAR
-IDENT: 'character', 'char'
-Java type:  Character.class, char.class
+* IDENT: 'character', 'char'
+* Java type:  Character.class, char.class
 8. DATE
-IDENT: 'date'
-Java type: java.util.Date.class or any other type, which can be used as a parameter to the constructor of  org.joda.time.DateTime
-step 1: from the input value the time information is cut
-step 2: org.hibernate.Query.setTimestamp is invoked
+* IDENT: 'date'
+* Java type: java.util.Date.class or any other type, which can be used as a parameter to the constructor of  org.joda.time.DateTime
+* step 1: from the input value the time information is cut
+* step 2: org.hibernate.Query.setTimestamp is invoked
 9. FROMDATE
-IDENT: 'fromdate'
-Java type: java.util.Date.class or any other type, which can be used as a parameter to the constructor of  org.joda.time.DateTime
-step 1: the input value is rounded to the midnight before
-step 2: org.hibernate.Query.setTimestamp is invoked
+* IDENT: 'fromdate'
+* Java type: java.util.Date.class or any other type, which can be used as a parameter to the constructor of  org.joda.time.DateTime
+* step 1: the input value is rounded to the midnight before
+* step 2: org.hibernate.Query.setTimestamp is invoked
 10. TODATE
-IDENT: 'todate'
-Java type: java.util.Date.class or any other type, which can be used as a parameter to the constructor of  org.joda.time.DateTime
-step 1: the input value is rounded to the midnight after
-step 2: org.hibernate.Query.setTimestamp is invoked
+* IDENT: 'todate'
+* Java type: java.util.Date.class or any other type, which can be used as a parameter to the constructor of  org.joda.time.DateTime
+* step 1: the input value is rounded to the midnight after
+* step 2: org.hibernate.Query.setTimestamp is invoked
 11. TIME
-IDENT: 'time'
-Java type: java.util.Date.class or any other type, which can be used as a parameter to the constructor of  org.joda.time.DateTime
-step 1: from the input value the date information is cut
-step 2: org.hibernate.Query.setTimestamp is invoked
+* IDENT: 'time'
+* Java type: java.util.Date.class or any other type, which can be used as a parameter to the constructor of  org.joda.time.DateTime
+* step 1: from the input value the date information is cut
+* step 2: org.hibernate.Query.setTimestamp is invoked
 12. DATETIME
-IDENT: 'datetime'
-Java type: java.util.Date.class or any other type, which can be used as a parameter to the constructor of  org.joda.time.DateTime
-step 1: from the input value milliseconds are cut
-step 2: org.hibernate.Query.setTimestamp is invoked
+* IDENT: 'datetime'
+* Java type: java.util.Date.class or any other type, which can be used as a parameter to the constructor of  org.joda.time.DateTime
+* step 1: from the input value milliseconds are cut
+* step 2: org.hibernate.Query.setTimestamp is invoked
 13. TIMESTAMP 
-IDENT: 'timestamp', 'stamp'
-Java type: java.sql.Timestamp.class, java.util.Date.class
+* IDENT: 'timestamp', 'stamp'
+* Java type: java.sql.Timestamp.class, java.util.Date.class
 14. BOOLEAN
-IDENT: 'boolean', 'bool'
-Java type:  Boolean.class, boolean.class
+* IDENT: 'boolean', 'bool'
+* Java type:  Boolean.class, boolean.class
 15. FLOAT
-IDENT: 'float'
-Java type: Float.class, float.class
+* IDENT: 'float'
+* Java type: Float.class, float.class
 16. DOUBLE
-IDENT: 'double'
-Java type: Double.class, double.class
+* IDENT: 'double'
+* Java type: Double.class, double.class
 17. BIG_INTEGER
-IDENT: 'bigint', 'biginteger'
-Java type: BigInteger.class
+* IDENT: 'bigint', 'biginteger'
+* Java type: BigInteger.class
 18. BIG_DECIMAL
-IDENT: 'bigdec', 'bigdecimal'
-Java type: BigDecimal.class
+* IDENT: 'bigdec', 'bigdecimal'
+* Java type: BigDecimal.class
 19. ENUM_STRING
-IDENT: 'enumstring', 'estring'
-Java type: any String based enumeration value or any collection of String based enumeration values
+* IDENT: 'enumstring', 'estring'
+* Java type: any String based enumeration value or any collection of String based enumeration values
 20. ENUM_INT
-IDENT: 'einteger', 'eint'
-Java type: any Integer based enumeration value or any collection of Integer based enumeration values
+* IDENT: 'einteger', 'eint'
+* Java type: any Integer based enumeration value or any collection of Integer based enumeration values
 21. HIBERNATE
-IDENT: 'h_' plus the name of the  Hibernate type
-Java type: any 
-step 1/2: based on the Hibernate type, org.hibernate.Query.setParameter is invoked
+* IDENT: 'h_' plus the name of the  Hibernate type
+* Java type: any 
+* step 1/2: based on the Hibernate type, org.hibernate.Query.setParameter is invoked
 22. DEFAULT
-IDENT: -
-Java type: any 
-step 1/2: based on the Java type, the internal META type is derived. The next transformation is done based on this derived META type.
+* IDENT: -
+* Java type: any 
+* step 1/2: based on the Java type, the internal META type is derived. The next transformation is done based on this derived META type.
 
 So, if the META type isn't defined explicitly, the META type DEFAULT is used, and the transformation is based on a Java type of an input value.
 
