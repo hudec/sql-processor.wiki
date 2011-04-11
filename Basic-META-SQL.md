@@ -4,7 +4,7 @@ A META SQL query definition itself begins with a left curly bracket `{` and ends
 
 The SQL Processor query definition as a stream of a text is shown here:
 
-TODO - picture
+[[sql.bmp]]
 
 Special characters and tokens are the next ones:
 
