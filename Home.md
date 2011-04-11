@@ -25,7 +25,6 @@ The SQL Processor Javadoc is available at
 ###Tutorials
 
 * [[Simple Tutorial]] - an introduction to the SQL Processor and a simple usage demo
-* [[Stacks Tutorial]] - an overview of the SQL Processor collaborators (JDBC, Hibernate, Spring)
 * [[CRUD Tutorial]] - a simple CRUD usage demo
 * [[Associations Tutorial]] - a simple associations usage demo
 * [[Inheritance Tutorial]] - a simple inheritance usage demo
@@ -34,6 +33,12 @@ The SQL Processor Javadoc is available at
 * [[Catalog (JPA) Sample]] - a simple web application on top of JPA and Hibernate ORM
 * [[Catalog (Hibernate) Sample]] - a simple web application on top of Hibernate ORM
 * [[Catalog (Spring) Sample]] - a simple web application on top of Spring DAO
+
+###The Reference Guide
+
+* [[Stacks Tutorial]] - overview of the SQL Processor collaborators (JDBC, Hibernate, Spring)
+* [[Basic META SQL]] - description of META SQL grammar and usage
+* [[Advanced META SQL]] - more advanced META SQL usage
 
 ## News
 ### April 10th, 2011 - Version 1.4.2
