@@ -23,7 +23,7 @@ Every META type has the name(s) (=IDENT in the previous schema), the related Jav
 
 These types can be explicitly declared in the META SQL statements. **In the case the META type aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
 
-Here is a simple example with explicitly defined types of input values (META types): 
+Here is a simple example with the explicitly defined types of input values: 
 ```properties
 QRY_QUERY= \
   select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte, \
@@ -65,7 +65,7 @@ These types can be explicitly declared in the META SQL statements. **In the case
 
 Moreover, there's a special Hibernate type with the prefix `h_` in it's _IDENT_ (name). This type is implemented in the class `HibernateType` and is in fact the direct extension of the Hibernate type (in package `org.hibernate.type`). The full name have to be the prefix `h_` plus the upper case name of the required Hibernate type.
 
-Here is another simple example with explicitly defined Hibernate types of input values: 
+Here is another simple example with the explicitly defined Hibernate types of input values: 
 ```properties
 QRY_QUERY= \
  select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte, \
