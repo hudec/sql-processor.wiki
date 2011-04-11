@@ -63,7 +63,7 @@ Every META type has the name(s) (=IDENT in the previous schema), the related Jav
 
 These types can be explicitly declared in the META SQL statements. **In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
 
-Moreover, there's a special Hibernate type with the prefix `h_` in its _IDENT_ (name). This type is implemented in the class `HibernateType` and is in fact the direct extension of the Hibernate type (in package `org.hibernate.type`). The full name have to be the prefix `h_` plus the upper case name of the required Hibernate type.
+Moreover, there's a special Hibernate type with the prefix `h_` in its _IDENT_ (name). This type is implemented in the class `HibernateType` and is in fact the direct extension of the Hibernate type (in package `org.hibernate.type`). The full name consists of the prefix `h_` and the upper case name of the required Hibernate type.
 
 Here is another simple example with the explicitly defined Hibernate types of input values: 
 ```properties
