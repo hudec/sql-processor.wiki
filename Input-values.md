@@ -21,7 +21,7 @@ The SQL Processor has defined a list of already provided JDBC META types. These 
 
 Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the JDBC type. These types are inside the package `org.sqlproc.engine.jdbc.type` and they have to implement the contracts `SqlProviderType` and `JdbcSqlType`. The repository of all JDBC META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/type/JdbcTypeFactory.java]], where you can see the actual list of these types.
 
-These types can be explicitly declared in the META SQL statements. **In the case the META type aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
+These types can be explicitly declared in the META SQL statements. **In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
 
 Here is a simple example with the explicitly defined types of input values: 
 ```properties
@@ -61,7 +61,7 @@ The SQL Processor has defined a list of already provided Hibernate META types. T
 
 Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the Hibernate type. These types are inside the package `org.sqlproc.engine.hibernate.type` and they have to implement the contract `SqlProviderType`. The repository of all Hibernate META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor-hibernate/src/main/java/org/sqlproc/engine/hibernate/type/HibernateTypeFactory.java]], where you can see the actual list of these types.
 
-These types can be explicitly declared in the META SQL statements. **In the case the META type aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
+These types can be explicitly declared in the META SQL statements. **In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
 
 Moreover, there's a special Hibernate type with the prefix `h_` in it's _IDENT_ (name). This type is implemented in the class `HibernateType` and is in fact the direct extension of the Hibernate type (in package `org.hibernate.type`). The full name have to be the prefix `h_` plus the upper case name of the required Hibernate type.
 
