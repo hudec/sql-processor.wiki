@@ -163,6 +163,6 @@ QRY_QUERY= \
 Mainly the supplement information null can help with databases, for which null value can't be bounded to the final SQL query prepared statement.
 
 ###Custom types
-Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. 
+Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For this case it's possible to register custom META types.
 
 For the explanation and the usage example please see the tutorial [[Custom Types Tutorial]].
