@@ -112,8 +112,15 @@ The schema of a static input value (=constant) with an extended META type is sho
 
 * the second _CARET_ is a character caret `^` - it is used to separate a META type definition from a supplement information definition
 * _IDENT_ or _NUMBER_ after the second CARET – any text or numeric value, which is used as a supplement information
+* * **id** – to identify the identity column. For the usage please see the tutorial [[Associations Tutorial]] or [[Inheritance Tutorial]].
+* * **any** – to detect "emptiness" and "true value", please see below
+* * **null** – to detect "emptiness" and "true value", please see below
+* * **notnull** – to detect "emptiness" and "true value", please see below
 * in the case the supplement information is in form _IDENT EQUALS IDENT_, the first _IDENT_ is a key, and the second _IDENT_ is a value. In this version of SQL Processor the next supplement keys are supported
-* * **seq** – for a sequence usage inside an insert statement. For the usage please see the tutorial .
+* * **seq** – for a sequence usage inside an insert statement. For the usage please see the tutorial [[CRUD Tutorial]].
+* * **idsel** – for a _SELECT_ query to obtain the value of the auto-generated identity. For the usage please see the tutorial [[CRUD Tutorial]].
+* * **gtype** – to identify the generic type of the output value in the explicit mapping rule
+* * **type** – to identify the type of the output value in the explicit mapping rule
 
 The standard usage of this supplement information is in `isEmpty()` method to detect the “emptiness” of an input value:
 
