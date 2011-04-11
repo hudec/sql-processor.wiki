@@ -39,6 +39,7 @@ The SQL Processor Javadoc is available at
 * [[Stacks Tutorial]] - overview of the SQL Processor collaborators (JDBC, Hibernate, Spring)
 * [[Basic META SQL]] - description of META SQL grammar and usage
 * [[Advanced META SQL]] - more advanced META SQL usage
+* [[Input values]] - description of dynamic/static input values and META types
 
 ## News
 ### April 10th, 2011 - Version 1.4.2
