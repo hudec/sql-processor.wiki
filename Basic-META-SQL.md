@@ -47,7 +47,7 @@ The `isEmpty()` method in `SqlUtils` method is responsible for the emptiness det
 
 The schema of a dynamic input value (=identifier) is the next one:
 
-TODO - picture
+[[identifier.jpg]]
 
 Special characters and tokens are:
 
@@ -74,7 +74,7 @@ The `isEmpty()` method in `SqlUtils` method is responsible for the emptiness det
 
 The schema of a static input value (=constant) is the next one: 
 
-TODO - picture
+[[constant.jpg]]
 
 Special characters and tokens are:
 
@@ -89,7 +89,7 @@ The **mapping rules** are a prescription how to fill the instances of the result
 ###META SQL statements
 A META SQL statement is a text between curly brackets, which is treated in a special way. There are several types of META SQL statements. The schema is: 
 
-TODO - picture
+[[metaSql.jpg]]
 
 Special characters and tokens are the next ones:
 
