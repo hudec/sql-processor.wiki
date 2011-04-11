@@ -104,14 +104,16 @@ A META type definition can be extended with a supplementary information. The tre
 
 The schema of a dynamic input value (=identifier) with an extended META type is shown here: 
 
+[[identifier3.jpg]]
 
 The schema of a static input value (=constant) with an extended META type is shown here: 
 
+[[constant3.jpg]]
 
-the second CARET is a character caret '^' - it is used to separate a META type definition from a supplement information definition
-IDENT  or NUMBER after the second CARET – any text or numeric value, which is used as a supplement information
-in the case the supplement information is in form IDENT EQUALS IDENT, the first IDENT is a key, and the second IDENT is a value. In this version of SQL Processor the next supplement keys are supported
-seq – for a sequence usage inside an insert statement. For the usage please see the examples at the beginning of this Guide.
+* the second _CARET_ is a character caret `^` - it is used to separate a META type definition from a supplement information definition
+* _IDENT_ or _NUMBER_ after the second CARET – any text or numeric value, which is used as a supplement information
+* in the case the supplement information is in form _IDENT EQUALS IDENT_, the first _IDENT_ is a key, and the second _IDENT_ is a value. In this version of SQL Processor the next supplement keys are supported
+* * **seq** – for a sequence usage inside an insert statement. For the usage please see the tutorial .
 
 The standard usage of this supplement information is in isEmpty() method to detect the “emptiness” of an input value:
 :ident^metaType^any or $constant^metaType^any is non-empty for any input value. It's used to bind an input value to the final SQL query prepared statement without any restriction.
