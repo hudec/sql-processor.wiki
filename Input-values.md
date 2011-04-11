@@ -116,9 +116,10 @@ The schema of a static input value (=constant) with an extended META type is sho
 * * **seq** – for a sequence usage inside an insert statement. For the usage please see the tutorial .
 
 The standard usage of this supplement information is in `isEmpty()` method to detect the “emptiness” of an input value:
-* **:ident^metaType^any** or **$constant^metaType^any** is _non-empty_ for any input value. It's used to bind an input value to the final SQL query prepared statement without any restriction.
-* **:ident^metaType^null** or **$constant^metaType^null** is _non-empty_ for null input value
-* **:ident^metaType^notnull** or **$constant^metaType^notnull** is used to control the input values. In the case the input values is null, the `IllegalArgumentExcpetion` is thrown. 
+
+* `:ident^metaType^any` or `$constant^metaType^any` is _non-empty_ for any input value. It's used to bind an input value to the final SQL query prepared statement without any restriction.
+* `:ident^metaType^null` or `$constant^metaType^null` is _non-empty_ for null input value
+* `:ident^metaType^notnull` or `$constant^metaType^notnull` is used to control the input values. In the case the input values is null, the `IllegalArgumentExcpetion` is thrown. 
 
 Let's have a query
 ```properties
@@ -133,8 +134,9 @@ QRY_QUERY= \
 * in the case `:name.first` input value is null, the final SQL query will become `select p.ID id, p.NAME_FIRST first, p.NAME_LAST last from PERSON p where p.id = ? AND  p.NAME_FIRST = ?` and null value is bounded to the condition `p.NAME_FIRST = ?`
 
 Another standard usage of this supplement information is in `isTrue()` method to detect a boolean value in conditional query of type **IF**:
-* **:ident^metaType^null** or **$constant^metaType^null** is true for null input value
-* **:ident^metaType^someValue** or **$constant^metaType^someValue** is true for the case the input value is someValue
+
+* `:ident^metaType^null` or `$constant^metaType^null` is true for null input value
+* `:ident^metaType^someValue` or `$constant^metaType^someValue` is true for the case the input value is someValue
 
 Let's have a query
 ```properties
