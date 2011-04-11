@@ -19,7 +19,7 @@ The schema of a static input value (=constant) with a META type is shown here:
 ###JDBC META types
 The SQL Processor has defined a list of already provided JDBC META types. These types are used in the case the SQL Processor works on top of the JDBC stack or the Spring DAO stack.
 
-Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the JDBC type. These types are inside the package `org.sqlproc.engine.jdbc.type` and they have to implements the contracts `SqlProviderType` and `JdbcSqlType`. 
+Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the JDBC type. These types are inside the package `org.sqlproc.engine.jdbc.type` and they have to implements the contracts `SqlProviderType` and `JdbcSqlType`. The repository of all JDBC META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/type/JdbcTypeFactory.java]], where we can see the actual list of these types.
 
 These types can be explicitly declared in the META SQL statements. **In the case the META type aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
 
@@ -56,18 +56,17 @@ QRY_QUERY= \
   }
 ```
 
-The repository of all JDBC META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/type/JdbcTypeFactory.java]], where we can see the actual list of these types.
-
 ###Hibernate META types
 The SQL Processor has defined a list of already provided Hibernate META types. These types are used in the case the SQL Processor works on top of the Hibernate stack.
 
-Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the Hibernate type. These types are inside the package `org.sqlproc.engine.hibernate.type` and they have to implements the contract `SqlProviderType`. 
+Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the Hibernate type. These types are inside the package `org.sqlproc.engine.hibernate.type` and they have to implements the contract `SqlProviderType`. The repository of all Hibernate META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor-hibernate/src/main/java/org/sqlproc/engine/hibernate/type/HibernateTypeFactory.java]], where we can see the actual list of these types.
 
 These types can be explicitly declared in the META SQL statements. **In the case the META type aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
 
-Moreover, the special Hibernate type with the prefix 'h_` in it's _IDENT_ (name). This type is implemented in the class 
+Moreover, there's a special Hibernate type with the prefix `h_` in it's _IDENT_ (name). This type is implemented in the class `HibernateType` and is in fact the direct extension of the Hibernate type (in package `org.hibernate.type`). The full name have to be the prefix `h_` plus the upper case name of the required Hibernate type.
 
-Here is another simple example with explicitly defined types of input values (Hibernate types): 
+Here is another simple example with explicitly defined Hibernate types of input values: 
+```properties
 QRY_QUERY= \
  select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte, \
   t.t_short n_short, t.t_short, t.t_float n_float, t.t_float, t.t_double n_double, t.t_double, \
@@ -98,8 +97,9 @@ QRY_QUERY= \
    {& t_time = :t_timestamp_as_time^h_TIME} \
    {& t_datetime = :t_timestamp_as_datetime^datetime} \
   }
+```
 
-META types extension
+###META types extension
 A META type definition can be extended with a supplementary information. The treatment of this supplementary information depends on the context in which it is used.
 
 The schema of a dynamic input value (=identifier) with an extended META type is shown here: 
