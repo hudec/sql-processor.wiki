@@ -165,4 +165,4 @@ Mainly the supplement information null can help with databases, for which null v
 ###Custom types
 Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. 
 
-For the explanation and the usage example please see the tutorial [[Custom META types]].
+For the explanation and the usage example please see the tutorial [[Custom Types Tutorial]].
