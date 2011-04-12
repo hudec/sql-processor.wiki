@@ -1,5 +1,6 @@
 ###Enumeration based input values
 In the case an input value is enumeration based, the relation between a database value and an input value needn't be straightforward. For the usage of such input values two special META types have been introduced
+
 * `ENUM_STRING` for the case that a database column is of type _VARCHAR_ (or a similar one)
 * `ENUM_INT` for the case that a database column is of type _NUMERIC_ (or a similar one)
 
@@ -25,6 +26,7 @@ public enum Gender {
 ```
 
 In the case where there are values `F` and `M` in the database column `SEX`, the SQL Processor Engine _must know_, how to relate an instance of enumeration `Gender` to these values. For these purposes the following methods of an enumeration class are being probed (in this order)
+
 * `getCode`
 * `getValue`
 * `getName`
@@ -83,6 +85,7 @@ The explicit declaration of `estring` and `eint` isn't required. The SQL Process
 
 ###Conditional query IF
 An enumeration based input value in a boolean expression can be evaluated in the following way
+
 * if there's a supplement information in a META type usage, the value of an input value is compared to this supplement information
 
 Let's look at a query
@@ -104,6 +107,7 @@ QRY_QUERY= \
 
 ###Enumeration based output values
 In the case an output value is enumeration based, the relation between a database value and an output value needn't be straightforward. For the usage of such an output value two special META types have been introduced
+
 * `ENUM_STRING` for the case a database column is of type _VARCHAR_ (or a similar one)
 * `ENUM_INT` for the case a database column is of type _NUMERIC_ (or a similar one)
 
@@ -127,6 +131,7 @@ public enum Gender {
 ```
 
 In the case there are values `F` and `M` in the database column `SEX`, the SQL Processor Engine _must know_, how to relate an instance of enumeration `Gender` to these values. For these purposes the following static methods of an enumeration class are being probed (in this order)
+
 * `fromCode`
 * `fromValue`
 * `valueOf`
