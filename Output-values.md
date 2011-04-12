@@ -6,11 +6,11 @@ The transformation from an JDBC datatype is done in two steps
 
 In most cases it's not necessary to define a META type. A Java type of an output value attribute (of a result class) is enough for this transformation. It's required only in special cases, like binary data, enumeration based output values and so on.
 
-The schema of a composed type conversion prescription for the explicit mapping rule is shown here: 
+The schema of an explicit mapping rule with a META type is shown here: 
 
 [[mappingType.jpg]]
 
-The schema of a composed type conversion prescription for the implicit mapping rule is shown here: 
+The schema of an implicit mapping rule with a META type is shown here: 
 
 [[column.jpg]]
 
@@ -57,6 +57,7 @@ These types can be explicitly declared in the META SQL statements. **In the case
 Moreover, there's a special Hibernate type with the prefix `h_` in its _IDENT_ (name). This type is implemented in the class `HibernateType` and is in fact the direct extension of the Hibernate type (in package `org.hibernate.type`). The full name consists of the prefix `h_` and the upper case name of the required Hibernate type.
 
 The example with a mapping rule based mainly on explicitly defined Hibernate types 
+```properties
 QRY_QUERY= \
   select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte, \
   t.t_short n_short, t.t_short, t.t_float n_float, t.t_float, t.t_double n_double, t.t_double, \
@@ -86,3 +87,71 @@ OUT_QUERY=n_int$h_INTEGER t_int$h_INTEGER \
 ```
 For more detailed definitions of the related db table structure and the related result class definition for this example please see Junit tests for the SQL Processor.
 
+
+###META types extension
+A META type definition can be extended with a supplementary information. The treatment of this supplementary information depends on the context in which it is used.
+
+The schema of an explicit mapping rule with an extended META type is shown here: 
+
+[[mappingValues.jpg]]
+
+The schema of an implicit mapping rule with an extended META type is shown here: 
+
+[[column2.jpg]]
+
+* the second _CARET_ is a character caret `^` - it is used to separate a META type definition from a supplement information definition
+* _IDENT_ or _NUMBER_ after the second CARET – any text or numeric value, which is used as a supplement information. In this version of the SQL Processor the next supplement keys are supported
+* * **id** – to identify the identity column. For the usage please see the tutorial [[Associations Tutorial]] or [[Inheritance Tutorial]].
+* * **any** – to detect the _empty_ value and _true_ value, please see below
+* * **null** – to detect the _empty_ value and _true_ value, please see below
+* * **notnull** – to detect the _empty_ value and _true_ value, please see below
+* in the case the supplement information is in form _IDENT EQUALS IDENT_, the first _IDENT_ is a key, and the second _IDENT_ is a value. In this version of the SQL Processor the next supplement keys are supported
+* * **seq** – for a sequence usage inside an INSERT statement. For the usage please see the tutorial [[CRUD Tutorial]].
+* * **idsel** – for a _SELECT_ query to obtain the value of the auto-generated identity. For the usage please see the tutorial [[CRUD Tutorial]].
+* * any other value is the type of the embedded attribute in a search form. It's used mainly in the case the embedded attribute is a container.
+* * any other value with a prefix `=` is the generic type of the embedded attribute in a search form. It's used mainly in the case the embedded attribute is of abstract type. For the usage please see the tutorial [[Inheritance Tutorial]].
+
+The standard usage of this supplement information is in `isEmpty()` method to detect the “emptiness” of an input value:
+
+* `:ident^metaType^any` or `$constant^metaType^any` is _non-empty_ for any input value. It's used to bind an input value to the final SQL query prepared statement without any restriction.
+* `:ident^metaType^null` or `$constant^metaType^null` is _non-empty_ for null input value
+* `:ident^metaType^notnull` or `$constant^metaType^notnull` is used to control the input values. In the case the input values is null, the `IllegalArgumentExcpetion` is thrown. 
+
+Let's have a query
+```properties
+QRY_QUERY= \
+  select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last \
+  from PERSON p \
+  {= where p.id = :id^long^any \
+  {& p.NAME_FIRST = :name.first^string^null}}
+```
+
+* in the case `:name.first` input value isn't null, the final SQL query will become `select p.ID id, p.NAME_FIRST first, p.NAME_LAST last from PERSON p where p.id = ?` 
+* in the case `:name.first` input value is null, the final SQL query will become `select p.ID id, p.NAME_FIRST first, p.NAME_LAST last from PERSON p where p.id = ? AND  p.NAME_FIRST = ?` and null value is bounded to the condition `p.NAME_FIRST = ?`
+
+Another standard usage of this supplement information is in `isTrue()` method to detect a boolean value in conditional query of type **IF**:
+
+* `:ident^metaType^null` or `$constant^metaType^null` is true for null input value
+* `:ident^metaType^someValue` or `$constant^metaType^someValue` is true for the case the input value is someValue
+
+Let's have a query
+```properties
+QRY_QUERY= \
+  select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last \
+  from PERSON p \
+  {= where \
+   {? :id^long^null | AND p.ID is null | AND p.ID = :id} \
+   {? :version^long^1 | AND (p.VERSION = 1 OR p.VERSION is null)} \
+  }
+```
+
+* in the case the input value `:id` is null, the condition `AND p.ID is null` will become a part of the final _WHERE_
+* in the case the input value `:id` isn't null, the condition `AND p.ID = ?` will become a part of the final _WHERE_
+* in the case the input value `:version` is `1`, the condition `AND (p.VERSION = 1 OR p.VERSION is null)` will become a part of the final _WHERE_
+
+Mainly the supplement information **null** can help with databases, for which null value can't be bounded to the final SQL query prepared statement.
+
+###Custom types
+Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For this case it's possible to register custom META types.
+
+For the explanation and the usage example please see the tutorial [[Custom Types Tutorial]].
