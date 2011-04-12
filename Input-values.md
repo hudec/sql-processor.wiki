@@ -115,6 +115,7 @@ The schema of a static input value (=constant) with an extended META type is sho
 * * **any** – to detect the _empty_ value and _true_ value, please see below
 * * **null** – to detect the _empty_ value and _true_ value, please see below
 * * **notnull** – to detect the _empty_ value and _true_ value, please see below
+
 * in the case the supplement information is in form _IDENT EQUALS IDENT_, the first _IDENT_ is a key, and the second _IDENT_ is a value. In this version of the SQL Processor the next supplement keys are supported
 * * **seq** – for a sequence usage inside an INSERT statement. For the usage please see the tutorial [[CRUD Tutorial]].
 * * **idsel** – for a _SELECT_ query to obtain the value of the auto-generated identity. For the usage please see the tutorial [[CRUD Tutorial]].
