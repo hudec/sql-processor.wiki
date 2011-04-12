@@ -1,13 +1,18 @@
-A mapping rule can be extended with the information about the type. This type defines a mapping from a JDBC datatype to a Java type (known as a META type) and is described in a composed type conversion prescription. 
+A mapping rule can be extended with the information about the type. This type defines a mapping from a JDBC datatype to a Java type (known as a **META type**) and is described in a composed type conversion prescription. 
 The transformation from an JDBC datatype is done in two steps
-in the first step there's invoked standard Hibernate mapping mechanism based on an Hibernate type and/or a Java type
-in the optional second step a possible conversion of an output value is done inside the SQL Processor engine
+
+* in the first step there's invoked a standard mapping mechanism based on the stack devoted type and/or a Java type. The stack devoted type can be for example a JDBC type or a Hibernate type.
+* in the optional second step a possible conversion of an output value is done inside the SQL Processor engine
+
 In most cases it's not necessary to define a META type. A Java type of an output value attribute (of a result class) is enough for this transformation. It's required only in special cases, like binary data, enumeration based output values and so on.
 
-The schema of a composed type conversion prescription is shown here: 
+The schema of a composed type conversion prescription for the explicit mapping rule is shown here: 
 
+[[mappingType.jpg]]
 
+The schema of a composed type conversion prescription for the implicit mapping rule is shown here: 
 
+[[column.jpg]]
 
 IDENT is an identifier of a META type or a Hibernate type
 
