@@ -37,11 +37,12 @@ The SQL Processor Javadoc is available at
 ###The Reference Guide
 
 * [[Stacks Tutorial]] - overview of the SQL Processor collaborators (JDBC, Hibernate, Spring)
-* [[Basic META SQL]] - description of META SQL grammar and the usage
+* [[Basic META SQL]] -  META SQL grammar and its usage
 * [[Advanced META SQL]] - more advanced META SQL usage
-* [[Input values]] - description of dynamic/static input values and META types
-* [[Mapping rules]] - description of mapping rules grammar and the usage
-* [[Output values]] - description of output values and META types
+* [[Input values]] - dynamic/static input values and META types
+* [[Mapping rules]] - mapping rules grammar and its usage
+* [[Output values]] - output values and META types
+* [[Enumerations]] - enumeration based input/output values
 
 ## News
 ### April 10th, 2011 - Version 1.4.2
