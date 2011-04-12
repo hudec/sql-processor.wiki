@@ -16,14 +16,14 @@ The schema of a composed type conversion prescription for the implicit mapping r
 
 * the last _IDENT_ is an identifier of a META type
 
-### JDBC META types
+###JDBC META types
 The SQL Processor has defined a list of already provided JDBC META types. These types are used in the case the SQL Processor works on top of the JDBC stack or the Spring DAO stack.
 
-Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the JDBC type. These types are inside the package org.sqlproc.engine.jdbc.type and they have to implement the contracts SqlProviderType and JdbcSqlType. The repository of all JDBC META types is implemented in the class https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/type/JdbcTypeFactory.java, where you can see the actual list of these types.
+Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the JDBC type. These types are inside the package `org.sqlproc.engine.jdbc.type` and they have to implement the contracts `SqlProviderType` and `JdbcSqlType`. The repository of all JDBC META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/type/JdbcTypeFactory.java]], where you can see the actual list of these types.
 
-These types can be explicitly declared in the mapping rules or in the META SQL statements (implicit mapping rules). In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.
+These types can be explicitly declared in the META SQL statements. **In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
 
-The example with a mapping rule based on META types 
+The example with a mapping rule based on the explicitly defined META types 
 ```properties
 QRY_QUERY= \
   select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte, \
@@ -47,7 +47,16 @@ QRY_QUERY=n_int$int t_int$int \
   n_boolean$boolean t_boolean$boolean
 ```
 
-The example with a mapping rule based mainly on Hibernate types 
+###Hibernate META types
+The SQL Processor has defined a list of already provided Hibernate META types. These types are used in the case the SQL Processor works on top of the Hibernate stack.
+
+Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the Hibernate type. These types are inside the package `org.sqlproc.engine.hibernate.type` and they have to implement the contract `SqlProviderType`. The repository of all Hibernate META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor-hibernate/src/main/java/org/sqlproc/engine/hibernate/type/HibernateTypeFactory.java]], where you can see the actual list of these types.
+
+These types can be explicitly declared in the META SQL statements. **In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
+
+Moreover, there's a special Hibernate type with the prefix `h_` in its _IDENT_ (name). This type is implemented in the class `HibernateType` and is in fact the direct extension of the Hibernate type (in package `org.hibernate.type`). The full name consists of the prefix `h_` and the upper case name of the required Hibernate type.
+
+The example with a mapping rule based mainly on explicitly defined Hibernate types 
 QRY_QUERY= \
   select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte, \
   t.t_short n_short, t.t_short, t.t_float n_float, t.t_float, t.t_double n_double, t.t_double, \
@@ -74,6 +83,6 @@ OUT_QUERY=n_int$h_INTEGER t_int$h_INTEGER \
   t_big_integer$h_BIG_INTEGER t_big_decimal$h_BIG_DECIMAL \
   an_byte$h_BINARY at_byte$h_WRAPPER_BINARY a_text$h_TEXT \
   a_blob$h_BLOB a_clob$h_CLOB
-
+```
 For more detailed definitions of the related db table structure and the related result class definition for this example please see Junit tests for the SQL Processor.
 
