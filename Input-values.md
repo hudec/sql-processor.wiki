@@ -19,9 +19,9 @@ The schema of a static input value (=constant) with a META type is shown here:
 ###JDBC META types
 The SQL Processor has defined a list of already provided JDBC META types. These types are used in the case the SQL Processor works on top of the JDBC stack or the Spring DAO stack.
 
-Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the JDBC type. These types are inside the package `org.sqlproc.engine.jdbc.type` and they have to implement the contracts `SqlProviderType` and `JdbcSqlType`. The repository of all JDBC META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/type/JdbcTypeFactory.java]], where we can see the actual list of these types.
+Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the JDBC type. These types are inside the package `org.sqlproc.engine.jdbc.type` and they have to implement the contracts `SqlProviderType` and `JdbcSqlType`. The repository of all JDBC META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/type/JdbcTypeFactory.java]], where you can see the actual list of these types.
 
-These types can be explicitly declared in the META SQL statements. **In the case the META type aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
+These types can be explicitly declared in the META SQL statements. **In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
 
 Here is a simple example with the explicitly defined types of input values: 
 ```properties
@@ -59,11 +59,11 @@ QRY_QUERY= \
 ###Hibernate META types
 The SQL Processor has defined a list of already provided Hibernate META types. These types are used in the case the SQL Processor works on top of the Hibernate stack.
 
-Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the Hibernate type. These types are inside the package `org.sqlproc.engine.hibernate.type` and they have to implement the contract `SqlProviderType`. The repository of all Hibernate META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor-hibernate/src/main/java/org/sqlproc/engine/hibernate/type/HibernateTypeFactory.java]], where we can see the actual list of these types.
+Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the Hibernate type. These types are inside the package `org.sqlproc.engine.hibernate.type` and they have to implement the contract `SqlProviderType`. The repository of all Hibernate META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor-hibernate/src/main/java/org/sqlproc/engine/hibernate/type/HibernateTypeFactory.java]], where you can see the actual list of these types.
 
-These types can be explicitly declared in the META SQL statements. **In the case the META type aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
+These types can be explicitly declared in the META SQL statements. **In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
 
-Moreover, there's a special Hibernate type with the prefix `h_` in it's _IDENT_ (name). This type is implemented in the class `HibernateType` and is in fact the direct extension of the Hibernate type (in package `org.hibernate.type`). The full name have to be the prefix `h_` plus the upper case name of the required Hibernate type.
+Moreover, there's a special Hibernate type with the prefix `h_` in its _IDENT_ (name). This type is implemented in the class `HibernateType` and is in fact the direct extension of the Hibernate type (in package `org.hibernate.type`). The full name consists of the prefix `h_` and the upper case name of the required Hibernate type.
 
 Here is another simple example with the explicitly defined Hibernate types of input values: 
 ```properties
@@ -104,35 +104,49 @@ A META type definition can be extended with a supplementary information. The tre
 
 The schema of a dynamic input value (=identifier) with an extended META type is shown here: 
 
+[[identifier3.jpg]]
 
 The schema of a static input value (=constant) with an extended META type is shown here: 
 
+[[constant3.jpg]]
 
-the second CARET is a character caret '^' - it is used to separate a META type definition from a supplement information definition
-IDENT  or NUMBER after the second CARET – any text or numeric value, which is used as a supplement information
-in the case the supplement information is in form IDENT EQUALS IDENT, the first IDENT is a key, and the second IDENT is a value. In this version of SQL Processor the next supplement keys are supported
-seq – for a sequence usage inside an insert statement. For the usage please see the examples at the beginning of this Guide.
+* the second _CARET_ is a character caret `^` - it is used to separate a META type definition from a supplement information definition
+* _IDENT_ or _NUMBER_ after the second CARET – any text or numeric value, which is used as a supplement information. In this version of the SQL Processor the next supplement keys are supported
+* * **id** – to identify the identity column. For the usage please see the tutorial [[Associations Tutorial]] or [[Inheritance Tutorial]].
+* * **any** – to detect the _empty_ value and _true_ value, please see below
+* * **null** – to detect the _empty_ value and _true_ value, please see below
+* * **notnull** – to detect the _empty_ value and _true_ value, please see below
+* in the case the supplement information is in form _IDENT EQUALS IDENT_, the first _IDENT_ is a key, and the second _IDENT_ is a value. In this version of the SQL Processor the next supplement keys are supported
+* * **seq** – for a sequence usage inside an INSERT statement. For the usage please see the tutorial [[CRUD Tutorial]].
+* * **idsel** – for a _SELECT_ query to obtain the value of the auto-generated identity. For the usage please see the tutorial [[CRUD Tutorial]].
+* * any other value is the type of the embedded attribute in a search form. It's used mainly in the case the embedded attribute is a container.
+* * any other value with a prefix `=` is the generic type of the embedded attribute in a search form. It's used mainly in the case the embedded attribute is of abstract type. For the usage please see the tutorial [[Inheritance Tutorial]].
 
-The standard usage of this supplement information is in isEmpty() method to detect the “emptiness” of an input value:
-:ident^metaType^any or $constant^metaType^any is non-empty for any input value. It's used to bind an input value to the final SQL query prepared statement without any restriction.
-:ident^metaType^null or $constant^metaType^null is non-empty for null input value
-:ident^metaType^notnull or $constant^metaType^ notnull is used to control the input values. In the case the input values is null, the IllegalArgumentExcpetion is thrown. 
+The standard usage of this supplement information is in `isEmpty()` method to detect the “emptiness” of an input value:
+
+* `:ident^metaType^any` or `$constant^metaType^any` is _non-empty_ for any input value. It's used to bind an input value to the final SQL query prepared statement without any restriction.
+* `:ident^metaType^null` or `$constant^metaType^null` is _non-empty_ for null input value
+* `:ident^metaType^notnull` or `$constant^metaType^notnull` is used to control the input values. In the case the input values is null, the `IllegalArgumentExcpetion` is thrown. 
 
 Let's have a query
+```properties
 QRY_QUERY= \
   select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last \
   from PERSON p \
   {= where p.id = :id^long^any \
   {& p.NAME_FIRST = :name.first^string^null}}
-  
-in the case ':name.first' input value isn't null, the final SQL query will become 'select p.ID id, p.NAME_FIRST first, p.NAME_LAST last from PERSON p where p.id = ?' 
-in the case ':name.first' input value is null, the final SQL query will become 'select p.ID id, p.NAME_FIRST first, p.NAME_LAST last from PERSON p where p.id = ? AND  p.NAME_FIRST = ?' and null value is bounded to the condition 'p.NAME_FIRST = ?'
+```
 
-Another standard usage of this supplement information is in isTrue() method to detect a boolean value in conditional query of type IF:
-:ident^metaType^null or $constant^metaType^null is true for null input value
-:ident^metaType^someValue or $constant^metaType^ someValue is true for the case the input value is someValue
+* in the case `:name.first` input value isn't null, the final SQL query will become `select p.ID id, p.NAME_FIRST first, p.NAME_LAST last from PERSON p where p.id = ?` 
+* in the case `:name.first` input value is null, the final SQL query will become `select p.ID id, p.NAME_FIRST first, p.NAME_LAST last from PERSON p where p.id = ? AND  p.NAME_FIRST = ?` and null value is bounded to the condition `p.NAME_FIRST = ?`
+
+Another standard usage of this supplement information is in `isTrue()` method to detect a boolean value in conditional query of type **IF**:
+
+* `:ident^metaType^null` or `$constant^metaType^null` is true for null input value
+* `:ident^metaType^someValue` or `$constant^metaType^someValue` is true for the case the input value is someValue
 
 Let's have a query
+```properties
 QRY_QUERY= \
   select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last \
   from PERSON p \
@@ -140,9 +154,15 @@ QRY_QUERY= \
    {? :id^long^null | AND p.ID is null | AND p.ID = :id} \
    {? :version^long^1 | AND (p.VERSION = 1 OR p.VERSION is null)} \
   }
-  
-in the case the input value ':id' is null, the condition 'AND p.ID is null' will become a part of the final WHERE
-in the case the input value ':id' isn't null, the condition 'AND p.ID = ?' will become a part of the final WHERE
-in the case the input value ':version' is “1”, the condition 'AND (p.VERSION = 1 OR p.VERSION is null)' will become a part of the final WHERE
+```
 
-Mainly the supplement information null can help with databases, for which null value can't be bounded to the final SQL query prepared statement.
+* in the case the input value `:id` is null, the condition `AND p.ID is null` will become a part of the final _WHERE_
+* in the case the input value `:id` isn't null, the condition `AND p.ID = ?` will become a part of the final _WHERE_
+* in the case the input value `:version` is `1`, the condition `AND (p.VERSION = 1 OR p.VERSION is null)` will become a part of the final _WHERE_
+
+Mainly the supplement information **null** can help with databases, for which null value can't be bounded to the final SQL query prepared statement.
+
+###Custom types
+Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For this case it's possible to register custom META types.
+
+For the explanation and the usage example please see the tutorial [[Custom Types Tutorial]].
