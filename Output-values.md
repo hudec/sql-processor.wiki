@@ -14,104 +14,17 @@ The schema of a composed type conversion prescription for the implicit mapping r
 
 [[column.jpg]]
 
-IDENT is an identifier of a META type or a Hibernate type
+* the last _IDENT_ is an identifier of a META type
 
-META types
-The SQL Processor has defined an enumeration of META types. Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the related Hibernate type. In the case the META type isn't defined explicitly, it's implicitly derived from a Java type.
+### JDBC META types
+The SQL Processor has defined a list of already provided JDBC META types. These types are used in the case the SQL Processor works on top of the JDBC stack or the Spring DAO stack.
 
-The META types enumeration 
-1. INT
-IDENT: 'int', 'integer'
-Hibernate type: Hibernate.INTEGER
-Java type:  Integer.class, int.class
-2. LONG
-IDENT: 'long'
-Hibernate type: Hibernate.LONG
-Java type:  Long.class, long.class
-3. BYTE
-IDENT: 'byte'
-Hibernate type: Hibernate.BYTE
-Java type:  Byte.class, byte.class
-4. BYTE_ARRAY
-IDENT: 'bytearr', 'bytearray', 'bytes'
-Hibernate type: Hibernate.BINARY
-Java type:  byte[].class, Byte[].class
-5. SHORT
-IDENT: 'short'
-Hibernate type: Hibernate.SHORT
-Java type:  Short.class, short.class
-6. STRING
-IDENT: 'string', 'str'
-Hibernate type: Hibernate.STRING
-Java type: String.class
-7. CHAR
-IDENT: 'character', 'char'
-Hibernate type: Hibernate.CHARACTER
-Java type:  Character.class, char.class
-8. DATE
-IDENT: 'date'
-Hibernate type: Hibernate.DATE
-Java type: java.util.Date.class or org.joda.time.LocalDate
-9. FROMDATE
-it's not used for the output values
-10. TODATE
-it's not used for the output values
-11. TIME
-IDENT: 'time'
-Hibernate type: Hibernate.TIME
-Java type: java.util.Date.class or org.joda.time.LocalTime
-12. DATETIME
-IDENT: 'datetime'
-Hibernate type: Hibernate.TIMESTAMP
-Java type: java.sql.Timestamp.class,  java.util.Date.class or org.joda.time.LocalDateTime
-13. TIMESTAMP 
-IDENT: 'timestamp', 'stamp'
-Hibernate type: Hibernate.TIMESTAMP
-Java type: java.sql.Timestamp.class, java.util.Date.class
-14. BOOLEAN
-IDENT: 'boolean', 'bool'
-Hibernate type: Hibernate.BOOLEAN
-Java type:  Boolean.class, boolean.class
-15. FLOAT
-IDENT: 'float'
-Hibernate type: Hibernate.FLOAT
-Java type: Float.class, float.class
-16. DOUBLE
-IDENT: 'double'
-Hibernate type: Hibernate.DOUBLE
-Java type: Double.class, double.class
-17. BIG_INTEGER
-IDENT: 'bigint', 'biginteger'
-Hibernate type: Hibernate.BIG_INTEGER
-Java type: BigInteger.class
-18. BIG_DECIMAL
-IDENT: 'bigdec', 'bigdecimal'
-Hibernate type: Hibernate.BIG_DECIMAL
-Java type: BigDecimal.class
-19. ENUM_STRING
-IDENT: 'enumstring', 'estring'
-Hibernate type: Hibernate.STRING
-Java type: any String based enumeration value or any collection of String based enumeration values
-20. ENUM_INT
-IDENT: 'einteger', 'eint'
-Hibernate type: Hibernate.INTEGER
-Java type: any Integer based enumeration value or any collection of Integer based enumeration values
-21. HIBERNATE
-IDENT: 'h_' plus the name of the  Hibernate type
-Hibernate type: it's explicitly defined
-Java type: any 
-22. DEFAULT
-IDENT: -
-Hibernate type: -
-Java type: any 
-step 1/2: based on the Java type the Hibernate type is derived. The next transformation is done based on this derived Hibernate type.
+Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the JDBC type. These types are inside the package org.sqlproc.engine.jdbc.type and they have to implement the contracts SqlProviderType and JdbcSqlType. The repository of all JDBC META types is implemented in the class https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/type/JdbcTypeFactory.java, where you can see the actual list of these types.
 
-A type conversion prescription is evaluated in the following way
-if a META type and also an Hibernate type aren't defined explicitly, the META type DEFAULT is used, and the transformation is based on a Java type of an output value
-if a META type is defined explicitly, it's character representation must be based on the already defined enumeration
-if a HIBERNATE type is defined explicitly, it's META type is HIBERNATE 
+These types can be explicitly declared in the mapping rules or in the META SQL statements (implicit mapping rules). In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.
 
 The example with a mapping rule based on META types 
+```properties
 QRY_QUERY= \
   select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte, \
   t.t_short n_short, t.t_short, t.t_float n_float, t.t_float, t.t_double n_double, t.t_double, \
@@ -132,6 +45,7 @@ QRY_QUERY=n_int$int t_int$int \
   t_time$time t_date$date t_datetime$datetime t_timestamp$timestamp \
   t_timestamp_as_date$date t_timestamp_as_time$time t_timestamp_as_datetime$datetime \
   n_boolean$boolean t_boolean$boolean
+```
 
 The example with a mapping rule based mainly on Hibernate types 
 QRY_QUERY= \
