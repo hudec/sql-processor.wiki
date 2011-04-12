@@ -14,7 +14,7 @@ The schema of a static input value (=constant) with a META type is shown here:
 [[constant2.jpg]]
 
 * _CARET_ is a character caret `^` - it is used to separate an input value definition from a META type definition
-* _IDENT_ after the _CARET_ is an identifier of a META type or an Hibernate type
+* _IDENT_ after the _CARET_ is an identifier of a META type
 
 ###JDBC META types
 The SQL Processor has defined a list of already provided JDBC META types. These types are used in the case the SQL Processor works on top of the JDBC stack or the Spring DAO stack.
