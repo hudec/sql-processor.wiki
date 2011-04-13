@@ -47,10 +47,12 @@ The SQL Processor Javadoc is available at
 * [[Using the API]] - the primary SQL Processor contracts
 
 ## News
+
+
+### April 13th, 2011 - Migration to GitHub
+
+The migration of the SQL Processor from [[http://code.google.com/p/sql-processor/]] has been finished.
+
 ### April 10th, 2011 - Version 1.4.2
 
 The version 1.4.2 is ready and released. The only new feature is that it's released from the GIT repo.
-
-### April 9th, 2011 - Migration to GitHub
-
-The migration of the SQL Processor from [[http://code.google.com/p/sql-processor/]] has been started. On that site you can find more information. In a couple of week the most important tutorials will be migrated to GitHub.
