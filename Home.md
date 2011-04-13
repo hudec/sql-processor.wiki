@@ -43,6 +43,7 @@ The SQL Processor Javadoc is available at
 * [[Mapping rules]] - mapping rules grammar and its usage
 * [[Output values]] - output values and META types
 * [[Enumerations]] - enumeration based input/output values
+* [[SQL Statements]] - artifacts in _queries.properties_
 
 ## News
 ### April 10th, 2011 - Version 1.4.2
