@@ -12,39 +12,42 @@ The class `SqlQueryEngine` has a couple of overridden methods for
 * * `getSql()`
 
 The primary and the most complex SQL Processor engine execution method is the next one
-
+```java
 public <E> List<E> query(
-    final Session session, 
+    final SqlSession session, 
     final Class<E> resultClass, 
     final Object dynamicInputValues,
     final Object staticInputValues, 
     final SqlOrder order, 
     final int maxTimeout, 
     final int maxResults,
-    final int firstResult) 
-  throws HibernateException;
-
+    final int firstResult,
+    final Map<String, Class<?>> moreResultClasses) 
+  throws SqlRuntimeException;
+```
 Here are the next parameters
-1. session – a Hibernate session, the first level cache and the SQL query execution context
-2. resultClass -  the class used for the return values, the SQL query execution output. This class is also named as an output class or a transport class, In fact it's a standard POJO class, which must include all the attributes described in the mapping rule prescription. This class itself and all its subclasses must have public constructors without any parameters. All the attributes used in the mapping rule statement must be accessible using public getters and setters. The instances of this class are created on the fly in the query execution using the reflection API.
-3. dynamicInputValues -  the object used for the SQL prepared statement dynamic parameters. The class of this object is also named as the input class or the dynamic input values class. The exact class type isn't important, all the parameters substituted into the Hibernate SQL prepared statement are picked up using the reflection API.
-4. staticInputValues - the object used for the SQL query static parameters. The class of this object is also named as the input class or the static input values class. The exact class type isn't important, all the parameters embedded into the SQL query command are picked up using the reflection API. Compared to dynamicInputValues input parameters, parameters in this class should't be produced by the end user to prevent an SQL injection threat!
-5. order - the ordering directive list. Using the class SqlOrder the ordering rules can be chained. Every ordering rule in this chain should correspond to one META SQL Ordering statement.
-6. maxTimeout - the max SQL execution time. This parameter can help to protect production system against ineffective SQL query commands. The value is in milliseconds.
-7. maxResults - the max number of SQL execution output rows, which can be returned in the result list. The primary usage is to support the pagination.
-8. firstResult - the first SQL execution output row to be returned in the case we need to skip some rows in the result set. The primary usage is to support the pagination. 
 
-This method returns the list of the resultClass instances. In the case of any problem the exception  HibernateException can be thrown. The method execution is thread safe. The execution context is inside an instance of SqlContext and in an Hibernate session.
+1. `session` – the SQL Engine session. It can work as a first level cache and the SQL query execution context. The implementation depends on the stack, on top of which the SQL Processor works. For example it can be an Hibernate session.
+2. `resultClass` -  the class used for the return values, the SQL query execution output. This class is also named as the output class or the transport class, In fact it's a standard POJO class, which must include all the attributes described in the mapping rule statement. This class itself and all its subclasses must have public constructors without any parameters. All the attributes used in the mapping rule statement must be accessible using public getters and setters. The instances of this class are created on the fly in the process of query execution using the reflection API.
+3. `dynamicInputValues` -  the object used for the SQL statement dynamic input values. The class of this object is also named as the input class or the dynamic parameters class. The exact class type isn't important, all the parameters settled into the SQL prepared statement are picked up using the reflection API.
+4. `staticInputValues` - the object used for the SQL statement static input values. The class of this object is also named as the input class or the static parameters class. The exact class type isn't important, all the parameters injected into the SQL query command are picked up using the reflection API. Compared to `dynamicInputValues` input parameters, parameters in this class shouldn't be produced by an end user to prevent SQL injection threat!
+5. order - the ordering directive list. Using the class SqlOrder the ordering rules can be chained. Every ordering rule in this chain should correspond to one META SQL ordering statement.
+6. `maxTimeout` - the max SQL execution time. This parameter can help to protect production system against ineffective SQL query commands. The value is in milliseconds.
+7. `maxResults` - the max number of SQL execution output rows, which can be returned in the result list. The primary usage is to support the pagination.
+8. `firstResult` - the first SQL execution output row to be returned in the case we need to skip some rows in the result set. The primary usage is to support the pagination.
+9. `moreResultClasses` - more result classes used for the return values, like the collections classes or the collections items. They are used mainly for the one-to-one, one-to-many and many-to-many associations.
+
+This method returns the list of the `resultClass` instances. In the case of any problem the exception  SqlRuntimeException can be thrown. The method execution is thread safe. The execution context is inside an instance of `SqlContext` and in an SQL Engine session.
 
 Similarly to count the rows the primary and the most complex SQL Processor execution method is shown here
 
 public int queryCount(
-    final Session session, 
+    final SqlSession session, 
     final Object dynamicInputValues, 
     final Object staticInputValues,
     final SqlOrder order, 
     final int maxTimeout) 
-  throws HibernateException;
+  throws SqlProcessorException, SqlRuntimeException;
 
 The last principal method to obtain the final ANSI SQL query (for example to log it) is shown here
 
@@ -52,7 +55,7 @@ public String getSql(
     final Object dynamicInputValues, 
     final Object staticInputValues, 
     final SqlOrder order)
-  throws HibernateException;
+  throws SqlProcessorException, SqlRuntimeException;
 
 
 There are also the ordering directives as convenient constants
