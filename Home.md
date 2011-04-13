@@ -44,7 +44,7 @@ The SQL Processor Javadoc is available at
 * [[Output values]] - the output values and their META types
 * [[Enumerations]] - the enumeration based input/output values
 * [[SQL Statements]] - the artifacts in the _queries.properties_ file
-* [[Optional features]] - how to change the SQL Processor behavior
+* [[Using the API]] - the primary SQL Processor contracts
 
 ## News
 ### April 10th, 2011 - Version 1.4.2
