@@ -23,7 +23,7 @@ public <E> List<E> query(
     final int maxResults,
     final int firstResult,
     final Map<String, Class<?>> moreResultClasses) 
-  throws SqlRuntimeException;
+  throws SqlProcessorException, SqlRuntimeException;
 ```
 Here are the next parameters
 
@@ -37,10 +37,10 @@ Here are the next parameters
 8. `firstResult` - the first SQL execution output row to be returned in the case we need to skip some rows in the result set. The primary usage is to support the pagination.
 9. `moreResultClasses` - more result classes used for the return values, like the collections classes or the collections items. They are used mainly for the one-to-one, one-to-many and many-to-many associations.
 
-This method returns the list of the `resultClass` instances. In the case of any problem the exception  SqlRuntimeException can be thrown. The method execution is thread safe. The execution context is inside an instance of `SqlContext` and in an SQL Engine session.
+This method returns the list of the `resultClass` instances. In the case of any problem the exception  `SqlProcessorException` or `SqlRuntimeException` can be thrown. The method execution is thread safe. The execution context is inside an instance of `SqlContext` and in an SQL Engine session.
 
 Similarly to count the rows the primary and the most complex SQL Processor execution method is shown here
-
+```java
 public int queryCount(
     final SqlSession session, 
     final Object dynamicInputValues, 
@@ -48,70 +48,79 @@ public int queryCount(
     final SqlOrder order, 
     final int maxTimeout) 
   throws SqlProcessorException, SqlRuntimeException;
+```
 
 The last principal method to obtain the final ANSI SQL query (for example to log it) is shown here
-
+```java
 public String getSql(
     final Object dynamicInputValues, 
     final Object staticInputValues, 
     final SqlOrder order)
   throws SqlProcessorException, SqlRuntimeException;
-
+```
 
 There are also the ordering directives as convenient constants
-
+```java
 public static final SqlOrder NO_ORDER = SqlOrder.getOrder();
 public static final SqlOrder ASC_ORDER = SqlOrder.getAscOrder(1);
 public static final SqlOrder DESC_ORDER = SqlOrder.getDescOrder(1);
-
-For more information please see Javadoc at http://sql-processor.googlecode.com/svn/trunk/sql-processor/javadoc/index.html or the source code.
+```
 
 ###CRUD statements
-The primary SQL Processor class for the META SQL CRUD statement execution is  SqlCrudEngine. The instance of this class holds one META SQL statement and possibly a set of optional features.  This class can be created using an instance of SqlEngineLoader, please see above. 
-The class SqlCrudEngine has a couple of overridden methods for
-an insert statement
-query()
-a query execution to obtain an unique result
-get()
-an update statement
-update()
-a delete statement
-delete()
-a META SQL statement processing to obtain the final ANSI SQL statement based on input values
-getInsertSql()
-getGetSql()
-getUpdateSql()
-getDeleteSql()
+The primary SQL Processor class for the META SQL CRUD statement execution is `SqlCrudEngine`. The instance of this class holds one META SQL statement and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory' (or more low level `SqlEngineLoader`).
+The class `SqlCrudEngine` has a couple of overridden methods for
+
+* an insert statement
+* * `query()`
+
+* a query execution to obtain an unique result
+* * `get()`
+
+* an update statement
+* * `update()`
+
+* a delete statement
+* * `delete()`
+
+* a META SQL statement processing to obtain the final ANSI SQL statement based on input values
+* * `getInsertSql()`
+* * `getGetSql()`
+* * `getUpdateSql()`
+* * `getDeleteSql()`
 
 The primary and the most complex SQL Processor engine execution methods are shown here
-
+```java
 public int insert(
-    final Session session, 
+    final SqlSession session, 
     final Object dynamicInputValues, 
     final Object staticInputValues,
     final int maxTimeout) 
-  throws HibernateException
-
+  throws SqlProcessorException, SqlRuntimeException;
+```
+```java
 public <E> E get(
-    final Session session, 
+    final SqlSession session, 
     final Class<E> resultClass, 
     final Object dynamicInputValues,
     final Object staticInputValues, 
     final int maxTimeout) 
-  throws HibernateException
-
+  throws SqlProcessorException, SqlRuntimeException;
+```
+```java
 public int update(
-    final Session session, 
+    final SqlSession session, 
     final Object dynamicInputValues, 
     final Object staticInputValues,
     final int maxTimeout) 
-  throws HibernateException
-
+  throws SqlProcessorException, SqlRuntimeException;
+```
+```java
 public int delete(
-    final Session session, 
+    final SqlSession session, 
     final Object dynamicInputValues, 
     final Object staticInputValues,
     final int maxTimeout) 
-  throws HibernateException
+  throws SqlProcessorException, SqlRuntimeException;
+```
 
-The insert/update/delete methods return the number of affected rows in the target database. In the case of any problem the exception  HibernateException can be thrown. The method execution is thread safe. The execution context is inside an instance of SqlContext and in a Hibernate session.
+The insert/update/delete methods return the number of affected rows in the target database. In the case of any problem the exception `SqlProcessorException` or `SqlRuntimeException` can be thrown. The method execution is thread safe. The execution context is inside an instance of `SqlContext` and in an SQL Engine session.
