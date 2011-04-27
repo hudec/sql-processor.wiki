@@ -8,10 +8,11 @@ So this version of the Catalog sample presents **the coexistence of the Hibernat
 1. checkout the code
 ```bash
 git clone https://github.com/hudec/sql-processor.git
+cd sql-processor/sql-samples
+git co sql-processor-samples-1.4.2
 ```
 2. compile the SQL Processor samples
 ```bash
-cd sql-processor/sql-samples
 mvn clean install
 ```
 3. run web application
