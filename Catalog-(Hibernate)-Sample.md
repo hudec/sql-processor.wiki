@@ -7,11 +7,11 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
 
 1. checkout the code
 ```bash
-svn checkout http://sql-processor.googlecode.com/svn/trunk/sql-samples sql-samples
+git clone https://github.com/hudec/sql-processor.git
 ```bash
 2. compile the SQL Processor samples
 ```bash
-cd sql-samples
+cd sql-processor/sql-samples
 mvn clean install
 ```bash
 3. run web application
@@ -25,7 +25,8 @@ mvn jetty:run-war
 
 1. checkout the code
 ```bash
-svn checkout http://sql-processor.googlecode.com/svn/trunk/sql-samples sql-samples
+git clone https://github.com/hudec/sql-processor.git
+cd sql-processor/sql-samples
 ```
 2. install Oracle XE, a good tutorial for Ubuntu you can find at [[http://mediakey.dk/~cc/ubuntu-howto-install-oracle/]]
 
