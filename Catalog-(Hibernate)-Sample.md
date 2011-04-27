@@ -8,17 +8,17 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
 1. checkout the code
 ```bash
 git clone https://github.com/hudec/sql-processor.git
-```bash
+```
 2. compile the SQL Processor samples
 ```bash
 cd sql-processor/sql-samples
 mvn clean install
-```bash
+```
 3. run web application
 ```bash
 cd catalog-hibernate/web
 mvn jetty:run-war
-```bash
+```
 4. access the web application on the URL [[http://localhost:8080/catalog]]
 
 ###To run this sample on Oracle
