@@ -28,6 +28,7 @@ mvn jetty:run-war
 ```bash
 git clone https://github.com/hudec/sql-processor.git
 cd sql-processor/sql-samples
+git co sql-processor-samples-1.4.2
 ```
 2. install Oracle XE, a good tutorial for Ubuntu you can find at [[http://mediakey.dk/~cc/ubuntu-howto-install-oracle/]]
 
