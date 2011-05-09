@@ -157,7 +157,7 @@ sqlEngine.callUpdate(session, p);
 
 As you can see, the primary class `SqlProcedureEngine` is used for the stored procedure invocation. The main method to call the procedure is `callUpdate()`.
 
-In this case the identity of the new row is in the attribute `id` of the input form instance `p`.
+In this case the result identity of the new row is in the attribute `id` of the input form instance `p`.
 
 ##Advanced stored procedures
 
