@@ -250,3 +250,21 @@ public class Subscriber {
 ```
 
 **Any subscriber of any library can have a lots of billing details. These billing details can be of type credit card or of type bank account.**
+
+Let's say we'd like to have a list of all subscribers with their billing details. The result class is the Java class `Subscriber`. The attribute for the billing details is a list `List<BillingDetails> billingDetail` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the media, as it's an abstract class. The META SQL query with the name `QRY_ALL_SUBSCRIBERS_BILLING_DETAILS` is defined in the queries file `queries.properties`:
+```properties
+SET_LIKE_STRING=like
+SET_WILDCARD_CHARACTER=%
+SET_SURROUND_QUERY_LIKE=true
+SET_SURROUND_QUERY_MIN_LEN=2
+
+  select s.ID @id^long^id, s.NAME @name, s.LIBRARY @library.id^long^id, \
+  bd.TYPE @billingDetails==discriminator.type, bd.ID @billingDetails.id^long^id, \
+  bd.CC_NUMBER @billingDetails.number, bd.BA_ACCOUNT @billingDetails.account \
+  from SUBSCRIBER s left join BILLING_DETAILS bd on s.ID = bd.SUBSCRIBER \
+  {= where \
+   {& UPPER(s.name)=:+name} \
+   {& bd.TYPE = :type} \
+  } \
+  {#1 order by s.ID, bd.ID}
+```
