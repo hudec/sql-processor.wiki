@@ -6,7 +6,7 @@ This example is based on the [[Associations Tutorial]] with the model establishe
 ##Inheritance
 
 The inheritance can be achieved in a couple of ways. In the previous version the SQL Processor engine supports only one possibility – table per subclass. It represents **is a** (=inheritance) relationship as **has a** (=foreign key) relationship. This is presented in the [[Inheritance Tutorial]]. <br>
-Now the SQL Processor supports the next possibility - table per class hierarchy. It enables polymorphism by denormalizing the SQL schema, and utilize a type discriminator column that holds type information.
+Now the SQL Processor supports the next possibility - table per class hierarchy. It enables polymorphism by denormalizing the SQL schema, and utilize a type **discriminator column** that holds type information.
 
 To present this feature the previous simple model is extended – we have the new table `BILLING_DETAILS`:
 ```sql
