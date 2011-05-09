@@ -191,7 +191,7 @@ QRY_ALL_PEOPLE_AND_CONTACTS2= \
 We can see the next META SQL extensions:
 
 * `@id^long^id` is an embedded mapping rule. It tells the output value from the column `p.ID` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the main identifier of the result row and helps the SQL Processor to detect when the new instance of the result class `Person` has to be created.
-* `@contacts=linked.id^long^id` is an embedded mapping rule. It tells the output value from the column `c.ID` to be put into the attribute `contacts.id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect when the new instance of the result class `Contact` has to be created. **The another new feature is the extension** `=linked`. It shows the name of the collection type has the name `linked`. It has to be defined with the first occurrence of any attribute from this collection in the META SQL query. The relation between this name and the collection class is provided in the runtime.
+* `@contacts=linked.id^long^id` is an embedded mapping rule. It tells the output value from the column `c.ID` to be put into the attribute `contacts.id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect when the new instance of the result class `Contact` has to be created. **The another new feature is the extension** `=linked`. It shows the name of the collection type is `linked`. It has to be defined with the first occurrence of any attribute from this collection in the META SQL query. The relation between this name and the collection class is provided in the runtime.
 
 The runtime usage is standard, like the next one (for the case the SQL Processor runs on top of the JDBC stack):
 ```java
@@ -201,8 +201,12 @@ SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS2");
 Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
 SqlSession session = new JdbcSimpleSession(connection);
 
-List<Person> list = sqlEngine.query(session, Person.class);
+Map<String, Class<?>> moreResultClasses = new HashMap<String, Class<?>>();
+moreResultClasses.put("linked", LinkedList.class);
+List<Person> list = sqlEngine.query(session, Person.class, null, null, SqlQueryEngine.ASC_ORDER, moreResultClasses);
 ```
+
+The map `moreResultClasses` provides the relationship between the collections type names in the META SQL query and the real implementation of that collections.
 
 ***
 
