@@ -273,5 +273,28 @@ QRY_ALL_SUBSCRIBERS_BILLING_DETAILS= \
 We can see the next META SQL extensions:
 
 * `@id^long^id` is an embedded mapping rule. It tells the output value from the column `s.ID` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the main identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `Subscriber` has to be created.
-* `@library.id^long^id` is an embedded mapping rule. It tells the output value from the column `s.LIBRARY` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the main identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `Library` has to be created.
+* `@library.id^long^id` is an embedded mapping rule. It tells the output value from the column `s.LIBRARY` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the sub-ordered identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `Library` has to be created.
 * `@billingDetails==discriminator.type` is an embedded mapping rule. It tells the output value from the column `bd.TYPE` to be put into the attribute `billingDetails.type` of type `String`. What's new is the META type extension `==discriminator`. It shows the name of the generic type of the collection library is going to be identified in the runtime based on the value of the column `bd.TYPE`. It has to be defined with the first occurrence of any attribute from this class in the META SQL query. 
+* `@billingDetails.id^long^id` is an embedded mapping rule. It tells the output value from the column `bd.ID` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the sub-ordered identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `BillingDetails` has to be created.
+
+The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack):
+```java
+SqlEngineFactory sqlFactory = new JdbcEngineFactory();
+SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_SUBSCRIBERS_BILLING_DETAILS");
+
+Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
+SqlSession session = new JdbcSimpleSession(connection);
+
+Map<String, Class<?>> moreResultClasses = new HashMap<String, Class<?>>();
+moreResultClasses.put("BA", BankAccount.class);
+moreResultClasses.put("CC", CreditCard.class);
+List<Person> list = sqlEngine.query(session, Subscriber.class, moreResultClasses);
+```
+
+The map `moreResultClasses` provides the relationship between the generic type names in the META SQL query and the real result sub-classes of the class `BillingDetails`
+* in the case of value `BA` for the discriminator column, the subclass `BankAccount` is going to be used
+* in the case of value `CC` for the discriminator column, the subclass `CreditCard` is going to be used
+
+***
+
+The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]].
