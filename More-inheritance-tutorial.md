@@ -117,6 +117,7 @@ public class BankAccount extends BillingDetails {
 
 }
 ```
+
 This example also presents a one-to-many and many-to-one relationship. The database is extended in the following way:
 ```sql
 CREATE TABLE LIBRARY (
