@@ -40,8 +40,8 @@ As you can see, the META SQL statement has a prefix `CALL_`, which identifies th
 
 For the HSQLDB it's another story, as this function returns in fact a result set with one column
 ```sql
-CREATE FUNCTION an_hour_before(t TIMESTAMP) \
-  RETURNS TIMESTAMP \
+CREATE FUNCTION an_hour_before(t TIMESTAMP)
+  RETURNS TIMESTAMP
   RETURN t - 1 HOUR
 ```
 
@@ -69,7 +69,7 @@ public class FormSimpleFunction {
 The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack): 
 ```java
 SqlEngineFactory sqlFactory = new JdbcEngineFactory();
-SqlProcessorEngine sqlEngine = sqlFactory.getProcedureEngine("SIMPLE_FUNCION");
+SqlProcedureEngine sqlEngine = sqlFactory.getProcedureEngine("SIMPLE_FUNCION");
 
 Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
 SqlSession session = new JdbcSimpleSession(connection);
@@ -78,6 +78,23 @@ FormSimpleFunction f = new FormSimpleFunction();
 f.setTime(new java.sql.Timestamp(new Date().getTime()));
 java.sql.Timestamp result = (java.sql.Timestamp) sqlEngine.callFunction(session, f);
 ```
+
+As you can see, the primary class `SqlProcedureEngine` is used for the stored procedure invocation. The main method to call the functions is `callFunction`.
+
+For the MySQL and Oracle, which return the function result in the stored procedure parameter of type `OUT`, also the next META SQL statement can be used:
+```properties
+CALL_SIMPLE_FUNCION= \
+  :<time2 = call an_hour_before(:time)
+```
+
+In this case the function result is settled into the attribute `time2` of the input form. So in this case **the input form is used as the result class at the same time!**. In the runtime
+```java
+FormSimpleFunction f = new FormSimpleFunction();
+f.setTime(new java.sql.Timestamp(new Date().getTime()));
+sqlEngine.callFunction(session, f);
+```
+
+and the result value is in the attribute `time2` of the input form instance `f`.
 
 ***
 
