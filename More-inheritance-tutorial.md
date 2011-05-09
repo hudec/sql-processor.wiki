@@ -251,13 +251,14 @@ public class Subscriber {
 
 **Any subscriber of any library can have a lots of billing details. These billing details can be of type credit card or of type bank account.**
 
-Let's say we'd like to have a list of all subscribers with their billing details. The result class is the Java class `Subscriber`. The attribute for the billing details is a list `List<BillingDetails> billingDetail` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the media, as it's an abstract class. The META SQL query with the name `QRY_ALL_SUBSCRIBERS_BILLING_DETAILS` is defined in the queries file `queries.properties`:
+Let's say we'd like to have a list of all subscribers with their billing details. The result class is the Java class `Subscriber`. The attribute for the billing details is a list `List<BillingDetails> billingDetail` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the billing detail, as it's an abstract class. The META SQL query with the name `QRY_ALL_SUBSCRIBERS_BILLING_DETAILS` is defined in the queries file `queries.properties`:
 ```properties
 SET_LIKE_STRING=like
 SET_WILDCARD_CHARACTER=%
 SET_SURROUND_QUERY_LIKE=true
 SET_SURROUND_QUERY_MIN_LEN=2
 
+QRY_ALL_SUBSCRIBERS_BILLING_DETAILS= \
   select s.ID @id^long^id, s.NAME @name, s.LIBRARY @library.id^long^id, \
   bd.TYPE @billingDetails==discriminator.type, bd.ID @billingDetails.id^long^id, \
   bd.CC_NUMBER @billingDetails.number, bd.BA_ACCOUNT @billingDetails.account \
@@ -268,3 +269,9 @@ SET_SURROUND_QUERY_MIN_LEN=2
   } \
   {#1 order by s.ID, bd.ID}
 ```
+
+We can see the next META SQL extensions:
+
+* `@id^long^id` is an embedded mapping rule. It tells the output value from the column `s.ID` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the main identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `Subscriber` has to be created.
+* `@library.id^long^id` is an embedded mapping rule. It tells the output value from the column `s.LIBRARY` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the main identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `Library` has to be created.
+* `@billingDetails==discriminator.type` is an embedded mapping rule. It tells the output value from the column `bd.TYPE` to be put into the attribute `billingDetails.type` of type `String`. What's new is the META type extension `==discriminator`. It shows the name of the generic type of the collection library is going to be identified in the runtime based on the value of the column `bd.TYPE`. It has to be defined with the first occurrence of any attribute from this class in the META SQL query. 
