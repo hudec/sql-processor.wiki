@@ -100,7 +100,64 @@ and the result value is in the attribute `time2` of the input form instance `f`.
 
 The second possibility is to call the procedure, which doesn't return a result set in any form. 
 
-**TODO**
+Let's have a simple procedure, which creates a new row in the table `PERSON` based on the input values and returns as an `OUT` parameter the new identity of this row. For the MySQL it can be
+```sql
+CREATE PROCEDURE new_person(OUT newid INTEGER, IN name VARCHAR(100))
+  BEGIN
+    INSERT INTO PERSON (NAME) 
+    VALUES (name);
+    SELECT last_insert_id() INTO newid;
+  END
+```
+
+For the Oracle it can be
+```sql
+CREATE OR REPLACE PROCEDURE new_person (newid OUT NUMBER, name IN VARCHAR2)
+IS
+BEGIN
+    SELECT sqlproc_sequence.nextval INTO newid FROM dual;
+    INSERT INTO PERSON (ID, NAME) 
+    VALUES (newid, name);
+END;
+```
+
+And for HSQLDB it can be
+```sql
+CREATE PROCEDURE new_person(OUT newid INT, IN name VARCHAR(100))
+  MODIFIES SQL DATA
+  BEGIN ATOMIC
+    INSERT INTO PERSON VALUES (DEFAULT, name);
+    SET newid = IDENTITY();
+  END
+```
+
+The META SQL statement with the name `CALL_INSERT_PERSON` is defined in the queries file `queries.properties`:
+```properties
+CALL_INSERT_PERSON= \
+  call new_person(:<id, :name)
+```
+
+As you can see, the META SQL statement has a prefix `CALL_`, which identifies that the `CallableStatement` is used in the process of the stored procedures execution. In this statement:
+
+* `:name` identifies an input value, which is used as the stored procedure parameter of type `IN`. The other possibility is to use `:<name` to assign an input value, which is in fact the stored procedure parameter of type `OUT`. In this case the input form is used as the output result class. To combine the both of approaches, we can have `:=name` as the stored procedure parameter of type `INOUT`.
+* `:<id` identifies an input value, which is used as the stored procedure parameter of type `OUT`. The name of the (procedure) parameter is `id`, which means that the result will be settled in the attribute of the same name in the input form.
+
+
+The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack): 
+```java
+SqlEngineFactory sqlFactory = new JdbcEngineFactory();
+SqlProcedureEngine sqlEngine = sqlFactory.getProcedureEngine("INSERT_PERSON");
+
+Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
+SqlSession session = new JdbcSimpleSession(connection);
+
+Person p = new Person("Katka");
+sqlEngine.callUpdate(session, p);
+```
+
+As you can see, the primary class `SqlProcedureEngine` is used for the stored procedure invocation. The main method to call the procedure is `callUpdate()`.
+
+In this case the identity of the new row is in the attribute `id` of the input form instance `p`.
 
 ##Advanced stored procedures
 
