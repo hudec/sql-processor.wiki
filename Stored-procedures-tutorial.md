@@ -79,7 +79,7 @@ f.setTime(new java.sql.Timestamp(new Date().getTime()));
 java.sql.Timestamp result = (java.sql.Timestamp) sqlEngine.callFunction(session, f);
 ```
 
-As you can see, the primary class `SqlProcedureEngine` is used for the stored procedure invocation. The main method to call the functions is `callFunction`.
+As you can see, the primary class `SqlProcedureEngine` is used for the stored procedure invocation. The main method to call the functions is `callFunction()`.
 
 For the MySQL and Oracle, which return the function result in the stored procedure parameter of type `OUT`, also the next META SQL statement can be used:
 ```properties
@@ -95,6 +95,18 @@ sqlEngine.callFunction(session, f);
 ```
 
 and the result value is in the attribute `time2` of the input form instance `f`.
+
+##Simple stored procedures
+
+The second possibility is to call the procedure, which doesn't return a result set in any form. 
+
+**TODO**
+
+##Advanced stored procedures
+
+The third possibility is to call the procedure, which returns a result set in some form. 
+
+**TODO**
 
 ***
 
