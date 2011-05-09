@@ -291,7 +291,8 @@ moreResultClasses.put("CC", CreditCard.class);
 List<Person> list = sqlEngine.query(session, Subscriber.class, moreResultClasses);
 ```
 
-The map `moreResultClasses` provides the relationship between the generic type names in the META SQL query and the real result sub-classes of the class `BillingDetails`
+The map `moreResultClasses` provides the relationship between the generic type names in the META SQL query and the real result sub-classes of the class `BillingDetails`:
+
 * in the case of value `BA` for the discriminator column, the subclass `BankAccount` is going to be used
 * in the case of value `CC` for the discriminator column, the subclass `CreditCard` is going to be used
 
