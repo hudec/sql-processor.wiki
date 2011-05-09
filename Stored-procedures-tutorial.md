@@ -26,24 +26,58 @@ BEGIN
 END an_hour_before;
 ```
 
-For the HSQLDB it can be
+The META SQL statement with the name `CALL_SIMPLE_FUNCION` is defined in the queries file `queries.properties`:
+```properties
+CALL_SIMPLE_FUNCION= \
+  :<1^stamp = call an_hour_before(:time)
+```
+
+As you can see, the META SQL statement has a prefix `CALL_`, which identifies that the `CallableStatement` is used in the process of the stored procedures execution. In this statement:
+
+* `:time` identifies an input value, which is used as the stored procedure parameter of type `IN`. The other possibility is to use `:<time` to assign an input value, which is in fact the stored procedure parameter of type `OUT`. In this case the input form is used as the output result class. To combine the both of approaches, we can have `:=time` as the stored procedure parameter of type `INOUT`.
+* `:<1^stamp` identifies an input value, which is used as the stored procedure parameter of type `OUT`. The name of the (procedure) parameter is `1`, which means this is the first parameter of the `CallableStatement` of type `OUT`. The `stamp` is the standard META type, which means this is the timestamp.
+
+
+For the HSQLDB it's another story, as this function returns in fact a result set with one column
 ```sql
 CREATE FUNCTION an_hour_before(t TIMESTAMP) \
   RETURNS TIMESTAMP \
   RETURN t - 1 HOUR
 ```
 
-The META SQL statement with the name `CALL_SIMPLE_FUNCION` is defined in the queries file `queries.properties`:
+For this case the META SQL statement with the name `CALL_SIMPLE_FUNCION` is defined in the queries file `queries.properties`:
 ```properties
 CALL_SIMPLE_FUNCION= \
   call an_hour_before(:time)
 OUT_SIMPLE_FUNCION=1$stamp
 ```
 
-As you can see, the META SQL statement has a prefix `CALL_`, which identifies that the `CallableStatement` is used in the process of the stored procedures execution. In this statement:
+In this statement:
 
 * `:time` identify an input value, which is used as the stored procedure parameter of type `IN`. The other possibility is to use `:<time` to assign an input value, which is in fact the stored procedure parameter of type `OUT`. In this case the input form is used as the output result class. To combine both of approaches, we can have `:=time` as the stored procedure parameter of type `INOUT`.
-* `1$stamp` identifies one output mapping item. The name of the (procedure) output column is `1`, which means that it's the first column in the result set (for the case of HSQLDB). Or it can be the first parameter of the `CallableStatement` of type `OUT`. The `stamp` is the standard META type, which means this is the timestamp.
+* `1$stamp` identifies one output mapping item. The name of the (procedure) output column is `1`, which means that it's the first column in the result set (for the case of HSQLDB). The `stamp` is the standard META type, which means this is the timestamp.
+
+Let's have an input form
+```java
+public class FormSimpleFunction {
+    private java.sql.Timestamp time;
+    private java.sql.Timestamp time2;
+    // getters and setters
+}
+```
+
+The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack): 
+```java
+SqlEngineFactory sqlFactory = new JdbcEngineFactory();
+SqlProcessorEngine sqlEngine = sqlFactory.getProcedureEngine("SIMPLE_FUNCION");
+
+Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
+SqlSession session = new JdbcSimpleSession(connection);
+
+FormSimpleFunction f = new FormSimpleFunction();
+f.setTime(new java.sql.Timestamp(new Date().getTime()));
+java.sql.Timestamp result = (java.sql.Timestamp) sqlEngine.callFunction(session, f);
+```
 
 ***
 
