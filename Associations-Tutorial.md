@@ -169,6 +169,41 @@ SqlSession session = new JdbcSimpleSession(connection);
 List<Person> list = sqlEngine.query(session, Person.class);
 ```
 
+##Collections
+
+An association one-to-many is related to the attribute, which is in fact a collection. In the previous example it was the attribute `contacts` in the class `Person`. The type of this attribute is an abstract interface `java.util.List`. The SQL Processor is trying to instantiate an adequate class, which implements this interface. The standard behaviour is the next one
+
+* for the interface `java.util.List` the class `java.util.ArrayList` is instantiated
+* for the interface `java.util.Set` the class `java.util.HashSet` is instantiated
+
+We can overwrite, which class is instantiated for collection of any type, like in the next example. We'd like to have the same list of all people with their contact cumulated in a list. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS2` is defined in the queries file `queries.properties`:
+```properties
+QRY_ALL_PEOPLE_AND_CONTACTS2= \
+  select p.ID @id^long^id, p.NAME @name, c.ID @contacts=linked.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address \
+  from PERSON p left join CONTACT c on p.ID = c.PERSON_ID \
+  {= where \
+   {& id=:id} \
+   {& UPPER(name) like :+name} \
+  } \
+  {#1 order by p.NAME, c.ADDRESS}
+```
+
+We can see the next META SQL extensions:
+
+* `@id^long^id` is an embedded mapping rule. It tells the output value from the column `p.ID` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the main identifier of the result row and helps the SQL Processor to detect when the new instance of the result class `Person` has to be created.
+* `@contacts=linked.id^long^id` is an embedded mapping rule. It tells the output value from the column `c.ID` to be put into the attribute `contacts.id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect when the new instance of the result class `Contact` has to be created. **The another new feature is the extension** `=linked`. It shows the name of the collection type has the name `linked`. It has to be defined with the first occurrence of any attribute from this collection in the META SQL query. The relation between this name and the collection class is provided in the runtime.
+
+The runtime usage is standard, like the next one (for the case the SQL Processor runs on top of the JDBC stack):
+```java
+SqlEngineFactory sqlFactory = new JdbcEngineFactory();
+SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS2");
+
+Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
+SqlSession session = new JdbcSimpleSession(connection);
+
+List<Person> list = sqlEngine.query(session, Person.class);
+```
+
 ***
 
 The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]].
