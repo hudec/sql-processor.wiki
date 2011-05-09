@@ -33,7 +33,7 @@ CREATE FUNCTION an_hour_before(t TIMESTAMP) \
   RETURN t - 1 HOUR
 ```
 
-The META SQL statement with the name `CALL_SIMPLE_FUNCION=` is defined in the queries file `queries.properties`:
+The META SQL statement with the name `CALL_SIMPLE_FUNCION` is defined in the queries file `queries.properties`:
 ```properties
 CALL_SIMPLE_FUNCION= \
   call an_hour_before(:time)
@@ -41,6 +41,7 @@ OUT_SIMPLE_FUNCION=1$stamp
 ```
 
 As you can see, the META SQL statement has a prefix `CALL_`, which identifies that the `CallableStatement` is used in the process of the stored procedures execution. In this statement:
+
 * `:time` identify an input value, which is used as the stored procedure parameter of type `IN`. The other possibility is to use `:<time` to assign an input value, which is in fact the stored procedure parameter of type `OUT`. In this case the input form is used as the output result class. To combine both of approaches, we can have `:=time` as the stored procedure parameter of type `INOUT`.
 * `1$stamp` identifies one output mapping item. The name of the (procedure) output column is `1`, which means that it's the first column in the result set (for the case of HSQLDB). Or it can be the first parameter of the `CallableStatement` of type `OUT`. The `stamp` is the standard META type, which means this is the timestamp.
 
