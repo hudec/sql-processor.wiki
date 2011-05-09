@@ -206,7 +206,7 @@ moreResultClasses.put("linked", LinkedList.class);
 List<Person> list = sqlEngine.query(session, Person.class, null, null, SqlQueryEngine.ASC_ORDER, moreResultClasses);
 ```
 
-The map `moreResultClasses` provides the relationship between the collections type names in the META SQL query and the real implementation of that collections.
+The map `moreResultClasses` provides **the relationship between the collections type names in the META SQL query and the real implementation of that collections**. In this case instead of `java.util.List` the `java.util.LinkedList` is instantiated.
 
 ***
 
