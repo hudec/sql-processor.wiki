@@ -161,7 +161,40 @@ In this case the result identity of the new row is in the attribute `id` of the 
 
 ##Advanced stored procedures
 
-The third possibility is to call the procedure, which returns a result set in some form. 
+The third possibility is to call the procedure, which returns a result set in some form. This doesn't work for the HSQLDB 2.0.0, which is the latest version int the central Maven repo.
+
+Let's have a procedure, which creates a new row in the table `PERSON` based on the input values and returns this row as a result set. For the MySQL it can be
+```sql
+CREATE PROCEDURE new_person_ret(IN name VARCHAR(100))
+  BEGIN
+    DECLARE temp_id INTEGER;
+    INSERT INTO PERSON (NAME) 
+    VALUES (name);
+    SELECT last_insert_id() INTO temp_id;
+    SELECT * FROM PERSON WHERE ID = temp_id;
+  END
+```
+
+For the Oracle it can be
+```sql
+CREATE OR REPLACE FUNCTION new_person_ret (name IN VARCHAR2)
+RETURN SYS_REFCURSOR
+AS 
+  result_cur SYS_REFCURSOR;
+BEGIN
+   DECLARE
+     newid NUMBER(19);
+   BEGIN
+      SELECT sqlproc_sequence.nextval INTO newid FROM dual;
+      INSERT INTO PERSON (ID, NAME) 
+      VALUES (newid, name);
+
+      OPEN result_cur FOR SELECT * FROM PERSON WHERE ID = newid;
+      RETURN result_cur;
+   END;
+END new_person_ret;
+```
+
 
 **TODO**
 
