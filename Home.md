@@ -47,7 +47,7 @@ The SQL Processor Javadoc is available at
 * [[Enumerations]] - the enumeration based input/output values
 * [[SQL Statements]] - the artifacts in the _queries.properties_ file
 * [[Using the API]] - the primary SQL Processor contracts
-* [[The new grammar and loader]] - **the experimental feature devoted for the coming Eclipse plugin**
+* [[The new grammar and loader]] - **the experimental feature devoted to the coming Eclipse plugin**
 
 ## News
 
