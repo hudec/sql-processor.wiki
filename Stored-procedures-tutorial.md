@@ -230,6 +230,7 @@ SqlSession session = new JdbcSimpleSession(connection);
 
 Person p = new Person("Katka");
 List<Person> list = callableEngine.callQuery(session, Person.class, p);
+```
 
 For the Oracle there's also another poosibility to return the result set as a column:
 ```sql
