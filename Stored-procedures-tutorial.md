@@ -161,7 +161,7 @@ In this case the result identity of the new row is in the attribute `id` of the 
 
 ##Advanced stored procedures
 
-The third possibility is to call the procedure, which returns a result set in some form. This doesn't work for the HSQLDB 2.0.0, which is the latest version int the central Maven repo.
+The third possibility is to call the procedure, which returns a result set in some form. This doesn't work for the HSQLDB 2.0.0, which is the latest version in the central Maven repo.
 
 Let's have a procedure, which creates a new row in the table `PERSON` based on the input values and returns this row as a result set. For the MySQL it can be
 ```sql
@@ -174,6 +174,19 @@ CREATE PROCEDURE new_person_ret(IN name VARCHAR(100))
     SELECT * FROM PERSON WHERE ID = temp_id;
   END
 ```
+
+The META SQL statement with the name `CALL_INSERT_PERSON` is defined in the queries file `queries.properties`:
+```properties
+CALL_INSERT_PERSON= \
+  call new_person_ret(:name)
+OUT_INSERT_PERSON=id name
+```
+
+As you can see, the META SQL statement has a prefix `CALL_`, which identifies that the `CallableStatement` is used in the process of the stored procedures execution. In this statement:
+
+* `:name` identifies an input value, which is used as the stored procedure parameter of type `IN`. The other possibility is to use `:<name` to assign an input value, which is in fact the stored procedure parameter of type `OUT`. In this case the input form is used as the output result class. To combine the both of approaches, we can have `:=name` as the stored procedure parameter of type `INOUT`.
+* `id name` is a standard mapping rule.
+
 
 For the Oracle it can be
 ```sql
@@ -194,6 +207,19 @@ BEGIN
    END;
 END new_person_ret;
 ```
+
+The META SQL statement with the name `CALL_INSERT_PERSON` is defined in the queries file `queries.properties`:
+```properties
+CALL_INSERT_PERSON= \
+  :<1^oracle_cursor = call new_person_ret(:name)
+OUT_INSERT_PERSON=id name
+```
+
+As you can see, the META SQL statement has a prefix `CALL_`, which identifies that the `CallableStatement` is used in the process of the stored procedures execution. In this statement:
+
+* `:name` identifies an input value, which is used as the stored procedure parameter of type `IN`. The other possibility is to use `:<name` to assign an input value, which is in fact the stored procedure parameter of type `OUT`. In this case the input form is used as the output result class. To combine the both of approaches, we can have `:=name` as the stored procedure parameter of type `INOUT`.
+* `<1^oracle_cursor`  identifies an input value, which is used as the stored procedure parameter of type `OUT`. The name of the (procedure) parameter is `1`, which means this is the first parameter of the `CallableStatement` of type `OUT`. The `oracle_cursor` is the special META type, which is an Oracle extension type dedicated to CURSOR.
+* `id name` is a standard mapping rule.
 
 
 **TODO**
