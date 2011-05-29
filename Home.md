@@ -50,6 +50,12 @@ The SQL Processor Javadoc is available at
 
 ## News
 
+### May 28th, 2011 - Version 1.5.0
+
+The version 1.5.0 is ready and released. The new features are:
+* the possibility to call the stored procedures, please see the tutorial [[Stored Procedures Tutorial]]
+* the new ANTLR grammar common for the META SQL statements and the mapping rules
+* the new SQL Processor artifacts repository type based on the new grammar, the tutorial will be ready soon
 
 ### April 13th, 2011 - Migration to GitHub
 
