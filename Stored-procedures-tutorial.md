@@ -142,7 +142,6 @@ As you can see, the META SQL statement has a prefix `CALL_`, which identifies th
 * `:name` identifies an input value, which is used as the stored procedure parameter of type `IN`. The other possibility is to use `:<name` to assign an input value, which is in fact the stored procedure parameter of type `OUT`. In this case the input form is used as the output result class. To combine the both of approaches, we can have `:=name` as the stored procedure parameter of type `INOUT`.
 * `:<id` identifies an input value, which is used as the stored procedure parameter of type `OUT`. The name of the (procedure) parameter is `id`, which means that the result will be settled in the attribute of the same name in the input form.
 
-
 The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack): 
 ```java
 SqlEngineFactory sqlFactory = new JdbcEngineFactory();
@@ -221,8 +220,40 @@ As you can see, the META SQL statement has a prefix `CALL_`, which identifies th
 * `<1^oracle_cursor`  identifies an input value, which is used as the stored procedure parameter of type `OUT`. The name of the (procedure) parameter is `1`, which means this is the first parameter of the `CallableStatement` of type `OUT`. The `oracle_cursor` is the special META type, which is an Oracle extension type dedicated to CURSOR.
 * `id name` is a standard mapping rule.
 
+The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack): 
+```java
+SqlEngineFactory sqlFactory = new JdbcEngineFactory();
+SqlProcedureEngine sqlEngine = sqlFactory.getProcedureEngine("INSERT_PERSON");
 
-**TODO**
+Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
+SqlSession session = new JdbcSimpleSession(connection);
+
+Person p = new Person("Katka");
+List<Person> list = callableEngine.callQuery(session, Person.class, p);
+
+For the Oracle there's also another poosibility to return the result set as a column:
+```sql
+CREATE OR REPLACE PROCEDURE new_person_ret_proc (result_cur IN OUT SYS_REFCURSOR, name IN VARCHAR2)
+AS 
+BEGIN
+   DECLARE
+     newid NUMBER(19);
+   BEGIN
+      SELECT sqlproc_sequence.nextval INTO newid FROM dual;
+      INSERT INTO PERSON (ID, NAME) 
+      VALUES (newid, name);
+
+      OPEN result_cur FOR SELECT * FROM PERSON WHERE ID = newid;
+   END;
+END new_person_ret_proc;
+```
+
+and the appropriate META SQL statement is:
+```properties
+CALL_INSERT_PERSON= \
+  call new_person_ret_proc(:<1^oracle_cursor, :name)
+OUT_INSERT_PERSON=id name
+```
 
 ***
 
