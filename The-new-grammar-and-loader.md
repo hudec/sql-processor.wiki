@@ -5,7 +5,7 @@ All these artifacts can be persisted in any file and can be loaded with the new 
 
 ##The new grammar 
 
-All the SQL Processor artifacts are defined in one file with the suffix `qry `by default. In the case of necessity there can be a couple of these files. This strategy has several advantages:
+All the SQL Processor artifacts are defined in one file with the suffix `qry ` by default. In the case of necessity there can be a couple of these files. This strategy has several advantages:
 
 * all SQL statements are outside of any Java code, so they can be optimized without a need to rebuild/redeploy any application
 * it is possible to have one artifacts file for every type of target database (Oracle, MySQL, ...), so SQL statements can be optimized for this database 
