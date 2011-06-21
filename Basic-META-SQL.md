@@ -97,9 +97,9 @@ Special characters and tokens are the next ones:
 * _BAND_ is an ampersand `&` - identifies a conditional SQL fragment of type **AND** (conjunction)
 * _BOR_ is a vertical bar `|` - identifies a conditional SQL fragment of type **OR** (disjunction)
 * _EQUALS_ is an equals sign `=` - identifies a special SQL fragment. The following IDENT token begins the identification of this special SQL fragment and it can have one of the next values
-* * _WHERE_
-* * _VALUES_
-* * _SET_
++ _WHERE_
++ _VALUES_
++ _SET_
 * _HASH DIGIT_ is a hash sign `#` followed by a number - identifies an ordering SQL fragment with the ordering id, which is equal to this number
 * all other ASCII characters except the characters defined above – in this case it's one of several possible conditional SQL fragments of type **OPT** (optional query). These alternative fragments are separated with a _BOR_ (a vertical bar).
 
