@@ -14,18 +14,14 @@ There are five kinds of the SQL Processor artifacts
 * **Explicit mapping rules**. The mapping rule has the name pattern of its property definition `OUT_xxx`. The name of this mapping rule is `xxx`.
 * **Optional features**. The optional feature has the name pattern of its property definition `SET_xxx`. The name of this optional feature is `xxx`.
 
-For every SQL query with the name `xxx` two artifacts have to be defined
+For every SQL query/statement with the name `xxx` two artifacts have to be defined
 
-* a META SQL query
+* a META SQL query/statement
 * an explicit mapping rule
 
 In the case of an embedded mapping rule, only one artifact has to be defined
 
-* a META SQL query
-
-For every SQL CRUD statement with the name `xxx` one artifact has to be defined
-
-* a META SQL query
+* a META SQL query/statement
 
 Mapping rules can use, in their property definition, a reference to another mapping rule using a special character – a number sign `#`.
 
@@ -54,7 +50,7 @@ OUT_QUERY2=#OUT_QUERY1
 
 ###Filters to support multiple databases
 
-The SQL Processor artifacts in `queries.properties` can be filtered based on the prefix of the properties name. This can help you have one property file for several databases at the same time. In the runtime, based on the prefix value, the correct subset of properties is selected.
+The SQL Processor artifacts in `queries.properties` can be filtered based on the prefix of the properties name. This can help to have one property file for several databases at the same time. In the runtime, based on the prefix value, the correct subset of properties is selected.
 
 This is presented in the following example
 ```properties
@@ -76,7 +72,7 @@ SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("xxx");
 the following artifacts are loaded
 
 * the standard artifacts (`QRY_xxx`, `CRUD_xxx`, `OUT_xxx`, `SET_xxx`)
-* the artifacts with prefix HSQLDB (`HSQLDB_QRY_xxx`, `HSQLDB_CRUD_xxx`, `HSQLDB_OUT_xxx`, `HSQLDB_SET_xxx`)
+* the artifacts with the prefix HSQLDB (`HSQLDB_QRY_xxx`, `HSQLDB_CRUD_xxx`, `HSQLDB_OUT_xxx`, `HSQLDB_SET_xxx`)
 
 In the case the following code is used to load the statements defintion
 
@@ -89,6 +85,6 @@ SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("xxx");
 the next artefacts are loaded
 
 * the standard artefacts (`QRY_xxx`, `CRUD_xxx`, `OUT_xxx`, `SET_xxx`)
-* the artefacts with prefix ORACLE (`ORACLE_QRY_xxx`, `ORACLE_CRUD_xxx`, `ORACLE_OUT_xxx`, `ORACLE_SET_xxx`)
+* the artefacts with the prefix ORACLE (`ORACLE_QRY_xxx`, `ORACLE_CRUD_xxx`, `ORACLE_OUT_xxx`, `ORACLE_SET_xxx`)
 
 So, we can pick up for example the correct sequence definition using the correct prefix based on the database in the runtime. This can also help to have HSQLDB for the Junit tests and Oracle for the runtime, for example.
