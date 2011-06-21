@@ -15,7 +15,7 @@ Every artifact is described in one of the the following way:
 
 [[parse.jpg]]
 
-* _IDENT_ is the name of the arfifact
+* _IDENT_ is the name of the artifact
 * _LPAREN_ is the left parenthesis
 * _STATEMENT_ / _MAPPING_ / _OPTION_ is the indicator of the artifact type, which can be
     * _QRY_ for the META SQL query
@@ -32,7 +32,7 @@ Every artifact is described in one of the the following way:
 * meta / mapping / option is the artifact content itself
 * _SEMICOLON_ is the character semicolon
 
-For example the the META SQL query with the name `QUERY1` and the implicit (embeded) mapping rule can be
+For example the the META SQL query with the name `QUERY1` and the implicit (embedded) mapping rule can be
 ```
 QUERY1(QRY)=
   select p.ID @id, p.SSN_NUMBER @ssn, p.SSN_COUNTRY @country, p.SEX @sex
