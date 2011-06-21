@@ -1,11 +1,66 @@
 ##Introduction
 
-In the version 1.5 the SQL Processor has a new ANTLR grammar defined in `SqlProcessor.g`. This grammar is common for all the SQL Processor artifacts and is fully backward compatible. It's the first step towards the accompanying grammar based on Xtext, which is dedicated to the coming Eclipse plugin. The primary goal is enable smart SQL Processor artifacts creation and editing. <br>All these artifacts are persisted in any file and can be loaded with the new SQL Processor engine loader `SqlProcessorLoader`. Still all the artifacts can be persisted in the property file and can be loaded using the original lader `SqlEngineLoader`.
+In the version 1.5 the SQL Processor has a new ANTLR grammar defined in `SqlProcessor.g`. This grammar is common for all the SQL Processor artifacts and is fully backward compatible. It's the first step towards the accompanying grammar based on Xtext, which is dedicated to the coming Eclipse plugin. The primary goal is enable smart SQL Processor artifacts creation and editing. <br>
+All these artifacts are persisted in any file and can be loaded with the new SQL Processor engine loader `SqlProcessorLoader`. Still all the artifacts can be persisted in the property file and can be loaded using the original lader `SqlEngineLoader`.
 
 ##The new grammar 
 
-TODO
+All the SQL Processor artifacts are defined in one file with the suffix `qry `by default. In the case of necessity there can be a couple of these files. This strategy has several advantages:
 
-##The new loader 
+* all SQL statements are outside of any Java code, so they can be optimized without a need to rebuild/redeploy any application
+* it is possible to have one artifacts file for every type of target database (Oracle, MySQL, ...), so SQL statements can be optimized for this database 
+* in the case this artifacts file can be reloaded in the runtime, all SQL statements can also be changed/optimized in the runtime
 
-TODO
+Every artifact is described in one of the the following way:
+
+[[parse.jpg]]
+
+* IDENT is the name of the arfifact
+* LPAREN is the left parenthesis
+* STATEMENT / MAPPING / OPTION is the indicator of the artifact type, which can be
+    * QRY for the META SQL query
+    * CRUD for the META SQL CRUD statement
+    * CALL for the META SQL CALL statement
+    * OUT for the Explicit mapping rule
+    * OPT for the Optional feature based on String
+    * LOPT for the Optional feature based on Long
+    * IOPT for the Optional feature based on Integer
+    * SOPT for the Optional feature based on Short
+    * BOPT for the Optional feature based on Boolean
+* COMMA IDENT is the optional sequence of filters
+* RPAREN is the right parenthesis
+* meta / mapping / option is the artifact content itself
+* SEMICOLON is the character semicolon
+
+For example the the META SQL query with the name `QUERY1` and the implicit (embeded) mapping rule can be
+```
+QUERY1(QRY)=
+  select p.ID @id, p.SSN_NUMBER @ssn, p.SSN_COUNTRY @country, p.SEX @sex
+  from PERSON p
+  {= where
+   {& p.SEX = :sex^estring}
+   {& p.COUNTRY = $ssn.country^estring}
+  }
+  {#1 order by id}
+;
+```
+
+The META SQL query with the name `QUERY2` and the explicit mapping rule with the same name can be
+```
+QUERY2(QRY)=
+  select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX
+  from PERSON p
+  {= where
+   {& p.SEX = :sex^estring}
+   {& p.COUNTRY = $ssn.country^estring}
+  }
+  {#1 order by id}
+;
+
+QUERY2(OUT)=id$Long$id ssn$string$ssn.number country$estring$ssn.country sex$estring$sex;
+```
+
+The optional feature describing the ORACLE sequence with the name `SEQ1`:
+```
+SEQ1(OPT)=select HIBERNATE_SEQUENCE.nextval from dual;
+```
