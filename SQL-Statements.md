@@ -6,13 +6,13 @@ All the SQL Processor artifacts are defined in one property file by default. The
 * it is possible to have one property file for every type of target database (Oracle, MySQL, ...), so SQL statements can be optimized for this database 
 * in the case this property file can be reloaded in the runtime, all SQL statements can also be changed/optimized in the runtime
 
-There are three kinds of the SQL Processor artifacts
+There are five kinds of the SQL Processor artifacts
 
 * **META SQL queries**. The META SQL query has the name pattern of its property definition `QRY_xxx`. The name of this META SQL query is `xxx`.
 * **META SQL CRUD statements**. The META SQL CRUD statement has the name pattern of its property definition `CRUD_xxx`. The name of this META SQL statement is `xxx`.
 * **META SQL CALL statements**. The META SQL CALL statement has the name pattern of its property definition `CALL_xxx`. The name of this META SQL statement is `xxx`. They are used to call the stored procedures.
 * **Explicit mapping rules**. The mapping rule has the name pattern of its property definition `OUT_xxx`. The name of this mapping rule is `xxx`.
-* Optional features. The optional feature has the name pattern of its property definition `SET_xxx`. The name of this optional feature is `xxx`.
+* **Optional features**. The optional feature has the name pattern of its property definition `SET_xxx`. The name of this optional feature is `xxx`.
 
 For every SQL query with the name `xxx` two artifacts have to be defined
 
