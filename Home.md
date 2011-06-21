@@ -45,6 +45,7 @@ The SQL Processor Javadoc is available at
 * [[Mapping rules]] - the mapping rules grammar and its usage
 * [[Output values]] - the output values and their META types
 * [[Enumerations]] - the enumeration based input/output values
+* [[Optional features]] - the optional features
 * [[SQL Statements]] - the artifacts in the _queries.properties_ file
 * [[Using the API]] - the primary SQL Processor contracts
 * [[The new grammar and loader]] - **the experimental feature devoted to the coming Eclipse plugin**
