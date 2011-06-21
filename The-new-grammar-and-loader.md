@@ -15,22 +15,22 @@ Every artifact is described in one of the the following way:
 
 [[parse.jpg]]
 
-* IDENT is the name of the arfifact
-* LPAREN is the left parenthesis
-* STATEMENT / MAPPING / OPTION is the indicator of the artifact type, which can be
-    * QRY for the META SQL query
-    * CRUD for the META SQL CRUD statement
-    * CALL for the META SQL CALL statement
-    * OUT for the Explicit mapping rule
-    * OPT for the Optional feature based on String
-    * LOPT for the Optional feature based on Long
-    * IOPT for the Optional feature based on Integer
-    * SOPT for the Optional feature based on Short
-    * BOPT for the Optional feature based on Boolean
-* COMMA IDENT is the optional sequence of filters
-* RPAREN is the right parenthesis
+* _IDENT_ is the name of the arfifact
+* _LPAREN_ is the left parenthesis
+* _STATEMENT_ / _MAPPING_ / _OPTION_ is the indicator of the artifact type, which can be
+    * _QRY_ for the META SQL query
+    * _CRUD_ for the META SQL CRUD statement
+    * _CALL_ for the META SQL CALL statement
+    * _OUT_ for the Explicit mapping rule
+    * _OPT_ for the Optional feature based on String
+    * _LOPT_ for the Optional feature based on Long
+    * _IOPT_ for the Optional feature based on Integer
+    * _SOPT_ for the Optional feature based on Short
+    * _BOPT_ for the Optional feature based on Boolean
+* _COMMA IDENT_ is the optional sequence of filters
+* _RPAREN_ is the right parenthesis
 * meta / mapping / option is the artifact content itself
-* SEMICOLON is the character semicolon
+* _SEMICOLON_ is the character semicolon
 
 For example the the META SQL query with the name `QUERY1` and the implicit (embeded) mapping rule can be
 ```
