@@ -1,5 +1,5 @@
 ###Queries
-The primary SQL Processor class for the META SQL query execution is `SqlQueryEngine`. The instance of this class holds one META SQL query, one optional explicit mapping rule and possibly a set of optional features. This class can be created using an instance of `SqlEngineFactory' (or more low level `SqlEngineLoader`). 
+The primary SQL Processor class for the META SQL query execution is `SqlQueryEngine`. The instance of this class holds one META SQL query, one optional explicit mapping rule and possibly a set of optional features. This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlEngineLoader`). 
 The class `SqlQueryEngine` has a couple of overridden methods for
 
 * a query execution to obtain a list of result classes based on input values
