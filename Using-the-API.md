@@ -67,7 +67,7 @@ public static final SqlOrder DESC_ORDER = SqlOrder.getDescOrder(1);
 ```
 
 ###CRUD statements
-The primary SQL Processor class for the META SQL CRUD statement execution is `SqlCrudEngine`. The instance of this class holds one META SQL statement and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory' (or more low level `SqlEngineLoader`).
+The primary SQL Processor class for the META SQL CRUD statement execution is `SqlCrudEngine`. The instance of this class holds one META SQL statement and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlEngineLoader`).
 The class `SqlCrudEngine` has a couple of overridden methods for
 
 * an insert statement
