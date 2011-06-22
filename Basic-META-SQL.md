@@ -290,7 +290,7 @@ CRUD_UPDATE_PERSON= \
   {= where {& id = :id^long^notnull}}
 ```
 
-* the input value `:name` is updated into the column `name`' regardless if it's empty or not. 
+* the input value `:name` is updated the column `name`' regardless if it's empty or not. 
 
 ###Ordering SQL fragment
 An ordering query fragment is identified with the number, which is at the begin of it. If this number is used in ordering directives (as a parameter to the SQL Processor Engine), the related ordering fragment will become a part of the final SQL query.  The ordering directives can be
