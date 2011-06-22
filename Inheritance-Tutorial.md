@@ -119,7 +119,7 @@ public class Movie extends Media {
 }
 ```
 
-The table `BOOK`is represented by the child class `Book`:
+The table `BOOK` is represented by the child class `Book`:
 ```java
 package org.sqlproc.sample.simple.model;
 
