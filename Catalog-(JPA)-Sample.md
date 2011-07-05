@@ -60,25 +60,26 @@ mvn jetty:run-war
 ###The SQL Processor usage
 
 The Meta SQL query is defined in the meta statements file `statements.qry`:
-```properties
-SET_LIKE_STRING=like
-SET_WILDCARD_CHARACTER=%
-SET_SURROUND_QUERY_LIKE=true
-SET_SURROUND_QUERY_MIN_LEN=2
+```
+LIKE_STRING(OPT)=like;
+WILDCARD_CHARACTER(OPT)=%;
+SURROUND_QUERY_LIKE(BOPT)=true;
+SURROUND_QUERY_MIN_LEN(IOPT)=2;
 
-QRY_ITEMS= \
-  select @itemid, @productid, @name, @description, @imageurl, @imagethumburl, \
-         @image, @imagethumb, @price \
-  from item it \
-  {= where \
-   {& it.itemid=:itemid} \
-   {& UPPER(it.name) like :+name} \
-   {& UPPER(it.description) like :+description} \
-   {& it.price >= :priceFrom} \
-   {& it.price <= :priceTo} \
-  } \
-  {#1 order by name} \
+ITEMS(QRY)=
+  select @itemid, @productid, @name, @description, @imageurl, @imagethumburl,
+         @image, @imagethumb, @price
+  from item it
+  {= where
+   {& it.itemid=:itemid}
+   {& UPPER(it.name) like :+name}
+   {& UPPER(it.description) like :+description}
+   {& it.price >= :priceFrom}
+   {& it.price <= :priceTo}
+  }
+  {#1 order by name}
   {#2 order by price}
+;
 ```
 
 The search form `ItemForm.java` is used to transport the search criteria into the SQL Processor. It's a simple Java bean with the next attributes and setters/getters:
@@ -162,14 +163,12 @@ The `sqlFactory` is injected into this DAO using the Spring DI in `applicationCo
 
     <bean id="itemDao" class="org.sqlproc.sample.catalog.dao.ItemDao" parent="dao" />
 
-    <bean id="sqlQueries" class="org.springframework.beans.factory.config.PropertiesFactoryBean">
-        <property name="location">
-            <value>classpath:queries.properties</value>
-        </property>
-    </bean>
-    
     <bean id="sqlFactory" class="org.sqlproc.engine.hibernate.HibernateEngineFactory">
-        <property name="metaProps" ref="sqlQueries" />
+        <property name="metaFilesNames">
+            <list>
+                <value>statements.qry</value>
+            </list>
+        </property>
     </bean>
 ...
 ```
