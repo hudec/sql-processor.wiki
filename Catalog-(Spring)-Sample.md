@@ -59,7 +59,7 @@ mvn jetty:run-war
 
 ###The SQL Processor usage
 
-The Meta SQL statements are defined in the file `queries.properties`:
+The Meta SQL statements are defined in the meta statements file `statements.qry`:
 ```properties
 SET_LIKE_STRING=like
 SET_WILDCARD_CHARACTER=%
