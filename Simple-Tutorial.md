@@ -19,8 +19,8 @@ All the SQL statements are defined outside of the Java code, so they can be opti
 The input to the SQL Processor is
 
 * a **search form** (or a question form or the **input values**), which is just a POJO. Typically this form is seeded by an end user in a presentation layer of a web application.
-* a **META SQL** query or statement, which is an enhanced ANSI SQL statement. This enhancement is defined in ANTLR based grammar. All the META SQL statements are defined in the query properties file.
-* an **output mapping rule**, which is a mapping prescription from an SQL query result to the Java output classes values. This prescription syntax is again defined in ANTLR based grammar. All the mapping rules are also defined in the query properties file. 
+* a **META SQL** query or statement, which is an enhanced ANSI SQL statement. This enhancement is defined in ANTLR based grammar. All the META SQL statements are defined in the meta statements file.
+* an **output mapping rule**, which is a mapping prescription from an SQL query result to the Java output classes values. This prescription syntax is again defined in ANTLR based grammar. All the mapping rules are also defined in the meta statements file. 
 
 Based on the inputs the final SQL query/statement is generated. The parameters are bounded and finally this query/statement is executed. This process is known as a **Data Driven Query**. The binding of the input values is done using the Reflection API, without any Java plumbing code. The output of the SQL Processor is
 
@@ -79,35 +79,41 @@ public class Person {
 }
 ```
 
-We'd like to have a list of all people in this table. The result class is again the Java class `Person`. The META SQL query with the name `ALL_PEOPLE` and the mapping rule with the same name are defined in the queries file queries.properties:
-```properties
-QRY_ALL_PEOPLE= \
-  select p.ID, p.NAME \
-  from PERSON p \
-  {= where \
-   {& id=:id} \
-   {& UPPER(name)=:+name} \
-  } \
-  {#1 order by ID} \
+We'd like to have a list of all people in this table. The result class is again the Java class `Person`. The META SQL query with the name `ALL_PEOPLE` and the mapping rule with the same name are defined in the meta statements file `statements.qry`:
+```
+ALL_PEOPLE(QRY)=
+  select ID id, NAME name
+  from PERSON
+  {= where
+   {& id=:id}
+   {& UPPER(name)=:+name}
+  }
+  {#1 order by ID}
   {#2 order by NAME}
-OUT_ALL_PEOPLE=id name
+;
+
+ALL_PEOPLE(OUT)=id name
+;
 ```
 
-Every META SQL has the key `QRY_xxx` , where `xxx` is the name.
-Every explicitly defined mapping rule has the key `OUT_xxx`, where `xxx` is the name.
-Except the META SQL queries and mapping rules there are also the optional features, which are used to control the SQL Processor behavior. These features have the key `SET_xxx`.
+Every META SQL query definition begins with it's name (`ALL_PEOPLE`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type (`QRY`) of the SQL Processor artifact. In this case it's a META SQL query. At the end of the definition there's a semicolon.
 
-The same `queries.properties` file with the implicitly defined mapping rule (=embedded in META SQL query) is the next one:
-```properties
-QRY_ALL_PEOPLE= \
-  select p.ID @id, p.NAME @name \
-  from PERSON p \
-  {= where \
-   {& id=:id} \
-   {& UPPER(name)=:+name} \
-  } \
-  {#1 order by ID} \
+Every explicitly defined mapping rule begins with it's name (`ALL_PEOPLE`) followed by the left and right parenthesis. Next is the equals sign and the mapping rule definition itself. Inside the parenthesis there's a type (`OUT`) of the SQL Processor artifact. In this case it's an explicitly defined mapping rule. At the end of the definition there's a semicolon.
+
+Except the META SQL queries/statements and explicitly defined mapping rules there are also the optional features, which are used to control the SQL Processor behavior.
+
+The same meta statements file `statements.qry` file with the implicitly defined mapping rule (=embedded in META SQL query) is the next one:
+```
+ALL_PEOPLE(QRY)=
+  select ID @id, NAME @name
+  from PERSON
+  {= where
+   {& id=:id}
+   {& UPPER(name)=:+name}
+  }
+  {#1 order by ID}
   {#2 order by NAME}
+;
 ```
 
 To create an instance of the SQL Processor engine (in the case it runs on top of the JDBC stack):
