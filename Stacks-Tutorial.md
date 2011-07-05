@@ -14,7 +14,7 @@ In the SQL Processor core package the JDBC API is used to provide all database r
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor</artifactId>
-            <version>1.4.0</version>
+            <version>1.5.0</version>
         </dependency>
 ```
 
@@ -30,12 +30,12 @@ To run the SQL Processor on top of the Hibernate stack, the following configurat
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor</artifactId>
-            <version>1.4.0</version>
+            <version>1.5.0</version>
         </dependency>
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor-hibernate</artifactId>
-            <version>1.4.0</version>
+            <version>1.5.0</version>
         </dependency>
 ```
 
@@ -47,12 +47,12 @@ To run the SQL Processor on top of the Spring DAO stack, the following configura
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor</artifactId>
-            <version>1.4.0</version>
+            <version>1.5.0</version>
         </dependency>
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor-spring</artifactId>
-            <version>1.4.0</version>
+            <version>1.5.0</version>
         </dependency>
 ```
 
@@ -63,11 +63,12 @@ The basic factory is the `JdbcEngineFactory`. In the process of the factory init
 
 * the META type factory `JdbcTypeFactory` is instantiated
 * the optional features SET_JDBC is set to true
-* the default queries.properties file is read and all META statements are pre-compiled 
+* the meta statements file is read and all META statements are pre-compiled 
 
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
 ```java
 JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
+sqlFactory.setMetaFilesNames("statements.qry");
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
 ```
 
@@ -79,11 +80,12 @@ The basic factory is the `HibernateEngineFactory`. In the process of the factory
 
 * the META type factory `HibernateTypeFactory` is instantiated
 * the optional features SET_JDBC is set to false
-* the default queries.properties file is read and all META statements are pre-compiled 
+* the meta statements file is read and all META statements are pre-compiled 
 
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
 ```java
 HibernateEngineFactory sqlFactory = new HibernateEngineFactory();
+sqlFactory.setMetaFilesNames("statements.qry");
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
 ```
 
@@ -95,11 +97,12 @@ The basic factory is the `JdbcEngineFactory`. In the process of the factory init
 
 * the META type factory `JdbcTypeFactory` is instantiated
 * the optional features SET_JDBC is set to true
-* the default queries.properties file is read and all META statements are pre-compiled 
+* the meta statements file is read and all META statements are pre-compiled 
 
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
 ```java
 JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
+sqlFactory.setMetaFilesNames("statements.qry");
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
 ```
 
