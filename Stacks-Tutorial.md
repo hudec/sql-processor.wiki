@@ -62,13 +62,13 @@ To run the SQL Processor on top of the Spring DAO stack, the following configura
 The basic factory is the `JdbcEngineFactory`. In the process of the factory initialization the next is done:
 
 * the META type factory `JdbcTypeFactory` is instantiated
-* the optional features SET_JDBC is set to true
+* the optional feature SET_JDBC is set to true
 * the meta statements file is read and all META statements are pre-compiled 
 
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
 ```java
 JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-sqlFactory.setMetaFilesNames("statements.qry");
+sqlFactory.setMetaFilesNames("statements.qry"); // meta statements file
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
 ```
 
@@ -85,7 +85,7 @@ The basic factory is the `HibernateEngineFactory`. In the process of the factory
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
 ```java
 HibernateEngineFactory sqlFactory = new HibernateEngineFactory();
-sqlFactory.setMetaFilesNames("statements.qry");
+sqlFactory.setMetaFilesNames("statements.qry"); // meta statements file
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
 ```
 
@@ -102,7 +102,7 @@ The basic factory is the `JdbcEngineFactory`. In the process of the factory init
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
 ```java
 JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-sqlFactory.setMetaFilesNames("statements.qry");
+sqlFactory.setMetaFilesNames("statements.qry"); // meta statements file
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
 ```
 
@@ -114,14 +114,12 @@ SqlEngineFactory sqlFactory = context.getBean("sqlFactory", SqlEngineFactory.cla
 
 with the following snippet in the applicationContext.xml:
 ```xml
-    <bean id="sqlQueries" class="org.springframework.beans.factory.config.PropertiesFactoryBean">
-        <property name="location">
-            <value>classpath:queries.properties</value>
-        </property>
-    </bean>
-    
     <bean id="sqlFactory" class="org.sqlproc.engine.jdbc.JdbcEngineFactory" init-method="init">
-        <property name="metaProps" ref="sqlQueries" />
+        <property name="metaFilesNames">
+            <list>
+                <value>statements.qry</value>
+            </list>
+        </property>
         <property name="customTypes">
             <list>
                 <bean class="org.sqlproc.sample.simple.type.PhoneNumberType"></bean>
