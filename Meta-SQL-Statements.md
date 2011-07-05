@@ -1,9 +1,16 @@
 ##Introduction
 
-In the version 1.5 the SQL Processor has a new ANTLR grammar defined in `SqlProcessor.g`. This grammar is common for all the SQL Processor artifacts and is fully backward compatible.<br>
+The SQL Processor works with a set of artifacts:
+
+* the Meta SQL statements
+* the explicit mapping rules
+* the optional features
+
+The syntax and semantics of these artifacts is defined in a grammar.<br>
+In the version 1.5 the SQL Processor has a new ANTLR grammar defined in `SqlProcessor.g`. This grammar is used in the runtime and is fully backward compatible.<br>
 In the version 1.6 the SQL Processor has a new Xtext grammar defined in `ProcessorDsl.xtext`. This grammar offers a little bit more features and it's used for editing purposes (please see the [[Eclipse plugin tutorial]]).
 
-Both grammars define a set of the SQL Processor artifacts, which can be persisted in the meta statements file.  This strategy has several advantages:
+All the SQL Processor artifacts can be persisted in the meta statements file.  This strategy has several advantages:
 
 * all SQL statements are outside of any Java code, so they can be optimized without a need to rebuild/redeploy any application
 * it is possible to have one meta statements file for every type of target database (Oracle, MySQL, ...), so SQL statements can be optimized for this database 
@@ -12,7 +19,7 @@ Both grammars define a set of the SQL Processor artifacts, which can be persiste
 There are two loaders. which can read and process (= pre-compile) these artifacts:
 
 * `SqlProcessorLoader` is a new loader. It supports the new style of the SQL Processor artifacts definition.
-* `SqlEngineLoader` is an old loader. It reads the SQL Processor artifacts from the properties file.
+* `SqlEngineLoader` is an old loader. It reads the SQL Processor artifacts from the property file.
 
 ###The new style of meta statements definition
 
@@ -74,13 +81,9 @@ SEQ1(OPT)=select HIBERNATE_SEQUENCE.nextval from dual;
 
 ###The old style of meta statements definition
 
-All the SQL Processor artifacts are defined in one property file by default. The name of this property file is `queries.properties` by default. This strategy has several advantages:
+All the SQL Processor artifacts are defined in one property file by default. The name of this property file is `queries.properties` by default. 
 
-* all SQL statements are outside of any Java code, so they can be optimized without a need to rebuild/redeploy any application
-* it is possible to have one property file for every type of target database (Oracle, MySQL, ...), so SQL statements can be optimized for this database 
-* in the case this property file can be reloaded in the runtime, all SQL statements can also be changed/optimized in the runtime
-
-There are five kinds of the SQL Processor artifacts
+Every artifact is described in one of the the following way:
 
 * **META SQL queries**. The META SQL query has the name pattern of its property definition `QRY_xxx`. The name of this META SQL query is `xxx`.
 * **META SQL CRUD statements**. The META SQL CRUD statement has the name pattern of its property definition `CRUD_xxx`. The name of this META SQL statement is `xxx`.
