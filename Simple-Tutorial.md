@@ -10,7 +10,7 @@ Still the SQL Processor can be built on top of Hibernate, one of the best ORM te
 
 In fact there are several stacks, on top of which the SQL Processor can run:
 
-* the native JDBC stack - it's the the integral part of the SQL Processor core library
+* the native JDBC stack - it's the integral part of the SQL Processor core library
 * the Hibernate ORM - the best choice for the JPA based applications
 * the Spring DAO - the best choice for the Spring based applications 
 
@@ -92,7 +92,8 @@ ALL_PEOPLE(QRY)=
   {#2 order by NAME}
 ;
 
-ALL_PEOPLE(OUT)=id name
+ALL_PEOPLE(OUT)=
+  id name
 ;
 ```
 
@@ -102,7 +103,7 @@ Every explicitly defined mapping rule begins with it's name (`ALL_PEOPLE`) follo
 
 Except the META SQL queries/statements and explicitly defined mapping rules there are also the optional features, which are used to control the SQL Processor behavior.
 
-The same meta statements file `statements.qry` file with the implicitly defined mapping rule (=embedded in META SQL query) is the next one:
+The same meta statements file `statements.qry` with the implicitly defined mapping rule (=embedded in META SQL query) is the next one:
 ```
 ALL_PEOPLE(QRY)=
   select ID @id, NAME @name
@@ -118,11 +119,12 @@ ALL_PEOPLE(QRY)=
 
 To create an instance of the SQL Processor engine (in the case it runs on top of the JDBC stack):
 ```java
-SqlEngineFactory sqlFactory = new JdbcEngineFactory();
+JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
+sqlFactory.setMetaFilesNames("statements.qry");
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("ALL_PEOPLE");
 ```
 
-In the process of `JdbcEngineFactory` instantiation the default properties file `queries.properties` is read and all the META SQL statements and mapping rules are pre-compiled. The `SqlQueryEngine` is the SQL Processor engine itself. It contains the pre-compiled META SQL query, the mapping rule, the optional features and the optional ordering directive.
+The `JdbcEngineFactory` instance is settled with the name of the meta statements file (`statements.qry`). Before the first `SqlQueryEngine` instantiation the meta statements file is read and all the META SQL statements and mapping rules in this file are pre-compiled. The `SqlQueryEngine` is the SQL Processor engine itself. It contains the pre-compiled META SQL query, the mapping rule, the optional features and the optional ordering directives.
 
 Next we need an `SqlSession` instance. For the case of the JDBC stack it's just a wrapper around a database connection:
 ```java
@@ -135,7 +137,7 @@ To obtain a list of all people:
 List<Person> list = sqlEngine.query(session, Person.class);
 ```
 
-The first parameter into the `query()` method is an SQL Processor session. The second parameter is a result class, so the SQL Processor knows, how to construct the instances of output values. In the runtime the next ANSI SQL query is generated and executed:
+The first parameter into the `query()` method is an SQL Processor session. The second parameter is a result class, so the SQL Processor knows, how to construct the instances of the output values. In the runtime the next ANSI SQL query is generated and executed:
 ```sql
 select p.ID id, p.NAME name from PERSON p 
 ```
@@ -147,27 +149,28 @@ person.setName("Jan");
 List<Person> list = sqlEngine.query(session, Person.class, person, SqlOrder.getDescOrder(2));
 ```
 
-The first parameter into the `query()` method is an SQL Processor session. The second parameter is a result class, so the SQL Processor knows, how to construct the instances of output values. The third parameter is an instance of a search form, which contains the input values. The last parameter is an ordering directive. In the runtime the next ANSI SQL query is generated and executed:
+The first parameter into the `query()` method is an SQL Processor session. The second parameter is a result class, so the SQL Processor knows, how to construct the instances of the output values. The third parameter is an instance of a search form, which contains the input values. The last parameter is an ordering directive. In the runtime the next ANSI SQL query is generated and executed:
 ```sql
 select p.ID id, p.NAME name from PERSON p where UPPER(name)=? order by NAME DESC
 ```
 
-To obtain a list of people, which have in their name a text fragment `an` and have this list sorted by the name in descending order, we have the next META SQL query in the `queries.properties`:
-```properties
-SET_LIKE_STRING=like
-SET_WILDCARD_CHARACTER=%
-SET_SURROUND_QUERY_LIKE=true
-SET_SURROUND_QUERY_MIN_LEN=2
+To obtain a list of people, which have in their name a text fragment `an` and have this list sorted by the name in descending order, we have the next META SQL query in the meta statements file `statements.qry`:
+```
+LIKE_STRING(OPT)=like;
+WILDCARD_CHARACTER(OPT)=%;
+SURROUND_QUERY_LIKE(BOPT)=true;
+SURROUND_QUERY_MIN_LEN(IOPT)=2;
 
-QRY_LIKE_PEOPLE= \
-  select p.ID @id, p.NAME @name \
-  from PERSON p \
-  {= where \
-   {& id=:id} \
-   {& UPPER(name) like :+name} \
-  } \
-  {#1 order by ID} \
+LIKE_PEOPLE(QRY)=
+  select p.ID @id, p.NAME @name
+  from PERSON p
+  {= where
+   {& id=:id}
+   {& UPPER(name) like :+name}
+  }
+  {#1 order by ID}
   {#2 order by NAME}
+;
 ```
 
 To obtain this list:
@@ -186,32 +189,32 @@ select p.ID id, p.NAME name from PERSON p where UPPER(name) like ? order by NAME
 
 ## META SQL
 
-**META SQL** is an extension of ANSI SQL. Extended query elements begin with a curly bracket `{`. The input values from a search form begin with a character `:` or `$`. The mapping rules for the output values (implicitly defined) begin with a character `@`. In the previously used META SQL query `QRY_ALL_PEOPLE`:
+**META SQL** is an extension of ANSI SQL. Extended query elements begin with a curly bracket `{`. The input values from a search form begin with a character `:` or `$`. The mapping rules for the output values (implicitly defined) begin with a character `@`. In the previously used META SQL query `ALL_PEOPLE(QRY)`:
 
 * `select p.ID @id, p.NAME @name from PERSON p` is a standard SQL fragment. From this fragment the character `@` is removed. It it used to correlate the aliases of query results with the attributes in the result class.
 * `{= where` is a marker for the _WHERE_ fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND_/_OR_ keywords will be stripped.
 * `{& id=:id}` is a conditional SQL fragment of type _AND_. Everything between `{&` and `}` will become a part of the final SQL query only in the case that all the input values in this conditional fragment are non-empty. In this case the only input value here is `:id`, so if a search form attribute id is not null, the final SQL query will contain the next fragment `AND id=:id` and value of `id` attribute will be seeded into a prepared statement. In the case a search form attribute `id` is null, the final SQL query won't contain anything from this conditional SQL query fragment.
 * `{& UPPER(name)=:+name}` is a conditional SQL fragment of type _AND_. Everything between `{&` and `}` will become a part of the final SQL query only in the case that all the input values in this conditional fragment are non-empty. In this case the only input value here is `:+name`, so if a search form attribute name is not empty, the final SQL query will contain the next fragment `AND UPPER(name)=:name` and upper-case value of `name` attribute will be seeded into a prepared statement. The character `+` in `:+name` means upper-case conversion. In the case a search form attribute `name` is null or empty string, the final SQL query won't contain anything from this conditional SQL query fragment.
-* `{#1 order by ID}` is an ordering SQL fragment with the ordering `id = 1`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getAscOrder(1)`, the final SQL query will contain a fragment `order by ID ASC`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDesOrder(1)`, the final SQL query will contain a fragment `order by ID DESC`.
-* `{#2 order by NAME}` is an ordering SQL fragment with the ordering `id = 2`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getAscOrder(2)`, the final SQL query will contain a fragment `order by NAME ASC`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDesOrder(2)`, the final SQL query will contain a fragment `order by NAME DESC`. The ordering directives can be combined, like the next one: `SqlOrder.getDescOrder(1).addAscOrder(2)`. 
+* `{#1 order by ID}` is an ordering SQL fragment with the ordering `id = 1`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getAscOrder(1)`, the final SQL query will contain a fragment `order by ID ASC`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDescOrder(1)`, the final SQL query will contain a fragment `order by ID DESC`.
+* `{#2 order by NAME}` is an ordering SQL fragment with the ordering `id = 2`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getAscOrder(2)`, the final SQL query will contain a fragment `order by NAME ASC`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDescOrder(2)`, the final SQL query will contain a fragment `order by NAME DESC`. The ordering directives can be combined, like the next one: `SqlOrder.getDescOrder(1).addAscOrder(2)`. 
 
 ## Mapping rules
 
-The **mapping rule** is a prescription, how to fill the instances of a result class with the output values from an SQL query execution. In fact it's a list of database columns or aliases, values of which are seeded into the instances of result class. The names of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe a mapping between them. The types of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe also a translation between them. In the previously used mapping rule `OUT_ALL_PEOPLE`:
+The **mapping rule** is a prescription, how to fill the instances of a result class with the output values from an SQL query execution. In fact it's a list of database columns or aliases, values of which are seeded into the instances of the result class. The names of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe a mapping between them. The types of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe also a translation between them. In the previously used mapping rule `ALL_PEOPLE(OUT)`:
 
 * `id` is the name of a database column and at the same time the name of a result class attribute
 * `name` is the name of a database column and at the same time the name of a result class attribute 
 
-In the case of embedded mapping rule, there's no `OUT_ALL_PEOPLE`, but in the META SQL query `QRY_ALL_PEOPLE` all aliases with prefix `@` have the same role.
+In the case of embedded mapping rule, there's no `ALL_PEOPLE(OUT)`, but in the META SQL query `ALL_PEOPLE(QRY)` all aliases with prefix `@` have the same role.
 
 ## Optional features
 
-The **optional features** can alter the behavior of the SQL Processor Engine. They can be defined in `queries.properties` file. For example the SQL Processor supports the special searching feature based on text fragments. This feature is used in the previously presented META SQL query `QRY_LIKE_PEOPLE`:
+The **optional features** can alter the behavior of the SQL Processor Engine. They can be defined in the meta statements file. For example the SQL Processor supports the special searching feature based on text fragments. This feature is used in the previously presented META SQL query `LIKE_PEOPLE(QRY)`:
 
-* `SET_SURROUND_QUERY_LIKE=true` – this activates a feature, so every new instance of `SqlQueryEngine` supports this behavior
-* `SET_LIKE_STRING=like` – in every SQL query with the keyword `like` the input values are treated in a special way
-* `SET_SURROUND_QUERY_MIN_LEN=2` – the minimal length of the input values to participate in this special treatment
-* `SET_WILDCARD_CHARACTER=%` - the SQL query wild-card character. This character is added to the related input values as a prefix and/or suffix for all queries with the like command. 
+* `SURROUND_QUERY_LIKE(BOPT)=true` – this activates this feature, so every new instance of `SqlQueryEngine` supports this behavior. The SQL Processor artifact type `BOPT` means this is an optional feature with a boolean value.
+* `LIKE_STRING(OPT)=like` – in every SQL query with the keyword `like` the input values are treated in a special way. The SQL Processor artifact type `OPT` means this is an optional feature with a String value.
+* `SURROUND_QUERY_MIN_LEN(IOPT)=2` – the minimal length of the input values to participate in this special treatment. The SQL Processor artifact type `IOPT` means this is an optional feature with an integer value.
+* `WILDCARD_CHARACTER(OPT)=%` - the SQL query wild-card character. This character is added to the related input values as a prefix and/or suffix for all queries with the like command. The SQL Processor artifact type `OPT` means this is an optional feature with a boolean value.
 
 
 
