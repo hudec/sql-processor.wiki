@@ -46,9 +46,9 @@ The SQL Processor Javadoc is available at
 * [[Output values]] - the output values and their META types
 * [[Enumerations]] - the enumeration based input/output values
 * [[Optional features]] - the optional features
-* [[SQL Statements]] - the artifacts in the meta statements file
+* [[SQL Statements]] - the artifacts definition in the meta statements file
 * [[Using the API]] - the primary SQL Processor contracts
-* [[The new grammar and loader]] - **the experimental feature devoted to the coming Eclipse plugin**
+* [[Eclipse plugin tutorial]] - it enables smart artifacts definition/writing
 
 ## News
 
