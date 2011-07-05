@@ -106,7 +106,7 @@ UPDATE_ITEM(CRUD)=
   {= set it.productid = :productid, it.name = :name, it.description = :description,
       it.imageurl = :imageurl, it.imagethumburl = :imagethumburl, it.image = :image,
       it.imagethumb = :imagethumb, it.price = :price}
-  {= where it.itemid = :itemid }
+  {= where it.itemid = :itemid^long^notnull}
 ;
 ```
 
