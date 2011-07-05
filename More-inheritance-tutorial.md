@@ -251,23 +251,23 @@ public class Subscriber {
 
 **Any subscriber of any library can have a lots of billing details. These billing details can be of type credit card or of type bank account.**
 
-Let's say we'd like to have a list of all subscribers with their billing details. The result class is the Java class `Subscriber`. The attribute for the billing details is a list `List<BillingDetails> billingDetail` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the billing detail, as it's an abstract class. The META SQL query with the name `QRY_ALL_SUBSCRIBERS_BILLING_DETAILS` is defined in the queries file `queries.properties`:
-```properties
-SET_LIKE_STRING=like
-SET_WILDCARD_CHARACTER=%
-SET_SURROUND_QUERY_LIKE=true
-SET_SURROUND_QUERY_MIN_LEN=2
+Let's say we'd like to have a list of all subscribers with their billing details. The result class is the Java class `Subscriber`. The attribute for the billing details is a list `List<BillingDetails> billingDetail` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the billing detail, as it's an abstract class. The META SQL query with the name `ALL_SUBSCRIBERS_BILLING_DETAILS` is defined in the meta statements file `statements.qry`:
+```
+LIKE_STRING(OPT)=like;
+WILDCARD_CHARACTER(OPT)=%;
+SURROUND_QUERY_LIKE(BOPT)=true;
+SURROUND_QUERY_MIN_LEN(IOPT)=2;
 
-QRY_ALL_SUBSCRIBERS_BILLING_DETAILS= \
-  select s.ID @id^long^id, s.NAME @name, s.LIBRARY @library.id^long^id, \
-  bd.TYPE @billingDetails==discriminator.type, bd.ID @billingDetails.id^long^id, \
-  bd.CC_NUMBER @billingDetails.number, bd.BA_ACCOUNT @billingDetails.account \
-  from SUBSCRIBER s left join BILLING_DETAILS bd on s.ID = bd.SUBSCRIBER \
-  {= where \
-   {& UPPER(s.name)=:+name} \
-   {& bd.TYPE = :type} \
-  } \
+ALL_SUBSCRIBERS_BILLING_DETAILS(QRY)=
+  select s.ID @id^long^id, s.NAME @name, s.LIBRARY @library.id^long^id,
+  bd.TYPE @billingDetails==discriminator.type, bd.ID @billingDetails.id^long^id,
+  bd.CC_NUMBER @billingDetails.number, bd.BA_ACCOUNT @billingDetails.account
+  from SUBSCRIBER s left join BILLING_DETAILS bd on s.ID = bd.SUBSCRIBER
+  {= where
+   {& UPPER(s.name)=:+name}
+  }
   {#1 order by s.ID, bd.ID}
+;
 ```
 
 We can see the next META SQL extensions:
@@ -279,7 +279,8 @@ We can see the next META SQL extensions:
 
 The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack):
 ```java
-SqlEngineFactory sqlFactory = new JdbcEngineFactory();
+JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
+sqlFactory.setMetaFilesNames("statements.qry");
 SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_SUBSCRIBERS_BILLING_DETAILS");
 
 Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
