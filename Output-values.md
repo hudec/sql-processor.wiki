@@ -24,27 +24,30 @@ Every META type has the name(s) (=IDENT in the previous schema), the related Jav
 These types can be explicitly declared in the META SQL statements. **In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
 
 The example with a mapping rule based on the explicitly defined META types 
-```properties
-QRY_QUERY= \
-  select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte, \
-  t.t_short n_short, t.t_short, t.t_float n_float, t.t_float, t.t_double n_double, t.t_double, \
-  t.t_char n_char, t.t_char, t.t_string, \
-  t.t_time, t.t_date, t.t_datetime, t.t_timestamp, \
-  t.t_timestamp t_timestamp_as_date, t.t_timestamp t_timestamp_as_time, t.t_timestamp t_timestamp_as_datetime, \
-  t.t_boolean n_boolean, t.t_boolean \
-  from TYPES t \
+```
+QUERY(QRY)=
+  select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte,
+  t.t_short n_short, t.t_short, t.t_float n_float, t.t_float, t.t_double n_double, t.t_double,
+  t.t_char n_char, t.t_char, t.t_string,
+  t.t_time, t.t_date, t.t_datetime, t.t_timestamp,
+  t.t_timestamp t_timestamp_as_date, t.t_timestamp t_timestamp_as_time, t.t_timestamp t_timestamp_as_datetime,
+  t.t_boolean n_boolean, t.t_boolean
+  from TYPES t
   where id=1
-QRY_QUERY=n_int$int t_int$int \
-  n_long$long t_long$long \
-  n_byte$byte t_byte$byte \
-  n_short$short t_short$short \
-  n_float$float t_float$float \
-  n_double$double t_double$double \
-  n_char$char t_char$char \
-  t_string$string \
-  t_time$time t_date$date t_datetime$datetime t_timestamp$timestamp \
-  t_timestamp_as_date$date t_timestamp_as_time$time t_timestamp_as_datetime$datetime \
+;
+QUERY(OUT)=
+  n_int$int t_int$int
+  n_long$long t_long$long
+  n_byte$byte t_byte$byte
+  n_short$short t_short$short
+  n_float$float t_float$float
+  n_double$double t_double$double
+  n_char$char t_char$char
+  t_string$string
+  t_time$time t_date$date t_datetime$datetime t_timestamp$timestamp
+  t_timestamp_as_date$date t_timestamp_as_time$time t_timestamp_as_datetime$datetime
   n_boolean$boolean t_boolean$boolean
+;
 ```
 
 ###Hibernate META types
@@ -57,33 +60,36 @@ These types can be explicitly declared in the META SQL statements. **In the case
 Moreover, there's a special Hibernate type with the prefix `h_` in its _IDENT_ (name). This type is implemented in the class `HibernateType` and is in fact the direct extension of the Hibernate type (in package `org.hibernate.type`). The full name consists of the prefix `h_` and the upper case name of the required Hibernate type.
 
 The example with a mapping rule based mainly on explicitly defined Hibernate types 
-```properties
-QRY_QUERY= \
-  select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte, \
-  t.t_short n_short, t.t_short, t.t_float n_float, t.t_float, t.t_double n_double, t.t_double, \
-  t.t_char n_char, t.t_char, t.t_string, \
-  t.t_time, t.t_date, t.t_datetime, t.t_timestamp, \
-  t.t_timestamp t_timestamp_as_date, t.t_timestamp t_timestamp_as_time, t.t_timestamp t_timestamp_as_datetime, \
-  t.t_boolean n_boolean, t.t_boolean, \
-  t.t_big_integer, t.t_big_decimal, \
-  t.a_byte an_byte, t.a_byte at_byte, t.a_text, \
-  t.a_blob, t.a_clob \
-  from TYPES t \
+```
+QUERY(QRY)=
+  select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte,
+  t.t_short n_short, t.t_short, t.t_float n_float, t.t_float, t.t_double n_double, t.t_double,
+  t.t_char n_char, t.t_char, t.t_string,
+  t.t_time, t.t_date, t.t_datetime, t.t_timestamp,
+  t.t_timestamp t_timestamp_as_date, t.t_timestamp t_timestamp_as_time, t.t_timestamp t_timestamp_as_datetime,
+  t.t_boolean n_boolean, t.t_boolean,
+  t.t_big_integer, t.t_big_decimal,
+  t.a_byte an_byte, t.a_byte at_byte, t.a_text,
+  t.a_blob, t.a_clob
+  from TYPES t
   where id=1
-OUT_QUERY=n_int$h_INTEGER t_int$h_INTEGER \
-  n_long$h_LONG t_long$h_LONG \
-  n_byte$h_BYTE t_byte$h_BYTE \
-  n_short$h_SHORT t_short$h_SHORT \
-  n_float$h_FLOAT t_float$h_FLOAT \
-  n_double$h_DOUBLE t_double$h_DOUBLE \
-  n_char$h_CHARACTER t_char$h_CHARACTER \
-  t_string$h_STRING \
-  t_time$h_TIME t_date$h_DATE t_datetime$h_TIMESTAMP t_timestamp$h_TIMESTAMP \
-  t_timestamp_as_date$h_DATE t_timestamp_as_time$h_TIME t_timestamp_as_datetime$h_TIMESTAMP \
-  n_boolean$h_BOOLEAN t_boolean$h_BOOLEAN \
-  t_big_integer$h_BIG_INTEGER t_big_decimal$h_BIG_DECIMAL \
-  an_byte$h_BINARY at_byte$h_WRAPPER_BINARY a_text$h_TEXT \
+;
+QUERY(OUT)=
+  n_int$h_INTEGER t_int$h_INTEGER
+  n_long$h_LONG t_long$h_LONG
+  n_byte$h_BYTE t_byte$h_BYTE
+  n_short$h_SHORT t_short$h_SHORT
+  n_float$h_FLOAT t_float$h_FLOAT
+  n_double$h_DOUBLE t_double$h_DOUBLE
+  n_char$h_CHARACTER t_char$h_CHARACTER
+  t_string$h_STRING
+  t_time$h_TIME t_date$h_DATE t_datetime$h_TIMESTAMP t_timestamp$h_TIMESTAMP
+  t_timestamp_as_date$h_DATE t_timestamp_as_time$h_TIME t_timestamp_as_datetime$h_TIMESTAMP
+  n_boolean$h_BOOLEAN t_boolean$h_BOOLEAN
+  t_big_integer$h_BIG_INTEGER t_big_decimal$h_BIG_DECIMAL
+  an_byte$h_BINARY at_byte$h_WRAPPER_BINARY a_text$h_TEXT
   a_blob$h_BLOB a_clob$h_CLOB
+;
 ```
 For more detailed definitions of the related db table structure and the related result class definition for this example please see Junit tests for the SQL Processor.
 
