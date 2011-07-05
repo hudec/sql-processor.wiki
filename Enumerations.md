@@ -5,14 +5,15 @@ In the case an input value is enumeration based, the relation between a database
 * `ENUM_INT` for the case that a database column is of type _NUMERIC_ (or a similar one)
 
 Let's look at a query
-```properties
-QRY_QUERY= \
-  select p.ID, p.SEX \
-  from PERSON p \
-  {= where \
-   {& p.SEX = :sex^estring} \
-  } \
+```
+QUERY(QRY)=
+  select p.ID, p.SEX
+  from PERSON p
+  {= where
+   {& p.SEX = :sex^estring}
+  }
   {#1 order by id}
+;
 ```
 
 The attribute `:sex` in a search form is of enumeration type `Gender`.
@@ -69,16 +70,17 @@ public enum Gender implements Serializable {
 In this class the method `getValue` is used to bind an input value to the final SQL query prepared statement.
 
 Input values can also be collections of enumerations. In this case the usage is
-```properties
-QRY_QUERY= \
-  select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX \
-  from PERSON p \
-  {= where \
-   {& p.SEX in $sexs^estring} \
-   {& p.COUNTRY in $ssn.countries^estring} \
-   {& p.CLOTHES_SIZE in (:clothesSizes^eint)} \
-  } \
+```
+QUERY(QRY)=
+  select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX
+  from PERSON p
+  {= where
+   {& p.SEX in $sexs^estring}
+   {& p.COUNTRY in $ssn.countries^estring}
+   {& p.CLOTHES_SIZE in (:clothesSizes^eint)}
+  }
   {#1 order by id}
+;
 ```
 
 The explicit declaration of `estring` and `eint` isn't required. The SQL Processor can derive these META types based on the type of input value related attribute.
@@ -89,16 +91,17 @@ An enumeration based input value in a boolean expression can be evaluated in the
 * if there's a supplement information in a META type usage, the value of an input value is compared to this supplement information
 
 Let's look at a query
-```properties
-QRY_QUERY= \
-  select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX, p.CLOTHES_SIZE clothesSize \
-  from PERSON p \
-  {= where \
-   {? :sex^estring^MALE | AND p.SEX = 'M'} \
-   {? $ssn.country^estring^US | AND p.SSN_COUNTRY = 'US'} \
-   {? :clothesSize^eint^MIDDLE | AND p.CLOTHES_SIZE = 1} \
-  } \
+```
+QUERY(QRY)=
+  select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX, p.CLOTHES_SIZE clothesSize
+  from PERSON p
+  {= where
+   {? :sex^estring^MALE | AND p.SEX = 'M'}
+   {? $ssn.country^estring^US | AND p.SSN_COUNTRY = 'US'}
+   {? :clothesSize^eint^MIDDLE | AND p.CLOTHES_SIZE = 1}
+  }
   {#1 order by id}
+;
 ```
 
 * in the case the input value `:sex` is an enumeration instance `MALE` , the condition `AND p.SEX = ”M”` will become a part of the final _WHERE_
@@ -112,12 +115,15 @@ In the case an output value is enumeration based, the relation between a databas
 * `ENUM_INT` for the case a database column is of type _NUMERIC_ (or a similar one)
 
 Let's look at a query
-```properties
-QRY_QUERY= \
-  select p.ID, p.SEX \
-  from PERSON p \
+```
+QUERY(QRY)=
+  select p.ID, p.SEX
+  from PERSON p
   {#1 order by id}
-OUT_QUERY=id$Long$id sex$estring$sex
+;
+QUERY(OUT)=
+  id$Long$id sex$estring$sex
+;
 ```
 
 The attribute `:sex` in the result class is of enumeration type `Gender`:
