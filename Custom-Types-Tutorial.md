@@ -1,7 +1,7 @@
 ##Introduction
 
 In the version 1.3 the SQL Processor engine can also handle custom META types.
-For the basic Simple Sample Tutorial, please see the [[Simple Tutorial]]. For the basic Simple CRUD Tutorial, please see the [[CRUD Tutorial]]. Next only the custom META type are described.
+For the basic Simple Sample Tutorial, please see the [[Simple Tutorial]]. For the basic Simple CRUD Tutorial, please see the [[CRUD Tutorial]]. Next only the custom META types are described.
 
 ##Custom META types
 
@@ -216,6 +216,7 @@ public class PhoneNumberType extends SqlInternalType {
 This custom META type has to be registered in the SQL Processor:
 ```java
 JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
+sqlFactory.setMetaFilesNames("statements.qry");
 sqlFactory.addCustomType(new PhoneNumberType());
 ```
 
@@ -248,10 +249,11 @@ public class Contact {
 ```
 
 To insert a new contact with the home phone number, we can use the following META SQL statement:
-```properties
-CRUD_INSERT_CONTACT_CUSTOM= \
-  insert into CONTACT (id, person_id, address, phone_number) \
+```
+INSERT_CONTACT_CUSTOM(CRUD)=
+  insert into CONTACT (id, person_id, address, phone_number)
   {= values (:id^long^seq=SEQ1, :personId, :address, :homePhone^phone) }
+;
 ```
 
 We can see there's a new META type usage `^phone`. This is the name we used in `PhoneNumberType.getMetaTypes()`. The following usage is straightforward:
@@ -267,16 +269,17 @@ sqlInsertContact.insert(session, contact);
 ```
 
 The usage of the custom META types in the queries is a similar one:
-```properties
-QRY_ALL_PEOPLE_AND_CONTACTS_CUSTOM= \
-  select p.ID @id^long^id, p.NAME @name, c.ID @contacts.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address, \
-  c.PHONE_NUMBER @contacts.homePhone^phone \
-  from PERSON p left join CONTACT c on p.ID = c.PERSON_ID \
-  {= where \
-   {& c.ID=:id} \
-   {& c.PHONE_NUMBER = :homePhone^phone} \
-  } \
+```
+ALL_PEOPLE_AND_CONTACTS_CUSTOM(QRY)=
+  select p.ID @id^long^id, p.NAME @name, c.ID @contacts.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address,
+  c.PHONE_NUMBER @contacts.homePhone^phone
+  from PERSON p left join CONTACT c on p.ID = c.PERSON_ID
+  {= where
+   {& c.ID=:id}
+   {& c.PHONE_NUMBER = :homePhone^phone}
+  }
   {#1 order by p.NAME, c.ADDRESS}
+;
 ```
 
 We can see there's again a new META type usage `^phone`.
