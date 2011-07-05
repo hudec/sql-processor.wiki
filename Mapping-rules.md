@@ -3,9 +3,11 @@ The mapping rules can be defined explicitly or implicitly. The implicit mapping 
 
 ###Explicit mapping rules
 Let's look at an explicit mapping rule
-```properties
-OUT_QUERY=id$Long$id first$string$name.first last$string$name.last \
+```
+QUERY(OUT)=
+  id$Long$id first$string$name.first last$string$name.last
   ssn$string$ssn.number
+;
 ```
 
 * the _SELECT_ result contains the columns (or aliases)  `id, first, last, ssn`
@@ -30,42 +32,50 @@ Every partial mapping rule (for one output value) has the following schema:
 * _IDENT_DOT_ is a Java identifier followed by a colon. It's the name of the embedded attribute in a result class.  
 
 A shortened explicit mapping rule can be
-```properties
-OUT_QUERY=id first$$name.first last$$name.last ssn$$ssn.number
+```
+QUERY(OUT)=
+  id first$$name.first last$$name.last ssn$$ssn.number
+;
 ```
 
 Remark on mapping rules:
 **The explicit mapping rules must describe exactly all output values from the final SQL query execution. There can't be missing output value mappings or more output value mappings in the explicit mapping rules.**
 
 The next query can't be used
-```properties
-  select p.ID {? :cond1 | , p.NAME_FIRST first} \
-  {? :cond2 | , p.NAME_LAST last} { ,:ssn} \
+```
+QUERY(QRY)=
+  select p.ID {? :cond1 | , p.NAME_FIRST first}
+  {? :cond2 | , p.NAME_LAST last} { ,:ssn}
   from PERSON p
+;
 ```
 
 The related mapping rule must describe exactly all output values
-```properties
-OUT_QUERY=id$Long$id first$string$name.first last$string$name.last ssn$$ssn.number
+```
+QUERY(OUT)=
+  id$Long$id first$string$name.first last$string$name.last ssn$$ssn.number
+;
 ```
 
 So the query also must have all output columns regardless of the value of `condX` attributes
-```properties
-QRY_QUERY= \
-  select p.ID {? :cond1 | , p.NAME_FIRST first | , '' first} \
-  {? :cond2 | , p.NAME_LAST last| , '' last} {? :ssn | ,:ssn | ,'' ssn} \
+```
+QUERY(QRY)=
+  select p.ID {? :cond1 | , p.NAME_FIRST first | , '' first}
+  {? :cond2 | , p.NAME_LAST last| , '' last} {? :ssn | ,:ssn | ,'' ssn}
   from PERSON p
+;
 ```
 
 The solution to this problem is to use the implicit mapping rules.
 
 ###Implicit mapping rules
 Let's look at a query with embedded mapping rules
-```properties
-QRY_QUERY= \
-  select p.ID @id^long {? :cond1 | , p.NAME_FIRST @name.first^string} \
-  {? :cond2 | , p.NAME_LAST @name.last^string} { ,:ssn @ssn.number^string} \
+```
+QUERY(QRY)=
+  select p.ID @id^long {? :cond1 | , p.NAME_FIRST @name.first^string}
+  {? :cond2 | , p.NAME_LAST @name.last^string} { ,:ssn @ssn.number^string}
   from PERSON p
+;
 ```
 
 * the _SELECT_ result contains the columns (or aliases)  `id, first, last, ssn`
@@ -88,16 +98,19 @@ Special characters and tokens are shown here:
 In the case of implicit mapping rules the list of all output values is dynamically generated based on the META SQL query. There's no restriction as for the explicit mapping rules.
 
 The implicit and explicit mapping rules can be combined. In this case the list of all output values are dynamically generated based on the META SQL query. The META type definition is on the other side taken from the explicit mapping rules. The _IDENT_ of the implicit mapping rule must point to the explicit mapping rule, as in the next example
-```properties
-QRY_QUERY= \
-  select p.ID @id, p.NAME_FIRST @first, p.NAME_LAST @last, p.SSN_NUMBER @ssn, \
-  p.SSN_COUNTRY @country, p.BIRTHDATE @birthDate, p.SEX @sex, \
-  p.CREATEDDATE @createdDate, p.CREATEDBY @createdBy, \
-  p.LASTUPDATED @lastUpdated, p.LASTUPDATEDBY @lastUpdatedBy, \
-  p.VERSION @version \
-  from PERSON p \
+```
+QUERY(QRY)=
+  select p.ID @id, p.NAME_FIRST @first, p.NAME_LAST @last, p.SSN_NUMBER @ssn,
+  p.SSN_COUNTRY @country, p.BIRTHDATE @birthDate, p.SEX @sex,
+  p.CREATEDDATE @createdDate, p.CREATEDBY @createdBy,
+  p.LASTUPDATED @lastUpdated, p.LASTUPDATEDBY @lastUpdatedBy,
+  p.VERSION @version
+  from PERSON p
   order by id
-OUT_QUERY=first$$name.first last$$name.last ssn$$ssn.number \
-  country$$ssn.country birthDate$date createdDate$date \
+;
+QUERY(OUT)=
+  first$$name.first last$$name.last ssn$$ssn.number
+  country$$ssn.country birthDate$date createdDate$date
   lastUpdated$date
+;
 ```
