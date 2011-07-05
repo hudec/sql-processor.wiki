@@ -111,7 +111,7 @@ The schema of an implicit mapping rule with an extended META type is shown here:
 * * **id** – to identify the identity column. For the usage please see the tutorial [[Associations Tutorial]] or [[Inheritance Tutorial]].
 * in the case the supplement information is in form _IDENT EQUALS IDENT_, the first _IDENT_ is a key, and the second _IDENT_ is a value. In this version of the SQL Processor the next supplement keys are supported
 
-* * **type** is the type of the embedded attribute in a search form. It's used mainly in the case the embedded attribute is a container.
+* * **type** is the type of the embedded attribute in a search form. It's used mainly in the case the embedded attribute is a container. For the usage please see the tutorial [[Associations Tutorial]].
 * * **gtype** is the generic type of the embedded attribute in a search form. It's used mainly in the case the embedded attribute is of abstract type. For the usage please see the tutorial [[Inheritance Tutorial]].
 
 ###Custom types
