@@ -27,14 +27,14 @@ QUERY(QRY)=
 * ` firstName, ` is a query fragment, the at sign is deleted from this fragment
 * `:+name.last` is a dynamic input value
 * ` last lastName` is a query fragment, the at sign is deleted from this fragment
-* `{ , :ssn @ssnum}` is a META SQL query (of type OPT)
+* `{ , :ssn @ssnum}` is a META SQL statement (of type OPT)
 * ` from PERSON p` is a query fragment
 
 ###Dynamic input values
 A **dynamic input value** is simply a value of an attribute from a search form. This value is  bounded to a JDBC prepared statement, which is created from the final SQL statement. The input value can have an influence, how the final SQL statement is generated. 
 In the case its occurrence is outside of a META SQL statement (so outside of a text between curly brackets), it must be non-empty and
 
-* it can be located in the _SELECT_ part of the SQL query. In this case the value is counted into the result of an SQL query _SELECT_ as a virtual column. For example in the previously quoted `QRY_QUERY` there's a virtual column `:+name.last` created from an input value.
+* it can be located in the _SELECT_ part of the SQL query. In this case the value is counted into the result of an SQL query _SELECT_ as a virtual column. For example in the previously quoted `QUERY` there's a virtual column `:+name.last` created from an input value.
 * it can be located in the _WHERE_, _SET_ or _UPDATE_ part of the SQL statement. In this case the value is bounded to a JDBC prepared statement in a standard way.
 
 The emptiness of a dynamic input value depends on the Java type of the related attribute
@@ -42,7 +42,7 @@ The emptiness of a dynamic input value depends on the Java type of the related a
 * for a String it must be not null and the length must be >0
 * for a Collection it must be not null and the size must be >0
 * for the rest Java types it must be not null
-* a value based attribute is treated in a special way, please see the special chapter bellow
+* an enumeration based attribute is treated in a special way, please see the special chapter bellow
 
 The `isEmpty()` method in `SqlUtils` method is responsible for the emptiness detection.
 
@@ -61,7 +61,7 @@ Special characters and tokens are:
 A **static input value** is simply a value of an attribute from a search form. This value is embedded directly into the final SQL statement. All search methods for the SQL Processor Engine can have one search form for dynamic input values and one search form for static input values as parameters. Obviously a search form for static input values can't be filled by an end user (to protect a database against SQL query injection). So this form is used mainly by an application layer in a web application for example. 
 In the case its occurrence is outside of a META SQL statement (so outside of a text between curly brackets), it must be _non-empty_ and
 
-* it can be located in the _SELECT_ part of the SQL query. In this case the value is counted into the result of an SQL query _SELECT_ as a virtual column. For example in the previously quoted `QRY_QUERY` there's a virtual column `$-name.first` created from an input value.
+* it can be located in the _SELECT_ part of the SQL query. In this case the value is counted into the result of an SQL query _SELECT_ as a virtual column. For example in the previously quoted `QUERY` there's a virtual column `$-name.first` created from an input value.
 * it can be located in the _WHERE_, _SET_ or _UPDATE_ part of the SQL statement. In this case the value is embedded into the final SQL statement.
 
 The emptiness of a static input value depends on the Java type of the related attribute
@@ -69,7 +69,7 @@ The emptiness of a static input value depends on the Java type of the related at
 * for a String it must be not null and the length must be >0
 * for a Collection it must be not null and the size must be >0
 * for the rest Java types it must be not null
-* a value based attribute is treated in a special way, please see the special chapter bellow
+* an enumeration based attribute is treated in a special way, please see the special chapter bellow
 
 The `isEmpty()` method in `SqlUtils` method is responsible for the emptiness detection.
 
