@@ -1,5 +1,5 @@
 The **mapping rules** are a prescription how to fill the instances of the result class with the output values from an SQL query execution. In fact, it's a list of database columns or aliases, values of which are seeded into the instances of the result class. The names of the result class attributes and the database columns/aliases don't have to be the same. The mapping rule can describe a mapping between them. Also the types of the result class attributes and the database columns/aliases don't have to be the same. The mapping rule can describe a translation between them.  For this purposes a mapping rule can be extended with the information about the type. The type defines a mapping from a JDBC datatype to a Java type and is known as a **META type**. 
-The mapping rules can be defined explicitly or implicitly. The implicit mapping rules are embedded in the META SQL queries. The explicit mapping rules are defined separately using a prefix `OUT_xxx` in the `queries.properties` file. 
+The mapping rules can be defined explicitly or implicitly. The implicit mapping rules are embedded in the META SQL queries. The explicit mapping rules are defined separately using the SQL Processor artifact type `OUT`. 
 
 ###Explicit mapping rules
 Let's look at an explicit mapping rule
