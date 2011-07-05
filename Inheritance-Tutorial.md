@@ -172,25 +172,26 @@ ALTER TABLE PERSON_LIBRARY ADD CONSTRAINT FK_PERSON_LIBRARY_2
 
 The table `PERSON_LIBRARY` provides the many-to-many relationship - every person can own a lot-of media, which are entities itself. It is presented by the attribute `List<Media> library` in the class `Person`.
 
-Let's say we'd like to have a list of all people with their books and movies in their library. The result class is the Java class `Person`. The attribute for the library is a list `List<Media> library` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the media, as it's an abstract class. The META SQL query with the name `QRY_ALL_PEOPLE_LIBRARY` is defined in the queries file `queries.properties`:
-```properties
-SET_LIKE_STRING=like
-SET_WILDCARD_CHARACTER=%
-SET_SURROUND_QUERY_LIKE=true
-SET_SURROUND_QUERY_MIN_LEN=2
+Let's say we'd like to have a list of all people with their books and movies in their library. The result class is the Java class `Person`. The attribute for the library is a list `List<Media> library` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the media, as it's an abstract class. The META SQL query with the name `ALL_PEOPLE_LIBRARY` is defined in the meta statements file `statements.qry`:
+```
+LIKE_STRING(OPT)=like;
+WILDCARD_CHARACTER(OPT)=%;
+SURROUND_QUERY_LIKE(BOPT)=true;
+SURROUND_QUERY_MIN_LEN(IOPT)=2;
 
-QRY_ALL_PEOPLE_LIBRARY= \
-  select p.ID @id^long^id, p.NAME @name, mo.MEDIA_ID @library==movie.id^long^id, bk.MEDIA_ID @library==book.id^long^id, \
-  m.TITLE @library.title, mo.URLIMDB @library.urlIMDB, mo.PLAYLENGTH @library.playLength, bk.ISBN @library.isbn \
-  from PERSON p left join PERSON_LIBRARY l on p.ID = l.PERSON_ID \
-  left join MEDIA m on m.ID = l.MEDIA_ID \
-  left join MOVIE mo on mo.MEDIA_ID = m.ID \
-  left join BOOK bk on bk.MEDIA_ID = m.ID \
-  {= where \
-   {& id=:id} \
-   {& UPPER(name) like :+name} \
-  } \
+ALL_PEOPLE_LIBRARY(QRY)=
+  select p.ID @id^long^id, p.NAME @name, mo.MEDIA_ID @library==movie.id^long^id, bk.MEDIA_ID @library==book.id^long^id,
+  m.TITLE @library.title, mo.URLIMDB @library.urlIMDB, mo.PLAYLENGTH @library.playLength, bk.ISBN @library.isbn
+  from PERSON p left join PERSON_LIBRARY l on p.ID = l.PERSON_ID
+  left join MEDIA m on m.ID = l.MEDIA_ID
+  left join MOVIE mo on mo.MEDIA_ID = m.ID
+  left join BOOK bk on bk.MEDIA_ID = m.ID
+  {= where
+   {& id=:id}
+   {& UPPER(name) like :+name}
+  }
   {#1 order by p.NAME, m.TITLE}
+;
 ```
 
 We can see the next META SQL extensions:
@@ -201,8 +202,9 @@ We can see the next META SQL extensions:
 
 The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack):
 ```java
-SqlEngineFactory sqlFactory = new JdbcEngineFactory();
-SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS");
+JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
+sqlFactory.setMetaFilesNames("statements.qry");
+SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_LIBRARY");
 
 Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
 SqlSession session = new JdbcSimpleSession(connection);
