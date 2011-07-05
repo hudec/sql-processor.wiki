@@ -11,7 +11,7 @@ Right now there are 4 kinds of supported optional features, which are used for t
 * `WILDCARD_CHARACTER(OPT)=%` - the SQL query wild-card character. This character is added to the related input values as a prefix and/or suffix for all queries with the like command. The SQL Processor artifact type `OPT` means this is an optional feature with a boolean value.
 
 For example, lets have a table `PERSON` with two columns - `ID` and `NAME`. 
-In `queries.properties` there are the following definitions: 
+In `statements.qry` there are the following definitions: 
 ```
 LIKE_STRING(OPT)=like;
 WILDCARD_CHARACTER(OPT)=%;
@@ -30,10 +30,11 @@ QUERY(QRY)=
 ;
 ```
 
-The special searching capability is activated with the key `SET_SURROUND_QUERY_LIKE`. In this case every query with the `like` keyword (defined with the key `SET_LIKE_STRING`) is identified and any dynamic input value, which belongs to this query condition, is handled in a special way.  The value for this input value is surrounded with wild-card character `%`. This character is defined with the key `SET_WILDCARD_CHARACTER`. In the runtime to activate this feature, the input value has to have the minimal length = `2`. This minimal length is defined with the key `SET_SURROUND_QUERY_MIN_LEN` 
+The special searching capability is activated with the key `SURROUND_QUERY_LIKE(BOPT)=true`. In this case every query with the `like` keyword (defined with the key `LIKE_STRING`) is identified and any dynamic input value, which belongs to this query condition, is handled in a special way.  The value for this input value is surrounded with wild-card character `%`. This character is defined with the key `WILDCARD_CHARACTER`. In the runtime to activate this feature, the input value has to have the minimal length = `2`. This minimal length is defined with the key `SURROUND_QUERY_MIN_LEN` 
 In the case of SQL Processor initialization 
 ```java
 JdbcEngineFactory factory = new JdbcEngineFactory();
+sqlFactory.setMetaFilesNames("statements.qry");
 SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY");
 ```
 
