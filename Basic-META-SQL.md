@@ -42,7 +42,7 @@ The emptiness of a dynamic input value depends on the Java type of the related a
 * for a String it must be not null and the length must be >0
 * for a Collection it must be not null and the size must be >0
 * for the rest Java types it must be not null
-* an enumeration based attribute is treated in a special way, please see the special chapter bellow
+* an enumeration based attribute is treated in a special way, please see the advanced tutorial
 
 The `isEmpty()` method in `SqlUtils` method is responsible for the emptiness detection.
 
@@ -69,7 +69,7 @@ The emptiness of a static input value depends on the Java type of the related at
 * for a String it must be not null and the length must be >0
 * for a Collection it must be not null and the size must be >0
 * for the rest Java types it must be not null
-* an enumeration based attribute is treated in a special way, please see the special chapter bellow
+* an enumeration based attribute is treated in a special way, please see the advanced tutorial
 
 The `isEmpty()` method in `SqlUtils` method is responsible for the emptiness detection.
 
@@ -119,8 +119,7 @@ A **logical value** of  an input value (dynamic or static) depends on the Java t
 * Boolean or boolean – a logical value of the related attribute
 * any type of Number – if the related attribute value is a positive one
 * String - if the related attribute length is greater than zero. A special case is a token `false`, which is evaluated as false.
-* an enumeration based attribute is treated in a special way, please see below
-* a value based attribute is treated in a special way, please see below
+* an enumeration based attribute is treated in a special way, please see the advanced tutorial
 
 The `isTrue()` method in the `SqlUtils` method is responsible for this detection.
 
