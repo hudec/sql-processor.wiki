@@ -98,15 +98,18 @@ public int insert(
     final int maxTimeout) 
   throws SqlProcessorException, SqlRuntimeException;
 ```
+
 ```java
 public <E> E get(
     final SqlSession session, 
     final Class<E> resultClass, 
     final Object dynamicInputValues,
     final Object staticInputValues, 
-    final int maxTimeout) 
+    final int maxTimeout,
+    final Map<String, Class<?>> moreResultClasses) 
   throws SqlProcessorException, SqlRuntimeException;
 ```
+
 ```java
 public int update(
     final SqlSession session, 
@@ -115,6 +118,7 @@ public int update(
     final int maxTimeout) 
   throws SqlProcessorException, SqlRuntimeException;
 ```
+
 ```java
 public int delete(
     final SqlSession session, 
