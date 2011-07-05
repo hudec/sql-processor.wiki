@@ -136,21 +136,22 @@ public class Contact {
 }
 ```
 
-We'd like to have a list of all people with their contact cumulated in a list. The result class is the Java class `Person`. The attribute for the contacts is a list `List<Contact> contacts` - the usage of generics in this list can help the SQL Processor to identify the correct result class for the contacts. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS` is defined in the queries file `queries.properties`:
-```properties
-SET_LIKE_STRING=like
-SET_WILDCARD_CHARACTER=%
-SET_SURROUND_QUERY_LIKE=true
-SET_SURROUND_QUERY_MIN_LEN=2
+We'd like to have a list of all people with their contact cumulated in a list. The result class is the Java class `Person`. The attribute for the contacts is a list `List<Contact> contacts` - the usage of generics in this list can help the SQL Processor to identify the correct result class for the contacts. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS` is defined in the meta statements file `statements.qry`:
+```
+LIKE_STRING(OPT)=like;
+WILDCARD_CHARACTER(OPT)=%;
+SURROUND_QUERY_LIKE(BOPT)=true;
+SURROUND_QUERY_MIN_LEN(IOPT)=2;
 
-QRY_ALL_PEOPLE_AND_CONTACTS= \
-  select p.ID @id^long^id, p.NAME @name, c.ID @contacts.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address \
-  from PERSON p left join CONTACT c on p.ID = c.PERSON_ID \
-  {= where \
-   {& id=:id} \
-   {& UPPER(name) like :+name} \
-  } \
+ALL_PEOPLE_AND_CONTACTS(QRY)=
+  select p.ID @id^long^id, p.NAME @name, c.ID @contacts.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address
+  from PERSON p left join CONTACT c on p.ID = c.PERSON_ID
+  {= where
+   {& id=:id}
+   {& UPPER(name) like :+name}
+  }
   {#1 order by p.NAME, c.ADDRESS}
+;
 ```
 
 We can see the next META SQL extensions:
@@ -160,7 +161,8 @@ We can see the next META SQL extensions:
 
 The runtime usage is standard, like the next one (for the case the SQL Processor runs on top of the JDBC stack):
 ```java
-SqlEngineFactory sqlFactory = new JdbcEngineFactory();
+JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
+sqlFactory.setMetaFilesNames("statements.qry");
 SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS");
 
 Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
@@ -171,21 +173,22 @@ List<Person> list = sqlEngine.query(session, Person.class);
 
 ##Collections
 
-An association one-to-many is related to the attribute, which is in fact a collection. In the previous example it was the attribute `contacts` in the class `Person`. The type of this attribute is an abstract interface `java.util.List`. The SQL Processor is trying to instantiate an adequate class, which implements this interface. The standard behaviour is the next one
+An association one-to-many is related to the attribute, which is in fact a collection. In the previous example it was the attribute `contacts` in the class `Person`. The type of this attribute is an abstract interface `java.util.List`. The SQL Processor is trying to instantiate an adequate class, which implements this interface. The standard behavior is the next one
 
 * for the interface `java.util.List` the class `java.util.ArrayList` is instantiated
 * for the interface `java.util.Set` the class `java.util.HashSet` is instantiated
 
-We can overwrite, which class is instantiated for collection of any type, like in the next example. We'd like to have the same list of all people with their contact cumulated in a list. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS2` is defined in the queries file `queries.properties`:
-```properties
-QRY_ALL_PEOPLE_AND_CONTACTS2= \
-  select p.ID @id^long^id, p.NAME @name, c.ID @contacts=linked.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address \
-  from PERSON p left join CONTACT c on p.ID = c.PERSON_ID \
-  {= where \
-   {& id=:id} \
-   {& UPPER(name) like :+name} \
-  } \
+We can overwrite, which class is instantiated for collection of any type, like in the next example. We'd like to have the same list of all people with their contact cumulated in a list. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS2` is defined in the meta statements file `statements.qry`:
+```
+ALL_PEOPLE_AND_CONTACTS2(QRY)=
+  select p.ID @id^long^id, p.NAME @name, c.ID @contacts=linked.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address
+  from PERSON p left join CONTACT c on p.ID = c.PERSON_ID
+  {= where
+   {& id=:id}
+   {& UPPER(name) like :+name}
+  }
   {#1 order by p.NAME, c.ADDRESS}
+;
 ```
 
 We can see the next META SQL extensions:
@@ -195,7 +198,8 @@ We can see the next META SQL extensions:
 
 The runtime usage is standard, like the next one (for the case the SQL Processor runs on top of the JDBC stack):
 ```java
-SqlEngineFactory sqlFactory = new JdbcEngineFactory();
+JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
+sqlFactory.setMetaFilesNames("statements.qry");
 SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS2");
 
 Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
