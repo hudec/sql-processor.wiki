@@ -5,29 +5,29 @@ The **optional feature**s can alter the behavior of the SQL Processor engine run
 ###Search based on text fragments
 Right now there are 4 kinds of supported optional features, which are used for the special searching feature based on text fragments
 
-* `SET_SURROUND_QUERY_LIKE=true` – this activates a feature, so every new instance of `SqlQueryEngine` supports this behavior
-* `SET_LIKE_STRING=like` – in every SQL query with the keyword `like` the input values are treated in a special way
-* `SET_SURROUND_QUERY_MIN_LEN=2` – the minimal length of the input values to participate in this special treatment
-* `SET_WILDCARD_CHARACTER=%` - the SQL query wild-card character. This character is added to the related input values as a prefix and/or suffix for all queries with the like command. 
+* `SURROUND_QUERY_LIKE(BOPT)=true` – this activates this feature, so every new instance of `SqlQueryEngine` supports this behavior. The SQL Processor artifact type `BOPT` means this is an optional feature with a boolean value.
+* `LIKE_STRING(OPT)=like` – in every SQL query with the keyword `like` the input values are treated in a special way. The SQL Processor artifact type `OPT` means this is an optional feature with a String value.
+* `SURROUND_QUERY_MIN_LEN(IOPT)=2` – the minimal length of the input values to participate in this special treatment. The SQL Processor artifact type `IOPT` means this is an optional feature with an integer value.
+* `WILDCARD_CHARACTER(OPT)=%` - the SQL query wild-card character. This character is added to the related input values as a prefix and/or suffix for all queries with the like command. The SQL Processor artifact type `OPT` means this is an optional feature with a boolean value.
 
 For example, lets have a table `PERSON` with two columns - `ID` and `NAME`. 
 In `queries.properties` there are the following definitions: 
-```properties
-SET_LIKE_STRING=like
-SET_WILDCARD_CHARACTER=%
-SET_SURROUND_QUERY_LIKE=true
-SET_SURROUND_QUERY_MIN_LEN=2
+```
+LIKE_STRING(OPT)=like;
+WILDCARD_CHARACTER(OPT)=%;
+SURROUND_QUERY_LIKE(BOPT)=true;
+SURROUND_QUERY_MIN_LEN(IOPT)=2;
  
-QRY_QUERY= \
-  select p.ID id, p.NAME name \
-  from PERSON p \
-  {= where \
-   {& id=:id} \
-   {& UPPER(name) like :+name} \
-  } \
-  {#1 order by ID} \
+QUERY(QRY)=
+  select p.ID @id, p.NAME @name
+  from PERSON p
+  {= where
+   {& id=:id}
+   {& UPPER(name) like :+name}
+  }
+  {#1 order by ID}
   {#2 order by NAME}
-OUT_QUERY=id name
+;
 ```
 
 The special searching capability is activated with the key `SET_SURROUND_QUERY_LIKE`. In this case every query with the `like` keyword (defined with the key `SET_LIKE_STRING`) is identified and any dynamic input value, which belongs to this query condition, is handled in a special way.  The value for this input value is surrounded with wild-card character `%`. This character is defined with the key `SET_WILDCARD_CHARACTER`. In the runtime to activate this feature, the input value has to have the minimal length = `2`. This minimal length is defined with the key `SET_SURROUND_QUERY_MIN_LEN` 
