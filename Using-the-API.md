@@ -129,3 +129,49 @@ public int delete(
 ```
 
 The insert/update/delete methods return the number of affected rows in the target database. In the case of any problem the exception `SqlProcessorException` or `SqlRuntimeException` can be thrown. The method execution is thread safe. The execution context is inside an instance of `SqlContext` and in an SQL Engine session.
+
+###Stored procedures
+The primary SQL Processor class for the stored procedures execution is `SqlProcedureEngine`. The instance of this class holds one META SQL statement, one optional explicit mapping rule and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader` or `SqlEngineLoader`).
+The class `SqlProcedureEngine` has a couple of overridden methods for
+
+* to call the function, which returns a simple value
+* * `callFunction()`
+
+* to call the procedure, which doesn't return a result set in any form
+* * `callUpdate()`
+
+* to call the procedure, which returns a result set in some form
+* * `callQuery()`
+
+* a META SQL statement processing to obtain the final ANSI SQL statement based on input values
+* * `getCallSql()`
+
+The primary and the most complex SQL Processor engine execution methods are shown here
+```java
+public Object callFunction(
+    final SqlSession session,
+    final Object dynamicInputValues,
+    final Object staticInputValues, 
+    final int maxTimeout) 
+  throws SqlProcessorException, SqlRuntimeException;
+```
+
+```java
+public int callUpdate(
+    final SqlSession session, 
+    final Object dynamicInputValues, 
+    final Object staticInputValues,
+    final int maxTimeout) 
+  throws SqlProcessorException, SqlRuntimeException;
+```
+
+```java
+public <E> List<E> callQuery(
+    final SqlSession session, 
+    final Class<E> resultClass, 
+    final Object dynamicInputValues,
+    final Object staticInputValues, 
+    final int maxTimeout) throws SqlProcessorException, SqlRuntimeExceptionn;
+```
+
+In the case of any problem the exception `SqlProcessorException` or `SqlRuntimeException` can be thrown. The method execution is thread safe. The execution context is inside an instance of `SqlContext` and in an SQL Engine session.
