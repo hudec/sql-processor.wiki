@@ -184,6 +184,17 @@ CREATE PROCEDURE new_person_ret(IN name VARCHAR(100))
   END
 ```
 
+For the HSQLDB it can be
+```sql
+CREATE PROCEDURE new_person_ret(IN name VARCHAR(100))
+  MODIFIES SQL DATA DYNAMIC RESULT SETS 1
+  BEGIN ATOMIC
+    DECLARE result CURSOR FOR SELECT * FROM PERSON WHERE ID = IDENTITY();
+    INSERT INTO PERSON VALUES (DEFAULT, name);
+    OPEN result;
+  END
+```
+
 The META SQL statement with the name `INSERT_PERSON` is defined in the meta statements file `statements.qry`:
 ```
 INSERT_PERSON(CALL)=
