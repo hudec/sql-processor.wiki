@@ -11,8 +11,8 @@ Special characters and tokens are the next ones:
 * _COLON_ is a colon character `:` - identifies a dynamic input value (=identifier)
 * _STRING_ is a dollar sign `$` - identifies a static input value (=constant)
 * _AT_ is an at sign `@` - identifies an output mapping rule (=column)
-* _LBRACE_ is a left curly bracket `{` - identifies the beginning of a** META SQL query** (=metaSql)
-* _RBRACE_ is a right curly bracket `}` - identifies the end of a **META SQL query** (=metaSql)
+* _LBRACE_ is a left curly bracket `{` - identifies the beginning of a** META SQL statement** (=metaSql)
+* _RBRACE_ is a right curly bracket `}` - identifies the end of a **META SQL statement** (=metaSql)
 * _IDENT_DOT...ESC_BOR_ are all ASCII characters except the characters defined above. In fact they form a fragment of the final SQL statement.
 
 So the **SQL Processor statement** is an extended ANSI SQL statement. This enhancement consists of input values (dynamic or static ones), output mapping rules and META SQL statements. For example the query
