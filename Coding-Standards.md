@@ -1,13 +1,15 @@
 ##Introduction
 
 ###STS
-The best IDE for the SQL Processor development is STS, this time in version 2.6.1.RELEASE.
+The best IDE for the SQL Processor development is **STS**, this time in version **2.6.1.RELEASE**.
 
 ###Eclipse
-Another possibility is to use the Eclipse 3.7 (Indigo). This is a must in the case of the SQL Processor Eclipse plugin usage or development (as it is based on Xtext 2.0). The next installation is recommended:
+Another possibility is to use the **Eclipse 3.7 (Indigo)**. This is a must in the case of the SQL Processor Eclipse plugin usage or development (as it is based on **Xtext 2.0**). The next installation is recommended:
+
 * eclipse-SDK-3.7-linux-gtk.tar.gz
 
 and the plugins:
+
 * Eclipse SDK	3.7.0
 * Ecore Tools SDK	1.0.0
 * EMF - Eclipse Modeling Framework SDK	2.7.0
