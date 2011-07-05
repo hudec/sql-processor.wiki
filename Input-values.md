@@ -24,36 +24,37 @@ Every META type has the name(s) (=IDENT in the previous schema), the related Jav
 These types can be explicitly declared in the META SQL statements. **In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
 
 Here is a simple example with the explicitly defined types of input values: 
-```properties
-QRY_QUERY= \
-  select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte, \
-  t.t_short n_short, t.t_short, t.t_float n_float, t.t_float, t.t_double n_double, t.t_double, \
-  t.t_char n_char, t.t_char, t.t_string, \
-  t.t_time, t.t_date, t.t_datetime, t.t_timestamp, \
-  t.t_timestamp t_timestamp_as_date, t.t_timestamp t_timestamp_as_time, t.t_timestamp t_timestamp_as_datetime, \
-  t.t_boolean n_boolean, t.t_boolean, \
-  t.t_big_integer, t.t_big_decimal, \
-  t.a_byte an_byte, t.a_byte at_byte, t.a_text, \
-  t.a_blob, t.a_clob \
-  from TYPES t \
-  {= where \
-   {& t_int = :t_int^int} \
-   {& t_long = :t_long^long} \
-   {& t_byte = :t_byte^byte} \
-   {& t_short = :t_short^short} \
-   {& t_float = :t_float^float} \
-   {& t_double = :t_double^double} \
-   {& t_char = :t_char^char} \
-   {& t_string = :t_string^string} \
-   {& t_boolean = :t_boolean^boolean} \
-   {& t_date = :t_date^date} \
-   {& t_time = :t_time^time} \
-   {& t_datetime = :t_datetime^datetime} \
-   {& t_timestamp = :t_timestamp^timestamp} \
-   {& t_date = :t_timestamp_as_date^date} \
-   {& t_time = :t_timestamp_as_time^time} \
-   {& t_datetime = :t_timestamp_as_datetime^datetime} \
+```
+QUERY(QRY)=
+  select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte,
+  t.t_short n_short, t.t_short, t.t_float n_float, t.t_float, t.t_double n_double, t.t_double,
+  t.t_char n_char, t.t_char, t.t_string,
+  t.t_time, t.t_date, t.t_datetime, t.t_timestamp,
+  t.t_timestamp t_timestamp_as_date, t.t_timestamp t_timestamp_as_time, t.t_timestamp t_timestamp_as_datetime,
+  t.t_boolean n_boolean, t.t_boolean,
+  t.t_big_integer, t.t_big_decimal,
+  t.a_byte an_byte, t.a_byte at_byte, t.a_text,
+  t.a_blob, t.a_clob
+  from TYPES t
+  {= where
+   {& t_int = :t_int^int}
+   {& t_long = :t_long^long}
+   {& t_byte = :t_byte^byte}
+   {& t_short = :t_short^short}
+   {& t_float = :t_float^float}
+   {& t_double = :t_double^double}
+   {& t_char = :t_char^char}
+   {& t_string = :t_string^string}
+   {& t_boolean = :t_boolean^boolean}
+   {& t_date = :t_date^date}
+   {& t_time = :t_time^time}
+   {& t_datetime = :t_datetime^datetime}
+   {& t_timestamp = :t_timestamp^timestamp}
+   {& t_date = :t_timestamp_as_date^date}
+   {& t_time = :t_timestamp_as_time^time}
+   {& t_datetime = :t_timestamp_as_datetime^datetime}
   }
+;
 ```
 
 ###Hibernate META types
@@ -66,37 +67,38 @@ These types can be explicitly declared in the META SQL statements. **In the case
 Moreover, there's a special Hibernate type with the prefix `h_` in its _IDENT_ (name). This type is implemented in the class `HibernateType` and is in fact the direct extension of the Hibernate type (in package `org.hibernate.type`). The full name consists of the prefix `h_` and the upper case name of the required Hibernate type.
 
 Here is another simple example with the explicitly defined Hibernate types of input values: 
-```properties
-QRY_QUERY= \
- select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte, \
-  t.t_short n_short, t.t_short, t.t_float n_float, t.t_float, t.t_double n_double, t.t_double, \
-  t.t_char n_char, t.t_char, t.t_string, \
-  t.t_time, t.t_date, t.t_datetime, t.t_timestamp, \
-  t.t_timestamp t_timestamp_as_date, t.t_timestamp t_timestamp_as_time, t.t_timestamp t_timestamp_as_datetime, \
-  t.t_boolean n_boolean, t.t_boolean, \
-  t.t_big_integer, t.t_big_decimal, \
-  t.a_byte an_byte, t.a_byte at_byte, t.a_text, \
-  t.a_blob, t.a_clob \
-  from TYPES t \
-  {= where \
-   {& t_int = :t_int^h_INTEGER} \
-   {& t_long = :t_long^h_LONG} \
-   {& t_byte = :t_byte^h_BYTE} \
-   {& a_byte = :an_byte^h_BINARY} \
-   {& t_short = :t_short^h_SHORT} \
-   {& t_float = :t_float^h_FLOAT} \
-   {& t_double = :t_double^h_DOUBLE} \
-   {& t_char = :t_char^h_CHARACTER} \
-   {& t_string = :t_string^h_STRING} \
-   {& t_boolean = :t_boolean^h_BOOLEAN} \
-   {& t_date = :t_date^h_DATE} \
-   {& t_time = :t_time^h_TIME} \
-   {& t_datetime = :t_datetime^datetime} \
-   {& t_timestamp = :t_timestamp^h_TIMESTAMP} \
-   {& t_date = :t_timestamp_as_date^h_DATE} \
-   {& t_time = :t_timestamp_as_time^h_TIME} \
-   {& t_datetime = :t_timestamp_as_datetime^datetime} \
+```
+QUERY(QRY)=
+ select t.t_int n_int, t.t_int, t.t_long n_long, t.t_long, t.t_byte n_byte, t.t_byte,
+  t.t_short n_short, t.t_short, t.t_float n_float, t.t_float, t.t_double n_double, t.t_double,
+  t.t_char n_char, t.t_char, t.t_string,
+  t.t_time, t.t_date, t.t_datetime, t.t_timestamp,
+  t.t_timestamp t_timestamp_as_date, t.t_timestamp t_timestamp_as_time, t.t_timestamp t_timestamp_as_datetime,
+  t.t_boolean n_boolean, t.t_boolean,
+  t.t_big_integer, t.t_big_decimal,
+  t.a_byte an_byte, t.a_byte at_byte, t.a_text,
+  t.a_blob, t.a_clob
+  from TYPES t
+  {= where
+   {& t_int = :t_int^h_INTEGER}
+   {& t_long = :t_long^h_LONG}
+   {& t_byte = :t_byte^h_BYTE}
+   {& a_byte = :an_byte^h_BINARY}
+   {& t_short = :t_short^h_SHORT}
+   {& t_float = :t_float^h_FLOAT}
+   {& t_double = :t_double^h_DOUBLE}
+   {& t_char = :t_char^h_CHARACTER}
+   {& t_string = :t_string^h_STRING}
+   {& t_boolean = :t_boolean^h_BOOLEAN}
+   {& t_date = :t_date^h_DATE}
+   {& t_time = :t_time^h_TIME}
+   {& t_datetime = :t_datetime^datetime}
+   {& t_timestamp = :t_timestamp^h_TIMESTAMP}
+   {& t_date = :t_timestamp_as_date^h_DATE}
+   {& t_time = :t_timestamp_as_time^h_TIME}
+   {& t_datetime = :t_timestamp_as_datetime^datetime}
   }
+;
 ```
 
 ###META types extension
@@ -130,12 +132,13 @@ The standard usage of this supplement information is in `isEmpty()` method to de
 * `:ident^metaType^notnull` or `$constant^metaType^notnull` is used to control the input values. In the case the input values is null, the `IllegalArgumentExcpetion` is thrown. 
 
 Let's have a query
-```properties
-QRY_QUERY= \
-  select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last \
-  from PERSON p \
-  {= where p.id = :id^long^any \
+```
+QUERY(QRY)=
+  select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last
+  from PERSON p
+  {= where p.id = :id^long^any
   {& p.NAME_FIRST = :name.first^string^null}}
+;
 ```
 
 * in the case `:name.first` input value isn't null, the final SQL query will become `select p.ID id, p.NAME_FIRST first, p.NAME_LAST last from PERSON p where p.id = ?` 
@@ -147,14 +150,15 @@ Another standard usage of this supplement information is in `isTrue()` method to
 * `:ident^metaType^someValue` or `$constant^metaType^someValue` is true for the case the input value is someValue
 
 Let's have a query
-```properties
-QRY_QUERY= \
-  select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last \
-  from PERSON p \
-  {= where \
-   {? :id^long^null | AND p.ID is null | AND p.ID = :id} \
-   {? :version^long^1 | AND (p.VERSION = 1 OR p.VERSION is null)} \
+```
+QUERY(QRY)=
+  select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last
+  from PERSON p
+  {= where
+   {? :id^long^null | AND p.ID is null | AND p.ID = :id}
+   {? :version^long^1 | AND (p.VERSION = 1 OR p.VERSION is null)}
   }
+;
 ```
 
 * in the case the input value `:id` is null, the condition `AND p.ID is null` will become a part of the final _WHERE_
