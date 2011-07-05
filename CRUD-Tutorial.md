@@ -11,9 +11,10 @@ INSERT_PERSON(CRUD)=
   {= values (:name) }
 ;
 ```
+
 This META SQL statement definition begins with it's name (`INSERT_PERSON`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type (`CRUD`) of the SQL Processor artifact. In this case it's a META SQL CRUD statement. At the end of the definition there's a semicolon.
 
-But we have to take into account there's an auto-generated identity column `ID` in the table `PERSON`. We have to indicate this feature, like in the next example:
+Of course we have to take into account there's an auto-generated identity column `ID` in the table `PERSON`. We have to indicate this feature, like in the next example:
 ```
 SEL1(OPT)=call identity();
 
