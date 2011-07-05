@@ -286,7 +286,7 @@ INSERT_PERSON(CRUD)=
 ;
 ```
 
-* the generated input value `:id` is inserted into column `id`. The sequence `SEQ1` is used to generate this value. This sequence has to be defined as an optional feature `SET_SEQ1=…`. 
+* the generated input value `:id` is inserted into column `id`. The sequence `SEQ1` is used to generate this value. This sequence has to be defined as an optional feature `SEQ1(OPT)=…`. 
 * the input value `:name` is inserted into column `name` regardless if it's empty or not. 
 
 ###Special fragment SET
