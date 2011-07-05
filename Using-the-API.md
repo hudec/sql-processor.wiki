@@ -1,5 +1,5 @@
 ###Queries
-The primary SQL Processor class for the META SQL query execution is `SqlQueryEngine`. The instance of this class holds one META SQL query, one optional explicit mapping rule and possibly a set of optional features. This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlEngineLoader`). 
+The primary SQL Processor class for the META SQL query execution is `SqlQueryEngine`. The instance of this class holds one META SQL query, one optional explicit mapping rule and possibly a set of optional features. This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader` or `SqlEngineLoader`). 
 The class `SqlQueryEngine` has a couple of overridden methods for
 
 * a query execution to obtain a list of result classes based on input values
@@ -25,6 +25,7 @@ public <E> List<E> query(
     final Map<String, Class<?>> moreResultClasses) 
   throws SqlProcessorException, SqlRuntimeException;
 ```
+
 Here are the next parameters
 
 1. `session` – the SQL Engine session. It can work as a first level cache and the SQL query execution context. The implementation depends on the stack, on top of which the SQL Processor works. For example it can be an Hibernate session.
@@ -67,7 +68,7 @@ public static final SqlOrder DESC_ORDER = SqlOrder.getDescOrder(1);
 ```
 
 ###CRUD statements
-The primary SQL Processor class for the META SQL CRUD statement execution is `SqlCrudEngine`. The instance of this class holds one META SQL statement and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlEngineLoader`).
+The primary SQL Processor class for the META SQL CRUD statement execution is `SqlCrudEngine`. The instance of this class holds one META SQL statement and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader` or `SqlEngineLoader`).
 The class `SqlCrudEngine` has a couple of overridden methods for
 
 * an insert statement
