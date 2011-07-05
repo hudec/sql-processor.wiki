@@ -9,7 +9,7 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
 ```bash
 git clone https://github.com/hudec/sql-processor.git
 cd sql-processor/sql-samples
-git checkout sql-processor-samples-1.4.2
+git checkout sql-processor-samples-1.5.0
 ```
 2. compile the SQL Processor samples
 ```bash
@@ -28,7 +28,7 @@ mvn jetty:run-war
 ```bash
 git clone https://github.com/hudec/sql-processor.git
 cd sql-processor/sql-samples
-git checkout sql-processor-samples-1.4.2
+git checkout sql-processor-samples-1.5.0
 ```
 2. install Oracle XE, a good tutorial for Ubuntu you can find at [[http://mediakey.dk/~cc/ubuntu-howto-install-oracle/]]
 
@@ -60,49 +60,54 @@ mvn jetty:run-war
 ###The SQL Processor usage
 
 The Meta SQL statements are defined in meta statements file `statements.qry`:
-```properties
-SET_LIKE_STRING=like
-SET_WILDCARD_CHARACTER=%
-SET_SURROUND_QUERY_LIKE=true
-SET_SURROUND_QUERY_MIN_LEN=2
+```
+LIKE_STRING(OPT)=like;
+WILDCARD_CHARACTER(OPT)=%;
+SURROUND_QUERY_LIKE(BOPT)=true;
+SURROUND_QUERY_MIN_LEN(IOPT)=2;
 
-HSQLDB_SET_SEQ1=call NEXT VALUE FOR HIBERNATE_SEQUENCE
-ORACLE_SET_SEQ1=select HIBERNATE_SEQUENCE.nextval from dual
+SEQ1(OPT,HSQLDB)=call next value for HIBERNATE_SEQUENCE;
+SEQ1(OPT,ORACLE)=select HIBERNATE_SEQUENCE.nextval from dual;
 
-QRY_ITEMS= \
-  select @itemid, @productid, @name, @description, @imageurl, @imagethumburl, \
-         @image, @imagethumb, @price \
-  from item it \
-  {= where \
-   {& it.itemid=:itemid} \
-   {& UPPER(it.name) like :+name} \
-   {& UPPER(it.description) like :+description} \
-   {& it.price >= :priceFrom} \
-   {& it.price <= :priceTo} \
-  } \
-  {#1 order by name} \
+ITEMS(QRY)=
+  select @itemid, @productid, @name, @description, @imageurl, @imagethumburl,
+         @image, @imagethumb, @price
+  from item it
+  {= where
+   {& it.itemid=:itemid}
+   {& UPPER(it.name) like :+name}
+   {& UPPER(it.description) like :+description}
+   {& it.price >= :priceFrom}
+   {& it.price <= :priceTo}
+  }
+  {#1 order by name}
   {#2 order by price}
+;
 
-CRUD_GET_ITEM= \
-  select @itemid, @productid, @name, @description, @imageurl, @imagethumburl, \
-         @image, @imagethumb, @price \
-  from item it \
+GET_ITEM(CRUD)=
+  select @itemid, @productid, @name, @description, @imageurl, @imagethumburl,
+         @image, @imagethumb, @price
+  from item it
   {= where it.itemid=:itemid}
-  
-CRUD_DELETE_ITEM= \
-  delete from item it \
+;
+
+DELETE_ITEM(CRUD)=
+  delete from item it
   {= where it.itemid=:itemid}
-  
-CRUD_INSERT_ITEM= \
-  insert into item (itemid, productid, name, description, imageurl, imagethumburl, image, imagethumb, price) \
+;
+
+INSERT_ITEM(CRUD)=
+  insert into item (itemid, productid, name, description, imageurl, imagethumburl, image, imagethumb, price)
   {= values (:itemid^long^seq=SEQ1, :productid, :name, :description, :imageurl, :imagethumburl, :image, :imagethumb, :price) }
+;
 
-CRUD_UPDATE_ITEM= \
-  update item it \
-  {= set it.productid = :productid, it.name = :name, it.description = :description, \
-      it.imageurl = :imageurl, it.imagethumburl = :imagethumburl, it.image = :image, \
-      it.imagethumb = :imagethumb, it.price = :price} \
+UPDATE_ITEM(CRUD)=
+  update item it
+  {= set it.productid = :productid, it.name = :name, it.description = :description,
+      it.imageurl = :imageurl, it.imagethumburl = :imagethumburl, it.image = :image,
+      it.imagethumb = :imagethumb, it.price = :price}
   {= where it.itemid = :itemid }
+;
 ```
 
 The search form `ItemForm.java` is used to transport the search criteria into the SQL Processor. It's a simple Java bean with the next attributes and setters/getters:
@@ -235,14 +240,12 @@ The `sqlFactory` is injected into this DAO using the Spring DI in `applicationCo
 
     <bean id="itemDao" class="org.sqlproc.sample.catalog.dao.ItemDao" parent="dao" />
 
-    <bean id="sqlQueries" class="org.springframework.beans.factory.config.PropertiesFactoryBean">
-        <property name="location">
-            <value>classpath:queries.properties</value>
-        </property>
-    </bean>
-
     <bean id="sqlFactory" class="org.sqlproc.engine.hibernate.HibernateEngineFactory">
-        <property name="metaProps" ref="sqlQueries" />
+        <property name="metaFilesNames">
+            <list>
+                <value>statements.qry</value>
+            </list>
+        </property>
         <property name="filter" value="${db.type}" />
     </bean>
 ...
