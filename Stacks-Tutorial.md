@@ -79,7 +79,7 @@ For this case the sample Simple is available in GIT [[https://github.com/hudec/s
 The basic factory is the `HibernateEngineFactory`. In the process of the factory initialization the next is done:
 
 * the META type factory `HibernateTypeFactory` is instantiated
-* the optional features SET_JDBC is set to false
+* the optional feature SET_JDBC is set to false
 * the meta statements file is read and all META statements are pre-compiled 
 
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
@@ -96,7 +96,7 @@ For this case the sample Simple is available in GIT [[https://github.com/hudec/s
 The basic factory is the `JdbcEngineFactory`. In the process of the factory initialization the next is done:
 
 * the META type factory `JdbcTypeFactory` is instantiated
-* the optional features SET_JDBC is set to true
+* the optional feature SET_JDBC is set to true
 * the meta statements file is read and all META statements are pre-compiled 
 
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
