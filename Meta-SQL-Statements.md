@@ -6,9 +6,7 @@ The SQL Processor works with a set of artifacts:
 * the explicit mapping rules
 * the optional features
 
-The syntax and semantics of these artifacts is defined in a grammar.<br>
-In the version 1.5 the SQL Processor has a new ANTLR grammar defined in `SqlProcessor.g`. This grammar is used in the runtime and is fully backward compatible.<br>
-In the version 1.6 the SQL Processor has a new Xtext grammar defined in `ProcessorDsl.xtext`. This grammar offers a little bit more features and it's used for editing purposes (please see the [[Eclipse plugin tutorial]]).
+The syntax and semantics of these artifacts are defined in a grammar. In the version 1.5 the SQL Processor has a new ANTLR grammar defined in `SqlProcessor.g`. This grammar is used in the runtime and is fully backward compatible. In the version 1.6 the SQL Processor has a new Xtext grammar defined in `ProcessorDsl.xtext`. This grammar offers a little bit more features and it's used for editing purposes (please see the [[Eclipse plugin tutorial]]).
 
 All the SQL Processor artifacts can be persisted in the meta statements file.  This strategy has several advantages:
 
@@ -19,9 +17,9 @@ All the SQL Processor artifacts can be persisted in the meta statements file.  T
 There are two loaders. which can read and process (= pre-compile) these artifacts:
 
 * `SqlProcessorLoader` is a new loader. It supports the new style of the SQL Processor artifacts definition.
-* `SqlEngineLoader` is an old loader. It reads the SQL Processor artifacts from the property file.
+* `SqlEngineLoader` is an old loader. It reads the SQL Processor artifacts from the property file. This loader is going to be deprecated.
 
-###The new style of meta statements definition
+##The new style of meta statements definition
 
 All the SQL Processor artifacts are defined in one file with the suffix `qry ` by default.
 
@@ -79,7 +77,11 @@ The optional feature describing the ORACLE sequence with the name `SEQ1`:
 SEQ1(OPT)=select HIBERNATE_SEQUENCE.nextval from dual;
 ```
 
-###The old style of meta statements definition
+###Filters to support multiple databases
+
+TODO
+
+##The old style of meta statements definition
 
 All the SQL Processor artifacts are defined in one property file by default. The name of this property file is `queries.properties` by default. 
 
@@ -100,11 +102,21 @@ In the case of an embedded mapping rule, only one artifact has to be defined
 
 * a META SQL query/statement
 
-Mapping rules can use, in their property definition, a reference to another mapping rule using a special character – a number sign `#`.
-
-This is presented in the next example
+For example the the META SQL query with the name `QUERY1` and the implicit (embedded) mapping rule can be
 ```properties
 QRY_QUERY1= \
+  select p.ID @id, p.SSN_NUMBER @ssn.number, p.SSN_COUNTRY @ssn.country, p.SEX @sex \
+  from PERSON p \
+  {= where \
+   {& p.SEX = :sex^estring} \
+   {& p.COUNTRY = $ssn.country^estring} \
+  } \
+  {#1 order by id}
+```
+
+The META SQL query with the name `QUERY2` and the explicit mapping rule with the same name can be
+```properties
+QRY_QUERY2= \
   select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX \
   from PERSON p \
   {= where \
@@ -112,17 +124,12 @@ QRY_QUERY1= \
    {& p.COUNTRY = $ssn.country^estring} \
   } \
   {#1 order by id}
-OUT_QUERY1=id$Long$id ssn$string$ssn.number country$estring$ssn.country sex$estring$sex
+OUT_QUERY2=id$Long$id ssn$string$ssn.number country$estring$ssn.country sex$estring$sex
+```
 
-QRY_QUERY2= \
-  select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX \
-  from PERSON p \
-  {= where \
-   {& p.SEX in $sexs^estring} \
-   {& p.COUNTRY in $ssn.countries^estring} \
-  } \
-  {#1 order by id}
-OUT_QUERY2=#OUT_QUERY1
+The optional feature describing the ORACLE sequence with the name `SEQ1`:
+```
+SET_SEQ1=select HIBERNATE_SEQUENCE.nextval from dual;
 ```
 
 ###Filters to support multiple databases
