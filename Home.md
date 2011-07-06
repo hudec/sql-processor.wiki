@@ -46,7 +46,7 @@ The SQL Processor Javadoc is available at
 * [[Output values]] - the output values and their META types
 * [[Enumerations]] - the enumeration based input/output values
 * [[Optional features]] - the optional features
-* [[SQL Statements]] - the artifacts definition in the meta statements file
+* [[Meta SQL Statements]] - the artifacts definition in the meta statements file
 * [[Using the API]] - the primary SQL Processor contracts
 * [[Eclipse plugin tutorial]] - it enables smart artifacts definition/writing
 
@@ -58,7 +58,7 @@ The version 1.5.0 is ready and released. The new features are:
 
 * the possibility to call the stored procedures, please see the tutorial [[Stored Procedures Tutorial]]
 * the new ANTLR grammar common for the META SQL statements, the mapping rules and the optional features (=the SQL Processor artifacts)
-* the new SQL Processor artifacts loader based on the new grammar, please see the tutorial [[The new grammar and loader]]
+* the new SQL Processor artifacts loader based on the new grammar, please see the tutorial [[Meta SQL Statements]]
 
 ### April 13th, 2011 - Migration to GitHub
 
