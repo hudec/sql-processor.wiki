@@ -9,7 +9,7 @@ So this version of the Catalog sample presents **the coexistence of the Hibernat
 ```bash
 git clone https://github.com/hudec/sql-processor.git
 cd sql-processor/sql-samples
-git checkout sql-processor-samples-1.5.0
+git checkout sql-processor-samples-1.6.0
 ```
 2. compile the SQL Processor samples
 ```bash
@@ -28,7 +28,7 @@ mvn jetty:run-war
 ```bash
 git clone https://github.com/hudec/sql-processor.git
 cd sql-processor/sql-samples
-git checkout sql-processor-samples-1.5.0
+git checkout sql-processor-samples-1.6.0
 ```
 2. install Oracle XE, a good tutorial for Ubuntu you can find at [[http://mediakey.dk/~cc/ubuntu-howto-install-oracle/]]
 
