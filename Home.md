@@ -56,7 +56,7 @@ The SQL Processor Javadoc is available at
 
 The version 1.6.0 is ready and released. The new features are:
 
-* Due to new style of the SQL Processor artifacts (Meta SQL statements and so on) definition, **all Wiki tutorials have been rewritten**.
+* Due to a new style of the SQL Processor artifacts (Meta SQL statements and so on) definition, **all Wiki tutorials have been rewritten**.
 * new ANTLR grammar common for the SQL Processor artifacts (used in the runtime) aligned with new Xtext grammar used for their smart edition (used by the Eclipse plugin), please see the tutorial [[Meta SQL Statements]]
 * new SQL Processor Eclipse plugin in Beta version (requires Xtext 2.0), please see the tutorial [[Eclipse plugin tutorial]]
 * minor fixes, please see the issues for the Milestone 1.6
