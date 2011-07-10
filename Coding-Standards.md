@@ -61,5 +61,20 @@ and the plugins:
              */
 ```
 
-##Build
-All the SQL Processor projects are based on the Maven. So the import of type "Existing Maven Projects" into the STS/Eclipse has to be used. Of course, also the standard command line build can be used.
+##Build the SQL Processor
+All the SQL Processor projects are based on the Maven. So the import of type "Maven/Existing Maven Projects" into the STS/Eclipse has to be used. Of course, also the standard command line build can be used.
+
+##Build the Eclipse Plugin
+To edit/modify the Eclipse Plugin, the import of type "General/Existing Projects into Wroskpace" into the STS/Eclipse has to be used. Of course, also the standard command line build can be used. In this case the Maven 3 is required. For example the commands can be used
+```bash
+cd sql-processor/sql-processor-eclipse
+mvn3 clean install
+```
+
+To use the Eclipse plugin, the ganerated jars have to be activated in the STS/Eclipse. The simples way is the next one
+```bash
+cp org.sqlproc.dsl/target/org.sqlproc.dsl.grammar-0.9.1-SNAPSHOT.jar ~/springsource/sts-2.7.0.RELEASE/dropins/
+cp org.sqlproc.dsl.ui/target/org.sqlproc.dsl.ui-0.9.1-SNAPSHOT.jar ~/springsource/sts-2.7.0.RELEASE/dropins/
+```
+
+The previously used target STS/Eclipse directory should be modified to reflect your actual STS/Eclipse installation.
