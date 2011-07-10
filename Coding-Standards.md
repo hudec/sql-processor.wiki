@@ -62,7 +62,13 @@ and the plugins:
 ```
 
 ##Build the SQL Processor
-All the SQL Processor projects are based on the Maven. So the import of type "Maven/Existing Maven Projects" into the STS/Eclipse has to be used. Of course, also the standard command line build can be used.
+All the SQL Processor projects are based on the Maven. So the import of type "Maven/Existing Maven Projects" into the STS/Eclipse has to be used. Of course, also the standard command line build can be used
+```bash
+cd sql-processor
+mvn clean install
+cd sql-samples
+mvn clean install
+```
 
 ##Build the Eclipse Plugin
 To edit/modify the Eclipse Plugin, the import of type "General/Existing Projects into Worskpace" into the STS/Eclipse has to be used. Of course, also the standard command line build can be used. In this case the Maven 3 is required. For example the commands can be used
