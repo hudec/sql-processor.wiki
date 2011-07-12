@@ -32,7 +32,7 @@ SQL Processor core isn't requried definition file, this is necessary only for pl
 Into statements file is defined MetaStatements.
 
 ### Properties
-Properties describe plugin rosolving configuration, here is example:
+Properties describe plugin resolving configuration, here is example:
 ```
 resolve references ON;
 database online ON;
