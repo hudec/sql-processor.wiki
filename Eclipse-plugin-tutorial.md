@@ -70,7 +70,7 @@ ConstantUsage defines constant pojo dependency in MetaStatement (static imput va
 
 ```
 const SQL_EXT_BASIC person_form;
-``` 
+```
 
 ### ColumnUsages
 ColumnUsage defines mapping rule pojo dependency in MetaStatement (implicit mapping rules), example:
@@ -102,5 +102,29 @@ dbcol SQL_EXT_BASIC person;
 ```
 Prefix is necessary parameter.
 
+## MetaStatements
+MetaStatements are defined in statement file. Plugin needs definition file for validation and prososal MetaStatements. There are defined same directives:
 
-TODO ;)
+* % - defined table (view) column
+* %% - defined table(view)
+* commentary - JAVA definided commentary (`//` or `/**/`), don't use into MetaStatement definition
+
+```
+// META SQL query
+SQL_EXT_BASIC(QRY)=
+  select %ID, $-name.first first, :+name.last last
+  from %%PERSON
+  where 1=1
+  order by %ID
+;
+
+/*
+ * META SQL query with prefix
+ */
+ANSI_BASIC(QRY)=
+  select %p.ID, %p.NAME_FIRST first, %p.NAME_LAST last, %p.SSN_NUMBER ssn, %p.SSN_COUNTRY country,
+  %p.BIRTHDATE, %p.SEX, p.CREATEDDATE, %p.CREATEDBY, %p.LASTUPDATED, %p.LASTUPDATEDBY, %p.VERSION
+  from %%PERSON p
+  order by %p.ID
+;
+```
