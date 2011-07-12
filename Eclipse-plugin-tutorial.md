@@ -96,7 +96,7 @@ table person PERSON;
 ```
 
 ### TableUsages
-TableUsage defines depencency between MetaStatement and TableDefinition, example:
+TableUsage defines dependency between MetaStatement and TableDefinition, example:
 
 ```
 dbcol ANSI_BASIC person prefix p;
