@@ -100,6 +100,7 @@ TableUsage defines depencency between MetaStatement and TableDefinition, example
 dbcol ANSI_BASIC person prefix p;
 dbcol SQL_EXT_BASIC person;
 ```
+
 Prefix is necessary parameter.
 
 ## MetaStatements
