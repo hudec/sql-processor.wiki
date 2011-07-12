@@ -42,6 +42,9 @@ database username sql;
 database password sql;
 database schema sql;
 ```
+* resolve references ON | OFF - resolving POJO's (is not defined OFF)
+* database online ON | OFF - resolving DB usages (is not defined OFF)
+* database schema - is necessary parameter
 
 
 
