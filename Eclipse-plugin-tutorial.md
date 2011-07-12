@@ -105,9 +105,9 @@ Prefix is necessary parameter.
 ## MetaStatements
 MetaStatements are defined in statement file. Plugin needs definition file for validation and prososal MetaStatements. There are defined same directives:
 
-* % - defined table (view) column
-* %% - defined table(view)
-* commentary - JAVA definided commentary (`//` or `/**/`), don't use into MetaStatement definition
+* `%` - defined table (view) column
+* `%%` - defined table(view)
+* commentary - JAVA defined commentary (`//` or `/**/`), don't use into MetaStatement definition
 
 ```
 // META SQL query
