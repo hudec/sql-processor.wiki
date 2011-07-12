@@ -42,10 +42,11 @@ database username sql;
 database password sql;
 database schema sql;
 ```
-* resolve references ON | OFF - resolving POJO's (is not defined OFF)
-* database online ON | OFF - resolving DB usages (is not defined OFF)
-* database schema - is necessary parameter
 
+* resolve references ON | OFF - resolving POJO's (when it's not defined, value is OFF)
+* database online ON | OFF - resolving DB usages (when it's not defined, value is OFF)
+* database schema - necessary parameter
 
+There properties are suitable set on starting editation definition file. When all DB properties aren't setted, should be database offline (`database online OFF;`).   
 
 TODO ;)
