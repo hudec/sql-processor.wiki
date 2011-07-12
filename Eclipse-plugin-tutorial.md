@@ -16,7 +16,7 @@ For correct function SQL Processor Plugin needs `Eclipse 3.7 (INDIGO)` and `Xtex
 Revolving functions work only when POJO's and JDBC driver are into classpath actually workspace. JDBC driver can be added as `Classpath Variable` (Window - Preferences - Java - Build Path - Classpath Variables). In Eclipse project this variable can be used in classpath (Properties - Java Build Path - Libraries).
 
 ## Using
-Plugin is associated with `.qry` extention files. It works with 2 specific file - definition.qry (def.qry) and statements.qry. Both files must be into same addresary into Eclipse project. Into definition file are defined:
+Plugin is associated with `.qry` extention files. It works with 2 specific files - definition.qry (def.qry) and statements.qry. Both files must be into same addresary into Eclipse project. Into definition file are defined:
 
 * Properties
 * Pojos
