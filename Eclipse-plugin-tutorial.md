@@ -106,7 +106,7 @@ dbcol SQL_EXT_BASIC person;
 Prefix is necessary parameter.
 
 ## MetaStatements
-MetaStatements are defined in statement file. Plugin needs definition file for validation and prososal MetaStatements. There are defined same directives:
+MetaStatements are defined in statement file. Plugin needs definition file for validation and prososal MetaStatements. There are specified same directives:
 
 * `%` - defined table (view) column
 * `%%` - defined table (view)
