@@ -33,6 +33,7 @@ Into statements file is defined MetaStatements.
 
 ### Properties
 Properties describe plugin resolving configuration, here is example:
+
 ```
 resolve references ON;
 database online ON;
@@ -51,6 +52,7 @@ There properties are suitable set on starting editation definition file. When al
 
 ### Pojos
 Pojo defines POJO class on classpath, example:
+
 ```
 pojo person org.sqlproc.engine.model.Person;
 pojo person_form org.sqlproc.engine.form.PersonForm;
@@ -58,40 +60,47 @@ pojo person_form org.sqlproc.engine.form.PersonForm;
 
 ### IdentifierUsages
 IdentifierUsage defines identifier pojo dependency in MetaStatement (dynamic input values usage), example:
+
 ```
 ident FORM_BASIC person;
 ``` 
 
 ### ConstantUsages
 ConstantUsage defines constant pojo dependency in MetaStatement (static imput values usage), example:
+
 ```
 const SQL_EXT_BASIC person_form;
 ``` 
 
 ### ColumnUsages
 ColumnUsage defines mapping rule pojo dependency in MetaStatement (implicit mapping rules), example:
+
 ```
 col BASIC person;
 ```
 
 ### MappingUsages
 MappingUsage defines mapping rule pojo dependency in MetaStatement (explicit mapping rules), example:
+
 ```
 out SQL_EXT_BASIC person;
 ```
 
 ### TableDefinitions
 TableDefinition defines DB table (view), example:
+
 ```
 table person PERSON;
 ```
 
 ### TableUsages
 TableUsage defines depencency between MetaStatement and TableDefinition, example:
+
 ```
 dbcol ANSI_BASIC person prefix p;
 dbcol SQL_EXT_BASIC person;
 ```
 Prefix is necessary parameter.
+
 
 TODO ;)
