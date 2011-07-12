@@ -14,6 +14,7 @@ For correct function SQL Processor Plugin needs `Eclipse 3.7 (INDIGO)` and `Xtex
 
 ## Configuration
 Revolving functions work only when POJO's and JDBC driver are into classpath actually workspace. JDBC driver can be added as `Classpath Variable` (Window - Preferences - Java - Build Path - Classpath Variables). In Eclipse project this variable can be used in classpath (Properties - Java Build Path - Libraries).
+
 Syntax coloring should be changed in plugin properties (Properties - ProcessorDsl - Syntax Coloring).
 
 ## Using
