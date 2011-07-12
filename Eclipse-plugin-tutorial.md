@@ -32,6 +32,17 @@ SQL Processor core isn't requried definition file, this is necessary only for pl
 Into statements file is defined MetaStatements.
 
 ### Properties
+Properties describe plugin rosolving configuration, here is example:
+```
+resolve references ON;
+database online ON;
+database driver oracle.jdbc.OracleDriver;
+database url jdbc:oracle:thin:@127.0.0.1:1521:xe;
+database username sql;
+database password sql;
+database schema sql;
+```
+
 
 
 TODO ;)
