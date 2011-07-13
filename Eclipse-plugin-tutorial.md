@@ -18,7 +18,7 @@ Revolving functions work only when POJO's and JDBC driver are into classpath act
 Syntax coloring should be changed in plugin properties (Properties - ProcessorDsl - Syntax Coloring).
 
 ## Using
-Plugin is associated with `.qry` extention files. It works with 2 specific files - definition.qry (def.qry) and statements.qry. Both files must be into same addresary into Eclipse project. Into definition file are specified:
+Plugin is associated with `.qry` extention files. It works with 2 specific files - definitions.qry (def.qry) and statements.qry. Both files must be into same directory into Eclipse project. Into definition file are specified:
 
 * Properties
 * Pojos
