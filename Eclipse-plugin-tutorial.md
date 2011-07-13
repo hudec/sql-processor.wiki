@@ -221,17 +221,100 @@ public class Person {
         return first;
     }
 
-    public String getLast() {
-        return last;
-    }
-
     public void setFirst(String first) {
         this.first = first;
+    }
+
+    public String getLast() {
+        return last;
     }
 
     public void setLast(String last) {
         this.last = last;
     }
 
+    @Override
+    public String toString() {
+        return "Person [id=" + id + ", first=" + first + ", last=" + last + "]";
+    }
 }
 ```
+We'd like to have a list of people in this table. The result class is again the Java class `Person`. The META SQL query with the name `FIND_PEOPLE`. First we write empty statements in the meta statements file `statements.qry`:
+```
+FIND_PEOPLE(QRY)=
+;
+
+FIND_PEOPLE(OUT)=
+  id birthDate createdDate createdBy lastUpdated lastUpdatedBy version first last
+;
+```
+
+Now we define attributes in `definition.qry` (attribute `database online` can be `OFF` before that all database attributes are set):
+
+```
+resolve references ON; 
+database online ON;
+database driver oracle.jdbc.OracleDriver;
+database url jdbc:oracle:thin:@127.0.0.1:1521:xe;
+database username sql;
+database password sql;
+//database schema sql;
+
+pojo person org.sqlproc.engine.model.Person;
+
+ident FIND_PEOPLE person;
+
+col FIND_PEOPLE person;
+
+out FIND_PEOPLE person;
+
+table person PERSON;
+
+dbcol FIND_PEOPLE person;
+```
+
+The definition file is actually finished, we can changed the meta statement file, we put cursor after term `FIND_PEOPLE(QRY)=` and press `Ctrl+Space`. We show same templates and we use select CRUD statement, the result is:
+
+```
+FIND_PEOPLE(QRY)=
+    select ID @id, BIRTHDATE @birthdate, CREATEDDATE @createddate, CREATEDBY @createdby, LASTUPDATED @lastupdated, LASTUPDATEDBY @lastupdatedby, VERSION @version, NAME_FIRST @nameFirst, NAME_LAST @nameLast
+    from PERSON
+    {= where
+  {& ID = :id}
+  {& BIRTHDATE = :birthdate}
+  {& CREATEDDATE = :createddate}
+  {& CREATEDBY = :createdby}
+  {& LASTUPDATED = :lastupdated}
+  {& LASTUPDATEDBY = :lastupdatedby}
+  {& VERSION = :version}
+  {& NAME_FIRST = :nameFirst}
+  {& NAME_LAST = :nameLast}
+    }
+
+FIND_PEOPLE(OUT)=
+  id birthDate createdDate createdBy lastUpdated lastUpdatedBy version first last
+;
+```
+
+Same fields can invalid, on there field plugin propose correct value. After fixing `statemets.qry` looks:
+```
+FIND_PEOPLE(QRY)=
+    select ID @id, BIRTHDATE @birthDate, CREATEDDATE @createdDate, CREATEDBY @createdBy, LASTUPDATED @lastUpdated, LASTUPDATEDBY @lastUpdatedBy, VERSION @version, NAME_FIRST @first, NAME_LAST @last
+    from PERSON
+    {= where
+  {& ID = :id}
+  {& BIRTHDATE = :birthDate}
+  {& CREATEDDATE = :createdDate}
+  {& CREATEDBY = :createdDy}
+  {& LASTUPDATED = :lastUpdated}
+  {& LASTUPDATEDBY = :lastUpdatedBy}
+  {& VERSION = :version}
+  {& NAME_FIRST = :first}
+  {& NAME_LAST = :last}
+    }
+
+FIND_PEOPLE(OUT)=
+  id birthDate createdDate createdBy lastUpdated lastUpdatedBy version first last
+;
+``` 
+
