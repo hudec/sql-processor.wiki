@@ -319,3 +319,18 @@ FIND_PEOPLE(OUT)=
   id birthDate createdDate createdBy lastUpdated lastUpdatedBy version first last
 ;
 ``` 
+
+## Problems
+**Remember - definitions and statements file must be in same directory.**
+
+1. Plugin doesn't resolve POJO's.
+* check Java class is in actually project or class is in dependency jar
+* check `resolve references` attribute in definition file
+* change `resolve references OFF` and back to `resolve references ON`
+
+2. Plugin doesn't resolve DB usages.
+* check DB is online and account isn't locked
+* check JDBC driver (caption Configuration)
+* check database attributes are right in definition file
+* check `database online` attribute in definition file
+* change `database online OFF` and back to `database online ON`
