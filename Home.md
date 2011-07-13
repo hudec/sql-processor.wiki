@@ -55,6 +55,7 @@ The SQL Processor Javadoc is available at
 ### July 13th, 2011 - Version 1.6.0
 
 The SQL Processor Eclipse plugins BETA-1 can be downloaded as binaries from
+
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-0.9.1-SNAPSHOT.jar]]
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-0.9.1-SNAPSHOT.jar]]
 
