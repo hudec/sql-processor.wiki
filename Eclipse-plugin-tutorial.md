@@ -304,15 +304,15 @@ FIND_PEOPLE(QRY)=
     select %ID @id, %BIRTHDATE @birthDate, %CREATEDDATE @createdDate, %CREATEDBY @createdBy, %LASTUPDATED @lastUpdated, %LASTUPDATEDBY @lastUpdatedBy, %VERSION @version, %NAME_FIRST @first, %NAME_LAST @last
     from %%PERSON
     {= where
-  {& ID = :id}
-  {& BIRTHDATE = :birthDate}
-  {& CREATEDDATE = :createdDate}
-  {& CREATEDBY = :createdDy}
-  {& LASTUPDATED = :lastUpdated}
-  {& LASTUPDATEDBY = :lastUpdatedBy}
-  {& VERSION = :version}
-  {& NAME_FIRST = :first}
-  {& NAME_LAST = :last}
+  {& %ID = :id}
+  {& %BIRTHDATE = :birthDate}
+  {& %CREATEDDATE = :createdDate}
+  {& %CREATEDBY = :createdDy}
+  {& %LASTUPDATED = :lastUpdated}
+  {& %LASTUPDATEDBY = :lastUpdatedBy}
+  {& %VERSION = :version}
+  {& %NAME_FIRST = :first}
+  {& %NAME_LAST = :last}
     }
 
 FIND_PEOPLE(OUT)=
