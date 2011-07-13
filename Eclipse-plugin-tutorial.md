@@ -1,7 +1,7 @@
 ##Introduction
 SQL Processor plugin serves to making MetaStatements given to SQL Processor. For this purpose plugin has disposal extensive validations and support for word proposal and templates. Plugin offers significant benefit of online validation againt POJO classes and DB tables (views). This combination brings to quick work and check statements without runtime validation on SQL Processor. Mistakes have been better finded and fixed. Plugin associates file with `qry` extentions.
 
-Plugin needs for correct working 2 types of files - definition file (`definitions.qry`) and statement file (`statements.qry`). Both files must be placed in same directory in Eclipse project (see picture).
+Plugin needs for correct working 2 types of files - definition file (`definitions.qry`) and statement file (`statements.qry`). **Both files must be placed in same directory** in Eclipse project (see picture).
 
 ![Basic plugin](plugin-001.png)
 
@@ -17,8 +17,8 @@ Revolving functions work only when POJO's and JDBC driver are into classpath act
 Syntax coloring should be changed in plugin properties (Properties - ProcessorDsl - Syntax Coloring).
 
 
-## Using
-Plugin is associated with `.qry` extention files. It works with 2 specific files - definitions.qry (def.qry) and statements.qry. Both files must be into same directory into Eclipse project. Into definition file are specified:
+## Definition file
+Definition file contains several properties, which plugin needs for extention functions as validation, proposal, templates and resolving. It's defined several attributes: 
 
 * Properties
 * Pojos
@@ -28,10 +28,6 @@ Plugin is associated with `.qry` extention files. It works with 2 specific files
 * MappingUsages
 * TableDefinitions
 * TableUsages
-
-SQL Processor core isn't requried definition file, this is necessary only for plugin.
- 
-Into statements file is defined MetaStatements.
 
 ### Properties
 Properties describe plugin resolving configuration, here is example:
@@ -105,29 +101,11 @@ dbcol SQL_EXT_BASIC person;
 
 Prefix is necessary parameter.
 
-## MetaStatements
-MetaStatements are defined in statement file. Plugin needs definition file for validation and prososal MetaStatements. There are specified same directives:
+## A simple usage
+
+TODO
 
 * `%` - defined table (view) column
 * `%%` - defined table (view)
 * commentary - JAVA defined commentary (`//` or `/**/`), don't use into MetaStatement definition
 
-```
-// META SQL query
-SQL_EXT_BASIC(QRY)=
-  select %ID, $-name.first first, :+name.last last
-  from %%PERSON
-  where 1=1
-  order by %ID
-;
-
-/*
- * META SQL query with prefix
- */
-ANSI_BASIC(QRY)=
-  select %p.ID, %p.NAME_FIRST first, %p.NAME_LAST last, %p.SSN_NUMBER ssn, %p.SSN_COUNTRY country,
-  %p.BIRTHDATE, %p.SEX, p.CREATEDDATE, %p.CREATEDBY, %p.LASTUPDATED, %p.LASTUPDATEDBY, %p.VERSION
-  from %%PERSON p
-  order by %p.ID
-;
-```
