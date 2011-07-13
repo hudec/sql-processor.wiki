@@ -1,21 +1,21 @@
 ##Introduction
-Plugin is supported for making SQL Processor statements. Fundamental properties are:
+SQL Processor plugin serves to making MetaStatements given to SQL Processor. For this purpose plugin has disposal extensive validations and support for word proposal and templates. Plugin offers significant benefit of online validation againt POJO classes and DB tables (views). This combination brings to quick work and check statements without runtime validation on SQL Processor. Mistakes have been better finded and fixed. Plugin associates file with `qry` extentions.
 
-* proposal words
-* validation
-* highlighting
-* templates
-* outline
-* resolving POJO's
-* resolving DB usages (tables, views)
+Plugin needs for correct working 2 types of files - definition file (`definitions.qry`) and statement file (`statements.qry'). Both files must be placed in same directory in Eclipse project (see picture).
+
+![Basic plugin](plugin-001.png)
+
+* Definition file (in this case `defx.qry`) is determinate only for SQL Processor plugin. Here are put basic settings for validation and proposal.
+* Statements file (in this case `tests.qry`) is describe definitions for SQL statements. This file will be executed by SQL Processor.
 
 ## Instalation
-For correct function SQL Processor Plugin needs `Eclipse 3.7 (INDIGO)` and `Xtext SDK 2.0.0` plugin. SQL Processor Plugin (files `org.sqlproc.dsl.grammar-x.x.x-SNAPSHOT.jar` and `org.sqlproc.dsl.ui-x.x.x-SNAPSHOT.jar`) could be copy into `dropin` directory.
+Installation instructions are detailed described in [[Coding-Standards]]
 
 ## Configuration
 Revolving functions work only when POJO's and JDBC driver are into classpath actually workspace. JDBC driver can be added as `Classpath Variable` (Window - Preferences - Java - Build Path - Classpath Variables). In Eclipse project this variable can be used in classpath (Properties - Java Build Path - Libraries).
 
 Syntax coloring should be changed in plugin properties (Properties - ProcessorDsl - Syntax Coloring).
+
 
 ## Using
 Plugin is associated with `.qry` extention files. It works with 2 specific files - definitions.qry (def.qry) and statements.qry. Both files must be into same directory into Eclipse project. Into definition file are specified:
