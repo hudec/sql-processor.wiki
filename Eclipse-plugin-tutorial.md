@@ -250,7 +250,7 @@ FIND_PEOPLE(OUT)=
 ;
 ```
 
-Now we define attributes in `definition.qry` (attribute `database online` can be `OFF` before that all database attributes are set):
+Now we define attributes in `definitions.qry` (attribute `database online` can be `OFF` before that all database attributes are set):
 
 ```
 resolve references ON; 
