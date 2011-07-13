@@ -40,7 +40,7 @@ ALTER TABLE PERSON ADD CONSTRAINT PK_PERSON
 ;
 ```
 
-The related model is the Java class `Person,` which can be also used as a search form:
+The related model is the Java class `Person`, which can be also used as a search form:
 ```java
 package org.sqlproc.sample.simple.model;
 
