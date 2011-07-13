@@ -101,11 +101,137 @@ dbcol SQL_EXT_BASIC person;
 
 Prefix is necessary parameter.
 
-## A simple usage
+### Directives
+Plugin defines new directives, which can be used in SQL Processor files: 
 
-TODO
-
-* `%` - defined table (view) column
-* `%%` - defined table (view)
+* `%` - defined table (view) column (used only for statement file)
+* `%%` - defined table (view) (used only for statement file)
 * commentary - JAVA defined commentary (`//` or `/**/`), don't use into MetaStatement definition
 
+## A simple usage
+Before reading this article, install and configure plugin (see caption Installation and Configuration).
+
+Here is a simple example – we have a database table `PERSON` with the (ORACLE) layout.
+```sql
+CREATE TABLE PERSON (
+  ID BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  BIRTHDATE DATE NOT NULL,
+  LASTUPDATED TIMESTAMP DEFAULT 0,
+  LASTUPDATEDBY VARCHAR(50),
+  CREATEDDATE TIMESTAMP DEFAULT 0,
+  CREATEDBY VARCHAR(50),
+  VERSION BIGINT NOT NULL,
+  NAME_FIRST VARCHAR(100) NOT NULL,
+  NAME_LAST VARCHAR(100) NOT NULL,
+);
+```
+
+The related model is the Java class `Person`, which can be also used as a search form:
+```java
+package org.sqlproc.engine.model;
+
+import java.math.BigInteger;
+import java.util.Date;
+
+public class Person {
+
+    private Long id;
+    private java.sql.Date birthDate;
+    private Date createdDate;
+    private String createdBy;
+    private Date lastUpdated;
+    private String lastUpdatedBy;
+    private Long version;
+    private String first;
+    private String last;
+
+    public Person() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        if ((this.id != null) && !this.id.equals(id)) {
+            throw new IllegalArgumentException("Not allowed to change the id property.");
+        }
+
+        this.id = id;
+    }
+
+    // workaround for HSQLDB, sequences return Integer
+    public void setId(BigInteger id) {
+        if ((this.id != null) && !this.id.equals(id)) {
+            throw new IllegalArgumentException("Not allowed to change the id property.");
+        }
+
+        this.id = id.longValue();
+    }
+
+    public java.sql.Date getBirthDate() {
+        return birthDate;
+    }
+
+    public void setBirthDate(java.sql.Date birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    public Date getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Date createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Date getLastUpdated() {
+        return lastUpdated;
+    }
+
+    public void setLastUpdated(Date lastUpdated) {
+        this.lastUpdated = lastUpdated;
+    }
+
+    public String getLastUpdatedBy() {
+        return lastUpdatedBy;
+    }
+
+    public void setLastUpdatedBy(String lastUpdatedBy) {
+        this.lastUpdatedBy = lastUpdatedBy;
+    }
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
+
+    public String getFirst() {
+        return first;
+    }
+
+    public String getLast() {
+        return last;
+    }
+
+    public void setFirst(String first) {
+        this.first = first;
+    }
+
+    public void setLast(String last) {
+        this.last = last;
+    }
+
+}
+```
