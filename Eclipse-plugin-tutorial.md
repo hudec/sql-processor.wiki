@@ -239,6 +239,7 @@ public class Person {
     }
 }
 ```
+
 We'd like to have a list of people in this table. The result class is again the Java class `Person`. The META SQL query with the name `FIND_PEOPLE`. First we write empty statements in the meta statements file `statements.qry`:
 ```
 FIND_PEOPLE(QRY)=
@@ -297,6 +298,7 @@ FIND_PEOPLE(OUT)=
 ```
 
 Same fields can invalid, on there field plugin propose correct value. After fixing `statemets.qry` looks:
+
 ```
 FIND_PEOPLE(QRY)=
     select ID @id, BIRTHDATE @birthDate, CREATEDDATE @createdDate, CREATEDBY @createdBy, LASTUPDATED @lastUpdated, LASTUPDATEDBY @lastUpdatedBy, VERSION @version, NAME_FIRST @first, NAME_LAST @last
@@ -317,4 +319,3 @@ FIND_PEOPLE(OUT)=
   id birthDate createdDate createdBy lastUpdated lastUpdatedBy version first last
 ;
 ``` 
-
