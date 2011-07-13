@@ -320,6 +320,8 @@ FIND_PEOPLE(OUT)=
 ;
 ``` 
 
+In this way we may added and changed statements by tutorials [[Simple Tutorial]], [[CRUD Tutorial]] and more.
+
 ## Problems
 **Remember - definitions and statements file must be in same directory.**
 
