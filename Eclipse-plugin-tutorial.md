@@ -297,12 +297,12 @@ FIND_PEOPLE(OUT)=
 ;
 ```
 
-Same fields can invalid, on there field plugin propose correct value. After fixing `statemets.qry` looks:
+Same fields can invalid, on there field plugin propose correct value. After fixing we can added table (view) and column validation and `statemets.qry` looks:
 
 ```
 FIND_PEOPLE(QRY)=
-    select ID @id, BIRTHDATE @birthDate, CREATEDDATE @createdDate, CREATEDBY @createdBy, LASTUPDATED @lastUpdated, LASTUPDATEDBY @lastUpdatedBy, VERSION @version, NAME_FIRST @first, NAME_LAST @last
-    from PERSON
+    select %ID @id, %BIRTHDATE @birthDate, %CREATEDDATE @createdDate, %CREATEDBY @createdBy, %LASTUPDATED @lastUpdated, %LASTUPDATEDBY @lastUpdatedBy, %VERSION @version, %NAME_FIRST @first, %NAME_LAST @last
+    from %%PERSON
     {= where
   {& ID = :id}
   {& BIRTHDATE = :birthDate}
