@@ -109,7 +109,7 @@ Plugin defines new directives, which can be used in SQL Processor files:
 * commentary - JAVA defined commentary (`//` or `/**/`), don't use into MetaStatement definition
 
 ## A simple usage
-Before reading this article, install and configure plugin (see caption Installation and Configuration).
+Before reading this article, install and configure plugin (see captions Installation and Configuration).
 
 Here is a simple example – we have a database table `PERSON` with the (ORACLE) layout.
 ```sql
@@ -332,7 +332,7 @@ In this way we may added and changed statements by tutorials [[Simple Tutorial]]
 
 ##### Plugin doesn't resolve DB usages.
 * check DB is online and account isn't locked
-* check JDBC driver (caption Configuration)
+* check JDBC driver (see caption Configuration)
 * check database attributes are right in definition file
 * check `database online` attribute in definition file
 * change `database online OFF` and back to `database online ON`
