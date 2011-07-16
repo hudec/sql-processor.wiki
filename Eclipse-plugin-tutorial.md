@@ -1,7 +1,7 @@
 ##Introduction
 SQL Processor plugin enables smart edition of the SQL Processor artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation (please see [[Coding-Standards]]) every file with the extension `qry` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
 
-![Basic plugin](plugin-001.png)
+[[plugin-001.png]]
 
 It is based on the [Xtext](http://www.eclipse.org/Xtext/) and offers all its advanced features, like syntax coloring, code completion, outline, validation and so on. <br>
 The Xtext based grammar is more advanced compared to the ANTLR based grammar used in the runtime. To prevent the runtime errors due to this restriction, the rule of thumb is to put all advanced artifacts into a separate file. For example, we can use the next two files 
@@ -38,7 +38,7 @@ pojo media org.sqlproc.sample.simple.model.Media;
 These definitions contain 3 columns
 
 * `pojo` is a keyword
-* the symbolic name of the POJO used in the following defintion
+* the symbolic name of the POJO used in the next definitions
 * the full Java class name of the POJO. All the classes should be on the classpath of any project opened in the Eclipse/STS IDE.
 
 Next, to enable the dynamic input values (=identifiers) processing, they should be defined, like in the following snippet:
@@ -56,7 +56,9 @@ These definitions contain 3 columns
 * the name of the META SQL statement (the runtime artifact)
 * the symbolic name of the POJO (previously defined)
 
+As a result, the validation of all dynamic input values in the META SQL statements (`ALL_PEOPLE`, `LIKE_PEOPLE` and `INSERT_PERSON`) is activated. It can be seen in the following picture, where the dynamic input value `id2` is not a attribute in the POJO `org.sqlproc.sample.simple.model.Person`:
 
+[[plugin-002.png]]
 
 
 
