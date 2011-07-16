@@ -1,7 +1,7 @@
 ##Introduction
 SQL Processor plugin enables smart edition of the SQL Processor artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation (please see [[Coding-Standards]]) every file with the extension `qry` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
 
-[[plugin-001.png]]
+[[plugin-overview.png]]
 
 It is based on the [Xtext](http://www.eclipse.org/Xtext/) and offers all its advanced features, like syntax coloring, code completion, outline, validation and so on. <br>
 The Xtext based grammar is more advanced compared to the ANTLR based grammar used in the runtime. To prevent the runtime errors due to this restriction, the rule of thumb is to put all advanced artifacts into a separate file. For example, we can use the next two files 
@@ -58,7 +58,7 @@ These definitions contain 3 columns
 
 As a result, the validation of all dynamic input values in the META SQL statements (`ALL_PEOPLE`, `LIKE_PEOPLE` and `INSERT_PERSON`) is activated. It can be seen in the following picture, where the dynamic input value `id1` is not a attribute in the POJO `org.sqlproc.sample.simple.model.Person`:
 
-[[plugin-002.png]]
+[[plugin-ident-validation.png]]
 
 Similarly the content assist is activated. When we press a Ctrl-Space after a `:` control character, a list of all attributes in the POJO `org.sqlproc.sample.simple.model.Person` is offered.
 
@@ -75,7 +75,11 @@ col GET_PERSON person;
 
 The following picture presents the output value validation in progress - the `id2` isn't an attribute in the POJO `org.sqlproc.sample.simple.model.Person`:
 
-[[plugin-003.png]]
+[[plugin-col-validation.png]]
+
+The next picture presents the content assist in action. When we press a Ctrl-Space after a `@` control character, a list of all attributes in the POJO `org.sqlproc.sample.simple.model.Person` is offered.
+
+[[plugin-col-assist.png]]
 
 
 
