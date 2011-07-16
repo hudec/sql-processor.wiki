@@ -1,17 +1,79 @@
 ##Introduction
-SQL Processor plugin serves to making MetaStatements given to SQL Processor. For this purpose plugin has disposal extensive validations and support for word proposal and templates. Plugin offers significant benefit of online validation againt POJO classes and DB tables (views). This combination brings to quick work and check statements without runtime validation on SQL Processor. Mistakes have been better finded and fixed. Plugin associates file with `qry` extentions.
-
-Plugin needs for correct working 2 types of files - definition file (`definitions.qry`) and statement file (`statements.qry`). **Both files must be placed in same directory** in Eclipse project (see picture).
+SQL Processor plugin enables smart edition of the SQL Processor artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation (please see [[Coding-Standards]]) every file with the extension `qry` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
 
 ![Basic plugin](plugin-001.png)
 
-* Definition file (in this case `defx.qry`) is determinate only for SQL Processor plugin. Here are put basic settings for validation and proposal.
-* Statements file (in this case `tests.qry`) is describe definitions for SQL statements. This file will be executed by SQL Processor.
+It is based on the [Xtext](http://www.eclipse.org/Xtext/) and offers all its advanced features, like syntax coloring, code completion, outline, validation and so on. <br>
+The Xtext based grammar is more advanced compared to the ANTLR based grammar used in the runtime. To prevent the runtime errors due to this restriction, the rule of thumb is to put all advanced artifacts into a separate file. For example, we can use the next two files 
 
-## Instalation
-Installation instructions are detailed described in [[Coding-Standards]]
+* `statements.qry` contains the standard SQL Processor artifacts (**runtime artifacts**), as they are described in [[Meta SQL Statements]]. This file is used in the runtime, as it's described in [[Simple Tutorial]] for example.
+* `definitions.qry` contains only artifacts (**control artifacts**), which are used by the SQL Processor plugin itself. In fact they are control directives, which help the Eclipse plugin to model the relationships between the runtime artifacts.
 
-## Configuration
+##The POJOs 
+The POJO beans (input forms or result classes) used in the runtime artifacts can be processed in a couple of ways:
+
+* the dynamic input values validation
+* the dynamic input values code completion
+* the static input values validation
+* the static input values code completion
+* the implicit output values validation
+* the implicit output values code completion
+* the explicit output values validation
+* the explicit output values code completion
+
+To enable these features, the following directive should be declared
+```
+resolve references ON;
+```
+
+Next, all input forms and result classes should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). The following snippet lists all POJO beans used in this sample:
+
+```
+pojo person org.sqlproc.sample.simple.model.Person;
+pojo contact org.sqlproc.sample.simple.model.Contact;
+pojo media org.sqlproc.sample.simple.model.Media;
+...
+```
+
+These definitions contain 3 columns
+
+* `pojo` is a keyword
+* the symbolic name of the POJO used in the following defintion
+* the full Java class name of the POJO. All the classes should be on the classpath of any project opened in the Eclipse/STS IDE.
+
+Next, to enable the dynamic input values (=identifiers) processing, they should be defined, like in the following snippet:
+
+```
+ident ALL_PEOPLE person;
+ident LIKE_PEOPLE person;
+ident INSERT_PERSON person;
+...
+```
+
+These definitions contain 3 columns
+
+* `ident` is a keyword
+* the name of the META SQL statement (the runtime artifact)
+* the symbolic name of the POJO (previously defined)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TODO
+
 Revolving functions work only when POJO's and JDBC driver are into classpath actually workspace. JDBC driver can be added as `Classpath Variable` (Window - Preferences - Java - Build Path - Classpath Variables). In Eclipse project this variable can be used in classpath (Properties - Java Build Path - Libraries).
 
 Syntax coloring should be changed in plugin properties (Properties - ProcessorDsl - Syntax Coloring).
@@ -110,135 +172,6 @@ Plugin defines new directives, which can be used in SQL Processor files:
 
 ## A simple usage
 Before reading this article, install and configure plugin (see captions Installation and Configuration).
-
-Here is a simple example – we have a database table `PERSON` with the (ORACLE) layout.
-```sql
-CREATE TABLE PERSON (
-  ID BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  BIRTHDATE DATE NOT NULL,
-  LASTUPDATED TIMESTAMP DEFAULT 0,
-  LASTUPDATEDBY VARCHAR(50),
-  CREATEDDATE TIMESTAMP DEFAULT 0,
-  CREATEDBY VARCHAR(50),
-  VERSION BIGINT NOT NULL,
-  NAME_FIRST VARCHAR(100) NOT NULL,
-  NAME_LAST VARCHAR(100) NOT NULL,
-);
-```
-
-The related model is the Java class `Person`, which can be also used as a search form:
-```java
-package org.sqlproc.engine.model;
-
-import java.math.BigInteger;
-import java.util.Date;
-
-public class Person {
-
-    private Long id;
-    private java.sql.Date birthDate;
-    private Date createdDate;
-    private String createdBy;
-    private Date lastUpdated;
-    private String lastUpdatedBy;
-    private Long version;
-    private String first;
-    private String last;
-
-    public Person() {
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        if ((this.id != null) && !this.id.equals(id)) {
-            throw new IllegalArgumentException("Not allowed to change the id property.");
-        }
-
-        this.id = id;
-    }
-
-    // workaround for HSQLDB, sequences return Integer
-    public void setId(BigInteger id) {
-        if ((this.id != null) && !this.id.equals(id)) {
-            throw new IllegalArgumentException("Not allowed to change the id property.");
-        }
-
-        this.id = id.longValue();
-    }
-
-    public java.sql.Date getBirthDate() {
-        return birthDate;
-    }
-
-    public void setBirthDate(java.sql.Date birthDate) {
-        this.birthDate = birthDate;
-    }
-
-    public Date getCreatedDate() {
-        return createdDate;
-    }
-
-    public void setCreatedDate(Date createdDate) {
-        this.createdDate = createdDate;
-    }
-
-    public String getCreatedBy() {
-        return createdBy;
-    }
-
-    public void setCreatedBy(String createdBy) {
-        this.createdBy = createdBy;
-    }
-
-    public Date getLastUpdated() {
-        return lastUpdated;
-    }
-
-    public void setLastUpdated(Date lastUpdated) {
-        this.lastUpdated = lastUpdated;
-    }
-
-    public String getLastUpdatedBy() {
-        return lastUpdatedBy;
-    }
-
-    public void setLastUpdatedBy(String lastUpdatedBy) {
-        this.lastUpdatedBy = lastUpdatedBy;
-    }
-
-    public Long getVersion() {
-        return version;
-    }
-
-    public void setVersion(Long version) {
-        this.version = version;
-    }
-
-    public String getFirst() {
-        return first;
-    }
-
-    public void setFirst(String first) {
-        this.first = first;
-    }
-
-    public String getLast() {
-        return last;
-    }
-
-    public void setLast(String last) {
-        this.last = last;
-    }
-
-    @Override
-    public String toString() {
-        return "Person [id=" + id + ", first=" + first + ", last=" + last + "]";
-    }
-}
-```
 
 We'd like to have a list of people in this table. The result class is again the Java class `Person`. The META SQL query with the name `FIND_PEOPLE`. First we write empty statements in the meta statements file `statements.qry`:
 ```
