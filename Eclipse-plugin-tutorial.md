@@ -3,11 +3,11 @@ SQL Processor plugin enables smart edition of the SQL Processor artifacts (the M
 
 ![Basic plugin](plugin-001.png)
 
-It is based on the Xtext and offers all its advanced fueatures, like syntax coloring and code completion.
+It is based on the Xtext and offers all its advanced features, like syntax coloring, code completion, outline, validation and so on. <br>
+The Xtext based grammar is more advanced compared to the ANTLR based grammar used in the runtime. To prevent the runtime errors due to this restriction, the rule of thumb is to put all advanced directives into a separate file. For example, we can use the next two files 
 
-
-* Definition file (in this case `defx.qry`) is determinate only for SQL Processor plugin. Here are put basic settings for validation and proposal.
-* Statements file (in this case `tests.qry`) is describe definitions for SQL statements. This file will be executed by SQL Processor.
+* `statements.qry` contains the standard SQL Processor artifacts, as they are described in [[Meta SQL Statements]]. This file is used in the runtime, as it's described in [[Simple Tutorial]] for example.
+* `definitions.qry` contains only directives, which are used by the SQL Processor plugin itself.
 
 ## Instalation
 Installation instructions are detailed described in [[Coding-Standards]]
