@@ -28,21 +28,53 @@ To enable these features, the following directive should be declared
 resolve references ON;
 ```
 
-Next, all input forms and result classes should defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). The following snippet lists all POJO beans used in this sample:
+Next, all input forms and result classes should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). The following snippet lists all POJO beans used in this sample:
 
 ```
 pojo person org.sqlproc.sample.simple.model.Person;
 pojo contact org.sqlproc.sample.simple.model.Contact;
 pojo media org.sqlproc.sample.simple.model.Media;
-pojo movie org.sqlproc.sample.simple.model.Movie;
-pojo book org.sqlproc.sample.simple.model.Book;
-pojo library org.sqlproc.sample.simple.model.Library;
-pojo person_library org.sqlproc.sample.simple.model.PersonLibrary;
-pojo subscriber org.sqlproc.sample.simple.model.Subscriber;
-pojo billing_details  org.sqlproc.sample.simple.model.BillingDetails;
-pojo credit_card  org.sqlproc.sample.simple.model.CreditCard;
-pojo bank_account org.sqlproc.sample.simple.model.BankAccount;
+...
 ```
+
+These definitions contain 3 columns
+
+* `pojo` is a keyword
+* the symbolic name of the POJO used in the following defintion
+* the full Java class name of the POJO. All the classes should be on the classpath of any project opened in the Eclipse/STS IDE.
+
+Next, to enable the dynamic input values (=identifiers) processing, they should be defined, like in the following snippet:
+
+```
+ident ALL_PEOPLE person;
+ident LIKE_PEOPLE person;
+ident INSERT_PERSON person;
+...
+```
+
+These definitions contain 3 columns
+
+* `ident` is a keyword
+* the name of the META SQL statement (the runtime artifact)
+* the symbolic name of the POJO (previously defined)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TODO
 
 Revolving functions work only when POJO's and JDBC driver are into classpath actually workspace. JDBC driver can be added as `Classpath Variable` (Window - Preferences - Java - Build Path - Classpath Variables). In Eclipse project this variable can be used in classpath (Properties - Java Build Path - Libraries).
 
