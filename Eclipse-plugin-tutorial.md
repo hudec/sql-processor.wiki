@@ -9,9 +9,7 @@ The Xtext based grammar is more advanced compared to the ANTLR based grammar use
 * `statements.qry` contains the standard SQL Processor artifacts (**runtime artifacts**), as they are described in [[Meta SQL Statements]]. This file is used in the runtime, as it's described in [[Simple Tutorial]] for example.
 * `definitions.qry` contains only artifacts (**control artifacts**), which are used by the SQL Processor plugin itself. In fact they are control directives, which help the Eclipse plugin to model the relationships between the runtime artifacts.
 
-## The control artifacts
-
-###The POJOs 
+##The POJOs 
 The POJO beans (input forms or result classes) used in the runtime artifacts can be processed in a couple of ways:
 
 * the dynamic input values validation
