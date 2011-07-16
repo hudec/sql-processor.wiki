@@ -56,10 +56,11 @@ These definitions contain 3 columns
 * the name of the META SQL statement (the runtime artifact)
 * the symbolic name of the POJO (previously defined)
 
-As a result, the validation of all dynamic input values in the META SQL statements (`ALL_PEOPLE`, `LIKE_PEOPLE` and `INSERT_PERSON`) is activated. It can be seen in the following picture, where the dynamic input value `id2` is not a attribute in the POJO `org.sqlproc.sample.simple.model.Person`:
+As a result, the validation of all dynamic input values in the META SQL statements (`ALL_PEOPLE`, `LIKE_PEOPLE` and `INSERT_PERSON`) is activated. It can be seen in the following picture, where the dynamic input value `id1` is not a attribute in the POJO `org.sqlproc.sample.simple.model.Person`:
 
 [[plugin-002.png]]
 
+Similarly the code completion is activated. When we press a CTRL-Space after a `:` control character, a list of all attributes in the POJO `org.sqlproc.sample.simple.model.Person` is offered.
 
 
 
