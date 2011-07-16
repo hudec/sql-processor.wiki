@@ -60,9 +60,9 @@ As a result, the validation of all dynamic input values in the META SQL statemen
 
 [[plugin-ident-validation.png]]
 
-Similarly the content assist is activated. When we press a Ctrl-Space after a `:` control character, a list of all attributes in the POJO `org.sqlproc.sample.simple.model.Person` is offered.
+Similarly the content assist is activated. When we press a Ctrl-Space after a `:` control character, a list of all attributes in the POJO `org.sqlproc.sample.simple.model.Person` is offered:
 
-TODO - the picture with content proposal popup window
+[[plugin-ident-assist.png]]
 
 To enable the static input values (=constants) processing, the keyword `const` instead of `ident` should be used. Similarly to enable the output values (=columns) processing, the keyword `col` instead of `ident` should be used, like in the following snippet: 
 
