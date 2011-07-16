@@ -13,13 +13,13 @@ The Xtext based grammar is more advanced compared to the ANTLR based grammar use
 The POJO beans (input forms or result classes) used in the runtime artifacts can be processed in a couple of ways:
 
 * the dynamic input values validation
-* the dynamic input values code completion
+* the dynamic input values content assist
 * the static input values validation
-* the static input values code completion
+* the static input values content assist
 * the implicit output values validation
-* the implicit output values code completion
+* the implicit output values content assist
 * the explicit output values validation
-* the explicit output values code completion
+* the explicit output values content assist
 
 To enable these features, the following directive should be declared
 ```
@@ -41,7 +41,7 @@ These definitions contain 3 columns
 * the symbolic name of the POJO used in the next definitions
 * the full Java class name of the POJO. All the classes should be on the classpath of any project opened in the Eclipse/STS IDE.
 
-Next, to enable the dynamic input values (=identifiers) processing, they should be defined, like in the following snippet:
+Now, to enable the dynamic input values (=identifiers) processing, they should be defined, like in the following snippet:
 
 ```
 ident ALL_PEOPLE person;
@@ -60,11 +60,22 @@ As a result, the validation of all dynamic input values in the META SQL statemen
 
 [[plugin-002.png]]
 
-Similarly the code completion is activated. When we press a CTRL-Space after a `:` control character, a list of all attributes in the POJO `org.sqlproc.sample.simple.model.Person` is offered.
+Similarly the content assist is activated. When we press a Ctrl-Space after a `:` control character, a list of all attributes in the POJO `org.sqlproc.sample.simple.model.Person` is offered.
 
+TODO - the picture with content proposal popup window
 
+To enable the static input values (=constants) processing, the keyword `const` instead of `ident` should be used. Similarly to enable the output values (=columns) processing, the keyword `col` instead of `ident` should be used, like in the following snippet: 
 
+```
+col ALL_PEOPLE person;
+col LIKE_PEOPLE person;
+col GET_PERSON person;
+...
+```
 
+The following picture presents the output value validation in progress - the `id2` isn't an attribute in the POJO `org.sqlproc.sample.simple.model.Person`:
+
+[[plugin-003.png]]
 
 
 
