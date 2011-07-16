@@ -1,9 +1,10 @@
 ##Introduction
-SQL Processor plugin serves to making MetaStatements given to SQL Processor. For this purpose plugin has disposal extensive validations and support for word proposal and templates. Plugin offers significant benefit of online validation againt POJO classes and DB tables (views). This combination brings to quick work and check statements without runtime validation on SQL Processor. Mistakes have been better finded and fixed. Plugin associates file with `qry` extentions.
-
-Plugin needs for correct working 2 types of files - definition file (`definitions.qry`) and statement file (`statements.qry`). **Both files must be placed in same directory** in Eclipse project (see picture).
+SQL Processor plugin enables smart edition of the SQL Processor artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation (please see [[Coding-Standards]]) every file with the extension `qry` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
 
 ![Basic plugin](plugin-001.png)
+
+It is based on the Xtext and offers all its advanced fueatures, like syntax coloring and code completion.
+
 
 * Definition file (in this case `defx.qry`) is determinate only for SQL Processor plugin. Here are put basic settings for validation and proposal.
 * Statements file (in this case `tests.qry`) is describe definitions for SQL statements. This file will be executed by SQL Processor.
