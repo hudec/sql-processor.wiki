@@ -194,7 +194,7 @@ TODO picture and description
 
 ##General content assist
 
-TODO - keywords content assist, picture and description
-TODO - META types content assist, picture and description
-TODO - META type extensions content assist, picture and description
+TODO - keywords content assist, picture and description<br>
+TODO - META types content assist, picture and description<br>
+TODO - META type extensions content assist, picture and description<br>
 
