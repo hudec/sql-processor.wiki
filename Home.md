@@ -52,7 +52,7 @@ The SQL Processor Javadoc is available at
 
 ## News
 
-### July 13th, 2011 - Version 1.6.0
+### July 13th, 2011 - Eclipse plugin BETA-1
 
 The SQL Processor Eclipse plugin BETA-1 can be downloaded as binaries from
 
