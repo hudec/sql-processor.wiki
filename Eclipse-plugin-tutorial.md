@@ -140,8 +140,29 @@ ALL_PEOPLE(QRY)=
 ;
 ```
 
-In the runtime, the control characters `%%` are ignored. They are only recognized by the Eclipse plugin to activate the validation and content assist in the process of META SQL statement definition. The can be seen in the following pictures:
+In the runtime, the control characters `%%` are ignored. They are only recognized by the Eclipse plugin to activate the validation and content assist in the process of META SQL statement definition. This can be seen in the following picture:
 
+[[plugin-table-validation-2.png]]
 
+To enable these features, the usage of the database table in this META SQL statement has to be defined, like in the following snippet:
+```
+dbcol ALL_PEOPLE person;
+dbcol LIKE_PEOPLE person;
+dbcol INSERT_PERSON person;
+...
+dbcol ALL_PEOPLE_AND_CONTACTS person prefix p;
+dbcol ALL_PEOPLE_AND_CONTACTS contact prefix c;
+dbcol ALL_PEOPLE_AND_CONTACTS2 person prefix p;
+dbcol ALL_PEOPLE_AND_CONTACTS2 contact prefix c;
+...
+```
+
+These definitions contain 3 or 5 columns
+
+* `dbcol` is a keyword
+* the META SQL statement name
+* the symbolic name of the table (defined previously)
+* `prefix` is a keyword
+* the prefix value used in the META SQL statement
 
 TODO
