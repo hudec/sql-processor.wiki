@@ -186,6 +186,15 @@ The `%p.NAME1` is not a valid column in the table `PERSON` identified with the p
 
 [[plugin-column-validation.png]]
 
-**In fact, everywhere, where the database table (view) or column is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identifies all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it preventa the exception in the runtime due to incorrect database objects usage.**
+**In fact, everywhere, where the database table (view) or column is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identifies all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exception in the runtime due to incorrect database objects usage.**
 
-TODO
+##The outline
+
+TODO picture and description
+
+##General content assist
+
+TODO - keywords content assist, picture and description
+TODO - META types content assist, picture and description
+TODO - META type extensions content assist, picture and description
+
