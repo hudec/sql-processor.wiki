@@ -184,6 +184,8 @@ In the runtime, the control character `%` is ignored. They are only recognized b
 
 The `%p.NAME1` is not a valid column in the table `PERSON` identified with the prefix `p`:
 
-[[plugin-col-validation.png]]
+[[plugin-column-validation.png]]
+
+**In fact, everywhere, where the database table (view) or column is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identifies all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it preventa the exception in the runtime due to incorrect database objects usage.**
 
 TODO
