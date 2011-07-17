@@ -64,7 +64,7 @@ Similarly the content assist is activated. When we press a Ctrl-Space after a `:
 
 [[plugin-ident-assist.png]]
 
-To enable the static input values (=constants) processing, the keyword `const` instead of `ident` should be used. Similarly to enable the output values (=columns) processing, the keyword `col` instead of `ident` should be used, like in the following snippet: 
+To enable the static input values (=constants) processing, the keyword `const` instead of `ident` should be used. To enable the explicit output values (=output mapping rules) processing, the keyword `out` instead of `ident` should be used. Similarly to enable the output values (=columns) processing, the keyword `col` instead of `ident` should be used, like in the following snippet: 
 
 ```
 col ALL_PEOPLE person;
@@ -81,11 +81,50 @@ The next picture presents the content assist in action. When we press a Ctrl-Spa
 
 [[plugin-col-assist.png]]
 
+##The database objects 
+The database columns and tables used in the runtime artifacts can be processed in a couple of ways:
 
+* the database tables validation
+* the database tables content assist
+* the database columns validation
+* the database columns content assist
 
+To enable these features, the following directive should be declared
+```
+database online ON;
+```
 
+Moreover, the connection to the database should be established, like in the following snippet: 
+```
+database driver oracle.jdbc.OracleDriver;
+database url jdbc:oracle:thin:@127.0.0.1:1521:xe;
+database username sqlsample;
+database password sqlsample;
+database schema SQLSAMPLE;
+```
 
+The `database driver|url|username|password|schema` are keywords. Of course, the declared JDBC driver has to be on the classpath. Next, all used tables should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). The following snippet lists all database tablees used in this sample:
 
+```
+table person PERSON;
+table contact CONTACT;
+table media MEDIA;
+...
+```
+
+These definitions contain 3 columns
+
+* `table` is a keyword
+* the symbolic name of the table
+* the table name in the database
+
+In the case the database connection is in progress, we can use the content assist to pick up the correct table name. It can be seen in the following picture
+
+[[plugin-table-assist.png]]
+
+The following picture presents the table name validation in progress - the `CONTACT1` table doesn't exist in the database under the schema `SQLSAMPLE`:
+
+[[plugin-table-validation.png]]
 
 
 TODO
