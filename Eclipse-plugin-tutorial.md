@@ -103,7 +103,7 @@ database password sqlsample;
 database schema SQLSAMPLE;
 ```
 
-The `database driver|url|username|password|schema` are keywords. Of course, the declared JDBC driver has to be on the classpath. Next, all used tables should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). The following snippet lists all database tablees used in this sample:
+The `database driver|url|username|password|schema` are keywords. Of course, the declared JDBC driver has to be on the classpath. Next, all used tables should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). The following snippet lists all database tables used in this sample:
 
 ```
 table person PERSON;
@@ -125,6 +125,23 @@ In the case the database connection is in progress, we can use the content assis
 The following picture presents the table name validation in progress - the `CONTACT1` table doesn't exist in the database under the schema `SQLSAMPLE`:
 
 [[plugin-table-validation.png]]
+
+In the META SQL statements all database tables names can be declared with the prefix `%%`. For example in the statement `ALL_PEOPLE` there's a usage `%%PERSON`:
+```
+ALL_PEOPLE(QRY)=
+  select %ID @id, %NAME @name
+  from %%PERSON
+  {= where
+   {& %ID = :id}
+   {& UPPER(%NAME) = :+name}
+  }
+  {#1 order by %ID}
+  {#2 order by %NAME}
+;
+```
+
+In the runtime, the control characters `%%` are ignored. They are only recognized by the Eclipse plugin to activate the validation and content assist in the process of META SQL statement definition. The can be seen in the following pictures:
+
 
 
 TODO
