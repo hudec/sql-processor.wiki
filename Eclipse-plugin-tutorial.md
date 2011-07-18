@@ -10,7 +10,7 @@ The Xtext based grammar is more advanced compared to the ANTLR based grammar use
 * `definitions.qry` contains only artifacts (**control artifacts**), which are used by the SQL Processor plugin itself. In fact they are control directives, which help the Eclipse plugin to model the relationships between the runtime artifacts.
 
 ##Installation
-The simplest way to SQL Processor plugin is to copy the following jars into dropins directory:
+The simplest way to install the SQL Processor plugin is to copy the following jars into dropins directory:
 
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-0.9.1-SNAPSHOT.jar]]
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-0.9.1-SNAPSHOT.jar]]
