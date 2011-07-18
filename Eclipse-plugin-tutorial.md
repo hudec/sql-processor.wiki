@@ -203,20 +203,22 @@ Outline helps to easy showing META SQL and their attributes. There looks 3 types
 
 [[plugin-outline.png]]
 
-In outline view it's possibility to filtering statements by types (OPT, SQL, OUT) or sorting statements. For searching statement we press beginning of statement name and in outline view plugin search it. 
+In outline view it's possibility to filtering statements by types (OPT, SQL, OUT) or sorting statements. For searching statement we type beginning of statement name and in outline view plugin search it. 
 
 ##General content assist
-META types content assist defined possible type of META SQL, where are option type, statement type and mapping type. Each type depends on META SQL usage. 
+META types content assist defined possible type of META SQL, where there are option type, statement type and mapping type. Each type depends on META SQL usage. 
 
 [[plugin-metatype.png]]
 
-For property resolver is defined 2 values `ON` and `OFF`. There are used in definition file.
+For property resolver is defined 2 values `ON` and `OFF`. Properties are used in definition file.
 
 [[plugin-property.png]]
 
 Plugin proposals chosen SQL types in statement. There are JDBC types and Hibernate types with prefix `h_`.
 
 [[plugin-sqltype.png]]
+
+Any type can be synonyms to basic types, for example `bool` is synonym to `boolean`.
 
 ##CRUD templates
 Plugin has defined 4 CRUD templates for basic operation as select, insert, update and delete. When we press a Ctrl-Space in a statement definition, a list of CRUD operation is offered:
