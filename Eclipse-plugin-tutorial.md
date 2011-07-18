@@ -9,7 +9,7 @@ The Xtext based grammar is more advanced compared to the ANTLR based grammar use
 * `statements.qry` contains the standard SQL Processor artifacts (**runtime artifacts**), as they are described in [[Meta SQL Statements]]. This file is used in the runtime, as it's described in [[Simple Tutorial]] for example.
 * `definitions.qry` contains only artifacts (**control artifacts**), which are used by the SQL Processor plugin itself. In fact they are control directives, which help the Eclipse plugin to model the relationships between the runtime artifacts.
 
-##The POJOs 
+##POJOs 
 The POJO beans (input forms or result classes) used in the runtime artifacts can be processed in a couple of ways:
 
 * the dynamic input values validation
@@ -81,7 +81,9 @@ The next picture presents the content assist in action. When we press a Ctrl-Spa
 
 [[plugin-col-assist.png]]
 
-##The database objects 
+**In fact, everywhere, where the POJO attribute is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identifies all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exception in the runtime due to incorrect database objects usage.**
+
+##Database objects 
 The database columns and tables used in the runtime artifacts can be processed in a couple of ways:
 
 * the database tables validation
@@ -188,13 +190,21 @@ The `%p.NAME1` is not a valid column in the table `PERSON` identified with the p
 
 **In fact, everywhere, where the database table (view) or column is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identifies all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exception in the runtime due to incorrect database objects usage.**
 
-##The outline
+##Outline
 
 TODO picture and description
 
 ##General content assist
 
-TODO - keywords content assist, picture and description<br>
-TODO - META types content assist, picture and description<br>
-TODO - META type extensions content assist, picture and description<br>
+TODO picture and description
+
+* keywords content assist
+* META types content assist
+* META type extensions content assist (IN, OUT)
+* META statement types content assist
+
+##CRUD templates
+
+TODO picture and description
+
 
