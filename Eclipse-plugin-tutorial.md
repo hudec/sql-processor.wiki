@@ -199,7 +199,7 @@ The `%p.NAME1` is not a valid column in the table `PERSON` identified with the p
 **In fact, everywhere, where the database table (view) or column is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identifies all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect database objects usage.**
 
 ##Outline
-Outline helps to easy showing META SQL and their attributes. There looks 3 types of META SQL - optional features (OPT), meta statements (SQL) and mapping rules (OUT).
+Outline helps to easy showing META SQL and their attributes. There shows 3 types of META SQL - optional features (OPT), meta statements (SQL) and mapping rules (OUT).
 
 [[plugin-outline.png]]
 
@@ -219,6 +219,6 @@ Code Assist also offers the possibility to add the SQL types of individual colum
 Some types are synonyms for the basic types, for example `bool` is synonym to `boolean`.
 
 ##CRUD templates
-Plugin has defined 4 CRUD templates for basic operation as select, insert, update and delete. When we press a Ctrl-Space in a statement definition, a list of CRUD operation is offered:
+SQL Processor plugin has defined 4 CRUD templates for basic operation as select, insert, update and delete. When we press a Ctrl-Space in a statement definition, a list of CRUD operation is offered:
 
 [[plugin-template.png]]
