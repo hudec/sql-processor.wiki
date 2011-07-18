@@ -28,31 +28,32 @@ and the plugins:
 * Xtext SDK	2.0.0
 
 ##Details of settings
+
 * General/Workspace
+    * Text File Encoding = UTF-8
+    * Text File Line Delimiter = Unix 
 
-* * Text File Encoding = UTF-8
-* * Text File Line Delimiter = Unix 
 * Java/Editor/Save Actions
+    * Perform the selected actions on save = true
+    * Format Source Code = true (format all lines) 
 
-* * Perform the selected actions on save = true
-* * Format Source Code = true (format all lines) 
 * Java/Code Style/Formatter
+    * New active profile sql
+    * Indentation - Tab policy = Spaces only
+    * Indent a Tab size = 4
+    * Line Wrapping - max. line length = 120
+    * Comments/Line width = 120 
 
-* * New active profile sql
-* * Indentation - Tab policy = Spaces only
-* * Indent a Tab size = 4
-* * Line Wrapping - max. line length = 120
-* * Comments/Line width = 120 
 * XML/XML Files/Editor
+    * Line width = 120
+    * Ident using spaces
+    * Indentation size=4 
 
-* * Line width = 120
-* * Ident using spaces
-* * Indentation size=4 
 * Java/Code Style/Code Templates
+    * Automatically add comments=true
+    * Comments/File - is empty
+    * Comments/Types
 
-* * Automatically add comments=true
-* * Comments/File - is empty
-* * Comments/Types
 ```java
             /**
              * @author Complete Name
