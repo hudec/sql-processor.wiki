@@ -199,7 +199,7 @@ The `%p.NAME1` is not a valid column in the table `PERSON` identified with the p
 **In fact, everywhere, where the database table (view) or column is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identifies all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect database objects usage.**
 
 ##Outline
-Outline helps to easy describing META SQL and their attributes.
+Outline helps to easy showing META SQL and their attributes.
 
 [[plugin-outline.png]]
 
@@ -214,11 +214,11 @@ For property resolver is defined 2 values `ON` and `OFF`. There are used in defi
 
 [[plugin-property.png]]
 
-Specially in Xtext specifiaction of SQL grammar is specified a SQL ftype. 
+Specially in Xtext specifiaction of SQL grammar is specified a SQL type, which . 
 
 [[plugin-sqltypes.png]]
 
 ##CRUD templates
-Plugin defined 4 CRUD templates for basic operation as select, insert, update and delete. When we press a Ctrl-Space in a statement definition, a list of CRUD operation is offered:
+Plugin has defined 4 CRUD templates for basic operation as select, insert, update and delete. When we press a Ctrl-Space in a statement definition, a list of CRUD operation is offered:
 
 [[plugin-templates.png]]
