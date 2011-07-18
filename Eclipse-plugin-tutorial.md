@@ -199,20 +199,26 @@ The `%p.NAME1` is not a valid column in the table `PERSON` identified with the p
 **In fact, everywhere, where the database table (view) or column is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identifies all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect database objects usage.**
 
 ##Outline
+Outline helps to easy describing META SQL and their attributes.
 
-TODO picture and description
+[[plugin-outline.png]]
+
+In outline view it's possibility to filtering statements by types (OPT, SQL, OUT) or sorting statements. For searching statement we press beginning of statement name and in outline view plugin search it. 
 
 ##General content assist
+META types content assist defined possible type of META SQL, see picture: 
 
-TODO picture and description
+[[plugin-metatype.png]]
 
-* keywords content assist
-* META types content assist
-* META type extensions content assist (IN, OUT)
-* META statement types content assist
+For property resolver is defined 2 values `ON` and `OFF`. There are used in definition file.
+
+[[plugin-property.png]]
+
+Specially in Xtext specifiaction of SQL grammar is specified a SQL ftype. 
+
+[[plugin-sqltypes.png]]
 
 ##CRUD templates
+Plugin defined 4 CRUD templates for basic operation as select, insert, update and delete. When we press a Ctrl-Space in a statement definition, a list of CRUD operation is offered:
 
-TODO picture and description
-
-
+[[plugin-templates.png]]
