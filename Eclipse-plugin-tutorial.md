@@ -1,5 +1,13 @@
 ##Introduction
-SQL Processor plugin enables smart edition of the SQL Processor artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation (please see [[Coding-Standards]]) every file with the extension `qry` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
+SQL Processor plugin enables smart edition of the SQL Processor artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation every file with the extension `qry` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
+
+##Installation
+The simplest way to SQL Processor plugin is to copy the following jars into dropins directory:
+
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-0.9.1-SNAPSHOT.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-0.9.1-SNAPSHOT.jar]]
+
+The dropins directory is located in the STS/Eclipse main directory. For example is can be `~/springsource/sts-2.7.0.RELEASE/dropins/` for STS.
 
 [[plugin-overview.png]]
 
@@ -56,7 +64,7 @@ These definitions contain 3 columns
 * the name of the META SQL statement (the runtime artifact)
 * the symbolic name of the POJO (previously defined)
 
-As a result, the validation of all dynamic input values in the META SQL statements (`ALL_PEOPLE`, `LIKE_PEOPLE` and `INSERT_PERSON`) is activated. It can be seen in the following picture, where the dynamic input value `id1` is not a attribute in the POJO `org.sqlproc.sample.simple.model.Person`:
+As a result, the validation of all dynamic input values in the META SQL statements (`ALL_PEOPLE`, `LIKE_PEOPLE` and `INSERT_PERSON`) is activated. It can be seen in the following picture, where the dynamic input value `id1` is not an attribute in the POJO `org.sqlproc.sample.simple.model.Person`:
 
 [[plugin-ident-validation.png]]
 
