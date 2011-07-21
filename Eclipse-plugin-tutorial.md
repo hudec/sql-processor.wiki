@@ -383,12 +383,12 @@ table person PERSON;
 dbcol GET_PERSON person;
 ```
 
-The definition file is actually finished, we can changed the meta statement file, we put cursor after term `GET_PERSON(QRY)=` and press `Ctrl+Space`. We show same templates and we use select CRUD statement, the result is:
+The definition file is actually finished, we can changed the meta statement file, we put cursor after term `GET_PERSON(CRUD)=` and press `Ctrl+Space`. We show same templates and we use select CRUD statement, the result is:
 
 [[plugin-template.png]]
 
 
-Same fields can invalid, on there field plugin propose correct value. After fixing we can added table (view) and column validation and `statemets.qry` looks:
+Same fields can invalid, on there field plugin propose correct value. After fixing (using content assist `Ctrl+Space`) we can added table (view) and column validation and `statemets.qry` looks:
 
 ```
 GET_PERSON(CRUD)=
