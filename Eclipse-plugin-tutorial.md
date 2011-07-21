@@ -208,11 +208,11 @@ There are 3 types of the SQL Processor runtime artifacts - optional features (OP
 ##General content assist
 The Content assist can help with the code completion not only for the SQL columns and POJO attributes. It covers all Xtext grammar keywords and a couple of enumerations.
 
-For example, it can help with the META types proposing their possible values:
+For example, it can help with the SQL Processor artifacts types proposing their possible values:
 
 [[plugin-metatype.png]]
 
-Code Assist also offers the possibility to add the SQL types of individual columns. These types are either JDBC or Hibernate, the Hibernate types are prefixed with the prefix `h_`.
+Next example, it can help with the META types proposing their possible values:
 
 [[plugin-sqltype.png]]
 
