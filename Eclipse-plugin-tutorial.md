@@ -388,7 +388,7 @@ The definition file is actually finished, we can changed the meta statement file
 [[plugin-template.png]]
 
 
-Same fields can invalid, on there field plugin propose correct value. After fixing (using content assist `Ctrl+Space`) we can added table (view) and column validation and `statemets.qry` looks:
+Same fields can invalid, on there field plugin propose correct value. After fixing (using content assist `Ctrl+Space`) we can added table and column validation and `statemets.qry` looks:
 
 ```
 GET_PERSON(CRUD)=
