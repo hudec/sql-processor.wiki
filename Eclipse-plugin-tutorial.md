@@ -405,6 +405,7 @@ GET_PERSON(CRUD)=
   {& %NAME_FIRST = :first}
   {& %NAME_LAST = :last}
     }
+;
 ``` 
 
 ## Problems
