@@ -203,12 +203,12 @@ Plugin provides an outline view to help you navigate your models. By default, it
 
 [[plugin-outline.png]]
 
-There are 3 types of the SQL Processor runtime artifacts - optional features (OPT), meta statements (SQL) and mapping rules (OUT). In outline view there's also a possibility to filter these artifacts by types (OPT, SQL, OUT) or sorting statements. 
+There are 3 types of the SQL Processor runtime artifacts - optional features (OPT), meta statements (SQL) and mapping rules (OUT). In outline view there's also a possibility to filter these artifacts by types (OPT, SQL, OUT). 
 
 ##General content assist
-Basic usage is primarily intended for adding content SQL columns and POJO attributes. Using the code completion in individual statements can also be used for the definition of META SQL.
+The Content assist can help with the code completion not only for the SQL columns and POJO attributes. It covers all Xtext grammar keywords and a couple of enumerations.
 
-Another usage of content assist is completion META fragments of statement. META types content assist defined possible type of META SQL, where there are option type, statement type and mapping type. Each type depends on META SQL usage. 
+For example, it can help with the META types proposing their possible values:
 
 [[plugin-metatype.png]]
 
