@@ -219,7 +219,7 @@ Next example, it can help with the META types proposing their possible values:
 Some types are synonyms for the basic types, for example `bool` is synonym to `boolean`.
 
 ##CRUD templates
-SQL Processor plugin has defined 4 CRUD templates for basic CRUD operation - select, insert, update and delete. 
+SQL Processor plugin has defined 4 CRUD templates for basic CRUD operations - select, insert, update and delete. 
 
 Here is a simple CRUD example – let's have a database table `PERSON` with the (ORACLE) layout.
 ```sql
@@ -241,7 +241,7 @@ CREATE TABLE PERSON (
 );
 ```
 
-The related model is the Java class `Person`, which can be also used as a search form:
+The related model is the Java class `Person`, which can be used also as a search form:
 ```java
 package org.sqlproc.engine.model;
 
@@ -265,13 +265,13 @@ public class Person {
 }
 ```
 
-We'd like to have a person data in this table (=one database row). The result class is again the Java class `Person`. The META SQL query with the name `GET_PERSON`. First we write an empty statement in the meta statements file `statements.qry`:
+We'd like to have a person data in this table (=one database row). The result class is again the Java class `Person`. The META SQL query is going to be named `GET_PERSON`. First we write an empty statement in the meta statements file `statements.qry`:
 ```
 GET_PERSON(CRUD)=
 ;
 ```
 
-Now we define attributes in `definitions.qry` (attribute `database online` can be `OFF` before that all database attributes are set):
+Now we define attributes in `definitions.qry` (attribute `database online` can be `OFF` before all database attributes are set):
 
 ```
 resolve references ON; 
@@ -297,8 +297,7 @@ When the definition file is actually finished, we can changed the meta statement
 
 [[plugin-template.png]]
 
-
-Some POJO attributes names can be invalid as they are derived from the the names of the database attributes using camel case approach. We can again utilize again the content assist to fix them based on the real attributes names. The result `statemets.qry` is the next one:
+Some POJO attributes names can be invalid as they are derived from the the names of the database attributes using the camel case algorithm. We can utilize again the content assist to fix them based on the real attributes names. The result `statemets.qry` is the next one:
 
 ```
 GET_PERSON(CRUD)=
