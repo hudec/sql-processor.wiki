@@ -4,7 +4,7 @@ SQL Processor plugin enables smart edition of the SQL Processor artifacts (the M
 [[plugin-overview.png]]
 
 It is based on the [Xtext](http://www.eclipse.org/Xtext/) and offers all its advanced features, like syntax coloring, code completion, outline, validation and so on. <br>
-The Xtext based grammar is more advanced compared to the ANTLR based grammar used in the runtime. To prevent the runtime errors due to this restriction, the rule of thumb is to put all advanced artifacts into a separate file. For example, we can use the next two files 
+The Xtext based grammar is more advanced compared to the ANTLR based grammar used in the runtime. To prevent the runtime errors due to this restriction, the rule of thumb is to put all advanced artifacts into a separate file. For example, you can use the next two files 
 
 * `statements.qry` contains the standard SQL Processor artifacts (**runtime artifacts**), as they are described in [[Meta SQL Statements]]. This file is used in the runtime, as it's described in [[Simple Tutorial]] for example.
 * `definitions.qry` contains only artifacts (**control artifacts**), which are used by the SQL Processor plugin itself. In fact they are control directives, which help the Eclipse plugin to model the relationships between the runtime artifacts.
@@ -68,7 +68,7 @@ As a result, the validation of all dynamic input values in the META SQL statemen
 
 [[plugin-ident-validation.png]]
 
-Similarly the content assist is activated. When we press a Ctrl-Space after a `:` control character, a list of all attributes in the POJO `org.sqlproc.sample.simple.model.Person` is offered:
+Similarly the content assist is activated. When you press a Ctrl-Space after a `:` control character, a list of all attributes in the POJO `org.sqlproc.sample.simple.model.Person` is offered:
 
 [[plugin-ident-assist.png]]
 
@@ -85,7 +85,7 @@ The following picture presents the output value validation in progress - the `id
 
 [[plugin-col-validation.png]]
 
-The next picture presents the content assist in action. When we press a Ctrl-Space after a `@` control character, a list of all attributes in the POJO `org.sqlproc.sample.simple.model.Person` is offered.
+The next picture presents the content assist in action. When you press a Ctrl-Space after a `@` control character, a list of all attributes in the POJO `org.sqlproc.sample.simple.model.Person` is offered.
 
 [[plugin-col-assist.png]]
 
@@ -128,7 +128,7 @@ These definitions contain 3 columns
 * the symbolic name of the table
 * the table name in the database
 
-In the case the database connection is in progress, we can use the content assist to pick up the correct table name. It can be seen in the following picture
+In the case the database connection is in progress, you can use the content assist to pick up the correct table name. It can be seen in the following picture
 
 [[plugin-table-assist.png]]
 
@@ -199,11 +199,11 @@ The `%p.NAME1` is not a valid column in the table `PERSON` identified with the p
 **In fact, everywhere, where the database table (view) or column is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identifies all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect database objects usage.**
 
 ##Outline
-Outline helps to easy showing META SQL and their attributes. There shows 3 types of META SQL - optional features (OPT), meta statements (SQL) and mapping rules (OUT).
+Plugin provides an outline view to help you navigate your models. By default, it provides a hierarchical view on your SQL Processor runtime artifacts and allows you to sort tree elements alphabetically. Selecting an element in the outline will highlight the corresponding element in the text editor. You can choose to synchronize the outline with the editor selection by clicking the Link with Editor button. 
 
 [[plugin-outline.png]]
 
-In outline view it's possibility to filtering statements by types (OPT, SQL, OUT) or sorting statements. For searching statement we type beginning of statement name and in outline view plugin search its. 
+There are 3 types of the SQL Processor runtime artifacts - optional features (OPT), meta statements (SQL) and mapping rules (OUT). In outline view there's also a possibility to filter these artifacts by types (OPT, SQL, OUT) or sorting statements. 
 
 ##General content assist
 Basic usage is primarily intended for adding content SQL columns and POJO attributes. Using the code completion in individual statements can also be used for the definition of META SQL.
