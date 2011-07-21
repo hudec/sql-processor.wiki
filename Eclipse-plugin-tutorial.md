@@ -418,7 +418,7 @@ GET_PERSON(CRUD)=
 
 ##### Plugin doesn't resolve DB usages.
 * check DB is online and account isn't locked
-* check JDBC driver (caption Configuration)
+* check JDBC driver if is in actually project in classpath
 * check database attributes are right in definition file
 * check `database online` attribute in definition file
 * change `database online OFF` and back to `database online ON`
