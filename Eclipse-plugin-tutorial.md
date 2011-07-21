@@ -219,6 +219,205 @@ Next example, it can help with the META types proposing their possible values:
 Some types are synonyms for the basic types, for example `bool` is synonym to `boolean`.
 
 ##CRUD templates
-SQL Processor plugin has defined 4 CRUD templates for basic operation as select, insert, update and delete. When we press a Ctrl-Space in a statement definition, a list of CRUD operation is offered:
+SQL Processor plugin has defined 4 CRUD templates for basic operation as select, insert, update and delete. 
+
+Here is a simple CRUD example – we have a database table `PERSON` with the (ORACLE) layout.
+```sql
+CREATE TABLE PERSON (
+  ID NUMBER(19) NOT NULL,
+  BIRTHDATE DATE NOT NULL,
+  CREATEDDATE TIMESTAMP,
+  CREATEDBY VARCHAR2(50),
+  LASTUPDATED TIMESTAMP,
+  LASTUPDATEDBY VARCHAR2(50),
+  VERSION NUMBER(19) NOT NULL,
+  CONTACT NUMBER(19),
+  SSN_NUMBER VARCHAR2(20) NOT NULL,
+  SSN_COUNTRY VARCHAR2(100) NOT NULL,
+  NAME_FIRST VARCHAR2(100) NOT NULL,
+  NAME_LAST VARCHAR2(100) NOT NULL,
+  SEX VARCHAR2(100) NOT NULL,
+  CLOTHES_SIZE NUMBER(10)
+);
+```
+
+The related model is the Java class `Person`, which can be also used as a search form:
+```java
+package org.sqlproc.engine.model;
+
+import java.math.BigInteger;
+import java.util.Date;
+
+public class Person {
+
+    private Long id;
+    private java.sql.Date birthDate;
+    private Date createdDate;
+    private String createdBy;
+    private Date lastUpdated;
+    private String lastUpdatedBy;
+    private Long version;
+    private String first;
+    private String last;
+
+    public Person() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        if ((this.id != null) && !this.id.equals(id)) {
+            throw new IllegalArgumentException("Not allowed to change the id property.");
+        }
+
+        this.id = id;
+    }
+
+    // workaround for HSQLDB, sequences return Integer
+    public void setId(BigInteger id) {
+        if ((this.id != null) && !this.id.equals(id)) {
+            throw new IllegalArgumentException("Not allowed to change the id property.");
+        }
+
+        this.id = id.longValue();
+    }
+
+    public java.sql.Date getBirthDate() {
+        return birthDate;
+    }
+
+    public void setBirthDate(java.sql.Date birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    public Date getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Date createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Date getLastUpdated() {
+        return lastUpdated;
+    }
+
+    public void setLastUpdated(Date lastUpdated) {
+        this.lastUpdated = lastUpdated;
+    }
+
+    public String getLastUpdatedBy() {
+        return lastUpdatedBy;
+    }
+
+    public void setLastUpdatedBy(String lastUpdatedBy) {
+        this.lastUpdatedBy = lastUpdatedBy;
+    }
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
+
+    public String getFirst() {
+        return first;
+    }
+
+    public void setFirst(String first) {
+        this.first = first;
+    }
+
+    public String getLast() {
+        return last;
+    }
+
+    public void setLast(String last) {
+        this.last = last;
+    }
+
+    @Override
+    public String toString() {
+        return "Person [id=" + id + ", first=" + first + ", last=" + last + "]";
+    }
+}
+```
+
+We'd like to have a list of people in this table. The result class is again the Java class `Person`. The META SQL query with the name `GET_PERSON`. First we write empty statements in the meta statements file `statements.qry`:
+```
+GET_PERSON(CRUD)=
+;
+```
+
+Now we define attributes in `definitions.qry` (attribute `database online` can be `OFF` before that all database attributes are set):
+
+```
+resolve references ON; 
+database online ON;
+database driver oracle.jdbc.OracleDriver;
+database url jdbc:oracle:thin:@127.0.0.1:1521:xe;
+database username sql;
+database password sql;
+//database schema sql;
+
+pojo person org.sqlproc.engine.model.Person;
+
+ident GET_PERSON person;
+
+col GET_PERSON person;
+
+table person PERSON;
+
+dbcol GET_PERSON person;
+```
+
+The definition file is actually finished, we can changed the meta statement file, we put cursor after term `GET_PERSON(QRY)=` and press `Ctrl+Space`. We show same templates and we use select CRUD statement, the result is:
 
 [[plugin-template.png]]
+
+
+Same fields can invalid, on there field plugin propose correct value. After fixing we can added table (view) and column validation and `statemets.qry` looks:
+
+```
+GET_PERSON(CRUD)=
+    select %ID @id, %BIRTHDATE @birthDate, %CREATEDDATE @createdDate, %CREATEDBY @createdBy, %LASTUPDATED @lastUpdated, %LASTUPDATEDBY @lastUpdatedBy, %VERSION @version, %NAME_FIRST @first, %NAME_LAST @last
+    from %%PERSON
+    {= where
+  {& %ID = :id}
+  {& %BIRTHDATE = :birthDate}
+  {& %CREATEDDATE = :createdDate}
+  {& %CREATEDBY = :createdDy}
+  {& %LASTUPDATED = :lastUpdated}
+  {& %LASTUPDATEDBY = :lastUpdatedBy}
+  {& %VERSION = :version}
+  {& %NAME_FIRST = :first}
+  {& %NAME_LAST = :last}
+    }
+``` 
+
+## Problems
+**Remember - definitions and statements file must be in same directory.**
+
+##### Plugin doesn't resolve POJO's.
+* check Java class is in actually project or class is in dependency jar
+* check `resolve references` attribute in definition file
+* change `resolve references OFF` and back to `resolve references ON`
+
+##### Plugin doesn't resolve DB usages.
+* check DB is online and account isn't locked
+* check JDBC driver (caption Configuration)
+* check database attributes are right in definition file
+* check `database online` attribute in definition file
+* change `database online OFF` and back to `database online ON`
