@@ -61,7 +61,7 @@ QUERY(QRY)=
   from PERSON p
   {= where
    {& p.ID in $idSet}
-   {& p.NAME_LAST in (:nameSet)}
+   {& p.NAME_LAST in :nameSet}
   }
   {#1 order by id}
 ;
