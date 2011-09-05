@@ -52,6 +52,8 @@ The SQL Processor Javadoc is available at
 
 ## News
 
+**Next couple of months I'm working on rather a big project. So the current issues are going to be postponed. To make some progress I'm looking for the volunteers which like the SQL Processor.**
+
 ### August 5th, 2011 - Eclipse plugin BETA-2
 
 The SQL Processor Eclipse plugin BETA-2 can be downloaded as binaries from
