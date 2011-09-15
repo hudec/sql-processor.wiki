@@ -31,127 +31,125 @@ To present this feature, the simple model introduced in the [[Simple Tutorial]] 
     ;
 
 This model enable a one-to-many association – one person can have multiple contacts. The related model consists of the Java classes `Person` and `Contact`:
-```java
-package org.sqlproc.sample.simple.model;
 
-import java.util.List;
+    package org.sqlproc.sample.simple.model;
 
-public class Person {
+    import java.util.List;
 
-    private Long id;
-    private String name;
-    private List<Contact> contacts;
-    private List<Media> library;
+    public class Person {
 
-    public Person() {
+        private Long id;
+        private String name;
+        private List<Contact> contacts;
+        private List<Media> library;
+
+        public Person() {
+        }
+
+        public Person(String name) {
+            this.name = name;
+        }
+
+        public Long getId() {
+            return id;
+        }
+
+        public void setId(Long id) {
+            this.id = id;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
+
+        public List<Contact> getContacts() {
+            return contacts;
+        }
+
+        public void setContacts(List<Contact> contacts) {
+            this.contacts = contacts;
+        }
+
+        public List<Media> getLibrary() {
+            return library;
+        }
+
+        public void setLibrary(List<Media> library) {
+            this.library = library;
+        }
+
+        @Override
+        public String toString() {
+            return "Person [id=" + id + ", name=" + name + ", contacts=" + contacts + ", library=" + library + "]";
+        }
     }
 
-    public Person(String name) {
-        this.name = name;
+    package org.sqlproc.sample.simple.model;
+
+    public class Contact {
+
+        private Long id;
+        private Long personId;
+        private String address;
+
+        public Contact() {
+        }
+
+        public Contact(String address) {
+            this.address = address;
+        }
+
+        public Long getId() {
+            return id;
+        }
+
+        public void setId(Long id) {
+            this.id = id;
+        }
+
+        public Long getPersonId() {
+            return personId;
+        }
+
+        public void setPersonId(Long personId) {
+            this.personId = personId;
+        }
+
+        public String getAddress() {
+            return address;
+        }
+
+        public void setAddress(String address) {
+            this.address = address;
+        }
+
+        @Override
+        public String toString() {
+            return "Contact [id=" + id + ", address=" + address + "]";
+        }
+
     }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public List<Contact> getContacts() {
-        return contacts;
-    }
-
-    public void setContacts(List<Contact> contacts) {
-        this.contacts = contacts;
-    }
-
-    public List<Media> getLibrary() {
-        return library;
-    }
-
-    public void setLibrary(List<Media> library) {
-        this.library = library;
-    }
-
-    @Override
-    public String toString() {
-        return "Person [id=" + id + ", name=" + name + ", contacts=" + contacts + ", library=" + library + "]";
-    }
-}
-
-package org.sqlproc.sample.simple.model;
-
-public class Contact {
-
-    private Long id;
-    private Long personId;
-    private String address;
-
-    public Contact() {
-    }
-
-    public Contact(String address) {
-        this.address = address;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Long getPersonId() {
-        return personId;
-    }
-
-    public void setPersonId(Long personId) {
-        this.personId = personId;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
-    @Override
-    public String toString() {
-        return "Contact [id=" + id + ", address=" + address + "]";
-    }
-
-}
-```
 
 We'd like to have a list of all people with their contact cumulated in a list. The result class is the Java class `Person`. The attribute for the contacts is a list `List<Contact> contacts` - the usage of generics in this list can help the SQL Processor to identify the correct result class for the contacts. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS` is defined in the meta statements file `statements.qry`:
-```
-LIKE_STRING(OPT)=like;
-WILDCARD_CHARACTER(OPT)=%;
-SURROUND_QUERY_LIKE(BOPT)=true;
-SURROUND_QUERY_MIN_LEN(IOPT)=2;
 
-ALL_PEOPLE_AND_CONTACTS(QRY)=
-  select p.ID @id^long^id, p.NAME @name, c.ID @contacts.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address
-  from PERSON p left join CONTACT c on p.ID = c.PERSON_ID
-  {= where
-   {& id=:id}
-   {& UPPER(name) like :+name}
-  }
-  {#1 order by p.NAME, c.ADDRESS}
-;
-```
+    LIKE_STRING(OPT)=like;
+    WILDCARD_CHARACTER(OPT)=%;
+    SURROUND_QUERY_LIKE(BOPT)=true;
+    SURROUND_QUERY_MIN_LEN(IOPT)=2;
+
+    ALL_PEOPLE_AND_CONTACTS(QRY)=
+      select p.ID @id^long^id, p.NAME @name, c.ID @contacts.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address
+      from PERSON p left join CONTACT c on p.ID = c.PERSON_ID
+      {= where
+       {& id=:id}
+       {& UPPER(name) like :+name}
+      }
+      {#1 order by p.NAME, c.ADDRESS}
+    ;
 
 We can see the next META SQL extensions:
 
@@ -159,16 +157,15 @@ We can see the next META SQL extensions:
 * `@contacts.id^long^id` is an embedded mapping rule. It tells the output value from the column `c.ID` to be put into the attribute `contacts.id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect when the new instance of the result class `Contact` has to be created. 
 
 The runtime usage is standard, like the next one (for the case the SQL Processor runs on top of the JDBC stack):
-```java
-JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-sqlFactory.setMetaFilesNames("statements.qry");
-SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS");
 
-Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-SqlSession session = new JdbcSimpleSession(connection);
+    JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
+    sqlFactory.setMetaFilesNames("statements.qry");
+    SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS");
 
-List<Person> list = sqlEngine.query(session, Person.class);
-```
+    Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
+    SqlSession session = new JdbcSimpleSession(connection);
+
+    List<Person> list = sqlEngine.query(session, Person.class);
 
 ##Collections
 
@@ -178,17 +175,16 @@ An association one-to-many is related to the attribute, which is in fact a colle
 * for the interface `java.util.Set` the class `java.util.HashSet` is instantiated
 
 We can overwrite, which class is instantiated for collection of any type, like in the next example. We'd like to have the same list of all people with their contact cumulated in a list. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS2` is defined in the meta statements file `statements.qry`:
-```
-ALL_PEOPLE_AND_CONTACTS2(QRY)=
-  select p.ID @id^long^id, p.NAME @name, c.ID @contacts=linked.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address
-  from PERSON p left join CONTACT c on p.ID = c.PERSON_ID
-  {= where
-   {& id=:id}
-   {& UPPER(name) like :+name}
-  }
-  {#1 order by p.NAME, c.ADDRESS}
-;
-```
+
+    ALL_PEOPLE_AND_CONTACTS2(QRY)=
+      select p.ID @id^long^id, p.NAME @name, c.ID @contacts=linked.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address
+      from PERSON p left join CONTACT c on p.ID = c.PERSON_ID
+      {= where
+       {& id=:id}
+       {& UPPER(name) like :+name}
+      }
+      {#1 order by p.NAME, c.ADDRESS}
+    ;
 
 We can see the next META SQL extensions:
 
@@ -196,18 +192,17 @@ We can see the next META SQL extensions:
 * `@contacts=linked.id^long^id` is an embedded mapping rule. It tells the output value from the column `c.ID` to be put into the attribute `contacts.id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect when the new instance of the result class `Contact` has to be created. **The another new feature is the extension** `=linked`. It shows the name of the collection type is `linked`. It has to be defined with the first occurrence of any attribute from this collection in the META SQL query. The relation between this name and the collection class is provided in the runtime.
 
 The runtime usage is standard, like the next one (for the case the SQL Processor runs on top of the JDBC stack):
-```java
-JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-sqlFactory.setMetaFilesNames("statements.qry");
-SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS2");
 
-Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-SqlSession session = new JdbcSimpleSession(connection);
+    JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
+    sqlFactory.setMetaFilesNames("statements.qry");
+    SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS2");
 
-Map<String, Class<?>> moreResultClasses = new HashMap<String, Class<?>>();
-moreResultClasses.put("linked", LinkedList.class);
-List<Person> list = sqlEngine.query(session, Person.class, moreResultClasses);
-```
+    Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
+    SqlSession session = new JdbcSimpleSession(connection);
+
+    Map<String, Class<?>> moreResultClasses = new HashMap<String, Class<?>>();
+    moreResultClasses.put("linked", LinkedList.class);
+    List<Person> list = sqlEngine.query(session, Person.class, moreResultClasses);
 
 The map `moreResultClasses` provides **the relationship between the collections type names in the META SQL query and the real implementation of that collections**. In this case instead of `java.util.List` the `java.util.LinkedList` is instantiated.
 
