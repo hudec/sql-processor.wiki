@@ -7,21 +7,21 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
 
 1. checkout the code
 
-    git clone https://github.com/hudec/sql-processor.git
+    `git clone https://github.com/hudec/sql-processor.git`
 
-    cd sql-processor/sql-samples
+    `cd sql-processor/sql-samples`
 
-    git checkout sql-processor-samples-1.6.0
+    `git checkout sql-processor-samples-1.6.0`
 
 2. compile the SQL Processor samples
 
-    mvn clean install
+    `mvn clean install`
 
 3. run web application
 
-    cd catalog-hibernate/web
+    `cd catalog-hibernate/web`
 
-    mvn jetty:run-war
+    `mvn jetty:run-war`
 
 4. access the web application on the URL [[http://localhost:8080/catalog]]
 
@@ -29,11 +29,11 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
 
 1. checkout the code
 
-    git clone https://github.com/hudec/sql-processor.git
+    `git clone https://github.com/hudec/sql-processor.git`
 
-    cd sql-processor/sql-samples
+    `cd sql-processor/sql-samples`
 
-    git checkout sql-processor-samples-1.6.0
+    `git checkout sql-processor-samples-1.6.0`
 
 2. install Oracle XE, a good tutorial for Ubuntu you can find at [[http://mediakey.dk/~cc/ubuntu-howto-install-oracle/]]
 
@@ -41,11 +41,11 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
 
 4. install into the Maven repository Oracle JDBC driver. You can find this driver at [[http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html]]. In this case the driver `ojdbc14-10.2.0.4.jar` is used. To install this driver into the Maven repository you can use
 
-    mvn install:install-file -DgroupId=com.oracle -DartifactId=ojdbc14 -Dversion=10.2.0.4 -Dpackaging=jar -Dfile=ojdbc14-10.2.0.4.jar
+    `mvn install:install-file -DgroupId=com.oracle -DartifactId=ojdbc14 -Dversion=10.2.0.4 -Dpackaging=jar -Dfile=ojdbc14-10.2.0.4.jar`
 
 5. create and seed the table `ITEM`
 
-    cd catalog-hibernate
+    `cd catalog-hibernate`
 
 you can use the SQL Developer from [[http://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/index.html]]. Load the next SQL script `database/catalog.sql`
 
@@ -53,13 +53,13 @@ you can use the SQL Developer from [[http://www.oracle.com/technetwork/developer
 
 7. compile the Catalog Sample with the profile Oracle
 
-    mvn clean install -P oracle
+    `mvn clean install -P oracle`
 
 8. run web application
 
-    cd web
+    `cd web`
 
-    mvn jetty:run-war
+    `mvn jetty:run-war`
 
 9. access web application on the URL [[http://localhost:8080/catalog]]
 
