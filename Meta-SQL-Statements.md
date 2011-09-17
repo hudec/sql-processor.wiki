@@ -45,37 +45,34 @@ Every artifact is described in one of the the following way:
 * _SEMICOLON_ is the character semicolon
 
 For example the the META SQL query with the name `QUERY1` and the implicit (embedded) mapping rule can be
-```
-QUERY1(QRY)=
-  select p.ID @id, p.SSN_NUMBER @ssn, p.SSN_COUNTRY @country, p.SEX @sex
-  from PERSON p
-  {= where
-   {& p.SEX = :sex^estring}
-   {& p.COUNTRY = $ssn.country^estring}
-  }
-  {#1 order by id}
-;
-```
+
+    QUERY1(QRY)=
+      select p.ID @id, p.SSN_NUMBER @ssn, p.SSN_COUNTRY @country, p.SEX @sex
+      from PERSON p
+      {= where
+       {& p.SEX = :sex^estring}
+       {& p.COUNTRY = $ssn.country^estring}
+      }
+      {#1 order by id}
+    ;
 
 The META SQL query with the name `QUERY2` and the explicit mapping rule with the same name can be
-```
-QUERY2(QRY)=
-  select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX
-  from PERSON p
-  {= where
-   {& p.SEX = :sex^estring}
-   {& p.COUNTRY = $ssn.country^estring}
-  }
-  {#1 order by id}
-;
 
-QUERY2(OUT)=id$Long$id ssn$string$ssn.number country$estring$ssn.country sex$estring$sex;
-```
+    QUERY2(QRY)=
+      select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX
+      from PERSON p
+      {= where
+       {& p.SEX = :sex^estring}
+       {& p.COUNTRY = $ssn.country^estring}
+      }
+      {#1 order by id}
+    ;
+
+    QUERY2(OUT)=id$Long$id ssn$string$ssn.number country$estring$ssn.country sex$estring$sex;
 
 The optional feature describing the ORACLE sequence with the name `SEQ1`:
-```
-SEQ1(OPT)=select HIBERNATE_SEQUENCE.nextval from dual;
-```
+
+    SEQ1(OPT)=select HIBERNATE_SEQUENCE.nextval from dual;
 
 ###Filters to support multiple databases
 
@@ -83,23 +80,21 @@ SEQ1(OPT)=select HIBERNATE_SEQUENCE.nextval from dual;
 The SQL Processor artifacts in the meta statements file can be filtered based on the prefix of the properties name. This can help to have one property file for several databases at the same time. In the runtime, based on the prefix value, the correct subset of properties is selected.
 
 This is presented in the following example using the meta statements file `statements.qry`:
-```
-SEQ1(OPT,HSQLDB)=call NEXT VALUE FOR HIBERNATE_SEQUENCE;
-SEQ1(OPT,ORACLE)=select HIBERNATE_SEQUENCE.nextval from dual;
 
-INSERT_PERSON(CRUD)=
-  insert into PERSON (id, name)
-  {= values (:id^long^seq=SEQ1, :name) }
-;
-```
+    SEQ1(OPT,HSQLDB)=call NEXT VALUE FOR HIBERNATE_SEQUENCE;
+    SEQ1(OPT,ORACLE)=select HIBERNATE_SEQUENCE.nextval from dual;
+
+    INSERT_PERSON(CRUD)=
+      insert into PERSON (id, name)
+      {= values (:id^long^seq=SEQ1, :name) }
+    ;
 
 In the case the next code is used to load the statements definition
-```java
-JdbcEngineFactory factory = new JdbcEngineFactory();
-sqlFactory.setMetaFilesNames("statements.qry");
-factory.setFilter("HSQLDB");
-SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("xxx");
-```
+
+    JdbcEngineFactory factory = new JdbcEngineFactory();
+    sqlFactory.setMetaFilesNames("statements.qry");
+    factory.setFilter("HSQLDB");
+    SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("xxx");
 
 the following artifacts are loaded
 
@@ -108,12 +103,11 @@ the following artifacts are loaded
 
 In the case the following code is used to load the statements definition
 
-```java
-JdbcEngineFactory factory = new JdbcEngineFactory();
-sqlFactory.setMetaFilesNames("statements.qry");
-factory.setFilter("ORACLE");
-SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("xxx");
-```
+
+    JdbcEngineFactory factory = new JdbcEngineFactory();
+    sqlFactory.setMetaFilesNames("statements.qry");
+    factory.setFilter("ORACLE");
+    SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("xxx");
 
 the next artifacts are loaded
 
@@ -144,55 +138,50 @@ In the case of an embedded mapping rule, only one artifact has to be defined
 * a META SQL query/statement
 
 For example the the META SQL query with the name `QUERY1` and the implicit (embedded) mapping rule can be
-```properties
-QRY_QUERY1= \
-  select p.ID @id, p.SSN_NUMBER @ssn.number, p.SSN_COUNTRY @ssn.country, p.SEX @sex \
-  from PERSON p \
-  {= where \
-   {& p.SEX = :sex^estring} \
-   {& p.COUNTRY = $ssn.country^estring} \
-  } \
-  {#1 order by id}
-```
+
+    QRY_QUERY1= \
+      select p.ID @id, p.SSN_NUMBER @ssn.number, p.SSN_COUNTRY @ssn.country, p.SEX @sex \
+      from PERSON p \
+      {= where \
+       {& p.SEX = :sex^estring} \
+       {& p.COUNTRY = $ssn.country^estring} \
+      } \
+      {#1 order by id}
 
 The META SQL query with the name `QUERY2` and the explicit mapping rule with the same name can be
-```properties
-QRY_QUERY2= \
-  select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX \
-  from PERSON p \
-  {= where \
-   {& p.SEX = :sex^estring} \
-   {& p.COUNTRY = $ssn.country^estring} \
-  } \
-  {#1 order by id}
-OUT_QUERY2=id$Long$id ssn$string$ssn.number country$estring$ssn.country sex$estring$sex
-```
+
+    QRY_QUERY2= \
+      select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX \
+      from PERSON p \
+      {= where \
+       {& p.SEX = :sex^estring} \
+       {& p.COUNTRY = $ssn.country^estring} \
+      } \
+      {#1 order by id}
+    OUT_QUERY2=id$Long$id ssn$string$ssn.number country$estring$ssn.country sex$estring$sex
 
 The optional feature describing the ORACLE sequence with the name `SEQ1`:
-```properties
-SET_SEQ1=select HIBERNATE_SEQUENCE.nextval from dual
-```
+
+    SET_SEQ1=select HIBERNATE_SEQUENCE.nextval from dual
 
 ###Filters to support multiple databases
 
 The SQL Processor artifacts in `queries.properties` can be filtered based on the prefix of the properties name. This can help to have one property file for several databases at the same time. In the runtime, based on the prefix value, the correct subset of properties is selected.
 
 This is presented in the following example
-```properties
-HSQLDB_SET_SEQ1=call NEXT VALUE FOR HIBERNATE_SEQUENCE
-ORACLE_SET_SEQ1=select HIBERNATE_SEQUENCE.nextval from dual
 
-CRUD_INSERT_PERSON= \
-  insert into PERSON (id, name) \
-  {= values (:id^long^seq=SEQ1, :name) }
-```
+    HSQLDB_SET_SEQ1=call NEXT VALUE FOR HIBERNATE_SEQUENCE
+    ORACLE_SET_SEQ1=select HIBERNATE_SEQUENCE.nextval from dual
+
+    CRUD_INSERT_PERSON= \
+      insert into PERSON (id, name) \
+      {= values (:id^long^seq=SEQ1, :name) }
 
 In the case the next code is used to load the statements definition
-```java
-JdbcEngineFactory factory = new JdbcEngineFactory();
-factory.setFilter("HSQLDB");
-SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("xxx");
-```
+
+    JdbcEngineFactory factory = new JdbcEngineFactory();
+    factory.setFilter("HSQLDB");
+    SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("xxx");
 
 the following artifacts are loaded
 
@@ -201,11 +190,9 @@ the following artifacts are loaded
 
 In the case the following code is used to load the statements definition
 
-```java
-JdbcEngineFactory factory = new JdbcEngineFactory();
-factory.setFilter("ORACLE");
-SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("xxx");
-```
+    JdbcEngineFactory factory = new JdbcEngineFactory();
+    factory.setFilter("ORACLE");
+    SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("xxx");
 
 the next artifacts are loaded
 
