@@ -12,42 +12,38 @@ Right now there are 4 kinds of supported optional features, which are used for t
 
 For example, lets have a table `PERSON` with two columns - `ID` and `NAME`. 
 In `statements.qry` there are the following definitions: 
-```
-LIKE_STRING(OPT)=like;
-WILDCARD_CHARACTER(OPT)=%;
-SURROUND_QUERY_LIKE(BOPT)=true;
-SURROUND_QUERY_MIN_LEN(IOPT)=2;
+
+    LIKE_STRING(OPT)=like;
+    WILDCARD_CHARACTER(OPT)=%;
+    SURROUND_QUERY_LIKE(BOPT)=true;
+    SURROUND_QUERY_MIN_LEN(IOPT)=2;
  
-QUERY(QRY)=
-  select p.ID @id, p.NAME @name
-  from PERSON p
-  {= where
-   {& id=:id}
-   {& UPPER(name) like :+name}
-  }
-  {#1 order by ID}
-  {#2 order by NAME}
-;
-```
+    QUERY(QRY)=
+      select p.ID @id, p.NAME @name
+      from PERSON p
+      {= where
+       {& id=:id}
+       {& UPPER(name) like :+name}
+      }
+      {#1 order by ID}
+      {#2 order by NAME}
+    ;
 
 The special searching capability is activated with the key `SURROUND_QUERY_LIKE(BOPT)=true`. In this case every query with the `like` keyword (defined with the key `LIKE_STRING`) is identified and any dynamic input value, which belongs to this query condition, is handled in a special way.  The value for this input value is surrounded with wild-card character `%`. This character is defined with the key `WILDCARD_CHARACTER`. In the runtime to activate this feature, the input value has to have the minimal length = `2`. This minimal length is defined with the key `SURROUND_QUERY_MIN_LEN` 
 In the case of SQL Processor initialization 
-```java
-JdbcEngineFactory factory = new JdbcEngineFactory();
-sqlFactory.setMetaFilesNames("statements.qry");
-SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY");
-```
+
+    JdbcEngineFactory factory = new JdbcEngineFactory();
+    sqlFactory.setMetaFilesNames("statements.qry");
+    SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY");
 
 an instance of `SqlQueryEngine` with the name `QUERY` is created. 
 Next there's an instance person of the class `Person` with the value `an` for the attribute name. The invocation 
-```java
-List<Person> list = sqlEngine.query(session, Person.class, person, SqlOrder.getDescOrder(2));
-```
+
+    List<Person> list = sqlEngine.query(session, Person.class, person, SqlOrder.getDescOrder(2));
 
 produces the following SQL execution 
-```sql
-select p.ID id, p.NAME name from PERSON p where UPPER(name) like ? order by NAME DESC
-```
+
+    select p.ID id, p.NAME name from PERSON p where UPPER(name) like ? order by NAME DESC
 
 In the result list there are all table rows with column `name`, which contains the text fragment `an`.
  
