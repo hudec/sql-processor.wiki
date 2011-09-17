@@ -30,18 +30,16 @@ The POJO beans (input forms or result classes) used in the runtime artifacts can
 * the explicit output values content assist
 
 To enable these features, the following directive should be declared
-```
-resolve references ON;
-```
+
+    resolve references ON;
 
 Next, all input forms and result classes should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). The following snippet lists all POJO beans used in this sample:
 
-```
-pojo person org.sqlproc.sample.simple.model.Person;
-pojo contact org.sqlproc.sample.simple.model.Contact;
-pojo media org.sqlproc.sample.simple.model.Media;
-...
-```
+
+    pojo person org.sqlproc.sample.simple.model.Person;
+    pojo contact org.sqlproc.sample.simple.model.Contact;
+    pojo media org.sqlproc.sample.simple.model.Media;
+    ...
 
 These definitions contain 3 columns
 
@@ -51,12 +49,10 @@ These definitions contain 3 columns
 
 Now, to enable the dynamic input values (=identifiers) processing, they should be defined, like in the following snippet:
 
-```
-ident ALL_PEOPLE person;
-ident LIKE_PEOPLE person;
-ident INSERT_PERSON person;
-...
-```
+    ident ALL_PEOPLE person;
+    ident LIKE_PEOPLE person;
+    ident INSERT_PERSON person;
+    ...
 
 These definitions contain 3 columns
 
@@ -74,12 +70,10 @@ Similarly the content assist is activated. When you press a Ctrl-Space after a `
 
 To enable the static input values (=constants) processing, the keyword `const` instead of `ident` should be used. To enable the explicit output values (=output mapping rules) processing, the keyword `out` instead of `ident` should be used. Similarly to enable the output values (=columns) processing, the keyword `col` instead of `ident` should be used, like in the following snippet: 
 
-```
-col ALL_PEOPLE person;
-col LIKE_PEOPLE person;
-col GET_PERSON person;
-...
-```
+    col ALL_PEOPLE person;
+    col LIKE_PEOPLE person;
+    col GET_PERSON person;
+    ...
 
 The following picture presents the output value validation in progress - the `id2` isn't an attribute in the POJO `org.sqlproc.sample.simple.model.Person`:
 
@@ -100,27 +94,23 @@ The database columns and tables used in the runtime artifacts can be processed i
 * the database columns content assist
 
 To enable these features, the following directive should be declared
-```
-database online ON;
-```
+
+    database online ON;
 
 Moreover, the connection to the database should be established, like in the following snippet: 
-```
-database driver oracle.jdbc.OracleDriver;
-database url jdbc:oracle:thin:@127.0.0.1:1521:xe;
-database username sqlsample;
-database password sqlsample;
-database schema SQLSAMPLE;
-```
+
+    database driver oracle.jdbc.OracleDriver;
+    database url jdbc:oracle:thin:@127.0.0.1:1521:xe;
+    database username sqlsample;
+    database password sqlsample;
+    database schema SQLSAMPLE;
 
 The `database driver|url|username|password|schema` are keywords. Of course, the declared JDBC driver has to be on the classpath. Next, all used tables should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). The following snippet lists all database tables used in this sample:
 
-```
-table person PERSON;
-table contact CONTACT;
-table media MEDIA;
-...
-```
+    table person PERSON;
+    table contact CONTACT;
+    table media MEDIA;
+    ...
 
 These definitions contain 3 columns
 
@@ -137,35 +127,33 @@ The following picture presents the table name validation in progress - the `CONT
 [[plugin-table-validation.png]]
 
 In the META SQL statements all database tables names can be declared with the prefix `%%`. For example in the statement `ALL_PEOPLE` there's a usage `%%PERSON`:
-```
-ALL_PEOPLE(QRY)=
-  select %ID @id, %NAME @name
-  from %%PERSON
-  {= where
-   {& %ID = :id}
-   {& UPPER(%NAME) = :+name}
-  }
-  {#1 order by %ID}
-  {#2 order by %NAME}
-;
-```
+
+    ALL_PEOPLE(QRY)=
+      select %ID @id, %NAME @name
+      from %%PERSON
+      {= where
+       {& %ID = :id}
+       {& UPPER(%NAME) = :+name}
+      }
+      {#1 order by %ID}
+      {#2 order by %NAME}
+    ;
 
 In the runtime, the control characters `%%` are ignored. They are only recognized by the Eclipse plugin to activate the validation and content assist in the process of META SQL statement definition. This can be seen in the following picture:
 
 [[plugin-table-validation-2.png]]
 
 To enable these features, the usage of the database table in this META SQL statement has to be defined, like in the following snippet:
-```
-dbcol ALL_PEOPLE person;
-dbcol LIKE_PEOPLE person;
-dbcol INSERT_PERSON person;
-...
-dbcol ALL_PEOPLE_AND_CONTACTS person prefix p;
-dbcol ALL_PEOPLE_AND_CONTACTS contact prefix c;
-dbcol ALL_PEOPLE_AND_CONTACTS2 person prefix p;
-dbcol ALL_PEOPLE_AND_CONTACTS2 contact prefix c;
-...
-```
+
+    dbcol ALL_PEOPLE person;
+    dbcol LIKE_PEOPLE person;
+    dbcol INSERT_PERSON person;
+    ...
+    dbcol ALL_PEOPLE_AND_CONTACTS person prefix p;
+    dbcol ALL_PEOPLE_AND_CONTACTS contact prefix c;
+    dbcol ALL_PEOPLE_AND_CONTACTS2 person prefix p;
+    dbcol ALL_PEOPLE_AND_CONTACTS2 contact prefix c;
+    ...
 
 These definitions contain 3 or 5 columns
 
@@ -176,17 +164,16 @@ These definitions contain 3 or 5 columns
 * the prefix value used in the META SQL statement
 
 The next effect is all the database columns usage is validated and the content assist can be utilized. In the META SQL statements all database columns names can be declared with the prefix `%`. For example in the statement `ALL_ALL_PEOPLE_AND_CONTACTS` there's a usage `%c.ID`:
-```
-ALL_PEOPLE_AND_CONTACTS(QRY)=
-  select %p.ID @id^long^id, %p.NAME @name, %c.ID @contacts.id^long^id, %p.ID @contacts.personId, %c.ADDRESS @contacts.address
-  from %%PERSON p left join %%CONTACT c on %p.ID = %c.PERSON_ID
-  {= where
-   {& %p.ID = :id}
-   {& UPPER(%p.NAME) like :+name}
-  }
-  {#1 order by %p.NAME, %c.ADDRESS}
-;
-```
+
+    ALL_PEOPLE_AND_CONTACTS(QRY)=
+      select %p.ID @id^long^id, %p.NAME @name, %c.ID @contacts.id^long^id, %p.ID @contacts.personId, %c.ADDRESS @contacts.address
+      from %%PERSON p left join %%CONTACT c on %p.ID = %c.PERSON_ID
+      {= where
+       {& %p.ID = :id}
+       {& UPPER(%p.NAME) like :+name}
+      }
+      {#1 order by %p.NAME, %c.ADDRESS}
+    ;
 
 In the runtime, the control character `%` is ignored. They are only recognized by the Eclipse plugin to activate the validation and content assist in the process of META SQL statement definition. This can be seen in the following picture:
 
@@ -222,76 +209,71 @@ Some types are synonyms for the basic types, for example `bool` is synonym to `b
 SQL Processor plugin has defined 4 CRUD templates for basic CRUD operations - select, insert, update and delete. 
 
 Here is a simple CRUD example – let's have a database table `PERSON` with the (ORACLE) layout.
-```sql
-CREATE TABLE PERSON (
-  ID NUMBER(19) NOT NULL,
-  BIRTHDATE DATE NOT NULL,
-  CREATEDDATE TIMESTAMP,
-  CREATEDBY VARCHAR2(50),
-  LASTUPDATED TIMESTAMP,
-  LASTUPDATEDBY VARCHAR2(50),
-  VERSION NUMBER(19) NOT NULL,
-  CONTACT NUMBER(19),
-  SSN_NUMBER VARCHAR2(20) NOT NULL,
-  SSN_COUNTRY VARCHAR2(100) NOT NULL,
-  NAME_FIRST VARCHAR2(100) NOT NULL,
-  NAME_LAST VARCHAR2(100) NOT NULL,
-  SEX VARCHAR2(100) NOT NULL,
-  CLOTHES_SIZE NUMBER(10)
-);
-```
+
+    CREATE TABLE PERSON (
+      ID NUMBER(19) NOT NULL,
+      BIRTHDATE DATE NOT NULL,
+      CREATEDDATE TIMESTAMP,
+      CREATEDBY VARCHAR2(50),
+      LASTUPDATED TIMESTAMP,
+      LASTUPDATEDBY VARCHAR2(50),
+      VERSION NUMBER(19) NOT NULL,
+      CONTACT NUMBER(19),
+      SSN_NUMBER VARCHAR2(20) NOT NULL,
+      SSN_COUNTRY VARCHAR2(100) NOT NULL,
+      NAME_FIRST VARCHAR2(100) NOT NULL,
+      NAME_LAST VARCHAR2(100) NOT NULL,
+      SEX VARCHAR2(100) NOT NULL,
+      CLOTHES_SIZE NUMBER(10)
+    );
 
 The related model is the Java class `Person`, which can be used also as a search form:
-```java
-package org.sqlproc.engine.model;
 
-import java.math.BigInteger;
-import java.util.Date;
+    package org.sqlproc.engine.model;
 
-public class Person {
+    import java.math.BigInteger;
+    import java.util.Date;
 
-    private Long id;
-    private java.sql.Date birthDate;
-    private Date createdDate;
-    private String createdBy;
-    private Date lastUpdated;
-    private String lastUpdatedBy;
-    private Long version;
-    private String first;
-    private String last;
+    public class Person {
 
-    // getters and setters
-    ...
-}
-```
+        private Long id;
+        private java.sql.Date birthDate;
+        private Date createdDate;
+        private String createdBy;
+        private Date lastUpdated;
+        private String lastUpdatedBy;
+        private Long version;
+        private String first;
+        private String last;
+
+        // getters and setters
+        ...
+    }
 
 We'd like to have a person data in this table (=one database row). The result class is again the Java class `Person`. The META SQL query is going to be named `GET_PERSON`. First we write an empty statement in the meta statements file `statements.qry`:
-```
-GET_PERSON(CRUD)=
-;
-```
+
+    GET_PERSON(CRUD)=
+    ;
 
 Now we define attributes in `definitions.qry` (attribute `database online` can be `OFF` before all database attributes are set):
 
-```
-resolve references ON; 
-database online ON;
-database driver oracle.jdbc.OracleDriver;
-database url jdbc:oracle:thin:@127.0.0.1:1521:xe;
-database username sql;
-database password sql;
-//database schema sql;
+    resolve references ON; 
+    database online ON;
+    database driver oracle.jdbc.OracleDriver;
+    database url jdbc:oracle:thin:@127.0.0.1:1521:xe;
+    database username sql;
+    database password sql;
+    //database schema sql;
 
-pojo person org.sqlproc.engine.model.Person;
+    pojo person org.sqlproc.engine.model.Person;
 
-ident GET_PERSON person;
+    ident GET_PERSON person;
 
-col GET_PERSON person;
+    col GET_PERSON person;
 
-table person PERSON;
+    table person PERSON;
 
-dbcol GET_PERSON person;
-```
+    dbcol GET_PERSON person;
 
 When the definition file is actually finished, we can changed the meta statement file. We put the cursor after the term `GET_PERSON(CRUD)=` and press `Ctrl+Space`. The list of basic CRUD templates is shown and we can pick up the select CRUD statement. The result is:
 
@@ -299,23 +281,21 @@ When the definition file is actually finished, we can changed the meta statement
 
 Some POJO attributes names can be invalid as they are derived from the the names of the database attributes using the camel case algorithm. We can utilize again the content assist to fix them based on the real attributes names. The result `statemets.qry` is the next one:
 
-```
-GET_PERSON(CRUD)=
-    select %ID @id, %BIRTHDATE @birthDate, %CREATEDDATE @createdDate, %CREATEDBY @createdBy, %LASTUPDATED @lastUpdated, %LASTUPDATEDBY @lastUpdatedBy, %VERSION @version, %NAME_FIRST @first, %NAME_LAST @last
-    from %%PERSON
-    {= where
-  {& %ID = :id}
-  {& %BIRTHDATE = :birthDate}
-  {& %CREATEDDATE = :createdDate}
-  {& %CREATEDBY = :createdDy}
-  {& %LASTUPDATED = :lastUpdated}
-  {& %LASTUPDATEDBY = :lastUpdatedBy}
-  {& %VERSION = :version}
-  {& %NAME_FIRST = :first}
-  {& %NAME_LAST = :last}
-    }
-;
-``` 
+    GET_PERSON(CRUD)=
+        select %ID @id, %BIRTHDATE @birthDate, %CREATEDDATE @createdDate, %CREATEDBY @createdBy, %LASTUPDATED @lastUpdated, %LASTUPDATEDBY @lastUpdatedBy, %VERSION @version, %NAME_FIRST @first, %NAME_LAST @last
+        from %%PERSON
+        {= where
+      {& %ID = :id}
+      {& %BIRTHDATE = :birthDate}
+      {& %CREATEDDATE = :createdDate}
+      {& %CREATEDBY = :createdDy}
+      {& %LASTUPDATED = :lastUpdated}
+      {& %LASTUPDATEDBY = :lastUpdatedBy}
+      {& %VERSION = :version}
+      {& %NAME_FIRST = :first}
+      {& %NAME_LAST = :last}
+        }
+    ;
 
 ## Problems
 **Remember - definitions and statements file must be in same directory.**
