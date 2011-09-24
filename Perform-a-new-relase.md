@@ -1,6 +1,10 @@
 **How to release for example the version 1.6.1 and prepare 1.7.0-SNAPSHOT**
 
 ### Check your GPG public key is uploaded
+gpg --gen-key<br>
+gpg --send-keys xxx<br>
+gpg --output mykey.asc --export -a xxx<br>
+make it public at http://pgp.mit.edu:11371/<br>
 
 ### Do the new local release and prepare the next release
 in ~/git/sql-processor<br>
