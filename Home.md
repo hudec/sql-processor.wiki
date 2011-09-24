@@ -60,7 +60,7 @@ The SQL Processor Javadoc is available at
 The version 1.6.1 is ready and released. The new features are:
 
 * improved one-to-many and many-to-many left joins handling
-* enabled * in select - please see [https://github.com/hudec/sql-processor/issues/46]
+* enabled * in select - please see [[https://github.com/hudec/sql-processor/issues/46]]
 
 ### August 5th, 2011 - Eclipse plugin BETA-2
 
