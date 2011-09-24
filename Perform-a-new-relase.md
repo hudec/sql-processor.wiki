@@ -1,72 +1,73 @@
 How to release for example 1.6.1 and prepare 1.7.0-SNAPSHOT
------------------------------------------------------------
-### check your GPG public key is uploaded
 
-### do local release and prepare next release
-in ~/git/sql-processor
-mvn release:clean
-mvn release:prepare
-mvn release:perform
+### Check your GPG public key is uploaded
 
-### do Sonatype release
-go to https://oss.sonatype.org/index.html#welcome
-user xxx
-go to staging directories
-check reuired artifact and control it
-close it
-release it
+### Do local release and prepare next release
+in ~/git/sql-processor<br>
+mvn release:clean<br>
+mvn release:prepare<br>
+mvn release:perform<br>
 
-### check it at
-https://oss.sonatype.org/content/groups/public/org/sqlproc/
-http://repo2.maven.org/maven2/org/sqlproc/
+### Do Sonatype release
+go to https://oss.sonatype.org/index.html#welcome<br>
+user xxx<br>
+go to staging directories<br>
+check reuired artifact and control it<br>
+close it<br>
+release it<br>
 
-### do sample release
-edit ~/git/sql-processor/scripts/change-version.xml
-1.6.1-SNAPSHOT to 1.6.1 
-and
-ant -f change-version.xml
-cd ~/git/sql-processor/sql-samples/
-mvn clean install
-cd ~/git/sql-processor
-git add .
-git ci -m "[maven-release-plugin] prepare release sql-processor-samples-1.6.1"
-git tag -a sql-processor-samples-1.6.1 -m "[maven-release-plugin] release sql-processor-samples-1.6.1"
-git push
-git push origin --tags
+### Check it at
+https://oss.sonatype.org/content/groups/public/org/sqlproc/<br>
+http://repo2.maven.org/maven2/org/sqlproc/<br>
 
-### prepare next sample release
-edit ~/git/sql-processor/scripts/change-version.xml
-1.6.1 to 1.7.0-SNAPSHOT
-cd ~/git/sql-processor
-mvn clean install
-cd ~/git/sql-processor/sql-samples/
-mvn clean install
-cd ~/git/sql-processor
-git add .
-git ci -m "[maven-release-plugin] prepare for next development iteration"
-git push
-mvn deploy
-~/git/hudec.github.com
+### Do sample release
+edit ~/git/sql-processor/scripts/change-version.xml<br>
+1.6.1-SNAPSHOT to 1.6.1 <br>
+and<br>
+ant -f change-version.xml<br>
+cd ~/git/sql-processor/sql-samples/<br>
+mvn clean install<br>
+cd ~/git/sql-processor<br>
+git add .<br>
+git ci -m "[maven-release-plugin] prepare release sql-processor-samples-1.6.1"<br>
+git tag -a sql-processor-samples-1.6.1 -m "[maven-release-plugin] release sql-processor-samples-1.6.1"<br>
+git push<br>
+git push origin --tags<br>
 
-### make javadoc public
-git co sql-processor-parent-1.6.1
-mvn javadoc:javadoc
-mkdir -p ~/git/hudec.github.com/javadoc/1.6.1/core
-cp -r sql-processor/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.6.1/core
-mkdir -p ~/git/hudec.github.com/javadoc/1.6.1/hibernate
-cp -r sql-processor-hibernate/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.6.1/hibernate
-mkdir -p ~/git/hudec.github.com/javadoc/1.6.1/spring
-cp -r sql-processor-spring/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.6.1/spring
-cd ~/git/hudec.github.com
-git add .
-git ci -m "Javadoc 1.6.1"
-git push
-edit https://github.com/hudec/sql-processor/wiki - update Javadoc reference
-cd ~/git/sql-processor
-git co master
-git st
+### Prepare next sample release
+edit ~/git/sql-processor/scripts/change-version.xml<br>
+1.6.1 to 1.7.0-SNAPSHOT<br>
+cd ~/git/sql-processor<br>
+mvn clean install<br>
+cd ~/git/sql-processor/sql-samples/<br>
+mvn clean install<br>
+cd ~/git/sql-processor<br>
+git add .<br>
+git ci -m "[maven-release-plugin] prepare for next development iteration"<br>
+git push<br>
+mvn deploy<br>
+~/git/hudec.github.com<br>
 
-### announce it
-edit https://github.com/hudec/sql-processor/wiki - update News
+### Make javadoc public<br>
+git co sql-processor-parent-1.6.1<br>
+mvn javadoc:javadoc<br>
+mkdir -p ~/git/hudec.github.com/javadoc/1.6.1/core<br>
+cp -r sql-processor/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.6.1/core<br>
+mkdir -p ~/git/hudec.github.com/javadoc/1.6.1/hibernate<br>
+cp -r sql-processor-hibernate/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.6.1/hibernate<br>
+mkdir -p ~/git/hudec.github.com/javadoc/1.6.1/spring<br>
+cp -r sql-processor-spring/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.6.1/spring<br>
+cd ~/git/hudec.github.com<br>
+git add .<br>
+git ci -m "Javadoc 1.6.1"<br>
+git push<br>
+edit https://github.com/hudec/sql-processor/wiki - update Javadoc reference<br>
+cd ~/git/sql-processor<br>
+git co master<br>
+git st<br>
+
+### Announce it
+edit https://github.com/hudec/sql-processor/wiki - update News<br>
+
 
 
