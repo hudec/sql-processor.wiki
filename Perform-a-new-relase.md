@@ -1,8 +1,8 @@
-How to release for example 1.6.1 and prepare 1.7.0-SNAPSHOT
+**How to release for example the version 1.6.1 and prepare 1.7.0-SNAPSHOT**
 
 ### Check your GPG public key is uploaded
 
-### Do local release and prepare next release
+### Do the new local release and prepare the next release
 in ~/git/sql-processor<br>
 mvn release:clean<br>
 mvn release:prepare<br>
@@ -11,8 +11,8 @@ mvn release:perform<br>
 ### Do Sonatype release
 go to https://oss.sonatype.org/index.html#welcome<br>
 user xxx<br>
-go to staging directories<br>
-check reuired artifact and control it<br>
+go to the staging directories<br>
+check the required artifact and control it<br>
 close it<br>
 release it<br>
 
@@ -34,7 +34,7 @@ git tag -a sql-processor-samples-1.6.1 -m "[maven-release-plugin] release sql-pr
 git push<br>
 git push origin --tags<br>
 
-### Prepare next sample release
+### Prepare the next sample release
 edit ~/git/sql-processor/scripts/change-version.xml<br>
 1.6.1 to 1.7.0-SNAPSHOT<br>
 cd ~/git/sql-processor<br>
