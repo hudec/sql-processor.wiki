@@ -73,5 +73,68 @@ git st<br>
 ### Announce it
 edit https://github.com/hudec/sql-processor/wiki - update News<br>
 
-
+### settings.xml content
+    <?xml version="1.0" encoding="UTF-8"?>
+    <settings>
+        <localRepository>/home/hudec/.m2/repository</localRepository>
+        <profiles>
+            <profile>
+                <id>ext</id>
+                <activation>
+                    <activeByDefault>true</activeByDefault>
+                </activation>
+                <repositories>
+                    <repository>
+                        <id>central</id>
+                        <url>http://repo1.maven.org/maven2</url>
+                    </repository>
+                    <repository>
+                        <id>java.net</id>
+                        <url>http://download.java.net/maven/2</url>
+                    </repository>
+                    <repository>
+                        <id>maven2-repository.dev.java.net</id>
+                        <url>http://download.java.net/maven/2/</url>
+                    </repository>
+                    <repository>
+                        <id>Mirrors.ibiblio.org</id>
+                        <url>http://mirrors.ibiblio.org/pub/mirrors/maven2/</url>
+                    </repository>
+                    <repository>
+                        <id>mojo-executor-repository</id>
+                        <url>http://mojo-executor.googlecode.com/svn/repo/</url>
+                    </repository>
+                    <repository>
+                        <id>spring-maven-milestone</id>
+                        <name>Springframework Maven Repository</name>
+                        <url>http://maven.springframework.org/milestone</url>
+                    </repository>
+                </repositories>
+                <pluginRepositories>
+                    <pluginRepository>
+                        <id>java.net</id>
+                        <name>Java.net Repository for Maven2</name>
+                        <url>http://download.java.net/maven/1/</url>
+                        <layout>legacy</layout>
+                    </pluginRepository>
+                    <pluginRepository>
+                        <id>eviwarePluginRepository</id>
+                        <url>http://www.eviware.com/repository/maven2/</url>
+                    </pluginRepository>
+                </pluginRepositories>
+            </profile>
+        </profiles>
+        <servers>
+            <server>
+              <id>sonatype-nexus-snapshots</id>
+              <username>xxx</username>
+              <password>xxx</password>
+            </server>
+            <server>
+              <id>sonatype-nexus-staging</id>
+              <username>xxx</username>
+              <password>xxx</password>
+            </server>
+        </servers>
+    </settings>
 
