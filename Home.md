@@ -54,6 +54,14 @@ The SQL Processor Javadoc is available at
 
 **Next couple of months I'm working on rather a big project. So the current issues are going to be postponed. To make some progress I'm looking for the volunteers which like the SQL Processor.**
 
+
+### September 24th, 2011 - Version 1.6.1
+
+The version 1.6.1 is ready and released. The new features are:
+
+* improved one-to-many and many-to-many left joins handling
+* enabled * in select - please see [https://github.com/hudec/sql-processor/issues/46]
+
 ### August 5th, 2011 - Eclipse plugin BETA-2
 
 The SQL Processor Eclipse plugin BETA-2 can be downloaded as binaries from
