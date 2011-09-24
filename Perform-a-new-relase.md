@@ -72,6 +72,8 @@ git st<br>
 
 ### Announce it
 edit https://github.com/hudec/sql-processor/wiki - update News<br>
+cd git/sql-processor.wiki/<br>
+git pull<br>
 
 ### settings.xml content
     <?xml version="1.0" encoding="UTF-8"?>
