@@ -52,7 +52,6 @@ git add .<br>
 git ci -m "[maven-release-plugin] prepare for next development iteration"<br>
 git push<br>
 mvn deploy<br>
-~/git/hudec.github.com<br>
 
 ### Make javadoc public<br>
 git co sql-processor-parent-1.6.1<br>
