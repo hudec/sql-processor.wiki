@@ -56,6 +56,14 @@ The SQL Processor Javadoc is available at
 **Next couple of months I'm working on rather a big project. So the current issues are going to be postponed. To make some progress I'm looking for the volunteers which like the SQL Processor.**
 
 
+### October 22th, 2011 - Version 1.6.2
+
+The version 1.6.2 is ready and released. The new features are:
+
+* PostgreSQL is the 4th directly supported database
+* SqlPropertiesLoader is going to be deprecated
+* the minor fixes
+
 ### September 24th, 2011 - Version 1.6.1
 
 The version 1.6.1 is ready and released. The new features are:
