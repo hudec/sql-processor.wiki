@@ -25,7 +25,7 @@ https://oss.sonatype.org/content/groups/public/org/sqlproc/<br>
 http://repo2.maven.org/maven2/org/sqlproc/<br>
 
 ### Do sample release
-edit ~/git/sql-processor/scripts/change-version.xml<br>
+gedit ~/git/sql-processor/scripts/change-version.xml<br>
 1.6.1-SNAPSHOT to 1.6.1 <br>
 and<br>
 ant -f change-version.xml<br>
@@ -39,8 +39,10 @@ git push<br>
 git push origin --tags<br>
 
 ### Prepare the next sample release
-edit ~/git/sql-processor/scripts/change-version.xml<br>
+gedit ~/git/sql-processor/scripts/change-version.xml<br>
 1.6.1 to 1.7.0-SNAPSHOT<br>
+and<br>
+ant -f change-version.xml<br>
 cd ~/git/sql-processor<br>
 mvn clean install<br>
 cd ~/git/sql-processor/sql-samples/<br>
