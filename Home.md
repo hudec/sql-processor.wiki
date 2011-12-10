@@ -53,7 +53,7 @@ The SQL Processor Javadoc is available at
 
 ## News
 
-**Next couple of months I'm working on rather a big project. So the current issues are going to be postponed. To make some progress I'm looking for the volunteers which like the SQL Processor.**
+**Next couple of months I'm working on rather a big project. So the current issues are going to be postponed.**
 
 
 ### October 22th, 2011 - Version 1.6.2
