@@ -72,7 +72,7 @@ To edit/modify the Eclipse Plugin, the import of type "General/Existing Projects
 
 To use the Eclipse plugin, the generated jars have to be activated in the STS/Eclipse. The simplest way is the next one
 
-    cp org.sqlproc.dsl/target/org.sqlproc.dsl.grammar-0.9.1-SNAPSHOT.jar ~/springsource/sts-2.7.0.RELEASE/dropins/
-    cp org.sqlproc.dsl.ui/target/org.sqlproc.dsl.ui-0.9.1-SNAPSHOT.jar ~/springsource/sts-2.7.0.RELEASE/dropins/
+    cp org.sqlproc.dsl/target/org.sqlproc.dsl.grammar-0.9.7-SNAPSHOT.jar ~/springsource/sts-2.8.1.RELEASE/dropins/
+    cp org.sqlproc.dsl.ui/target/org.sqlproc.dsl.ui-0.9.7-SNAPSHOT.jar ~/springsource/sts-2.8.1.RELEASE/dropins/
 
 The previously used target STS/Eclipse directory should be modified to reflect your actual STS/Eclipse installation. After that, it's necessary to restart the IDE.
