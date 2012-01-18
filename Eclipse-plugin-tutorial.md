@@ -15,7 +15,7 @@ The simplest way to install the SQL Processor plugin is to copy the following ja
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-0.9.2-SNAPSHOT.jar]]
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-0.9.2-SNAPSHOT.jar]]
 
-The dropins directory is located in the STS/Eclipse main directory. For example is can be `~/springsource/sts-2.7.0.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE.
+The dropins directory is located in the STS/Eclipse main directory. For example is can be `~/springsource/sts-2.7.0.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modeling plugins like XText should be installed).
 
 ##POJOs 
 The POJO beans (input forms or result classes) used in the runtime artifacts can be processed in a couple of ways:
@@ -83,7 +83,7 @@ The next picture presents the content assist in action. When you press a Ctrl-Sp
 
 [[plugin-col-assist.png]]
 
-**In fact, everywhere, where the POJO attribute is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identifies all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect database objects usage.**
+**In fact, everywhere, where the POJO attribute is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identify all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect database objects usage.**
 
 ##Database objects 
 The database columns and tables used in the runtime artifacts can be processed in a couple of ways:
