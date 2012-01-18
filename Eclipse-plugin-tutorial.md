@@ -279,7 +279,7 @@ When the definition file is actually finished, we can changed the meta statement
 
 [[plugin-template.png]]
 
-Some POJO attributes names can be invalid as they are derived from the the names of the database attributes using the camel case algorithm. We can utilize again the content assist to fix them based on the real attributes names. The result `statemets.qry` is the next one:
+Some POJO attributes names can be invalid as they are derived from the the names of the database columns using the camel case algorithm. We can utilize again the content assist to fix them based on the real attributes names. The result `statemets.qry` is the next one:
 
     GET_PERSON(CRUD)=
         select %ID @id, %BIRTHDATE @birthDate, %CREATEDDATE @createdDate, %CREATEDBY @createdBy, %LASTUPDATED @lastUpdated, %LASTUPDATEDBY @lastUpdatedBy, %VERSION @version, %NAME_FIRST @first, %NAME_LAST @last
