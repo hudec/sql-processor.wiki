@@ -298,16 +298,16 @@ Some POJO attributes names can be invalid as they are derived from the the names
     ;
 
 ## Problems
-**Remember - definitions and statements file must be in same directory.**
+**Remember - the definitions and statements file must be in same directory.**
 
 ##### Plugin doesn't resolve POJO's.
-* check Java class is in actually project or class is in dependency jar
+* check the Java pojo is in actual project or it's class is in dependency jar
 * check `resolve references` attribute in definition file
-* change `resolve references OFF` and back to `resolve references ON`
+* change to `resolve references OFF` and back to `resolve references ON`
 
 ##### Plugin doesn't resolve DB usages.
-* check DB is online and account isn't locked
-* check JDBC driver if is in actually project in classpath
-* check database attributes are right in definition file
-* check `database online` attribute in definition file
-* change `database online OFF` and back to `database online ON`
+* check the DB is online and the account isn't locked
+* check the JDBC driver is in the classpath
+* check the database attributes are correct in the definition file
+* check the `database online` attribute in definition file
+* change to `database online OFF` and back to `database online ON`
