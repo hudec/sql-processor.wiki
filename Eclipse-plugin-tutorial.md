@@ -300,12 +300,12 @@ Some POJO attributes names can be invalid as they are derived from the the names
 ## Problems
 **Remember - the definitions and statements file must be in same directory.**
 
-##### Plugin doesn't resolve POJO's.
+##### Plugin doesn't resolve POJO's:
 * check the Java pojo is in actual project or it's class is in dependency jar
 * check `resolve references` attribute in definition file
 * change to `resolve references OFF` and back to `resolve references ON`
 
-##### Plugin doesn't resolve DB usages.
+##### Plugin doesn't resolve DB usages:
 * check the DB is online and the account isn't locked
 * check the JDBC driver is in the classpath
 * check the database attributes are correct in the definition file
