@@ -297,7 +297,7 @@ Some POJO attributes names can be invalid as they are derived from the the names
         }
     ;
 
-Optimistic update is a special case, where it plays an important role VERSION column (int). When you update the value will increase by 1.
+Optimistic update is a special case, where it plays an important role VERSION column (number). When you update the value will increase by 1.
 
     UPDATE_PERSON(CRUD)=
       update PERSON
