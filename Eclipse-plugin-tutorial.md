@@ -206,7 +206,7 @@ Next example, it can help with the META types proposing their possible values:
 Some types are synonyms for the basic types, for example `bool` is synonym to `boolean`.
 
 ##CRUD templates
-SQL Processor plugin has defined 4 CRUD templates for basic CRUD operations - select, insert, update and delete. 
+SQL Processor plugin has defined 5 CRUD templates for basic CRUD operations - select, insert, update, optimistic update and delete. 
 
 Here is a simple CRUD example – let's have a database table `PERSON` with the (ORACLE) layout.
 
@@ -296,6 +296,8 @@ Some POJO attributes names can be invalid as they are derived from the the names
       {& %NAME_LAST = :last}
         }
     ;
+
+Optimistic update is a special case, where it plays an important role VERSION column (int). When you update the value will increase by 1.
 
 ## Problems
 **Remember - the definitions and statements file must be in same directory.**
