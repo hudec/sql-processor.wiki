@@ -299,6 +299,15 @@ Some POJO attributes names can be invalid as they are derived from the the names
 
 Optimistic update is a special case, where it plays an important role VERSION column (int). When you update the value will increase by 1.
 
+    UPDATE_PERSON(CRUD)=
+      update PERSON
+      {= set (VERSION = :version + 1, BIRTHDATE = :birthDate, CREATEDDATE = :createdDate, CREATEDBY = :createdBy, LASTUPDATED = :lastUpdated, LASTUPDATEDBY = :lastUpdatedBy, CONTACT = :contact, SSN_NUMBER = :ssnNumber, SSN_COUNTRY = :ssnCountry, NAME_FIRST = :nameFirst, NAME_LAST = :nameLast, SEX = :sex, CLOTHES_SIZE = :clothesSize)}
+      {= where
+      {& ID = :id }
+      {& VERSION = :version }
+      }
+    ;
+
 ## Problems
 **Remember - the definitions and statements file must be in same directory.**
 
