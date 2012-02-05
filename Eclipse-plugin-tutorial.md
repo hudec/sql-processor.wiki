@@ -312,6 +312,7 @@ Optimistic update is a special case, where it plays an important role VERSION co
 SQL Processor plugin has defined 2 more advanced templates to improve the coding efficiency:
 
 * **pojos** - it loads the definitions of all POJO classes (the output classes or search forms) on the classpath. To enable the POJOs detection, these classes must be annotated with `org.sqlproc.engine.annotation.Pojo`.
+* **tables** - it loads the definitions of all database tables in the current schema
 
 ## Problems
 **Remember - the definitions and statements file must be in same directory.**
