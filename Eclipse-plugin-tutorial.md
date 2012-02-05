@@ -309,8 +309,9 @@ Optimistic update is a special case, where it plays an important role VERSION co
     ;
 
 ##Advanced templates
-SQL Processor plugin has defined 2 more CRUD templates to improve the coding efficiency:
-* **pojos** - it loads the definitions of all POJO classes (the output classes or search forms) on the classpath. To enable the POJO detection, these classes must be annotated with `org.sqlproc.engine.annotation.Pojo`.
+SQL Processor plugin has defined 2 more advanced templates to improve the coding efficiency:
+
+* **pojos** - it loads the definitions of all POJO classes (the output classes or search forms) on the classpath. To enable the POJOs detection, these classes must be annotated with `org.sqlproc.engine.annotation.Pojo`.
 
 ## Problems
 **Remember - the definitions and statements file must be in same directory.**
