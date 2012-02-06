@@ -1,5 +1,3 @@
-## News
-
 ### February 6th, 2012 - Version 1.7.0
 
 The version 1.7.0 is ready and released. The new features are:
@@ -9,6 +7,7 @@ The version 1.7.0 is ready and released. The new features are:
 * Enable SQL hints like /*+ append */
 * Improved Spring Catalog sample to demonstrate the second level cache usage
 * Improved Spring Catalog sample to demonstrate the Javasimon statistics utilization
+* Enable META type extensions like personId^^id
 
 ### February 5th, 2012 - Eclipse plugin 1.0.0
 
@@ -19,7 +18,7 @@ The SQL Processor Eclipse plugin 1.0.0 can be downloaded as binaries from
 
 The new features are:
 
-* new **pojos** and **tables** templates
+* new **pojos**, **tables** and **upd-opt** templates
 
 ### October 22th, 2011 - Version 1.6.2
 
