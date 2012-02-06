@@ -78,5 +78,5 @@ The new features are:
 
 * new **pojos**, **tables** and **upd-opt** templates
 
-
-The older news  
+<br><br>
+**The older news can be found at [[News]]**
