@@ -116,7 +116,7 @@ To activate this plugin, the `SimpleSqlPluginFactory` can be utilized:
 
     <beans ...>
        ...
-       <bean id="customizedIsTruePlugin" class="mypackage.SimpleSqlPluginFactory" />
+       <bean id="customizedIsTruePlugin" class="mypackage.CustomizedIsTruePlugin" />
  
        <bean id="pluginFactory" class="org.sqlproc.engine.plugin.SimpleSqlPluginFactory" factory-method="getInstance" >
          <property name="isTruePlugin" ref="customizedIsTruePlugin" />
