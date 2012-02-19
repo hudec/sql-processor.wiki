@@ -134,3 +134,17 @@ To activate this plugin, the `SimpleSqlPluginFactory` can be utilized:
 
 Without the Spring DI it can be:
 
+    JdbcEngineFactory factory = new JdbcEngineFactory();
+    factory.setMetaFilesNames("statements.qry");
+    SimpleSqlPluginFactory pluginFactory = (SimpleSqlPluginFactory) SimpleSqlPluginFactory.getInstance();
+    pluginFactory.setIsTruePlugin(new CustomizedIsTruePlugin());
+    factory.setPluginFactory(pluginFactory);
+
+The rest is simple:
+
+    Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
+    SqlEngineFactory= new JdbcSimpleSession(connection);
+    Person person = new Person();
+    person.setCreatedBy("Jan");
+    SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("ALL_PEOPLE_CREATED_BY");
+    List<Person> list = sqlEngine.query(session, Person.class, person, SqlQueryEngine.ASC_ORDER);
