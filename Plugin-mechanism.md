@@ -143,7 +143,7 @@ Without the Spring DI it can be:
 The rest is simple:
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlEngineFactory= new JdbcSimpleSession(connection);
+    SqlEngineFactory = new JdbcSimpleSession(connection);
     Person person = new Person();
     person.setCreatedBy("Jan");
     SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("ALL_PEOPLE_CREATED_BY");
