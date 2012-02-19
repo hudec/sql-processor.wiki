@@ -111,3 +111,27 @@ There's a new META Type extension **creator**. The goal is to change the **isTru
         }
 
     }
+
+To activate this plugin, the `SimpleSqlPluginFactory` can be utilized:
+
+    <beans ...>
+       ...
+       <bean id="customizedIsTruePlugin" class="mypackage.SimpleSqlPluginFactory" />
+ 
+       <bean id="pluginFactory" class="org.sqlproc.engine.plugin.SimpleSqlPluginFactory" factory-method="getInstance" >
+         <property name="isTruePlugin" ref="customizedIsTruePlugin" />
+       </bean>
+ 
+       <bean id="typeFactory" class="org.sqlproc.engine.jdbc.type.JdbcTypeFactory" factory-method="getInstance" />
+ 
+       <bean id="sqlFactory" class="org.sqlproc.engine.SqlSimpleFactory" init-method="init">
+         <property name="metaFilesNames">
+           <list>
+             <value>statements.qry</value>
+           </list>
+         </property>
+         <property name="pluginFactory" ref="pluginFactory" />
+         <property name="typeFactory" ref="typeFactory" />
+       </bean>
+     </beans>
+
