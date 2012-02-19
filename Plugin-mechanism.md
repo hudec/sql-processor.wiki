@@ -139,12 +139,12 @@ Without the Spring DI it can be:
     SimpleSqlPluginFactory pluginFactory = SimpleSqlPluginFactory.getInstance();
     pluginFactory.setIsTruePlugin(new CustomizedIsTruePlugin());
     factory.setPluginFactory(pluginFactory);
+    SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("ALL_PEOPLE_CREATED_BY");
 
 The rest is simple:
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlEngineFactory = new JdbcSimpleSession(connection);
+    SqlSession session = new JdbcSimpleSession(connection);
     Person person = new Person();
     person.setCreatedBy("Jan");
-    SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("ALL_PEOPLE_CREATED_BY");
     List<Person> list = sqlEngine.query(session, Person.class, person, SqlQueryEngine.ASC_ORDER);
