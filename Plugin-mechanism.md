@@ -136,7 +136,7 @@ Without the Spring DI it can be:
 
     JdbcEngineFactory factory = new JdbcEngineFactory();
     factory.setMetaFilesNames("statements.qry");
-    SimpleSqlPluginFactory pluginFactory = (SimpleSqlPluginFactory) SimpleSqlPluginFactory.getInstance();
+    SimpleSqlPluginFactory pluginFactory = SimpleSqlPluginFactory.getInstance();
     pluginFactory.setIsTruePlugin(new CustomizedIsTruePlugin());
     factory.setPluginFactory(pluginFactory);
 
