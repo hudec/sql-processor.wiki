@@ -122,16 +122,15 @@ To activate this plugin, the `SimpleSqlPluginFactory` can be utilized:
          <property name="isTruePlugin" ref="customizedIsTruePlugin" />
        </bean>
  
-       <bean id="typeFactory" class="org.sqlproc.engine.jdbc.type.JdbcTypeFactory" factory-method="getInstance" />
- 
-       <bean id="sqlFactory" class="org.sqlproc.engine.SqlSimpleFactory" init-method="init">
+       <bean id="sqlFactory" class="org.sqlproc.engine.jdbc.JdbcEngineFactory" init-method="init">
          <property name="metaFilesNames">
            <list>
              <value>statements.qry</value>
            </list>
          </property>
          <property name="pluginFactory" ref="pluginFactory" />
-         <property name="typeFactory" ref="typeFactory" />
        </bean>
      </beans>
+
+Without the Spring DI it can be:
 
