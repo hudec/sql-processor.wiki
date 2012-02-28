@@ -287,7 +287,7 @@ To put it all together in the `applicationContext-business.xml`:
         <property name="filter" value="${db.type}" />
         <property name="monitorFactory" ref="sqlMonitorFactory"/>
     </bean>
+    ...
 
 
-
-TODO
+TODO - obtain the statistics output using Groovy script
