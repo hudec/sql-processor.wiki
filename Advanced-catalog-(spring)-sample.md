@@ -295,4 +295,11 @@ Next, we have to run the Catalog sample using the next commands:
     cd catalog-spring/web
     mvn jetty:run-war
 
-TODO - obtain the statistics output using Groovy script
+And, at the end, we can utilize the Groovy script `sql-stats.groovy` to obtain the statistics for any META SQL command:
+
+    cd catalog-spring/scripts/
+    ./sql-stats.groovy --stopwatch INSERT_ITEM
+
+In this case the next statistics is presented for the `INSERT_ITEM` META SQL statement:
+
+
