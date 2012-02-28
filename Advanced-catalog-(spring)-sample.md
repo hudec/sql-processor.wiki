@@ -50,7 +50,7 @@ We can utilize the Spring cache abstraction as is described at [[http://static.s
 
 The simplistic approach is used. In all CRUD operations with the exception of `RETRIEVE` the cache is evicted. In the case of `RETRIEVE` operation the output value from the SQL Processor execution (`findById`) is seeded into the cache. It can be verified by displaying the detail form of some cat in the browser. The next time the same cat is depicted, the SQL Processor doesn't execute the META SQL `GET_ITEM`. To see it, the `log4j.properties` has to be change to active the SQL Processor DEBUG output.
 
-We can use for example the OSS `Ehcache`. To integrate it, the `applicationContext-business.xml` has to be modified:
+We can use for example the OSS **Ehcache**. To integrate it, the `applicationContext-business.xml` has to be modified:
 
     <beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xmlns:tx="http://www.springframework.org/schema/tx" xmlns:context="http://www.springframework.org/schema/context"
@@ -198,6 +198,40 @@ In the production the monitoring of the SQL statements execution is a must. The 
         }
     }
 
+In this implementation the simple monitoring API **Java Simon** is used. More information regarding this OSS can be found at [[http://code.google.com/p/javasimon/]]. All statistics are collected in so called **Simons**. There are two kinds of Simons:
 
+* Stopwatch - it tracks the duration of the SQL statements execution
+* Counter - it tracks the number of failures (=exceptions) 
+
+Every Simon has a name. It's related to the name of the META SQL statement. So for every META SQL statement there's one Stopwatch created. In the case of runtime error there's also one Counter created.
+
+To activate this `SqlMonitor` implementation, we have to implement the factory `SqlMonitorFactory`:
+
+    public class SimonSqlMonitorFactory implements SqlMonitorFactory {
+
+        private final Logger logger = LoggerFactory.getLogger(getClass());
+
+        private MonitoringManager manager;
+        private String monitorName;
+
+        @Override
+        public SqlMonitor getSqlMonitor(String name, Map<String, Object> features) {
+            if (logger.isDebugEnabled()) {
+                logger.debug("SQLF " + name);
+            }
+            return new SimonSqlMonitor(name, manager, monitorName);
+        }
+
+        @Required
+        public void setManager(MonitoringManager manager) {
+            this.manager = manager;
+        }
+
+        @Required
+        public void setMonitorName(String monitorName) {
+            this.monitorName = monitorName;
+        }
+
+    }
 
 TODO
