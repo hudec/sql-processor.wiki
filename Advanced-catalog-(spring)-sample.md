@@ -89,15 +89,7 @@ Also the Ehcache configuration must be established in `ehcache.xml`:
 
     </ehcache>
 
-And the final modification in `pom.xml`:
-
-   ...
-            <dependency>
-                <groupId>org.hsqldb</groupId>
-                <artifactId>hsqldb</artifactId>
-                <version>2.5.0</version>
-            </dependency>
-   ...
+Of course the `pom.xml` must include the `Ehcache` dependency.
 
 ####SQL Processor execution statistics
 
