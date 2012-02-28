@@ -289,5 +289,10 @@ To put it all together in the `applicationContext-business.xml`:
     </bean>
     ...
 
+Next, we have to run the Catalog sample using the next commands:
+
+    export MAVEN_OPTS="-Dcom.sun.management.jmxremote -Djava.rmi.server.hostname=localhost -Dcom.sun.management.jmxremote.port=8090 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false"
+    cd catalog-spring/web
+    mvn jetty:run-war
 
 TODO - obtain the statistics output using Groovy script
