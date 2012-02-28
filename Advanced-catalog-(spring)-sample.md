@@ -93,7 +93,7 @@ Of course the `pom.xml` must include the `Ehcache` dependency.
 
 ####SQL Processor execution statistics
 
-In the production the monitoring of the SQL statements execution is a must. The SQL Processor has an interface `SqlMonitor`, which is devoted to these purposes. In the process of all the META SQL statements execution the simple implemetation of this interface `SqlEmptyMonitor` is called by default. We can supply an enhanced implementation of this interface `SimonSqlMonitor`:
+In the production the monitoring of the SQL statements execution is a must. The SQL Processor has the interface `SqlMonitor`, which is devoted to these purposes. In the process of all the META SQL statements execution the simple implemetation of this interface `SqlEmptyMonitor` is called by default. We can supply an enhanced implementation of this interface `SimonSqlMonitor`:
 
     public class SimonSqlMonitor implements SqlMonitor {
 
