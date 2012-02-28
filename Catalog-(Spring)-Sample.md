@@ -2,7 +2,7 @@ This simple web application is used to present the very basic features of the SQ
 
 Catalog itself is based on _Wicket+Spring+Maven+Jetty_. In this version there's used Oracle or HSQLDB as a database. It's a simple web application, which enable you to do all CRUD operations on the database table `ITEM` using the SQL Processor. At he same time the SQL Processor is used for all queries execution. It produces a list of pets based on a search criteria.
 
-So this version of the Catalog sample presents the ability of the SQL Processor to **provide all database related operations on top of Spring DAO**.
+So this version of the Catalog sample presents the ability of the SQL Processor to **provide all database related operations on top of Spring DAO**. The Hibernate ORM isn't used at all.
 
 ###To run this sample on HSQLDB
 
@@ -11,8 +11,6 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
     `git clone https://github.com/hudec/sql-processor.git`
 
     `cd sql-processor/sql-samples`
-
-    `git checkout sql-processor-samples-1.6.0`
 
 2. compile the SQL Processor samples
 
@@ -33,8 +31,6 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
     `git clone https://github.com/hudec/sql-processor.git`
 
     `cd sql-processor/sql-samples`
-
-    `git checkout sql-processor-samples-1.6.0`
 
 2. install Oracle XE, a good tutorial for Ubuntu you can find at [[http://mediakey.dk/~cc/ubuntu-howto-install-oracle/]]
 
@@ -254,7 +250,7 @@ The `sqlFactory` is injected into this DAO using the Spring DI in `applicationCo
         </bean>
     ...
 
-That's it. No plumbing code to build SQL query, to put data into the SQL prepared statement or to get the data from the query result set. Based on data in a search form the query can be
+That's it. No plumbing code to build the SQL query, to put data into the SQL prepared statement or to get the data from the query result set. Based on data in a search form the query can be
 
     select
             it.itemid,
