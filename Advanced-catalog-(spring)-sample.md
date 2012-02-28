@@ -234,4 +234,32 @@ To activate this `SqlMonitor` implementation, we have to implement the factory `
 
     }
 
+And finally we'd like to have a unique name prefix for all Simons and also we'd like to have all Simon accessible as JMX MBeans:
+
+    public class MonitoringManager {
+
+        Manager manager = new SwitchingManager();
+
+        JmxRegisterCallback jmxRegisterCallback;
+
+        public Manager getManager() {
+            return manager;
+        }
+
+        public void setManager(Manager manager) {
+            this.manager = manager;
+        }
+
+        public JmxRegisterCallback getJmxRegisterCallback() {
+            return jmxRegisterCallback;
+        }
+
+        public void setJmxRegisterCallback(JmxRegisterCallback jmxRegisterCallback) {
+            this.jmxRegisterCallback = jmxRegisterCallback;
+            if (jmxRegisterCallback != null) {
+                manager.callback().addCallback(jmxRegisterCallback);
+            }
+        }
+    }
+
 TODO
