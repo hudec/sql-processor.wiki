@@ -1,0 +1,94 @@
+This is a light modification of the simple web application introduced in [[Catalog (Spring) Sample]]. The next features are presented:
+
+* the second level cache usage
+
+* the SQL Processor execution statistics
+
+###Second level cache
+
+We can utilize the Spring cache abstraction as is described at [[http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/cache.html]]. The modified DAO is the next one:
+
+    public class ItemDao {
+
+        ...
+
+        @Cacheable(value = "itemCache", key = "#id")
+        public Item findById(Long id) {
+            SqlSession session = getSqlSession();
+            Item item = getCrudEngine("GET_ITEM").get(session, Item.class, new Item(id));
+            logger.info("findById: " + item.toDebugString());
+            return item;
+        }
+
+        @CacheEvict(value = "itemCache", key = "#item.itemid")
+        public Item create(Item item) {
+            SqlSession session = getSqlSession();
+            logger.info("create: " + item.toDebugString());
+            getCrudEngine("INSERT_ITEM").insert(session, item);
+            logger.info("create: " + item.toDebugString());
+            return item;
+        }
+
+        @CacheEvict(value = "itemCache", key = "#item.itemid")
+        public Item update(Item item) {
+            SqlSession session = getSqlSession();
+            logger.info("update: " + item.toDebugString());
+            getCrudEngine("UPDATE_ITEM").update(session, item);
+            logger.info("update: " + item.toDebugString());
+            return item;
+        }
+
+        @CacheEvict(value = "itemCache", key = "#id")
+        public void delete(Long id) {
+            SqlSession session = getSqlSession();
+            logger.info("delete: " + id);
+            getCrudEngine("DELETE_ITEM").delete(session, new Item(id));
+        }
+
+        ...
+    }
+
+The simplistic approach is used. In all CRUD operations with the exception of `RETRIEVE` the cache is evicted. In the case of `RETRIEVE` operation the output value from the SQL Processor execution (`findById`) is seeded into the cache. It can be verified by displaying the detail form of some cat in the browser. The next time the same cat is depicted, the SQL Processor doesn't execute the META SQL `GET_ITEM`. To see it, the `log4j.properties` has to be change to active the SQL Processor DEBUG output.
+
+We can use for example the OSS `Ehcache`. To integrate it, the `applicationContext-business.xml` has to be modified:
+
+    <beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:tx="http://www.springframework.org/schema/tx" xmlns:context="http://www.springframework.org/schema/context"
+        xmlns:cache="http://www.springframework.org/schema/cache" xmlns:p="http://www.springframework.org/schema/p"
+        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+                            http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.0.xsd
+	                    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.0.xsd
+                            http://www.springframework.org/schema/cache http://www.springframework.org/schema/cache/spring-cache-3.1.xsd">
+
+        <context:annotation-config />
+
+        <!-- define cache annotation driver - for DAO class proxy target class = true, for DAO interface false (default) -->
+        <cache:annotation-driven proxy-target-class="true"/>
+    
+        <bean id="cacheFactory" class="org.springframework.cache.ehcache.EhCacheManagerFactoryBean" p:config-location="classpath:ehcache.xml"/>   
+    
+        <bean id="cacheManager" class="org.springframework.cache.ehcache.EhCacheCacheManager" p:cache-manager-ref="cacheFactory"/>
+    ...
+
+Also the Ehcache configuration must be established in `ehcache.xml`:
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <ehcache xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://ehcache.org/ehcache.xsd" updateCheck="false">
+
+        <diskStore path="java.io.tmpdir"/>
+
+        <defaultCache eternal="false" maxElementsInMemory="1000"
+            overflowToDisk="false" diskPersistent="false" timeToIdleSeconds="0"
+            timeToLiveSeconds="600" memoryStoreEvictionPolicy="LRU" statistics="true" />
+
+        <cache name="itemCache" eternal="false"
+            maxElementsInMemory="100" overflowToDisk="false" diskPersistent="false"
+            timeToIdleSeconds="0" timeToLiveSeconds="300"
+            memoryStoreEvictionPolicy="LRU" statistics="true" />
+
+    </ehcache>
+
+####SQL Processor execution statistics
+
+TODO
