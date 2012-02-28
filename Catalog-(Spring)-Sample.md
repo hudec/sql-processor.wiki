@@ -10,7 +10,9 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
 
     `git clone https://github.com/hudec/sql-processor.git`
 
-    `cd sql-processor/sql-samples`
+    `cd sql-processor`<br>
+    `mvn clean install`<br>
+    `cd sql-samples`
 
 2. compile the SQL Processor samples
 
@@ -18,8 +20,7 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
 
 3. run web application
 
-    `cd catalog-spring/web`
-
+    `cd catalog-spring/web`<br>
     `mvn jetty:run-war`
 
 4. access the web application on the URL [[http://localhost:8080/catalog]]
@@ -30,7 +31,9 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
 
     `git clone https://github.com/hudec/sql-processor.git`
 
-    `cd sql-processor/sql-samples`
+    `cd sql-processor`<br>
+    `mvn clean install`<br>
+    `cd sql-samples`
 
 2. install Oracle XE, a good tutorial for Ubuntu you can find at [[http://mediakey.dk/~cc/ubuntu-howto-install-oracle/]]
 
@@ -54,8 +57,7 @@ you can use the SQL Developer from [[http://www.oracle.com/technetwork/developer
 
 8. run web application
 
-    `cd web`
-
+    `cd web`<br>
     `mvn jetty:run-war`
 
 9. access web application on the URL [[http://localhost:8080/catalog]]
