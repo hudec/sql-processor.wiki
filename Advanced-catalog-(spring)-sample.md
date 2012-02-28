@@ -302,4 +302,22 @@ And, at the end, we can utilize the Groovy script `sql-stats.groovy` to obtain t
 
 In this case the next statistics is presented for the `INSERT_ITEM` META SQL statement:
 
+    Statistics for catalog.INSERT_ITEM
+      counter            : 29
+      total              : 108ms 169µs 578ns
+      mean               :   3ms 729µs 985ns
 
+      max                :  62ms 970µs 424ns
+      maxTimestamp       : 2012.02.28 AD at 21:08:31 CET
+      min                : 981µs  61ns
+      minTimestamp       : 2012.02.28 AD at 21:08:31 CET
+      last               :   1ms   4µs 842ns
+
+      active             : 0
+      maxActive          : 0
+      maxActiveTimestamp : 1970.01.01 AD at 01:00:00 CET
+
+      note               : null
+      standardDeviation  : 1.1204351858031606E7
+      variance           : 1.3002098272138262E14
+      varianceN          : 1.2553750055857633E14
