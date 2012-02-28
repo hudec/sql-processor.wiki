@@ -262,4 +262,32 @@ And finally we'd like to have a unique name prefix for all Simons and also we'd 
         }
     }
 
+To put it all together in the `applicationContext-business.xml`:
+
+    ...
+    <bean id="sqlJmxRegisterCallback" class="org.javasimon.jmx.JmxRegisterCallback">
+        <constructor-arg name="domain" value="sql-processor"/>
+    </bean>
+
+    <bean id="sqlMonitoringManager" class="org.sqlproc.sample.catalog.monitor.MonitoringManager">
+        <property name="jmxRegisterCallback" ref="sqlJmxRegisterCallback" />
+    </bean>
+
+    <bean id="sqlMonitorFactory" class="org.sqlproc.sample.catalog.monitor.SimonSqlMonitorFactory">
+        <property name="manager" ref="sqlMonitoringManager" />
+        <property name="monitorName" value="catalog" />
+    </bean>
+
+    <bean id="sqlFactory" class="org.sqlproc.engine.jdbc.JdbcEngineFactory">
+        <property name="metaFilesNames">
+            <list>
+                <value>statements.qry</value>
+            </list>
+        </property>
+        <property name="filter" value="${db.type}" />
+        <property name="monitorFactory" ref="sqlMonitorFactory"/>
+    </bean>
+
+
+
 TODO
