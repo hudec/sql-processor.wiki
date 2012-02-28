@@ -234,7 +234,7 @@ To activate this `SqlMonitor` implementation, we have to implement the factory `
 
     }
 
-And finally we'd like to have a unique name prefix for all Simons and also we'd like to have all Simon accessible as JMX MBeans:
+And finally we'd like to have a unique name prefix for all Simons and also we'd like to have all Simons accessible as JMX MBeans:
 
     public class MonitoringManager {
 
