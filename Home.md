@@ -35,6 +35,7 @@ The SQL Processor Javadoc is available at
 * [[Catalog (JPA) Sample]] - a simple web application on top of JPA and Hibernate ORM
 * [[Catalog (Hibernate) Sample]] - a simple web application on top of Hibernate ORM
 * [[Catalog (Spring) Sample]] - a simple web application on top of Spring DAO
+* [[Advanced Catalog (Spring) Sample]] - a simple web application presents the second level cache usage and the SQL execution statistics 
 
 ###The Reference Guide
 
