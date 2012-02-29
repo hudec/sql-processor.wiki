@@ -28,6 +28,7 @@ http://repo2.maven.org/maven2/org/sqlproc/<br>
 gedit ~/git/sql-processor/scripts/change-version.xml<br>
 1.6.1-SNAPSHOT to 1.6.1 <br>
 and<br>
+cd ~/git/sql-processor/scripts/<br>
 ant -f change-version.xml<br>
 cd ~/git/sql-processor/sql-samples/<br>
 mvn clean install<br>
@@ -42,6 +43,7 @@ git push origin --tags<br>
 gedit ~/git/sql-processor/scripts/change-version.xml<br>
 1.6.1 to 1.7.0-SNAPSHOT<br>
 and<br>
+cd ~/git/sql-processor/scripts/<br>
 ant -f change-version.xml<br>
 cd ~/git/sql-processor<br>
 mvn clean install<br>
