@@ -58,6 +58,17 @@ The SQL Processor Javadoc is available at
 **Next couple of months I'm working on rather a big project. So the current issues are going to be postponed.**
 
 
+### March 1st, 2012 - Version 1.7.1
+
+The version 1.7.1 is ready and released. The new features are:
+
+* DB2 is the 6th directly supported database
+* MSSQL is the 7th directly supported database
+* New tutorial [[Advanced Catalog (Spring) Sample]] for 
+
+* * the second level cache usage
+* * the SQL Processor (statements execution) statistics
+
 ### February 6th, 2012 - Version 1.7.0
 
 The version 1.7.0 is ready and released. The new features are:
