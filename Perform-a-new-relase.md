@@ -75,7 +75,7 @@ git st<br>
 
 ### Announce it
 edit https://github.com/hudec/sql-processor/wiki - update News<br>
-cd git/sql-processor.wiki/<br>
+cd ~/git/sql-processor.wiki/<br>
 git pull<br>
 
 ### settings.xml content
