@@ -10,6 +10,16 @@ The best IDE for the SQL Processor development is **STS**, this time in version 
 * Xpand SDK	1.1.1
 * Xtext SDK	2.0.1
 
+###STS for 1.8.0
+The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.0.0.RELEASE**.  For the SQL Processor Eclipse plugin usage or development (as it is based on **Xtext 2.3**), the next installation is also required: 
+
+* Ecore Tools SDK	1.1.0
+* EMF - Eclipse Modeling Framework SDK	2.8.0
+* MWE 2 language SDK	2.3.0
+* MWE 2 runtime SDK	2.3.0
+* Xpand SDK	1.2.1
+* Xtext SDK	2.3.0
+
 ###Eclipse
 Another possibility is to use the **Eclipse 3.7.1 (Indigo)**. For the SQL Processor Eclipse plugin usage or development (as it is based on **Xtext 2.0**), the next installation is recommended:
 
