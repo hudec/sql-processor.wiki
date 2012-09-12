@@ -69,6 +69,8 @@ For it's requirements please see [[Coding Standards]]. This new plugin is going 
 * POJO modelling and source code generation
 * POJO model generation based on DB model
 
+The working sample is [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]].
+
 ### March 1st, 2012 - Version 1.7.1
 
 The version 1.7.1 is ready and released. The new features are:
