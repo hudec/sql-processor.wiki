@@ -51,15 +51,25 @@ The SQL Processor Javadoc is available at
 * [[Meta SQL Statements]] - the artifacts definition in the meta statements file
 * [[Using the API]] - the primary SQL Processor contracts
 * [[Eclipse plugin tutorial]] - it enables smart artifacts definition/writing
+* [[New Eclipse plugin tutorial]] - it enables POJO modelling and DB layout grabbing
 * [[Perform a new relase]] - HOWTO perfom a new SQL Processor release
 
 ## News
 
 **Next couple of months I'm working on rather a big project. So the current issues are going to be postponed.**
 
+### October 12th, 2012 - Eclipse plugin 1.1.0
+
+The new SQL Processor Eclipse plugin 1.1.0 can be downloaded as binaries from
+
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.1.0.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.1.0.jar]]
+
+For the new features please see [[Eclipse plugin tutorial]]
+
 ### September 12th, 2012 - Eclipse plugin 1.1.0
 
-The SQL upcoming Processor Eclipse plugin 1.1.0 can be downloaded as binaries from
+The upcoming SQL Processor Eclipse plugin 1.1.0 can be downloaded as binaries from
 
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.1.0-SNAPSHOT.jar]]
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.1.0-SNAPSHOT.jar]]
