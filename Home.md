@@ -65,7 +65,7 @@ The new SQL Processor Eclipse plugin 1.1.0 can be downloaded as binaries from
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.1.0.jar]]
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.1.0.jar]]
 
-For the new features please see [[Eclipse plugin tutorial]]
+For the new features please see [[New Eclipse plugin tutorial]]
 
 ### September 12th, 2012 - Eclipse plugin 1.1.0
 
