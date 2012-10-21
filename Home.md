@@ -58,6 +58,19 @@ The SQL Processor Javadoc is available at
 
 **Next couple of months I'm working on rather a big project. So the current issues are going to be postponed.**
 
+### October 21th, 2012 - Version 1.8.0
+
+The version 1.8.0 is ready and released. The reasons to release it 
+
+* compatibility with the Eclipse plugin 1.1.0
+* Maven 3
+* Libraries upgrade 
+
+* * Hibernate 4.1.x (not compatible with Hibernate 3!)
+* * Spring 3.1.x
+* * Wicket 1.5.x (samples)
+* * STS 3.0.x (dev)
+
 ### October 12th, 2012 - Eclipse plugin 1.1.0
 
 The new SQL Processor Eclipse plugin 1.1.0 can be downloaded as binaries from
