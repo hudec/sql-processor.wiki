@@ -18,9 +18,9 @@ The SQL Processor is available from the next Maven repos:
 
 The SQL Processor Javadoc is available at
 
-* [[http://hudec.github.com/javadoc/1.7.1/core/index.html]]
-* [[http://hudec.github.com/javadoc/1.7.1/hibernate/index.html]]
-* [[http://hudec.github.com/javadoc/1.7.1/spring/index.html]]
+* [[http://hudec.github.com/javadoc/1.8.0/core/index.html]]
+* [[http://hudec.github.com/javadoc/1.8.0/hibernate/index.html]]
+* [[http://hudec.github.com/javadoc/1.8.0/spring/index.html]]
 
 ###Tutorials
 
@@ -60,7 +60,7 @@ The SQL Processor Javadoc is available at
 
 ### October 21th, 2012 - Version 1.8.0
 
-The version 1.8.0 is ready and released. The reasons to release it 
+The version 1.8.0 is ready and released. The reasons to release it:
 
 * compatibility with the Eclipse plugin 1.1.0
 * Maven 3
