@@ -15,7 +15,7 @@ The simplest way to install the SQL Processor plugin is to copy the following ja
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-1.1.0.jar]]
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.1.0.jar]]
 
-The dropins directory is located in the STS/Eclipse main directory. For example is can be `~/springsource/sts-3.0.0.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed).
+The dropins directory is located in the STS/Eclipse main directory. For example is can be `~/springsource/sts-3.0.0.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed, please see [[Coding Standards]]).
 
 ##POJOs 
 The POJO beans (input forms or result classes) used in the runtime artifacts can be processed in a couple of ways:
@@ -31,7 +31,7 @@ The POJO beans (input forms or result classes) used in the runtime artifacts can
 
 To enable these features, the following directive should be declared
 
-    resolve references ON;
+    resolve-pojo-on;
 
 Next, all input forms and result classes should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). The following snippet lists all POJO beans used in this sample:
 
