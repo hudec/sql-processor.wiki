@@ -320,14 +320,14 @@ SQLEP has defined 2 more advanced templates to improve the coding efficiency:
 ##### Plugin doesn't resolve POJO's:
 * check the Java POJO is in actual project or it's class is in dependency jar
 * check `resolve-pojo-on` control directive in the definition file
-* change this directive to `resolve-pojo-off` and back to `resolve-pojo-on`
+* change this directive to `resolve-pojo-off` (and save this file) and back to `resolve-pojo-on` (and save this file)
 
 ##### Plugin doesn't resolve DB usages:
 * check the DB is online and the account isn't locked
 * check the JDBC driver is in the classpath
 * check the database attributes are correct in the definition file
 * check `database-is-online` control directive in the definition file
-* change this directive to `database-is-offline` and back to `database-is-online`
+* change this directive to `database-is-offline` (and save this file) and back to `database-is-online` (and save this file)
 
 ##### Warning
 The SQL Processor Eclipse plugin (SQLEP) Tutorial for the former SQLP release can be found here [[Eclipse plugin tutorial 1]]
