@@ -1,21 +1,21 @@
 ##Introduction
-The SQL Processor Eclipse plugin (SQLEP) enables smart edition of the SQL Processor (SQLP) artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation every file with the extension `qry` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
+The SQL Processor Eclipse plugin (**SQLEP**) enables smart edition of the SQL Processor (**SQLP**) artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation every file with the extension `qry` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
 
 [[plugin11-overview.png]]
 
 It is based on the [Xtext](http://www.eclipse.org/Xtext/) and offers all its advanced features, like syntax coloring, code completion, outline, validation and so on. <br>
 The Xtext based grammar is more advanced compared to the ANTLR based grammar used in the runtime. To prevent the runtime errors due to this restriction, the rule of thumb is to put all advanced artifacts into a separate file. For example, you can use the next two files 
 
-* `statements.qry` contains the standard SQL Processor artifacts (**runtime artifacts**), as they are described in [[Meta SQL Statements]]. This file is used in the runtime, as it's described in [[Simple Tutorial]] for example.
-* `definitions.qry` contains only artifacts (**control artifacts**), which are used by the SQL Processor plugin itself. In fact they are control directives, which help the Eclipse plugin to model the relationships between the runtime artifacts.
+* `statements.qry` contains the standard SQLP artifacts (**runtime artifacts**), as they are described in [[Meta SQL Statements]]. This file is used in the runtime, as it's described in [[Simple Tutorial]] for example.
+* `definitions.qry` contains only artifacts (**control artifacts**), which are used by the SQLEP itself. In fact they are control directives, which help the Eclipse plugin to model the relationships between the runtime artifacts.
 
 ##Installation
 The simplest way to install the SQL Processor plugin is to copy the following jars into dropins directory:
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-1.0.0.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.0.0.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-1.1.0.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.1.0.jar]]
 
-The dropins directory is located in the STS/Eclipse main directory. For example is can be `~/springsource/sts-2.7.0.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modeling plugins like XText should be installed).
+The dropins directory is located in the STS/Eclipse main directory. For example is can be `~/springsource/sts-3.0.0.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed).
 
 ##POJOs 
 The POJO beans (input forms or result classes) used in the runtime artifacts can be processed in a couple of ways:
