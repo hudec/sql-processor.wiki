@@ -48,6 +48,33 @@ After saving the POJO `Library` is automatically generated in the directory `src
       // other getters and setters
     }
 
+To force the feature in the IDE, the project has to be imported with the following snippets in the `pom.xml`:
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>1.7</version>
+                <executions>
+                    <execution>
+                        <id>add-source</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>src-gen</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            ....
+    </build>
+
+TODO
 
 ##POJO model generation based on DB model
 TODO
