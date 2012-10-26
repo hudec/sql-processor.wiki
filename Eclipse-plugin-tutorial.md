@@ -1,7 +1,5 @@
-##The SQL Processor Eclipse plugin (SQLEP) Tutorial for the former SQLP relaese can be found here [[Eclipse plugin tutorial 1]]
-
 ##Introduction
-The SQL Processor Eclipse plugin enables smart edition of the SQL Processor artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation every file with the extension `qry` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
+The SQL Processor Eclipse plugin (SQLEP) enables smart edition of the SQL Processor (SQLP) artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation every file with the extension `qry` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
 
 [[plugin-overview.png]]
 
@@ -330,3 +328,7 @@ SQL Processor plugin has defined 2 more advanced templates to improve the coding
 * check the database attributes are correct in the definition file
 * check the `database online` attribute in definition file
 * change to `database online OFF` and back to `database online ON`
+
+##### Warning
+The SQL Processor Eclipse plugin (SQLEP) Tutorial for the former SQLP relaese can be found here [[Eclipse plugin tutorial 1]]
+
