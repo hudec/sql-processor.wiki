@@ -206,9 +206,9 @@ Next example, it can help with the META types proposing their possible values:
 Some types are synonyms for the basic types, for example `bool` is synonym to `boolean`.
 
 ##CRUD templates
-SQL Processor plugin has defined 5 CRUD templates for basic CRUD operations - select, insert, update, optimistic update and delete. 
+SQLEP has defined 5 CRUD templates for the basic CRUD operations - select, insert, update, optimistic update and delete. 
 
-Here is a simple CRUD example – let's have a database table `PERSON` with the (ORACLE) layout.
+Here is a simple CRUD example – let's have a database table `PERSON` with the next (ORACLE) layout.
 
     CREATE TABLE PERSON (
       ID NUMBER(19) NOT NULL,
@@ -255,15 +255,15 @@ We'd like to have a person data in this table (=one database row). The result cl
     GET_PERSON(CRUD)=
     ;
 
-Now we define attributes in `definitions.qry` (attribute `database online` can be `OFF` before all database attributes are set):
+Now we define the next control directives in `definitions.qry`:
 
-    resolve references ON; 
-    database online ON;
-    database driver oracle.jdbc.OracleDriver;
-    database url jdbc:oracle:thin:@127.0.0.1:1521:xe;
-    database username sql;
-    database password sql;
-    //database schema sql;
+    resolve-pojo-on;
+    database-is-online;
+    database-jdbc-driver oracle.jdbc.OracleDriver;
+    database-has-url jdbc:oracle:thin:@127.0.0.1:1521:xe;
+    database-login-username sqlsample;
+    database-login-password sqlsample;
+    database-active-schema SQLSAMPLE;
 
     pojo person org.sqlproc.engine.model.Person;
 
@@ -275,11 +275,11 @@ Now we define attributes in `definitions.qry` (attribute `database online` can b
 
     dbcol GET_PERSON person;
 
-When the definition file is actually finished, we can changed the meta statement file. We put the cursor after the term `GET_PERSON(CRUD)=` and press `Ctrl+Space`. The list of basic CRUD templates is shown and we can pick up the select CRUD statement. The result is:
+When the definition file is actually finished, we can switch to the meta statement file. We put the cursor after the term `GET_PERSON(CRUD)=` and press `Ctrl+Space`. The list of basic CRUD templates is shown and we can pick up the select CRUD statement. The result is:
 
 [[plugin-template.png]]
 
-Some POJO attributes names can be invalid as they are derived from the the names of the database columns using the camel case algorithm. We can utilize again the content assist to fix them based on the real attributes names. The result `statemets.qry` is the next one:
+Some POJO attributes' names can be invalid as they are derived from the the names of the database columns using the camel case algorithm. We can utilize again the content assist to fix them based on the real attributes names. The result `statemets.qry` is the next one:
 
     GET_PERSON(CRUD)=
         select %ID @id, %BIRTHDATE @birthDate, %CREATEDDATE @createdDate, %CREATEDBY @createdBy, %LASTUPDATED @lastUpdated, %LASTUPDATEDBY @lastUpdatedBy, %VERSION @version, %NAME_FIRST @first, %NAME_LAST @last
@@ -297,7 +297,7 @@ Some POJO attributes names can be invalid as they are derived from the the names
         }
     ;
 
-Optimistic update is a special case, where it plays an important role VERSION column (number). When you update the record, the VERSION value will be increased by 1.
+Optimistic update is a special case, where the VERSION column (number) plays an important role. When you update the record, the VERSION value will be increased by 1.
 
     UPDATE_PERSON(CRUD)=
       update PERSON
@@ -309,7 +309,7 @@ Optimistic update is a special case, where it plays an important role VERSION co
     ;
 
 ##Advanced templates
-SQL Processor plugin has defined 2 more advanced templates to improve the coding efficiency:
+SQLEP has defined 2 more advanced templates to improve the coding efficiency:
 
 * **pojos** - it loads the definitions of all POJO classes (the output classes or search forms) on the classpath. To enable the POJOs detection, these classes must be annotated with `org.sqlproc.engine.annotation.Pojo`.
 * **tables** - it loads the definitions of all database tables in the current schema
