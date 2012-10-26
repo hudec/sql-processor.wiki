@@ -139,7 +139,7 @@ In the META SQL statements all database tables names can be declared with the pr
       {#2 order by %NAME}
     ;
 
-In the runtime, the control characters `%%` are ignored. They are only recognized by the Eclipse plugin to activate the validation and content assist in the process of META SQL statement definition. This can be seen in the following picture:
+In the runtime, the control character sequence `%%` is ignored. It is only recognized by the Eclipse plugin to activate the validation and content assist in the process of META SQL statement definition. This can be seen in the following picture:
 
 [[plugin-table-validation-2.png]]
 
@@ -163,7 +163,7 @@ These definitions contain 3 or 5 columns
 * `prefix` is a keyword
 * the prefix value used in the META SQL statement
 
-The next effect is all the database columns usage is validated and the content assist can be utilized. In the META SQL statements all database columns names can be declared with the prefix `%`. For example in the statement `ALL_ALL_PEOPLE_AND_CONTACTS` there's a usage `%c.ID`:
+The result effect is that all the database columns usages are validated and the content assist can be utilized. In the META SQL statements all database columns names can be declared with the prefix `%`. For example in the statement `ALL_ALL_PEOPLE_AND_CONTACTS` there's a usage `%c.ID`:
 
     ALL_PEOPLE_AND_CONTACTS(QRY)=
       select %p.ID @id^long^id, %p.NAME @name, %c.ID @contacts.id^long^id, %p.ID @contacts.personId, %c.ADDRESS @contacts.address
@@ -175,7 +175,7 @@ The next effect is all the database columns usage is validated and the content a
       {#1 order by %p.NAME, %c.ADDRESS}
     ;
 
-In the runtime, the control character `%` is ignored. They are only recognized by the Eclipse plugin to activate the validation and content assist in the process of META SQL statement definition. This can be seen in the following picture:
+In the runtime, the control character `%` is ignored. It is only recognized by the Eclipse plugin to activate the validation and content assist in the process of META SQL statement definition. This can be seen in the following picture:
 
 [[plugin-column-assist.png]]
 
