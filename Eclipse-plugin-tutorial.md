@@ -315,20 +315,20 @@ SQLEP has defined 2 more advanced templates to improve the coding efficiency:
 * **tables** - it loads the definitions of all database tables in the current schema
 
 ## Problems
-**Remember - the definitions and statements file must be in same directory.**
+**Remember - the definitions and statements files must be in same directory.**
 
 ##### Plugin doesn't resolve POJO's:
-* check the Java pojo is in actual project or it's class is in dependency jar
-* check `resolve references` attribute in definition file
-* change to `resolve references OFF` and back to `resolve references ON`
+* check the Java POJO is in actual project or it's class is in dependency jar
+* check `resolve-pojo-on` control directive in the definition file
+* change this directive to `resolve-pojo-off` and back to `resolve-pojo-on`
 
 ##### Plugin doesn't resolve DB usages:
 * check the DB is online and the account isn't locked
 * check the JDBC driver is in the classpath
 * check the database attributes are correct in the definition file
-* check the `database online` attribute in definition file
-* change to `database online OFF` and back to `database online ON`
+* check `database-is-online` control directive in the definition file
+* change this directive to `database-is-offline` and back to `database-is-online`
 
 ##### Warning
-The SQL Processor Eclipse plugin (SQLEP) Tutorial for the former SQLP relaese can be found here [[Eclipse plugin tutorial 1]]
+The SQL Processor Eclipse plugin (SQLEP) Tutorial for the former SQLP release can be found here [[Eclipse plugin tutorial 1]]
 
