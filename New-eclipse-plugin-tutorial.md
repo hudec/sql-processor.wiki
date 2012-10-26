@@ -48,7 +48,7 @@ After the `pojo.qry` saving - the POJO `Library.java` is automatically generated
       // other getters and setters
     }
 
-To force the feature in the IDE, the project has to be imported with the following snippets in the `pom.xml`:
+To force this feature in the IDE, the project has to be imported with the following snippets in the `pom.xml`:
 
     <build>
         <plugins>
