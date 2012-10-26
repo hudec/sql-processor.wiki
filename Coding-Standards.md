@@ -1,16 +1,6 @@
 ##Introduction
 
-###STS
-The best IDE for the SQL Processor development is **STS**, this time in version **2.8.1.RELEASE**.  For the SQL Processor Eclipse plugin usage or development (as it is based on **Xtext 2.0**), the next installation is also required: 
-
-* Ecore Tools SDK	1.0.0
-* EMF - Eclipse Modeling Framework SDK	2.7.1
-* MWE 2 language SDK	2.0.1
-* MWE 2 runtime SDK	2.0.1
-* Xpand SDK	1.1.1
-* Xtext SDK	2.0.1
-
-###STS for 1.8.0
+###STS for the SQLP 1.8.0 and newer
 The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.0.0.RELEASE**.  For the SQL Processor Eclipse plugin usage or development (as it is based on **Xtext 2.3**), the next installation is also required: 
 
 * Ecore Tools SDK	1.1.0
@@ -20,7 +10,17 @@ The best IDE for the new version of the SQL Processor development is **STS**, th
 * Xpand SDK	1.2.1
 * Xtext SDK	2.3.0
 
-###Eclipse
+###STS for the SQLP 1.7.1 and older
+The best IDE for the older version of the SQL Processor development is **STS**, this time in version **2.8.1.RELEASE**.  For the SQL Processor Eclipse plugin usage or development (as it is based on **Xtext 2.0**), the next installation is also required: 
+
+* Ecore Tools SDK	1.0.0
+* EMF - Eclipse Modeling Framework SDK	2.7.1
+* MWE 2 language SDK	2.0.1
+* MWE 2 runtime SDK	2.0.1
+* Xpand SDK	1.1.1
+* Xtext SDK	2.0.1
+
+###Eclipse for the SQLP 1.7.1 and older
 Another possibility is to use the **Eclipse 3.7.1 (Indigo)**. For the SQL Processor Eclipse plugin usage or development (as it is based on **Xtext 2.0**), the next installation is recommended:
 
 * eclipse-SDK-3.7.1-linux-gtk.tar.gz
@@ -67,7 +67,12 @@ and the plugins:
              */
 
 ##Build the SQL Processor
-All the SQL Processor projects are based on the Maven. So the import of type "Maven/Existing Maven Projects" into the STS/Eclipse has to be used. Of course, also the standard command line build can be used
+All the SQL Processor projects are based on the Maven
+
+* Maven 3 for the SQLP 1.8.0 and newer
+* Maven 2 for the SQLP 1.7.1 and older
+
+The import of type "Maven/Existing Maven Projects" into the STS/Eclipse has to be used. Of course, also the standard command line build can be used
 
     cd sql-processor
     mvn clean install
@@ -78,10 +83,13 @@ All the SQL Processor projects are based on the Maven. So the import of type "Ma
 To edit/modify the Eclipse Plugin, the import of type "General/Existing Projects into Worskpace" into the STS/Eclipse has to be used. Of course, also the standard command line build can be used. In this case the Maven 3 is required. For example the commands can be used
 
     cd sql-processor/sql-processor-eclipse
-    mvn3 clean install
+    mvn clean install
 
 To use the Eclipse plugin, the generated jars have to be activated in the STS/Eclipse. The simplest way is the next one
 
+    cp org.sqlproc.dsl/target/org.sqlproc.dsl.grammar-1.1.0.jar ~/springsource/sts-3.0.0.RELEASE/dropins/
+    cp org.sqlproc.dsl.ui/target/org.sqlproc.dsl.ui-1.1.0.jar ~/springsource/sts-3.0.0.RELEASE/dropins/
+or
     cp org.sqlproc.dsl/target/org.sqlproc.dsl.grammar-1.0.0.jar ~/springsource/sts-2.8.1.RELEASE/dropins/
     cp org.sqlproc.dsl.ui/target/org.sqlproc.dsl.ui-1.0.0.jar ~/springsource/sts-2.8.1.RELEASE/dropins/
 
