@@ -13,16 +13,16 @@ This tutorial is based on the sample project [[https://github.com/hudec/sql-proc
 ##POJO modelling and source code generation
 The SQLEP enables POJO definition using the Xtext grammar, like in the following snippets from the `pojo.qry`:
 
-package org.sqlproc.sample.simple.model {
+  package org.sqlproc.sample.simple.model {
 
-pojo Library serializable 1  {
-    id : java.lang.Long primaryKey
-    name : java.lang.String required
-    equals ::: id
-    hashCode ::: id
-    toString ::: id name
+  pojo Library serializable 1  {
+      id : java.lang.Long primaryKey
+      name : java.lang.String required
+      equals ::: id
+      hashCode ::: id
+      toString ::: id name
+    }
   }
-}
 
 After saving the POJO `Library` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/model`:
 
