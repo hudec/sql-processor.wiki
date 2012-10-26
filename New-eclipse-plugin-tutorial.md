@@ -24,7 +24,7 @@ The SQLEP enables POJO definition using the Xtext grammar, like in the following
     }
     }
 
-After saving the POJO `Library` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/model`:
+After the `pojo.qry` saving - the POJO `Library.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/model`:
 
     package org.sqlproc.sample.simple.model;
     import java.io.Serializable;
