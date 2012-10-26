@@ -83,7 +83,7 @@ The next picture presents the content assist in action. When you press a Ctrl-Sp
 
 [[plugin-col-assist.png]]
 
-**In fact, everywhere, where the POJO attribute is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identify all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect database objects usage.**
+**In fact, everywhere, where the POJO attribute is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identify all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect POJO objects usage.**
 
 ##Database objects 
 The database columns and tables used in the runtime artifacts can be processed in a couple of ways:
@@ -95,17 +95,17 @@ The database columns and tables used in the runtime artifacts can be processed i
 
 To enable these features, the following directive should be declared
 
-    database online ON;
+    database-is-online;
 
 Moreover, the connection to the database should be established, like in the following snippet: 
 
-    database driver oracle.jdbc.OracleDriver;
-    database url jdbc:oracle:thin:@127.0.0.1:1521:xe;
-    database username sqlsample;
-    database password sqlsample;
-    database schema SQLSAMPLE;
+    database-jdbc-driver oracle.jdbc.OracleDriver;
+    database-has-url jdbc:oracle:thin:@127.0.0.1:1521:xe;
+    database-login-username sqlsample;
+    database-login-password sqlsample;
+    database-active-schema SQLSAMPLE;
 
-The `database driver|url|username|password|schema` are keywords. Of course, the declared JDBC driver has to be on the classpath. Next, all used tables should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). The following snippet lists all database tables used in this sample:
+The `database-...` are keywords. Of course, the declared JDBC driver has to be on the classpath. Next, all used tables should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). The following snippet lists all database tables used in this sample:
 
     table person PERSON;
     table contact CONTACT;
