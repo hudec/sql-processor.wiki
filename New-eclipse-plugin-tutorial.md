@@ -13,46 +13,40 @@ This tutorial is based on the sample project [[https://github.com/hudec/sql-proc
 ##POJO modelling and source code generation
 The SQLEP enables POJO definition using the Xtext grammar, like in the following snippets from the `pojo.qry`:
 
-  package org.sqlproc.sample.simple.model {
+    package org.sqlproc.sample.simple.model {
 
-  pojo Library serializable 1  {
+    pojo Library serializable 1  {
       id : java.lang.Long primaryKey
       name : java.lang.String required
       equals ::: id
       hashCode ::: id
       toString ::: id name
     }
-  }
+    }
 
 After saving the POJO `Library` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/model`:
 
-package org.sqlproc.sample.simple.model;
+    package org.sqlproc.sample.simple.model;
+    import java.io.Serializable;
 
-import java.io.Serializable;
-
-public class Library implements Serializable {
-  
-  private static final long serialVersionUID = 1L;
+    public class Library implements Serializable {
+      private static final long serialVersionUID = 1L;
 	
-  public Library() {
-  }
+      public Library() {
+      }
+      public Library(String name) {
+        this.name = name;
+      }
   
-  public Library(String name) {
-    this.name = name;
-  }
-  
-  private Long id;
-    
-  public Long getId() {
-    return id;
-  }
-    
-  public void setId(Long id) {
-    this.id = id;
-  }
-
-  // other getters and setters
-}
+      private Long id;
+      public Long getId() {
+        return id;
+      }
+      public void setId(Long id) {
+        this.id = id;
+      }
+      // other getters and setters
+    }
 
 
 ##POJO model generation based on DB model
