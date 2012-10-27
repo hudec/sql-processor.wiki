@@ -93,10 +93,18 @@ This modification can be restricted to one table, like in the following example 
 
     pojogen-types-in-table CONTACT VARCHAR2(1)->:java.lang.Character;
 
+The name modification can be prescribed to the selected columns in any table. Next the column `ID` (and so attribute `id`) in table `CONTACT` is going be of type `java.lang.Short` and the column `PERSON_ID` (and so attribute `personId`  is going to be a reference to the POJO `Person` 
+
+    pojogen-types-for-columns CONTACT ID->:java.lang.Short PERSON_ID->::Person;
+
+The effects can be combined, like the name and type modification
+
+    pojogen-rename-columns CONTACT PERSON_ID->PERSON;
+    pojogen-types-for-columns CONTACT PERSON_ID->::Person;
+
 ### TODO
 
 
-types-for-columns
 show-type-for-column
 join-tables
 required-columns
