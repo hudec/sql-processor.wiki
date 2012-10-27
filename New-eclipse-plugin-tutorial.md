@@ -11,7 +11,7 @@ The best approach is to put all new control directives into a separate file `poj
 This tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]].
 
 ##POJO modelling and source code generation
-The SQLEP enables POJO definition using the Xtext grammar, like in the following snippets from the `pojo.qry`:
+The SQLEP enables POJO definition using the Xtext grammar, like in the following snippet from the `pojo.qry`:
 
     package org.sqlproc.sample.simple.model {
 
