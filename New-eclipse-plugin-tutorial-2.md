@@ -102,10 +102,15 @@ The effects can be combined, like the name and type modification
     pojogen-rename-columns CONTACT PERSON_ID->PERSON;
     pojogen-types-for-columns CONTACT PERSON_ID->::Person;
 
+We can ask for the SQL type like in the following code
+
+    pojogen-show-type-for-column CONTACT PHONE_NUMBER->VARCHAR2(100);
+
+Simply set the cursor after the control sequence `->` and press a Ctrl-Space.
+
 ### TODO
 
 
-show-type-for-column
 join-tables
 required-columns
 not-required-columns
