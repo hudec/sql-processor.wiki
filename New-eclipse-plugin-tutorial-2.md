@@ -71,6 +71,11 @@ We can model only selected columns in the target database. The selection can be 
 
     pojogen-ignore-columns SUBSCRIBER NAME CONTACT;
 
+We can inject new columns to the tables (and so POJOs). In the following example we added new attributes `homePhone` and `businessPhone to the POJO `Subscriber` related to table `SUBSCRIBER`
+
+    pojogen-create-columns SUBSCRIBER HOME_PHONE->:java.lang.String BUSINESS_PHONE->:java.lang.String;
+
+
 
 ### TODO
 
@@ -81,7 +86,6 @@ show-type-for-column
 join-tables
 required-columns
 not-required-columns
-create-columns
 rename-tables
 rename-columns
 ignore-one-to-many
