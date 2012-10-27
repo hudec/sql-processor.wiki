@@ -100,7 +100,7 @@ Inside the POJO there are attributes' definitions. The attribute can be native
 
 or it can be another Java class type
 
-    id : java.lang.Integer
+    id : java.lang.Long
 
 or it can be a reference to another POJO
 
@@ -160,6 +160,31 @@ The related methods in the generated Java class are created. After the control c
     public String toStringFull() {
       return "Library [id=" + id + ", name=" + name + "]";
     }
+
+For every attribute the getter and 2 setters are generated. For example for the attribute `id` in pojo `Library`
+
+
+      pojo Library serializable 1  {
+        id : java.lang.Long primaryKey
+        ...
+
+the following code is generated
+
+    private Long id;
+    public Long getId() {
+      return id;
+    }
+    public void setId(Long id) {
+      this.id = id;
+    }
+    public Library _setId(Long id) {
+      this.id = id;
+      return this;
+    }
+
+The setter `_setId` can be used in the Dutch style code
+
+    Library library = new Library().setId(1L)._setName("Mestska knihovna")
 
 ##POJO model generation based on DB model
 TODO
