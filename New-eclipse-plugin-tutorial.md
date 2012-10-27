@@ -104,5 +104,23 @@ or it can be another Java class type
 
 or it can be reference to another POJO
 
+    id :: BankAccount
+
+In all case the content assist can help. For example when you press a Ctrl-Space after a : control character, a list of Java classes on the classpath is offered.
+
+Moreover, the attributes can be of generic type
+
+    library : java.util.List <:Media>
+
+or array
+
+    contacts :: Contact[]
+
+Attribute can be accompanied with the postfix modifiers
+
+* `required` - in the case the related column in DB table is NOT NULL. This attribute becomes a parameter in the Java class constructor.
+* `discriminator` - the related column in DB table is discriminator
+* `primaryKey` - the related column in DB table is primary key
+
 ##POJO model generation based on DB model
 TODO
