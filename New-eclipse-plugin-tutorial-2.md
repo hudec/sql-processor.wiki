@@ -55,8 +55,16 @@ Of course there's a gap between the relation model of DB and the object model of
 
 In the case the connection to the target database is established, in all these directives again the content assist can be utilized. Everywhere the name of the database table is to be used, a list of all database tables can be presented in the popup window. Also everywhere the name of the database column is to be used, a list of all database columns can be presented in the popup window. 
 
+The syntax of all control directives is "hinted" again using the content assist.
+
 ### Tables selection
-We can create models only for selected tables in the target database.
+We can create models only for selected tables in the target database. The selection can be a positive one - only tables `BOOK` and `PERSON` are processed
+
+    pojogen-only-tables BOOK PERSON;
+
+The selection can be a negative one - the tables `LIBRARY` and `MOVIE` are not processed
+
+    pojogen-ignore-tables LIBRARY MOVIE;
 
 ### TODO
 
@@ -64,8 +72,6 @@ types-sqltypes
 types-in-table
 types-for-columns
 show-type-for-column
-ignore-tables
-only-tables
 join-tables
 ignore-columns
 required-columns
