@@ -86,7 +86,11 @@ Wen can change the name of the database columns (and so attributes). In the foll
 
 ### TODO
 
-types-sqltypes
+### Types modification
+Wen can change the attribute type. It can be done globally in the prescription, how to translate SQL type to Java type. In the following example every column with the type `VARCHAR(2)` is going to be attribute of type java.lang.Character
+
+    pojogen-types-sqltypes VARCHAR2(1)->:java.lang.Character;
+
 types-in-table
 types-for-columns
 show-type-for-column
