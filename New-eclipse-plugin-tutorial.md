@@ -98,7 +98,7 @@ Inside the POJO there are attributes' definitions. The attribute can be native
 
     id _int
 
-or it can be another Java class type
+or it can be another of Java class type
 
     id : java.lang.Long
 
@@ -126,9 +126,9 @@ Inside the POJO there can be also the next methods' definitions
 
     equals ::: id
     hashCode ::: id
-    toString ::: mediaId id personId
+    toString ::: id name
 
-The related methods in the generated Java class are created. After the control characters `:::` there's a list of all attributes, which are utilized inside the method body. For example for the previous model snippet the following code is generated for the pojo `Library`
+The related methods in the generated Java class are created. After the control characters `:::` there's a list of all attributes, which are utilized inside the method body. For example for the previous model snippet the following code is generated for the POJO `Library`
 
     @Override
     public boolean equals(Object obj) {
@@ -161,8 +161,7 @@ The related methods in the generated Java class are created. After the control c
       return "Library [id=" + id + ", name=" + name + "]";
     }
 
-For every attribute the getter and 2 setters are generated. For example for the attribute `id` in pojo `Library`
-
+For every attribute one getter and 2 setters are generated. For example for the attribute `id` in the POJO `Library`
 
       pojo Library serializable 1  {
         id : java.lang.Long primaryKey
