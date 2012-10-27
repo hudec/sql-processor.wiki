@@ -1,6 +1,6 @@
 ##POJO model generation based on DB model
 
-The next new feature of SQLEP is the ability to generate the POJOs model based on DB layout. It can significantly help to improve coding efficiency. 
+The next new feature of the SQLEP is the ability to generate the POJOs model based on DB layout. It can significantly help to improve coding efficiency. 
 
 It's usage is rather simple. Let's have the following control directives in the `definitions.qry`, as is described in [[Eclipse plugin tutorial]]:
 
@@ -17,4 +17,4 @@ Next in `pojo.qry` lets model package
     
     }
 
-Set cursor inside the  
+Set the cursor inside the curly brackets and press a Ctrl-Space. A content assist is activated and in the popup menu a couple of templates is offered. Select the new advanced template **pojogen - Pojo generator**. A block of model code is generated based on the DB layout. For every database table one POJO is created. For every database column one attribute is created. The type of attribute is related to the SQL type of database column based on internal rules (built in the SQLEP). 
