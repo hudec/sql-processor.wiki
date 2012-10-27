@@ -66,6 +66,12 @@ The selection can be a negative one - the tables `LIBRARY` and `MOVIE` are not p
 
     pojogen-ignore-tables LIBRARY MOVIE;
 
+### Columns selection
+We can model only selected columns in the target database. The selection can be a negative one - the columns `NAME` and `CONTACT` in table `SUBSCRIBER` are not processed
+
+    pojogen-ignore-columns SUBSCRIBER NAME CONTACT;
+
+
 ### TODO
 
 types-sqltypes
@@ -73,7 +79,6 @@ types-in-table
 types-for-columns
 show-type-for-column
 join-tables
-ignore-columns
 required-columns
 not-required-columns
 create-columns
