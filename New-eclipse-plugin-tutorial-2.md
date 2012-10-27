@@ -56,3 +56,27 @@ Of course there's a gap between the relation model of DB and the object model of
 ### Tables selection
 
 ### TODO
+
+types-sqltypes
+types-in-table
+types-for-columns
+show-type-for-column
+ignore-tables
+only-tables
+join-tables
+ignore-columns
+required-columns
+not-required-columns
+create-columns
+rename-tables
+rename-columns
+ignore-one-to-many
+ignore-many-to-one
+inherit-many-to-one
+create-one-to-many
+create-many-to-one
+table-many-to-many
+inherit-discriminator
+generate-methods
+implements-interfaces
+extends-class
