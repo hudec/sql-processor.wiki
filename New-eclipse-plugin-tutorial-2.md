@@ -75,7 +75,14 @@ We can inject new columns to the tables (and so POJOs). In the following example
 
     pojogen-create-columns SUBSCRIBER HOME_PHONE->:java.lang.String BUSINESS_PHONE->:java.lang.String;
 
+### Names changes
+Wen can change the name of the database tables (and so POJOs). In the following example we change the `SUBSCRIBER` to `LIBRARY_SUBSCRIBER` (and so the POJO `LibrarySubscriber`)
 
+    pojogen-rename-tables SUBSCRIBER->LIBRARY_SUBSCRIBER;
+
+Wen can change the name of the database columns (and so attributes). In the following example we change the `NAME` to `SUBSCRIBER_NAME` (and so the attribute `subscriberName`) and `CONTACT` to `SUBSCRIBER_CONTACT` (and so the attribute `subscriberContact`)
+
+    pojogen-rename-columns SUBSCRIBER NAME->SUBSCRIBER_NAME CONTACT->SUBSCRIBER_CONTACT;
 
 ### TODO
 
@@ -86,8 +93,6 @@ show-type-for-column
 join-tables
 required-columns
 not-required-columns
-rename-tables
-rename-columns
 ignore-one-to-many
 ignore-many-to-one
 inherit-many-to-one
