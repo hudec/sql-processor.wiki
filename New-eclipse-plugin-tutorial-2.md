@@ -84,14 +84,18 @@ Wen can change the name of the database columns (and so attributes). In the foll
 
     pojogen-rename-columns SUBSCRIBER NAME->SUBSCRIBER_NAME CONTACT->SUBSCRIBER_CONTACT;
 
-### TODO
-
 ### Types modification
-Wen can change the attribute type. It can be done globally in the prescription, how to translate SQL type to Java type. In the following example every column with the type `VARCHAR(2)` is going to be attribute of type java.lang.Character
+Wen can change the attribute type. It can be done globally in the prescription, how to translate SQL type to Java type. In the following example every column with the type `VARCHAR(2)` is going to be an attribute of type java.lang.Character
 
     pojogen-types-sqltypes VARCHAR2(1)->:java.lang.Character;
 
-types-in-table
+This modification can be restricted to one table, like in the following example for the table `CONTACT` (and so POJO `Contact`)
+
+    pojogen-types-in-table CONTACT VARCHAR2(1)->:java.lang.Character;
+
+### TODO
+
+
 types-for-columns
 show-type-for-column
 join-tables
