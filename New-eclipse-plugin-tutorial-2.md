@@ -2,7 +2,7 @@
 
 The next new feature of the SQLEP is the ability to generate the POJOs model based on DB layout. It can significantly help to improve coding efficiency. 
 
-The usage is rather simple. Let's have the following control directives in the `definitions.qry`, as is described in [[Eclipse plugin tutorial]] (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]]):
+The usage is rather simple. Let's have the following control directives in the `definitions.qry`, as is described in [[Eclipse plugin tutorial]] to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]]):
 
     database-is-online;
     database-jdbc-driver oracle.jdbc.OracleDriver;
@@ -53,7 +53,10 @@ After saving this modified `pojo.qry`, also the related Java classes are generat
 
 Of course there's a gap between the relation model of DB and the object model of Java. The primary goal of the SLQEP is to make the translation process from DB to Java as simple as possible. Still there is a lot of directives, which can have an influence on this translation process.
 
+In the case the connection to the target database is established, in all these directives again the content assist can be utilized. Everywhere the name of the database table is to be used, a list of all database tables can be presented in the popup window. Also everywhere the name of the database column is to be used, a list of all database columns can be presented in the popup window. 
+
 ### Tables selection
+We can create models only for selected tables in the target database.
 
 ### TODO
 
