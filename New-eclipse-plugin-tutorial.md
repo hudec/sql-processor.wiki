@@ -4,7 +4,7 @@ The new features of the SQL Processor Eclipse plugin (**SQLEP**) version 1.1.0 a
 * POJO modelling and source code generation
 * POJO model generation based on DB model
 
-The best approach is to put all new control directives into a separate file `pojo.qry`. It has to be located alongside the `statements.qry` (contains the runtime SQLP artifacts) and `definitions.qry` (contains control artifacts described in the tutorial [[Eclipse plugin tutorial]]):
+The best approach is to put all new control directives into a separate file `pojo.qry`. It has to be located alongside the `statements.qry` (contains the runtime SQLP artifacts) and `definitions.qry` (contains the control artifacts described in the tutorial [[Eclipse plugin tutorial]]):
 
 [[plugin11-pojo.png]]
 
@@ -15,16 +15,16 @@ The SQLEP enables POJO definition using the Xtext grammar, like in the following
 
     package org.sqlproc.sample.simple.model {
 
-    pojo Library serializable 1  {
-      id : java.lang.Long primaryKey
-      name : java.lang.String required
-      equals ::: id
-      hashCode ::: id
-      toString ::: id name
-    }
+      pojo Library serializable 1  {
+        id : java.lang.Long primaryKey
+        name : java.lang.String required
+        equals ::: id
+        hashCode ::: id
+        toString ::: id name
+      }
     }
 
-After the `pojo.qry` saving - the POJO `Library.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/model`:
+After saving the `pojo.qry` - the POJO `Library.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/model`:
 
     package org.sqlproc.sample.simple.model;
     import java.io.Serializable;
@@ -48,7 +48,7 @@ After the `pojo.qry` saving - the POJO `Library.java` is automatically generated
       // other getters and setters
     }
 
-To force this feature in the IDE, the project has to be imported with the following snippets in the `pom.xml`:
+To force this feature in the IDE, the project has to be imported with the following snippet in the `pom.xml`:
 
     <build>
         <plugins>
@@ -74,7 +74,27 @@ To force this feature in the IDE, the project has to be imported with the follow
             ....
     </build>
 
-TODO
+The top level element in the POJO modelling is the package:
+
+    package org.sqlproc.sample.simple.model {
+      ...
+    }
+ 
+Inside the package there are pojos' definitions
+
+      pojo Library {
+        ...
+      }
+
+POJO can be accompanied with the modifiers
+
+* prefix `abstract` - the result Java class is abstract
+* prefix `final` - the POJO definition won't be overwritten in the case the pojos are generated from DB model
+* postfix `extends AnotherPojo` - the result Java class extends AnotherPojo class
+* postfix `discriminator someValue` - used in special cases of inheritance [[More-inheritance-tutorial]]
+* postfix `serializable someNumber` - the result Java class is serializable with the specific value of serialVersionUID
+
+Inside the POJO there are attributes' definitions
 
 ##POJO model generation based on DB model
 TODO
