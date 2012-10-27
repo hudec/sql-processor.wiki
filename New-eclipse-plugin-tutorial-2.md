@@ -108,12 +108,19 @@ We can ask for the SQL type like in the following code
 
 Simply set the cursor after the control sequence `->` and press a Ctrl-Space.
 
+### Requirements modification
+The attribute can have a modifier `required` in the case of the related database column is `NOT NULL`. It can be suppressed
+
+    pojogen-not-required-columns CONTACT PERSON_ID PHONE_NUMBER;
+
+or it can be forced
+
+    pojogen-required-columns CONTACT PERSON_ID PHONE_NUMBER;
+
 ### TODO
 
 
 join-tables
-required-columns
-not-required-columns
 ignore-one-to-many
 ignore-many-to-one
 inherit-many-to-one
