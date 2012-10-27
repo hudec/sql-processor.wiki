@@ -183,7 +183,7 @@ the following code is generated
 
 The setter `_setId` can be used in the Dutch style code
 
-    Library library = new Library().setId(1L)._setName("Mestska knihovna")
+    Library library = new Library().setId(1L)._setName("Mestska knihovna");
 
 ##POJO model generation based on DB model
-TODO
+Please see [[New eclipse plugin tutorial 2]]
