@@ -102,13 +102,13 @@ or it can be another Java class type
 
     id : java.lang.Integer
 
-or it can be reference to another POJO
+or it can be a reference to another POJO
 
-    id :: BankAccount
+    account :: BankAccount
 
-In all case the content assist can help. For example when you press a Ctrl-Space after a : control character, a list of Java classes on the classpath is offered.
+In all cases the content assist can help. For example when you press a Ctrl-Space after a `:` control character, a list of all Java classes on the classpath is offered.
 
-Moreover, the attributes can be of generic type
+More, the attributes can be of generic type
 
     library : java.util.List <:Media>
 
@@ -121,6 +121,45 @@ Attribute can be accompanied with the postfix modifiers
 * `required` - in the case the related column in DB table is NOT NULL. This attribute becomes a parameter in the Java class constructor.
 * `discriminator` - the related column in DB table is discriminator
 * `primaryKey` - the related column in DB table is primary key
+
+Inside the POJO there can be also methods' definitions
+
+    equals ::: id
+    hashCode ::: id
+    toString ::: mediaId id personId
+
+The related methods int the generated Java class is created. After the control characters `:::` there's a list of all attributes, which are utilized inside the method body. For example for the previous model snippet the following code is generated
+
+    @Override
+    public boolean equals(Object obj) {
+      if (this == obj)
+        return true;
+      if (obj == null)
+        return false;
+      if (getClass() != obj.getClass())
+        return false;
+      Library other = (Library) obj;
+      if (id != other.id)
+        return false;
+      return true;
+    }  
+  
+    @Override
+    public int hashCode() {
+      final int prime = 31;
+      int result = 1;
+      result = prime * result + (int) (id ^ (id >>> 32));
+      return result;
+    }  
+  
+    @Override
+    public String toString() {
+      return "Library [id=" + id + ", name=" + name + "]";
+    }
+  
+    public String toStringFull() {
+      return "Library [id=" + id + ", name=" + name + "]";
+    }
 
 ##POJO model generation based on DB model
 TODO
