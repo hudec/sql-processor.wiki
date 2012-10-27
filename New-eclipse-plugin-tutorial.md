@@ -91,7 +91,7 @@ POJO can be accompanied with the modifiers
 * prefix `abstract` - the result Java class is abstract
 * prefix `final` - the POJO definition won't be overwritten in the case the pojos are generated from DB model
 * postfix `extends AnotherPojo` - the result Java class extends AnotherPojo class
-* postfix `discriminator someValue` - used in special cases of inheritance [[More-inheritance-tutorial]]
+* postfix `discriminator someValue` - used in special cases of inheritance, please see [[More-inheritance-tutorial]]
 * postfix `serializable someNumber` - the result Java class is serializable with the specific value of serialVersionUID
 
 Inside the POJO there are attributes' definitions. The attribute can be native
