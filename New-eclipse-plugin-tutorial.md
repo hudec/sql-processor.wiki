@@ -122,13 +122,13 @@ Attribute can be accompanied with the postfix modifiers
 * `discriminator` - the related column in DB table is discriminator
 * `primaryKey` - the related column in DB table is primary key
 
-Inside the POJO there can be also methods' definitions
+Inside the POJO there can be also the next methods' definitions
 
     equals ::: id
     hashCode ::: id
     toString ::: mediaId id personId
 
-The related methods int the generated Java class is created. After the control characters `:::` there's a list of all attributes, which are utilized inside the method body. For example for the previous model snippet the following code is generated
+The related methods in the generated Java class are created. After the control characters `:::` there's a list of all attributes, which are utilized inside the method body. For example for the previous model snippet the following code is generated for the pojo `Library`
 
     @Override
     public boolean equals(Object obj) {
