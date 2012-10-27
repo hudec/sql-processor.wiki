@@ -1,5 +1,5 @@
 ##Introduction
-The new features of the SQL Processor Eclipse plugin (**SQLEP**) version 1.1.0 are
+The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.1.0 are
 
 * POJO modelling and source code generation
 * POJO model generation based on DB model
