@@ -17,7 +17,7 @@ Next in `pojo.qry` lets model package
     
     }
 
-Set the cursor inside the curly brackets and press a Ctrl-Space. A content assist is activated and in the popup menu a couple of templates is offered. Select the new advanced template **pojogen - Pojo generator**. A block of model code is generated based on the DB layout. For every database table one POJO is created. For every database column one attribute is created. The type of attribute is related to the SQL type of database column based on internal rules (built in the SQLEP). 
+Set the cursor inside the curly brackets and press a Ctrl-Space. A content assist is activated and in the popup menu a couple of templates is offered. Select the new advanced template **pojogen - Pojo generator**. A block of model code is generated based on the DB layout. For every database table one POJO is created. For every database column one attribute is created. The type of attribute is related to the SQL type of database column based on internal rules (built in the SQLEP). The database names are translated to Java names based on CamelCase.
 
 For example let's have the following Oracle tables:
 
@@ -71,7 +71,7 @@ We can model only selected columns in the target database. The selection can be 
 
     pojogen-ignore-columns SUBSCRIBER NAME CONTACT;
 
-We can inject new columns to the tables (and so POJOs). In the following example we added new attributes `homePhone` and `businessPhone to the POJO `Subscriber` related to table `SUBSCRIBER`
+We can inject new columns to the tables (and so POJOs). In the following example we added new attributes `homePhone` and `businessPhone` to the POJO `Subscriber` related to table `SUBSCRIBER` (don't forget to name translation based on CamelCase)
 
     pojogen-create-columns SUBSCRIBER HOME_PHONE->:java.lang.String BUSINESS_PHONE->:java.lang.String;
 
