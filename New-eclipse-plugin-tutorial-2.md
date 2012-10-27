@@ -18,3 +18,33 @@ Next in `pojo.qry` lets model package
     }
 
 Set the cursor inside the curly brackets and press a Ctrl-Space. A content assist is activated and in the popup menu a couple of templates is offered. Select the new advanced template **pojogen - Pojo generator**. A block of model code is generated based on the DB layout. For every database table one POJO is created. For every database column one attribute is created. The type of attribute is related to the SQL type of database column based on internal rules (built in the SQLEP). 
+
+For example let's have the following Oracle tables:
+
+    CREATE TABLE PERSON (
+      ID NUMBER(19) NOT NULL,
+      NAME VARCHAR2(100) NOT NULL
+    );
+
+    CREATE TABLE CONTACT (
+      ID NUMBER(19) NOT NULL,
+      PERSON_ID NUMBER(19) NOT NULL,
+      ADDRESS VARCHAR2(100),
+      PHONE_NUMBER VARCHAR2(100)
+    );
+
+For these table the next POJOs are created:
+
+    package org.sqlproc.sample.simple.model {
+      pojo Person serializable 1  {
+        id : java.lang.Long primaryKey
+        name : java.lang.String required
+      }
+    
+      pojo Contact serializable 1  {
+        id : java.lang.Long primaryKey
+        personId : java.lang.Long
+        address : java.lang.String required
+        homePhone : java.lang.String
+      }
+    }
