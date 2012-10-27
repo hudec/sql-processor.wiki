@@ -116,7 +116,7 @@ or array
 
     contacts :: Contact[]
 
-Attribute can be accompanied with the postfix modifiers
+Attributes can be accompanied with the postfix modifiers
 
 * `required` - in the case the related column in DB table is NOT NULL. This attribute becomes a parameter in the Java class constructor.
 * `discriminator` - the related column in DB table is discriminator
