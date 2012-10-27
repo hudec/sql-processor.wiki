@@ -185,5 +185,15 @@ The setter `_setId` can be used in the Dutch style code
 
     Library library = new Library().setId(1L)._setName("Mestska knihovna");
 
+All the generated Java classes can be forced to implement required interfaces. It can be done as in the following example
+
+    package org.sqlproc.sample.simple.model {
+
+      implements java.io.Reader
+      implements java.io.Serializable
+      ...
+    }
+
+
 ##POJO model generation based on DB model
 Please see [[New eclipse plugin tutorial 2]]
