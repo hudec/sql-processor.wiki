@@ -33,18 +33,22 @@ For example let's have the following Oracle tables:
       PHONE_NUMBER VARCHAR2(100)
     );
 
-For these table the next POJOs are created:
+For these tables the next POJOs are created:
 
     package org.sqlproc.sample.simple.model {
-      pojo Person serializable 1  {
+      pojo Person {
         id : java.lang.Long primaryKey
         name : java.lang.String required
       }
     
-      pojo Contact serializable 1  {
+      pojo Contact {
         id : java.lang.Long primaryKey
         personId : java.lang.Long
         address : java.lang.String required
         homePhone : java.lang.String
       }
     }
+
+After saving this modified `pojo.qry` also the related Java classes are generated, as is described in [[New eclipse plugin tutorial]].
+
+Of course there's a gap between the relation model of DB and the object model of Java. The primary goal of the SLQEP is to make the translation process from DB to Java as simple as possible. Still there is a lot of directives, which can influence
