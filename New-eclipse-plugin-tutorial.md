@@ -94,7 +94,15 @@ POJO can be accompanied with the modifiers
 * postfix `discriminator someValue` - used in special cases of inheritance [[More-inheritance-tutorial]]
 * postfix `serializable someNumber` - the result Java class is serializable with the specific value of serialVersionUID
 
-Inside the POJO there are attributes' definitions
+Inside the POJO there are attributes' definitions. The attribute can be native
+
+    id _int
+
+or it can be another Java class type
+
+    id : java.lang.Integer
+
+or it can be reference to another POJO
 
 ##POJO model generation based on DB model
 TODO
