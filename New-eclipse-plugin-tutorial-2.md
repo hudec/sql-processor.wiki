@@ -335,9 +335,13 @@ Except the POJO `Person` two new POJOs are generated
   
 The result POJO has all the attributes from all the tables based on Java inheritance. This feature has one restriction - columns in all tables have to have unique names. In the case it's not true, we can rename the "non unique" columns using the control directive `pojogen-rename-columns`.
 
+### Methods
+We can model three methods in POJO as is described in [[New eclipse plugin tutorial]]. To force to SQLEP to automatically generate all these methods (or any of them), use
+
+    pojogen-generate-methods toString equals hashCode;
+
 ### TODO
 
 
-generate-methods
 implements-interfaces
 extends-class
