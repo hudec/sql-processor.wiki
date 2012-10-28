@@ -80,6 +80,19 @@ The top level element in the POJO modelling is the package:
     package org.sqlproc.sample.simple.model {
       ...
     }
+
+There can be a couple of packages and any package can have a suffix
+
+
+    package org.sqlproc.sample.simple.model {
+      ...
+    }
+
+    package org.sqlproc.sample.model.impl suffix Impl {
+      ...
+    }
+
+In the previous example the package `org.sqlproc.sample.model.impl` has a suffix `Impl`. The result effect is that every Java class has a name suffix with the same value.
  
 ###POJOs
 Inside the package there are pojos' definitions
