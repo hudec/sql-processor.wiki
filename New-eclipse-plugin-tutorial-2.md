@@ -298,11 +298,30 @@ In the first control directive the table `BOOK` (and so the related POJO `Book`)
 
 You can see, that the POJO `Media` is now abstract, and the POJOs `Book` and `Movie` extends the POJO `Media`.
 
+The second way is to have a table per class hierarchy utilizing the discriminator column and is described in [[More inheritance tutorial]]. Let's use the same tables. Automatically only one POJO `BillingDetails` is generated. To force the SQLEP to model new POJOs for every discriminator value, use
+
+    pojogen-inherit-discriminator BILLING_DETAILS TYPE BA->BANK_ACCOUNT->BA_ACCOUNT CC->CREDIT_CARD->CC_NUMBER;
+
+In this control directive the new table `BANK_ACCOUNT` (and so the related POJO `BankAccount`) is created for the discriminator value `BA` (discriminator column is `TYPE`). It is going to have the column `BA_ACCOUNT`. At the same time the new table `CREDIT_CARD` (and so the related POJO `CreditCard`) is created for the discriminator value `CC` (discriminator column is `TYPE`). It is going to have the column `CC_NUMBER`. The next POJOs are generated
+
+    abstract pojo BillingDetails {
+      id : java.lang.Long primaryKey
+      subscriber :: Subscriber required
+      type : java.lang.String discriminator required
+    }
+    pojo BankAccount extends BillingDetails discriminator BA {
+      baAccount : java.lang.String required
+    }
+    pojo CreditCard extends BillingDetails discriminator CC {
+      ccNumber : java.lang.Long
+    }
+
+You can see, that the POJO `BillingDetails` is now abstract, and the POJOs `BankAccount` and `CreditCard` extends the POJO `BillingDetails`.
+
 ### TODO
 
 
 join-tables
-inherit-discriminator
 generate-methods
 implements-interfaces
 extends-class
