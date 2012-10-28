@@ -118,7 +118,7 @@ or it can be forced
     pojogen-required-columns CONTACT PERSON_ID PHONE_NUMBER;
 
 ### Handling many-to-one
-Based on database foreign keys there can be a relationship between tables. Let's have two table as is described in [[Associations Tutorial]]. Automatically the next POJOs are generated
+Based on database foreign keys there can be a relationship between tables. Let's have two tables as is described in [[Associations Tutorial]]. Automatically the next POJOs are generated
 
     pojo Person {
       id : java.lang.Long primaryKey
@@ -131,7 +131,7 @@ Based on database foreign keys there can be a relationship between tables. Let's
       address : java.lang.String required
     }
  
-The attribute `person` represents this man-to-one association. It's type is a reference to POJO `Person`.
+The attribute `person` represents this many-to-one association. It's type is a reference to POJO `Person`. You can see, that the name translation is also done `PERSON_ID` -> `person`. The suffix `_ID` is cut.
 This association can be suppressed, like in the following example
 
     pojogen-ignore-many-to-one CONTACT PERSON_ID->PERSON;
