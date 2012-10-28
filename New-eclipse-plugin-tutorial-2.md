@@ -211,6 +211,63 @@ ant the new attribute has the name `library`
       contacts : java.util.List <:Contact>
     }
 
+### Handling many-to-many
+Based on database foreign keys there can be a relationship between tables. Let's have the next Oracle tables
+
+    CREATE TABLE PERSON (
+      ID NUMBER(19) NOT NULL,
+      NAME VARCHAR2(100) NOT NULL
+    );
+    CREATE TABLE PERSON_LIBRARY (
+      ID NUMBER(19) NOT NULL,
+      PERSON_ID NUMBER(19) NOT NULL,
+      MEDIA_ID NUMBER(19) NOT NULL
+    );
+    CREATE TABLE MEDIA (
+      ID NUMBER(19) NOT NULL,
+      TITLE VARCHAR2(100) NOT NULL
+    );
+
+The table `PERSON_LIBRARY` is typically many-to-many table and represents in fact the association between the tables `PERSON` and 'MEDIA`. The implicit generated POJOs only reflect the one-to-many and many-to-one associations 
+
+    pojo Person {
+      id : java.lang.Long primaryKey
+      name : java.lang.String required
+      personLibraries : java.util.List <:PersonLibrary>
+    }
+    pojo PersonLibrary {
+      id : java.lang.Long primaryKey
+      person :: Person required
+      media :: Media required
+    }
+    pojo Media {
+      id : java.lang.Long primaryKey
+      title : java.lang.String required
+      personLibraries : java.util.List <:PersonLibrary>
+    }
+ 
+We must tell the SQLEP, that the table `PERSON_LIBRARY` is many-to-many table
+
+    pojogen-table-many-to-many PERSON_LIBRARY ID->MEDIA->LIBRARY;
+
+The `ID` in this control directive is referenced primary key in the table `PERSON`. The `MEDIA` is the opposite table going to be referenced. And the `LIBRARY` is going to be the name of the new attribute in `PERSON`. The result effect is the next one
+
+    pojo Person {
+      id : java.lang.Long primaryKey
+      name : java.lang.String required
+      library : java.util.List <:Media>
+    }
+    pojo PersonLibrary {
+      id : java.lang.Long primaryKey
+      personId : java.lang.Long required
+      mediaId : java.lang.Long required
+    }
+    pojo Media {
+      id : java.lang.Long primaryKey
+      title : java.lang.String required
+    }
+
+
 ### TODO
 
 
