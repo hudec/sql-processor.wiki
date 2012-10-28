@@ -74,12 +74,14 @@ To force this feature in the IDE, the project has to be imported with the follow
             ....
     </build>
 
+###Packages
 The top level element in the POJO modelling is the package:
 
     package org.sqlproc.sample.simple.model {
       ...
     }
  
+###POJOs
 Inside the package there are pojos' definitions
 
       pojo Library {
@@ -94,6 +96,19 @@ POJO can be accompanied with the modifiers
 * postfix `discriminator someValue` - used in special cases of inheritance, please see [[More-inheritance-tutorial]]
 * postfix `serializable someNumber` - the result Java class is serializable with the specific value of serialVersionUID
 
+All the generated Java classes can be forced to implement required interfaces. It can be done as in the following example
+
+    package org.sqlproc.sample.simple.model {
+
+      implements java.io.Reader
+      implements java.io.Serializable
+
+      pojo Library  {
+        id : java.lang.Long primaryKey
+      ...
+    }
+
+###Attributes
 Inside the POJO there are attributes' definitions. The attribute can be native
 
     id _int
@@ -122,6 +137,31 @@ Attributes can be accompanied with the postfix modifiers
 * `discriminator` - the related column in DB table is discriminator
 * `primaryKey` - the related column in DB table is primary key
 
+For every attribute one getter and 2 setters are generated. For example for the attribute `id` in the POJO `Library`
+
+      pojo Library serializable 1  {
+        id : java.lang.Long primaryKey
+        ...
+
+the following code is generated
+
+    private Long id;
+    public Long getId() {
+      return id;
+    }
+    public void setId(Long id) {
+      this.id = id;
+    }
+    public Library _setId(Long id) {
+      this.id = id;
+      return this;
+    }
+
+The setter `_setId` can be used in the Dutch style code
+
+    Library library = new Library().setId(1L)._setName("Mestska knihovna");
+
+###Methods
 Inside the POJO there can be also the next methods' definitions
 
     equals ::: id
@@ -160,40 +200,6 @@ The related methods in the generated Java class are created. After the control c
     public String toStringFull() {
       return "Library [id=" + id + ", name=" + name + "]";
     }
-
-For every attribute one getter and 2 setters are generated. For example for the attribute `id` in the POJO `Library`
-
-      pojo Library serializable 1  {
-        id : java.lang.Long primaryKey
-        ...
-
-the following code is generated
-
-    private Long id;
-    public Long getId() {
-      return id;
-    }
-    public void setId(Long id) {
-      this.id = id;
-    }
-    public Library _setId(Long id) {
-      this.id = id;
-      return this;
-    }
-
-The setter `_setId` can be used in the Dutch style code
-
-    Library library = new Library().setId(1L)._setName("Mestska knihovna");
-
-All the generated Java classes can be forced to implement required interfaces. It can be done as in the following example
-
-    package org.sqlproc.sample.simple.model {
-
-      implements java.io.Reader
-      implements java.io.Serializable
-      ...
-    }
-
 
 ##POJO model generation based on DB model
 Please see [[New eclipse plugin tutorial 2]]
