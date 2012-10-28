@@ -318,10 +318,26 @@ In this control directive the new table `BANK_ACCOUNT` (and so the related POJO 
 
 You can see, that the POJO `BillingDetails` is now abstract, and the POJOs `BankAccount` and `CreditCard` extends the POJO `BillingDetails`.
 
+### Handling SELECT JOIN
+Sometimes it's necessary to make a joined selection. The result class is going to have the columns (=attributes) from all tables used in the related `SELECT JOIN`. Let's say we use three tables in the select: `PERSON`, `PERSON_LIBRARY` and `LIBRARY`. We can force the SQLEP to generated a proper model
+
+    pojogen-join-tables LIBRARY->PERSON_LIBRARY->PERSON;
+
+Except the POJO `Person` two new POJOs are generated
+
+    pojo PersonLibraryPerson extends Person {
+      personId : java.lang.Long required
+      mediaId : java.lang.Long required
+    }
+    pojo LibraryPersonLibraryPerson extends PersonLibraryPerson {
+      subscribers : java.util.List <:Subscriber>
+    }
+  
+The result POJO has all the attributes from all the tables based on Java inheritance. This feature has one restriction - columns in all tables have to have unique names. In the case it's not true, we can rename the "non unique" columns using the control directive `pojogen-rename-columns`.
+
 ### TODO
 
 
-join-tables
 generate-methods
 implements-interfaces
 extends-class
