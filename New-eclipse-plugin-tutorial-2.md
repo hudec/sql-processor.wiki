@@ -267,13 +267,20 @@ The `ID` in this control directive is referenced primary key in the table `PERSO
       title : java.lang.String required
     }
 
+The POJO `PersonLibrary` in the fashion is required in the runtime SQLP. The associations many-to-many can be of course also bidirectional
+
+    pojogen-table-many-to-many PERSON_LIBRARY ID->MEDIA->LIBRARY;
+    pojogen-table-many-to-many PERSON_LIBRARY ID->PERSON->OWNERS;
+
+In this case the POJO `Media` has a new attribute
+
+    owners : java.util.List <:Person>
 
 ### TODO
 
 
 join-tables
 inherit-many-to-one
-table-many-to-many
 inherit-discriminator
 generate-methods
 implements-interfaces
