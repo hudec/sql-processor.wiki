@@ -109,7 +109,7 @@ We can ask for the SQL type like in the following code
 Simply set the cursor after the control sequence `->` and press a Ctrl-Space.
 
 ### Requirements modification
-The attribute can have a modifier `required` in the case of the related database column is `NOT NULL`. It can be suppressed
+The attribute can have a modifier `required` in the case the related database column is `NOT NULL`. It can be suppressed
 
     pojogen-not-required-columns CONTACT PERSON_ID PHONE_NUMBER;
 
@@ -117,15 +117,54 @@ or it can be forced
 
     pojogen-required-columns CONTACT PERSON_ID PHONE_NUMBER;
 
+### Association many-to-one
+Based on database foreign keys there can be a relationship between tables. Let's two table as is described in [[Associations Tutorial]]. Automatically the next POJOs are generated
+
+    pojo Person {
+      id : java.lang.Long primaryKey
+      name : java.lang.String required
+      contacts : java.util.List <:Contact>
+    }
+    pojo Contact {
+      id : java.lang.Long primaryKey
+      person :: Person
+      address : java.lang.String required
+    }
+ 
+The attribute `person` represents this man-to-one association. It's type is a reference to POJO `Person`.
+This association can be suppressed, like in the following example
+
+    pojogen-ignore-many-to-one CONTACT PERSON_ID->PERSON;
+
+The result effect is that the next POJO is generated 
+
+    pojo Contact {
+      id : java.lang.Long primaryKey
+      personId : java.lang.Long
+      address : java.lang.String required
+    }
+
+On the other side this association can be injected
+
+    pojogen-create-many-to-one CONTACT ANOTHER_PERSON->PERSON;
+
+and the next POJO is generated
+
+    pojo Contact {
+      id : java.lang.Long primaryKey
+      person :: Person
+      anotherPerson :: Person
+      address : java.lang.String required
+    }
+
+
 ### TODO
 
 
 join-tables
 ignore-one-to-many
-ignore-many-to-one
 inherit-many-to-one
 create-one-to-many
-create-many-to-one
 table-many-to-many
 inherit-discriminator
 generate-methods
