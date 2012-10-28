@@ -132,6 +132,7 @@ Based on database foreign keys there can be a relationship between tables. Let's
     }
  
 The attribute `person` represents this many-to-one association. It's type is a reference to POJO `Person`. You can see, that the name translation is also done `PERSON_ID` -> `person`. The suffix `_ID` is cut.
+
 This association can be suppressed, like in the following example
 
     pojogen-ignore-many-to-one CONTACT PERSON_ID->PERSON;
