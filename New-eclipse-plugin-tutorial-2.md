@@ -117,8 +117,8 @@ or it can be forced
 
     pojogen-required-columns CONTACT PERSON_ID PHONE_NUMBER;
 
-### Association many-to-one
-Based on database foreign keys there can be a relationship between tables. Let's two table as is described in [[Associations Tutorial]]. Automatically the next POJOs are generated
+### Handling many-to-one
+Based on database foreign keys there can be a relationship between tables. Let's have two table as is described in [[Associations Tutorial]]. Automatically the next POJOs are generated
 
     pojo Person {
       id : java.lang.Long primaryKey
