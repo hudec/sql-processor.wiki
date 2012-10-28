@@ -228,7 +228,7 @@ Based on database foreign keys there can be a relationship between tables. Let's
       TITLE VARCHAR2(100) NOT NULL
     );
 
-The table `PERSON_LIBRARY` is typically many-to-many table and represents in fact the association between the tables `PERSON` and 'MEDIA`. The implicit generated POJOs only reflect the one-to-many and many-to-one associations 
+The table `PERSON_LIBRARY` is typically many-to-many table and represents in fact the association between the tables `PERSON` and `MEDIA`. The implicit generated POJOs only reflect one-to-many and many-to-one associations 
 
     pojo Person {
       id : java.lang.Long primaryKey
