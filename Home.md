@@ -59,6 +59,15 @@ The SQL Processor Javadoc is available at
 
 **Next couple of months I'm working on rather a big project. So the current issues are going to be postponed.**
 
+### October 28th, 2012
+
+There are new and upgraded tutorials describing the SQL Processor Eclipse plugin (SQLEP) 1.1.0
+
+* [[Coding Standards]] - how to set up the IDE
+* [[Eclipse plugin tutorial]] - it enables smart artifacts definition/writing
+* [[New Eclipse plugin tutorial]] - POJO modelling and source code generation
+* [[New Eclipse plugin tutorial 2]] - POJO model generation based on DB model
+
 ### October 21th, 2012 - Version 1.8.0
 
 The version 1.8.0 is ready and released. The reasons to release it:
