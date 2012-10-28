@@ -276,11 +276,32 @@ In this case the POJO `Media` has a new attribute
 
     owners : java.util.List <:Person>
 
+### Handling inheritance
+There are two ways, how to model the inheritance. The first one is to have a table per subclass and is described in [[Inheritance Tutorial]]. Let's use the same tables. Automatically the POJOs reflecting the many-to-one are generated. To force the SQLEP to model the inheritance relationship, use
+
+    pojogen-inherit-many-to-one BOOK MEDIA_ID->MEDIA->ID;
+    pojogen-inherit-many-to-one MOVIE MEDIA_ID->MEDIA->ID;
+
+In the first control directive the table `BOOK` (and so the related POJO `Book`) is going to be child of the table `MEDIA` (and so the related POJO `Media`) using the foreign key `MEDIA_ID` in `BOOK` and the primary key `ID` in `MEDIA`. In the second control directive the table `MOVIE` (and so the related POJO `Movie`) is going to be child of the table `MEDIA` (and so the related POJO `Media`) using the foreign key `MEDIA_ID` in `BOOK` and the primary key `ID` in `MEDIA`. The next POJOs are generated
+
+    pojo Book extends Media {
+      isbn : java.lang.String required
+    }
+    pojo Movie extends Media {
+      urlimdb : java.lang.String required
+      playlength : java.lang.Long required
+    }
+    abstract pojo Media {
+      id : java.lang.Long primaryKey
+      title : java.lang.String required
+    }
+
+You can see, that the POJO `Media` is now abstract, and the POJOs `Book` and `Movie` extends the POJO `Media`.
+
 ### TODO
 
 
 join-tables
-inherit-many-to-one
 inherit-discriminator
 generate-methods
 implements-interfaces
