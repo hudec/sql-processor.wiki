@@ -347,7 +347,7 @@ All the generated Java classes can be forced to implement required interfaces as
 
 The interface java.io.Serializable` is handled in special, as it can be see in the sample [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]].
 
-### TODO
+### Parent POJO
+All the generated Java classes can be forced to extend one Java class as is described in [[New eclipse plugin tutorial]]. For example to force the SQLEP to generate proper model utilizing Java class `org.sqlproc.sample.simple.model.BasePojo`, use
 
-
-extends-class
+    pojogen-extends-class org.sqlproc.sample.simple.model.BasePojo;
