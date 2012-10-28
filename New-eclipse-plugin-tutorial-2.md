@@ -178,7 +178,7 @@ This association can be suppressed, like in the following example
 
     pojogen-ignore-one-to-many PERSON ID->CONTACT; 
 
-The result effect is that this attribute is ommited 
+The `ID` in this control directive is referenced primary key in the table `PERSON`. The result effect is that this attribute is ommited 
 
     pojo Person {
       id : java.lang.Long primaryKey
