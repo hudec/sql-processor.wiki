@@ -121,6 +121,17 @@ All the generated Java classes can be forced to implement required interfaces. I
       ...
     }
 
+All the generated Java classes can be forced to extend one Java class. It can be done as in the following example
+
+    package org.sqlproc.sample.simple.model {
+
+      extends org.sqlproc.sample.simple.model.BasePojo
+
+      pojo Library  {
+        id : java.lang.Long primaryKey
+      ...
+    }
+
 ###Attributes
 Inside the POJO there are attributes' definitions. The attribute can be native
 
