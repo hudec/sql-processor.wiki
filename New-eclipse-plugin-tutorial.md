@@ -92,7 +92,7 @@ There can be a couple of packages and any package can have a suffix
       ...
     }
 
-In the previous example the package `org.sqlproc.sample.model.impl` has a suffix `Impl`. The result effect is that every Java class has a name suffix with the same value.
+In the previous example the package `org.sqlproc.sample.model.impl` has a suffix `Impl`. The result effect is that every generated Java class has a name suffix with the same value.
  
 ###POJOs
 Inside the package there are pojos' definitions
