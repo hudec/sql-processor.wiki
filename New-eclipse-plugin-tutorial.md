@@ -183,7 +183,7 @@ the following code is generated
 
 The setter `_setId` can be used in the Dutch style code
 
-    Library library = new Library().setId(1L)._setName("Mestska knihovna");
+    Library library = new Library()._setId(1L)._setName("Mestska knihovna");
 
 ###Methods
 Inside the POJO there can be also the next methods' definitions
@@ -224,6 +224,8 @@ The related methods in the generated Java class are created. After the control c
     public String toStringFull() {
       return "Library [id=" + id + ", name=" + name + "]";
     }
+
+The difference between `toString` and `toStringFull` is that in the `toString` no referenced attributes are used. This is to prevent the circular references.
 
 ##POJO model generation based on DB model
 Please see [[New eclipse plugin tutorial 2]]
