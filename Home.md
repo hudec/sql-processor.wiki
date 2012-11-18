@@ -68,6 +68,18 @@ There are new and upgraded tutorials describing the SQL Processor Eclipse plugin
 * [[New Eclipse plugin tutorial]] - POJO modelling and source code generation
 * [[New Eclipse plugin tutorial 2]] - POJO model generation based on DB model
 
+### November 18th, 2012 - Eclipse plugin 1.2.0
+
+The upcoming SQL Processor Eclipse plugin 1.2.0 can be downloaded as binaries from
+
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.2.0-SNAPSHOT.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.2.0-SNAPSHOT.jar]]
+
+This new plugin is going to be released as the SQL Processor 1.8.1. The new features are:
+
+* DB can be created on the fly for the modelling purpose
+* updated samples
+
 ### October 21th, 2012 - Version 1.8.0
 
 The version 1.8.0 is ready and released. The reasons to release it:
