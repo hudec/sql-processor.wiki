@@ -57,17 +57,6 @@ The SQL Processor Javadoc is available at
 
 ## News
 
-**Next couple of months I'm working on rather a big project. So the current issues are going to be postponed.**
-
-### October 28th, 2012
-
-There are new and upgraded tutorials describing the SQL Processor Eclipse plugin (SQLEP) 1.1.0
-
-* [[Coding Standards]] - how to set up the IDE
-* [[Eclipse plugin tutorial]] - it enables smart artifacts definition/writing
-* [[New Eclipse plugin tutorial]] - POJO modelling and source code generation
-* [[New Eclipse plugin tutorial 2]] - POJO model generation based on DB model
-
 ### November 18th, 2012 - Eclipse plugin 1.2.0
 
 The upcoming SQL Processor Eclipse plugin 1.2.0 can be downloaded as binaries from
@@ -77,8 +66,21 @@ The upcoming SQL Processor Eclipse plugin 1.2.0 can be downloaded as binaries fr
 
 This new plugin is going to be released as the SQL Processor 1.8.1. The new features are:
 
-* DB can be created on the fly for the modelling purpose
+* DB can be created on the fly for the modelling purpose, control directives
+* * database-ddl-create
+* * database-ddl-drop
 * updated samples
+* * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]
+* * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-spring]
+
+### October 28th, 2012
+
+There are new and upgraded tutorials describing the SQL Processor Eclipse plugin (SQLEP) 1.1.0
+
+* [[Coding Standards]] - how to set up the IDE
+* [[Eclipse plugin tutorial]] - it enables smart artifacts definition/writing
+* [[New Eclipse plugin tutorial]] - POJO modelling and source code generation
+* [[New Eclipse plugin tutorial 2]] - POJO model generation based on DB model
 
 ### October 21th, 2012 - Version 1.8.0
 
