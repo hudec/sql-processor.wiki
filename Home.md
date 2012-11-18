@@ -67,9 +67,12 @@ The upcoming SQL Processor Eclipse plugin 1.2.0 can be downloaded as binaries fr
 This new plugin is going to be released as the SQL Processor 1.8.1. The new features are:
 
 * DB can be created on the fly for the modelling purpose, control directives
+
 * * database-ddl-create
 * * database-ddl-drop
+
 * updated samples
+
 * * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]
 * * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-spring]
 
