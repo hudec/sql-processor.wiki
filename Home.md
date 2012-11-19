@@ -71,7 +71,7 @@ This new plugin is going to be released as the SQL Processor 1.8.1. The new feat
     * database-ddl-drop
 * updated samples
     * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]]
-    * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-spring]]
+    * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-spring-pojo]]
 
 ### October 28th, 2012
 
