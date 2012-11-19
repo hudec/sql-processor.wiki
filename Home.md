@@ -69,6 +69,7 @@ This new plugin is going to be released as the SQL Processor 1.8.1. The new feat
 * DB can be created on the fly for the modelling purpose, control directives
     * database-ddl-create
     * database-ddl-drop
+    * pojogen-generate-wrappers
 * updated samples
     * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]]
     * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-spring-pojo]]
