@@ -24,13 +24,13 @@ For the Oracle it can be
        RETURN t - INTERVAL '1' HOUR;
     END an_hour_before;
 
-The META SQL statement with the name `SIMPLE_FUNCION` is defined in the meta statements file `statements.qry`:
+The META SQL statement with the name `SIMPLE_FUNCTION` is defined in the meta statements file `statements.qry`:
 
-    SIMPLE_FUNCION(CALL)=
+    SIMPLE_FUNCTION(CALL)=
       :<1^stamp = call an_hour_before(:time)
     ;
 
-This META SQL statement definition begins with it's name (`SIMPLE_FUNCION`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type (CALL) of the SQL Processor artifact. In this case it's a META SQL callable statement (which identifies that the `CallableStatement` is used in the process of the stored procedures execution). At the end of the definition there's a semicolon.
+This META SQL statement definition begins with it's name (`SIMPLE_FUNCTION`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type (CALL) of the SQL Processor artifact. In this case it's a META SQL callable statement (which identifies that the `CallableStatement` is used in the process of the stored procedures execution). At the end of the definition there's a semicolon.
 
 In this statement:
 
@@ -44,12 +44,12 @@ For the HSQLDB it's another story, as this function returns in fact a result set
       RETURNS TIMESTAMP
       RETURN t - 1 HOUR
 
-For this case the META SQL statement with the name `SIMPLE_FUNCION` is defined in the meta statements file `statements.qry`:
+For this case the META SQL statement with the name `SIMPLE_FUNCTION` is defined in the meta statements file `statements.qry`:
 
-    SIMPLE_FUNCION(CALL)=
+    SIMPLE_FUNCTION(CALL)=
       call an_hour_before(:time)
     ;
-    SIMPLE_FUNCION(OUT)=
+    SIMPLE_FUNCTION(OUT)=
       1$stamp
     ;
 
@@ -70,7 +70,7 @@ The runtime usage is the next one (for the case the SQL Processor runs on top of
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
-    SqlProcedureEngine sqlEngine = sqlFactory.getProcedureEngine("SIMPLE_FUNCION");
+    SqlProcedureEngine sqlEngine = sqlFactory.getProcedureEngine("SIMPLE_FUNCTION");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
     SqlSession session = new JdbcSimpleSession(connection);
@@ -83,7 +83,7 @@ As you can see, the primary class `SqlProcedureEngine` is used for the stored pr
 
 For the MySQL and Oracle, which return the function result in the stored procedure parameter of type `OUT`, also the next META SQL statement can be used:
 
-    SIMPLE_FUNCION(CALL)=
+    SIMPLE_FUNCTION(CALL)=
       :<time2 = call an_hour_before(:time)
     ;
 
