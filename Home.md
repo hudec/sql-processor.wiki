@@ -60,7 +60,7 @@ The SQL Processor Javadoc is available at
 
 ### November 30th, 2012 - new SQLEP and SQLP snapshots
 
-The new snapshots can be downloaded. The new features can be seen in the sample [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/statements.qry]]
+The new features can be seen in the sample [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/statements.qry]]
 
 * control directives can be defined directly in the statement context
     * ident, identx, const, constx, col, colx, out, outx, dbcol
