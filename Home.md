@@ -57,6 +57,14 @@ The SQL Processor Javadoc is available at
 
 ## News
 
+
+### November 30th, 2012 - new SQLEP and SQLP snapshots
+
+The new snapshots can be downloaded. The new features can be seen in the sample [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]]
+
+* x
+* x
+
 ### November 19th, 2012 - Eclipse plugin 1.2.0
 
 The upcoming SQL Processor Eclipse plugin 1.2.0 can be downloaded as binaries from
