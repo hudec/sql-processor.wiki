@@ -63,7 +63,7 @@ The SQL Processor Javadoc is available at
 The new snapshots can be downloaded. The new features can be seen in the sample [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/statements.qry]]
 
 * control directives can be defined directly in the statement context
-    * ident, identx, const, constx, out, outx, dbcol
+    * ident, identx, const, constx, col, colx, out, outx, dbcol
 * optional features can be defined directly in the statement context
 * SQL statement like "xx%" support
 * improved advanced CRUD templates
