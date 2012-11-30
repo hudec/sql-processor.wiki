@@ -60,10 +60,13 @@ The SQL Processor Javadoc is available at
 
 ### November 30th, 2012 - new SQLEP and SQLP snapshots
 
-The new snapshots can be downloaded. The new features can be seen in the sample [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]]
+The new snapshots can be downloaded. The new features can be seen in the sample [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/statements.qry]]
 
-* x
-* x
+* control directives can be defined directly in the statement context
+    * ident, identx, const, constx, out, outx, dbcol
+* optional features can be defined directly in the statement context
+* SQL statement like "xx%" support
+* improved advanced CRUD templates
 
 ### November 19th, 2012 - Eclipse plugin 1.2.0
 
