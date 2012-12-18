@@ -1,5 +1,15 @@
 ##Introduction
 
+###STS for the SQLP 1.9.0 and SQLEP 1.2.0
+The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.1.0.RELEASE**.  For the SQL Processor Eclipse plugin usage or development (as it is based on **Xtext 2.3**), the next installation is also required: 
+
+* Ecore Tools SDK	1.1.0
+* EMF - Eclipse Modeling Framework SDK	2.8.1
+* MWE 2 language SDK	2.3.0
+* MWE 2 runtime SDK	2.3.0
+* Xpand SDK	1.2.1
+* Xtext SDK	2.3.1
+
 ###STS for the SQLP 1.8.0 and newer
 The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.0.0.RELEASE**.  For the SQL Processor Eclipse plugin usage or development (as it is based on **Xtext 2.3**), the next installation is also required: 
 
