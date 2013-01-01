@@ -18,9 +18,9 @@ The SQL Processor is available from the next Maven repos:
 
 The SQL Processor Javadoc is available at
 
-* [[http://hudec.github.com/javadoc/1.8.0/core/index.html]]
-* [[http://hudec.github.com/javadoc/1.8.0/hibernate/index.html]]
-* [[http://hudec.github.com/javadoc/1.8.0/spring/index.html]]
+* [[http://hudec.github.com/javadoc/1.9.0/core/index.html]]
+* [[http://hudec.github.com/javadoc/1.9.0/hibernate/index.html]]
+* [[http://hudec.github.com/javadoc/1.9.0/spring/index.html]]
 
 ###Tutorials
 
@@ -57,6 +57,25 @@ The SQL Processor Javadoc is available at
 
 ## News
 
+### January 1st, 2013 - Version 1.9.0
+
+The SQLP version 1.9.0 is ready and released. At the same time the SQLEP version 1.2.0 is ready and released. The plugin can be downloaded from 
+
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.2.0.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.2.0.jar]]
+
+The key new features are
+
+* META SQL generation based on DB model
+* DAO modelling and source code generation based on DB model
+* Maven Archetypes for simple applications (JDBC and Spring stack)
+* the improved way, how to write META SQL control directives 
+* much more new features are going to be described in tutorials
+
+The advanced samples present most new features 
+
+* [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]]
+* [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-dao]]
 
 ### November 30th, 2012 - new SQLEP and SQLP snapshots
 
