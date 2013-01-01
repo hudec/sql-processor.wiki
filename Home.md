@@ -72,7 +72,7 @@ The key new features are
 * DAO modelling and source code generation based on DB model
 * Maven Archetypes for simple applications (JDBC and Spring stack)
 * the improved way, how to write META SQL control directives 
-* much more new features are going to be described in tutorials
+* much more new features are going to be described in upcoming tutorials
 
 The advanced samples present most new features 
 
