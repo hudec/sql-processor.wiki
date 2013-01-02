@@ -38,7 +38,7 @@ Put the cursor at the end of this file and press a Ctrl-Space. A content assist 
 The sample of generated META SQL statements can be seen in the [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/statements.qry]].
 
 ### Sequences
-In database like Oracle, the sequences should be utilized in the INSERT statements. We must tell to SQLEP to use the sequences, like in the following snippet
+In some databases like Oracle, the sequences should/can be utilized in the INSERT statements. We must tell to SQLEP to use the sequences, like in the following snippet
 
     metagen-global-sequence SEQ1;
 
@@ -57,10 +57,25 @@ The following statement is generated for the table `PERSON`:
       {= values (:id^^seq=SEQ1, :firstName, :lastName, :dateOfBirth, :ssn) }
     ;
 
+###Identities
+In some databases like HSQLDB, the identities (auto-generated identity columns) should/can be utilized in the INSERT statements. We must tell to SQLEP to use the identities, like in the following snippet
 
-### global-identity
+    metagen-global-identity SEL1;
 
-### table-identity
+or 
+
+    metagen-table-identity SEL1 PERSON;
+
+The indetity SELECT definition should be of course defined in the `statements.qry`, like in the following snippet
+
+    SEL1(OPT)=call identity();
+
+The following statement is generated for the table `PERSON`:
+
+    INSERT_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+      insert into %%PERSON (%FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
+      {= values (:id^^idsel=SEL1, :firstName, :lastName, :dateOfBirth, :ssn) }
+    ;
 
 ### column-meta-type
 
