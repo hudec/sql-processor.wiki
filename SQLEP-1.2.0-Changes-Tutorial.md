@@ -166,5 +166,5 @@ As it can be seen from the previous samples, the control directive `pojogen-gene
 The next control directives related to POJO generation are new in this SQLEP release
 
  * `pojogen-generate-wrappers` - all attributes of native types are generated as wrapper classes (`int` -> `Integer`, and so on)
- * `make-it-final` - all POJOS are generated with `final` modifier. In the case the next POJO generation skip these final POJOs
- * `version-column` - assigns the name of DB column (so POJO attribute), which can be used for the optimistic locking. For more detail please see the tutorial describing META SQL generation.
+ * `make-it-final` - all POJOS are generated with the `final` modifier. In this case the next POJO generation skip these final POJOs
+ * `version-column` - assigns the name of DB column (= POJO attribute), which can be used for the optimistic locking. For more details please see the tutorial describing META SQL generation.
