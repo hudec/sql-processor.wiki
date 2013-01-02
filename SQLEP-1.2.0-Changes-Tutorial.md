@@ -1,9 +1,20 @@
 ###Samples
-
 All new features are presented in the next samples
 
 * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]] - the advanced JDBC based application with generated POJO, DAO, META SQL
 * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-dao]] - the advanced Spring based application with generated POJO, DAO, META SQL, DAO interface is separated from implementation
+
+###On the fly database
+Database can be created on the fly using the new control directive `database-ddl-create`, like in the following snippet in the `definitions.qry`:
+
+    database-is-online;
+    database-jdbc-driver org.hsqldb.jdbcDriver;
+    database-has-url jdbc:hsqldb:mem:sqlproc;
+    database-login-username sa;
+    database-login-password "";
+    database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.qry
+
+After the IDE restart and opening `definitions.qry` (or writing `database-is-offline`, saving, `database-is-online` and again saving) the DDL script `hsqldb.ddl` is executed. In the case of HSQLDB the whole database is created on the fly in the memory.
 
 ###Control directives
 There's a new way how to write some control directives, namely
