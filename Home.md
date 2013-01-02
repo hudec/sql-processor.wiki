@@ -56,9 +56,9 @@ The SQL Processor Javadoc is available at
 
 ###The Eclipse Plugin (SQLEP) Tutorials
 
-* [[SQLEP 1.1.0 basic tutorial]] - it enables smart artifacts definition/writing
-* [[SQLEP 1.1.0 pojo modelling]] - POJO modelling and source code generation
-* [[SQLEP 1.1.0 pojo generation]] - POJO model generation based on DB model
+* [[SQLEP 1.1.0 Basic Tutorial]] - it enables smart artifacts definition/writing
+* [[SQLEP 1.1.0 POJO modelling]] - POJO modelling and source code generation
+* [[SQLEP 1.1.0 POJO generation]] - POJO model generation based on DB model
 
 ## News
 
