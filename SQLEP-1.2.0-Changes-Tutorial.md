@@ -5,11 +5,13 @@ There's a new way how to write some control directives, namely
 * dbcol for database tables/columns identification
 
 The old way (still valid) is to have for example in `definitions.qry`:
+
     identx INSERT_PERSON Person;
     table person PERSON;
     dbcol INSERT_PERSON person;
 
 and in `statements.qry':
+
     INSERT_PERSON(CRUD)=
       insert into %%PERSON (%ID, %NAME)
     {= values (:id^long^seq=SEQ1, :name) }
