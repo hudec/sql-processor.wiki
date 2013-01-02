@@ -53,7 +53,7 @@ For these tables the next POJOs are created:
 
 After saving this modified `pojo.qry`, also the related Java classes are generated, as is described in [[SQLEP 1.1.0 POJO modelling]].
 
-Of course there's a gap between the relation model of DB and the object model of Java. The primary goal of the SLQEP is to make the translation process from DB to Java as simple as possible. Still there is a lot of directives, which can have an influence on this translation process.
+Of course there's a gap between the relation model of DB and the object model of Java. The primary goal of the SLQEP is to make the translation process from DB to Java as simple as possible. Still there is a lot of directives (`pojogen-*`), which can have an influence on this translation process.
 
 In the case the connection to the target database is established, in all these directives again the content assist can be utilized. Everywhere the name of the database table is to be used, a list of all database tables can be presented in the popup window. Also everywhere the name of the database column is to be used, a list of all database columns can be presented in the popup window. 
 
