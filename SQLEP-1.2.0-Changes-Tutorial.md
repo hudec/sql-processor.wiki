@@ -70,7 +70,7 @@ The related enum in the generated Java class is created:
       library, contacts
     }
 
-The enum `Association` is automatically generated for all POJO associations (many-to-one and one-to-many) in the the case the following is in the `definition.qry`:
+The enum `Association` is automatically generated for all POJO associations (many-to-one and one-to-many) in the case the following is in the `definition.qry`:
   
     pojogen-generate-methods enumInit;
   
