@@ -14,7 +14,7 @@ Database can be created on the fly using the new control directive `database-ddl
     database-login-password "";
     database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.qry
 
-After the IDE restart and opening `definitions.qry` (or writing `database-is-offline`, saving, `database-is-online` and again saving) the DDL script `hsqldb.ddl` is executed. In the case of HSQLDB the whole database is created on the fly in the memory.
+After the IDE restart and opening `definitions.qry` (or writing `database-is-offline`, saving, `database-is-online` and again saving) the DDL script `hsqldb.ddl` is executed. In the case of HSQLDB the whole database is created on the fly in the memory before any further usage. Next the POJO modelling or any other DB usage can be utilized.
 
 ###Control directives
 There's a new way how to write some control directives, namely
