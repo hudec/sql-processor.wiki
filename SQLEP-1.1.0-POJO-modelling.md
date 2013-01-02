@@ -4,7 +4,7 @@ The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.1.0 are
 * POJO modelling and source code generation
 * POJO model generation based on DB model
 
-The best approach is to put all new control directives into a separate file `pojo.qry`. It has to be located alongside the `statements.qry` (contains the runtime SQLP artifacts) and `definitions.qry` (contains the control artifacts described in the tutorial [[Eclipse plugin tutorial]]):
+The best approach is to put all new control directives into a separate file `pojo.qry`. It has to be located alongside the `statements.qry` (contains the runtime SQLP artifacts) and `definitions.qry` (contains the control artifacts described in the tutorial [[SQLEP 1.1.0 Basic Tutorial]]):
 
 [[plugin11-pojo.png]]
 
@@ -228,4 +228,4 @@ The related methods in the generated Java class are created. After the control c
 The difference between `toString` and `toStringFull` is that in the `toString` no referenced attributes are used. This is to prevent the circular references.
 
 ##POJO model generation based on DB model
-Please see [[New eclipse plugin tutorial 2]]
+Please see [[SQLEP 1.1.0 POJO generation]]
