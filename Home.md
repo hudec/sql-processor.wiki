@@ -50,15 +50,16 @@ The SQL Processor Javadoc is available at
 * [[Enumerations]] - the enumeration based input/output values
 * [[Optional features]] - the optional features
 * [[Plugin mechanism]] - the plugins to alter the implementation
-* [[Meta SQL Statements]] - the artifacts definition in the meta statements file
+* [[Meta SQL Statements]] - the artefacts definition in the meta statements file
 * [[Using the API]] - the primary SQL Processor contracts
-* [[Perform a new relase]] - HOWTO perfom a new SQL Processor release
+* [[Perform a new relase]] - HOWTO perform a new SQL Processor release
 
 ###The Eclipse Plugin (SQLEP) Tutorials
 
-* [[SQLEP 1.1.0 Basic Tutorial]] - it enables smart artifacts definition/writing
+* [[SQLEP 1.1.0 Basic Tutorial]] - it enables smart artefacts definition/writing
 * [[SQLEP 1.1.0 POJO modelling]] - POJO modelling and source code generation
 * [[SQLEP 1.1.0 POJO generation]] - POJO model generation based on DB model
+* [[SQLEP 1.2.0 Changes Tutorial]] - changes and improvements in version 1.2.0
 
 ## News
 
