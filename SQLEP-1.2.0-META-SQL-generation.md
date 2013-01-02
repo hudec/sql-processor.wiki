@@ -99,7 +99,7 @@ The statement can be assigned using the `final=` in the META SQL statement heade
     metagen-make-it-final;
 
 ###Associations
-The generated META SQL statements (namely GET and SELECT) automatically contain first level JOIN for all one-to-many, many-to-one and many-to-many associations. These JOINs can be activated in the runtime using the methods `enumInit` and `toInit`. More details can be found in [[SQLEP 1.2.0 Changes Tutorial]].
+The generated META SQL statements (namely GET and SELECT) automatically contain first level JOINs for all one-to-many, many-to-one and many-to-many associations. These JOINs can be activated in the runtime using the methods `enumInit` and `toInit`. More details can be found in [[SQLEP 1.2.0 Changes Tutorial]].
 
 ###Inheritance
 The generated META SQL statements automatically reflect supported types of inheritance. For the inheritance **table per subclass** described in [[SQLEP 1.1.0 POJO generation]] for example for the table `MOVIE` the following GET statement is generated
