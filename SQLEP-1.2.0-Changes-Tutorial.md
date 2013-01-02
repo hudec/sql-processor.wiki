@@ -151,3 +151,20 @@ It can be activated in the following case
     person.setFirstName("Andrioša");
     person.setNull(Person.Attribute.ssn);
     int count = personDao.update(person);
+
+###POJO generation
+As it can be seen from the previous samples, the control directive `pojogen-generate-methods` for methods generation can have now the next values
+
+* toString
+* equals
+* hashCode
+* isDef
+* toInit
+* enumDef
+* enumInit
+
+There are also the new control directives related to POJO generation
+
+ * pojogen-generate-wrappers - all attributes of native types are generated as wrapper classes (`int` -> `Integer`, and so on)
+ * make-it-final - all POJOS are generated with `final` modifier. In the case the next POJO generation skip these final POJOs
+ * version-column - assigns the name of DB column (so POJO attribute), which can be used for the optimistic locking. For more detail please see the tutorial describing META SQL generation.
