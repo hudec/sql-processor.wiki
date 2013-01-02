@@ -49,7 +49,7 @@ For these tables the next POJOs are created:
       }
     }
 
-After saving this modified `pojo.qry`, also the related Java classes are generated, as is described in [[New eclipse plugin tutorial]].
+After saving this modified `pojo.qry`, also the related Java classes are generated, as is described in [[SQLEP 1.1.0 POJO modelling]].
 
 Of course there's a gap between the relation model of DB and the object model of Java. The primary goal of the SLQEP is to make the translation process from DB to Java as simple as possible. Still there is a lot of directives, which can have an influence on this translation process.
 
@@ -336,7 +336,7 @@ Except the POJO `Person` two new POJOs are generated
 The result POJO has all the attributes from all the tables based on Java inheritance. This feature has one restriction - columns in all tables have to have unique names. In the case it's not true, we can rename the "non unique" columns using the control directive `pojogen-rename-columns`.
 
 ### Methods
-We can model three methods in POJOs as is described in [[New eclipse plugin tutorial]]. To force to SQLEP to automatically generate all these methods (or any of them), use
+We can model three methods in POJOs as is described in [[SQLEP 1.1.0 POJO modelling]]. To force to SQLEP to automatically generate all these methods (or any of them), use
 
     pojogen-generate-methods toString equals hashCode;
 
@@ -348,6 +348,6 @@ All the generated Java classes can be forced to implement required interfaces as
 The interface java.io.Serializable` is handled in special, as it can be see in the sample [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]].
 
 ### Parent POJO
-All the generated Java classes can be forced to extend one Java class as is described in [[New eclipse plugin tutorial]]. For example to force the SQLEP to generate proper model utilizing Java class `org.sqlproc.sample.simple.model.BasePojo`, use
+All the generated Java classes can be forced to extend one Java class as is described in [[SQLEP 1.1.0 POJO modelling]]. For example to force the SQLEP to generate proper model utilizing Java class `org.sqlproc.sample.simple.model.BasePojo`, use
 
     pojogen-extends-class org.sqlproc.sample.simple.model.BasePojo;
