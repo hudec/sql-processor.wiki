@@ -5,11 +5,11 @@ The next new feature of the SQLEP is the ability to generate the POJOs model bas
 The usage is rather simple. Let's have the following control directives in the `definitions.qry`, as is described in [[SQLEP 1.1.0 Basic Tutorial]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]]):
 
     database-is-online;
-    database-jdbc-driver oracle.jdbc.OracleDriver;
-    database-has-url jdbc:oracle:thin:@127.0.0.1:1521:xe;
-    database-login-username sqlsample;
-    database-login-password sqlsample;
-    database-active-schema SQLSAMPLE;
+    database-jdbc-driver org.hsqldb.jdbcDriver;
+    database-has-url jdbc:hsqldb:mem:sqlproc;
+    database-login-username sa;
+    database-login-password "";
+    database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.qry
 
 Next in `pojo.qry` lets model package
 
