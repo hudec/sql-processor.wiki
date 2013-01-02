@@ -11,7 +11,7 @@ The usage is rather simple. Let's have the following control directives in the `
     database-login-password "";
     database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.qry
 
-After the IDE restart (or writing `database-is-offline`, saving, `database-is-online` and again saving) the database is created on the fly in the memory.
+After the IDE restart (or writing `database-is-offline`, saving, `database-is-online` and again saving) the database is created on the fly in the memory (this is new feature of the SQLEP 1.2.0, for the SQLEP 1.1.0 connection to the real database should be established, as is described in [[SQLEP 1.1.0 Basic Tutorial]]).
 
 Next in `pojo.qry` lets model package
 
