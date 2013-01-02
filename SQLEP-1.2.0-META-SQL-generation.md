@@ -98,4 +98,23 @@ The statement can be assigned using the `final=` in the META SQL statement heade
 
     metagen-make-it-final;
 
+###Associations
+The generated META SQL statements (namely GET and SELECT) automatically contain first level JOIN for all one-to-many, many-to-one and many-to-many associations. These JOINs can be activated in the runtime using the methods `enumInit` and `toInit`. More details can be found in [[SQLEP 1.2.0 Changes Tutorial]].
+
+###Inheritance
+The generated META SQL statements automatically reflect supported types of inheritance. For the inheritance **table per subclass** described in [[SQLEP 1.1.0 POJO generation]] for example for the table `MOVIE` the following GET statement is generated
+
+    GET_MOVIE(CRUD,final=,identx=Movie,colx=Movie,dbcol=movie=m,dbcol=media=m1,dbcol=performer=p)=
+      select %m.MEDIA_ID @id^^id, %m.URLIMDB @urlimdb, %m.PLAYLENGTH @playlength, %m1.TITLE @title, %m1.AUTHOR @author.id^^id
+      ...
+      from %%MOVIE m
+      join %%MEDIA m1 on %m.MEDIA_ID = %m1.ID
+      ...
+
+For the inheritance **table per class hierarchy utilizing the discriminator** described in [[SQLEP 1.1.0 POJO generation]] for example for the table `BANK_ACCOUNT` the following GET statement is generated
+
+    GET_BANK_ACCOUNT(CRUD,final=,identx=BankAccount,colx=BankAccount,dbcol=billingDetails=b,dbcol=subscriber=s)=
+      select %b.BA_ACCOUNT @baAccount, %b.ID @id^^id, %b.SUBSCRIBER @subscriber.id^^id, %b.TYPE @type
+      from %%BILLING_DETAILS b
+      ...
 
