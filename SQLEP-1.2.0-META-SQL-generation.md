@@ -50,7 +50,7 @@ The sequence definition should be of course defined in the `statements.qry`, lik
 
     SEQ1(OPT)=select RUIAN_SEQUENCE.nextval from dual;
 
-The following statement is generated for the table `PERSON`:
+In this case the following statement is generated for the table `PERSON`:
 
     INSERT_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
       insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
@@ -66,19 +66,31 @@ or
 
     metagen-table-identity SEL1 PERSON;
 
-The indetity SELECT definition should be of course defined in the `statements.qry`, like in the following snippet
+The identity SELECT definition should be of course defined in the `statements.qry`, like in the following snippet
 
     SEL1(OPT)=call identity();
 
-The following statement is generated for the table `PERSON`:
+In this case the following statement is generated for the table `PERSON`:
 
     INSERT_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
       insert into %%PERSON (%FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
       {= values (:id^^idsel=SEL1, :firstName, :lastName, :dateOfBirth, :ssn) }
     ;
 
-### column-meta-type
+###META Types
+META types are described in [[Input values]] or [[Output values]]. To force SQLEP to use META type for some table and column, we can use
 
-### statement-meta-type
+    metagen-column-meta-type CONTACT PHONE_NUMBER->phone;
+
+This should be described also for the statement and column, like in the following snippet
+
+    metagen-statement-meta-type INSERT_CONTACT PHONE_NUMBER->phone;
+
+In this case one of the following statement is generated for the table `CONTACT`:
+
+    INSERT_CONTACT(CRUD,final=,identx=Contact,colx=Contact,dbcol=contact)=
+      insert into %%CONTACT (%PERSON_ID, %ADDRESS, %PHONE_NUMBER)
+      {= values (:id^^idsel=SEL1, :person.id, :address, :phoneNumber^phone) }
+    ;
 
 ### make-it-final
