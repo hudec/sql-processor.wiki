@@ -37,6 +37,10 @@ Put the cursor at the end of this file and press a Ctrl-Space. A content assist 
 
 The sample of generated META SQL statements can be seen in the [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/statements.qry]].
 
+The process of the META SQL statements generation is controlled by the control directives
+* `pojogen-*`
+* `metagen-*`
+
 ### Sequences
 In some databases like Oracle, the sequences should/can be utilized in the INSERT statements. We must tell to SQLEP to use the sequences, like in the following snippet
 
