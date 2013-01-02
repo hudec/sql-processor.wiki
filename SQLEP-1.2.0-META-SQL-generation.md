@@ -37,9 +37,26 @@ Put the cursor at the end of this file and press a Ctrl-Space. A content assist 
 
 The sample of generated META SQL statements can be seen in the [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/statements.qry]].
 
-### global-sequence
+### Sequences
+In database like Oracle, the sequences should be utilized in the INSERT statements. We must tell to SQLEP to use the sequences, like in the following snippet
 
-### table-sequence
+    metagen-global-sequence SEQ1;
+
+or 
+
+    metagen-table-sequence SEQ1 PERSON;
+
+The sequence definition should be of course defined in the `statements.qry`, like in the following snippet
+
+SEQ1(OPT)=select RUIAN_SEQUENCE.nextval from dual;
+
+The following statement is generated for the table `PERSON`:
+
+INSERT_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+  insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
+  {= values (:id^^seq=SEQ1, :firstName, :lastName, :dateOfBirth, :ssn) }
+;
+
 
 ### global-identity
 
