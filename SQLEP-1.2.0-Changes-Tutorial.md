@@ -102,4 +102,52 @@ It can be activated in the following case
     Person person = new Person();
     person.setId(andrej.getId());
     person.setInit(Person.Association.contacts.name());
+    person.setInit(Person.Association.library.name());
     Person p = personDao.get(person);
+
+###POJO methods enumDef and isDef
+There is a new method `enumDef` in POJO models, like in the POJO `Person` in the following example:
+
+    enumDef ::: dateOfBirth ssn passport
+
+The related enum in the generated Java class is created:
+
+    public enum Attribute {
+      dateOfBirth, ssn, passport
+    }
+
+The enum `Attribute` is automatically generated for all POJO attributes, which can have `NULL` value in DB (the are not required) in the case the following is in the `definition.qry`:
+  
+    pojogen-generate-methods enumDef;
+  
+Another alternative is to have the method `isDef`, as can be seen in [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/pojo.qry]]:
+
+    isDef ::: dateOfBirth ssn passport
+
+The related methods and enum are generated, as can be seen in the [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src-gen/org/sqlproc/sample/simple/model/Person.java]].
+
+The enum `Attribute` and methods `xxxNull` are automatically generated for all POJO attributes, which can have `NULL` value in DB (the are not required) in the case the following is in the `definition.qry`:
+  
+    pojogen-generate-methods isDef;
+
+The usage is the following - in the META SQL (which can be also generated) we can have
+
+    UPDATE_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+      update %%PERSON
+      {= set
+      { ,%FIRST_NAME = :firstName^^call=isDef }
+      { ,%LAST_NAME = :lastName^^call=isDef }
+      { ,%DATE_OF_BIRTH = :dateOfBirth^^call=isDef }
+      { ,%SSN = :ssn^^call=isDef }
+    }
+...
+
+In the case the method `isNull` for value `firstName` returns `true`, the row in the table `PERSON` is updated with `NULL` value. The standard behaviour is the SQLP ignores the update statement `{ ,%FIRST_NAME = :firstName^^call=isDef }` in the case the attribute `firstName` is null in the POJO `Person`. The same is for attributes `lastName` and `dateOfBirth`.
+
+It can be activated in the following case
+
+    Person person = new Person();
+    person.setId(1L);
+    person.setFirstName("Andrioša");
+    person.setNull(Person.Attribute.ssn);
+    int count = personDao.update(person);
