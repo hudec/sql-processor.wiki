@@ -2,7 +2,7 @@
 
 The next new feature of the SQLEP is the ability to generate the POJOs model based on DB layout. It can significantly help to improve coding efficiency. 
 
-The usage is rather simple. Let's have the following control directives in the `definitions.qry`, as is described in [[Eclipse plugin tutorial]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]]):
+The usage is rather simple. Let's have the following control directives in the `definitions.qry`, as is described in [[SQLEP 1.1.0 Basic Tutorial]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]]):
 
     database-is-online;
     database-jdbc-driver oracle.jdbc.OracleDriver;
