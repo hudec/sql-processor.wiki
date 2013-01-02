@@ -1,8 +1,8 @@
 There's a new way how to write some control directives, namely
 
-* ident, identx for dynamic input values identification (input forms)
-* col, colx for output values identification (result classes)
-* dbcol for database tables/columns identification
+* **ident**, **identx** for dynamic input values identification (input forms)
+* **col**, **colx** for output values identification (result classes)
+* **dbcol** for database tables/columns identification
 
 The old way (still valid) is to have for example in `definitions.qry`:
 
@@ -14,6 +14,16 @@ and in `statements.qry':
 
     INSERT_PERSON(CRUD)=
       insert into %%PERSON (%ID, %NAME)
-    {= values (:id^long^seq=SEQ1, :name) }
+      {= values (:id^long^seq=SEQ1, :name) }
     ;
 
+The new way is to put these control directives alongside META SQL statements. This is the way, how the code generator works. So in `definitions.qry` there's only:
+
+    table person PERSON;
+
+and in `statements.qry':
+
+    INSERT_PERSON(CRUD)=
+      insert into %%PERSON (%ID, %NAME)
+      {= values (:id^long^seq=SEQ1, :name) }
+    ;
