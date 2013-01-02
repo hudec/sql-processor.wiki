@@ -52,7 +52,7 @@ The SQL Processor Javadoc is available at
 * [[Plugin mechanism]] - the plugins to alter the implementation
 * [[Meta SQL Statements]] - the artefacts definition in the meta statements file
 * [[Using the API]] - the primary SQL Processor contracts
-* [[Perform a new relase]] - HOWTO perform a new SQL Processor release
+* [[Perform a new release]] - HOWTO perform a new SQL Processor release
 
 ###The Eclipse Plugin (SQLEP) Tutorials
 
@@ -60,6 +60,9 @@ The SQL Processor Javadoc is available at
 * [[SQLEP 1.1.0 POJO modelling]] - POJO modelling and source code generation
 * [[SQLEP 1.1.0 POJO generation]] - POJO model generation based on DB model
 * [[SQLEP 1.2.0 Changes Tutorial]] - changes and improvements in version 1.2.0
+* [[SQLEP 1.2.0 META SQL generation]] - META SQL statements generation based on DB model
+* [[SQLEP 1.2.0 DAO modelling]] - DAO modelling and source code generation
+* [[SQLEP 1.2.0 DAO generation]] - DAO model generation based on DB model
 
 ## News
 
