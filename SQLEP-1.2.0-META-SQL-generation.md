@@ -118,3 +118,6 @@ For the inheritance **table per class hierarchy utilizing the discriminator** de
       from %%BILLING_DETAILS b
       ...
 
+###NULL values update
+The generated META SQL statements (namely UPDATE) contain code to enable update DB columns with `NULL` values. This feature can be activated in the runtime using the methods `enumDef` and `isDef`. More details can be found in [[SQLEP 1.2.0 Changes Tutorial]].
+
