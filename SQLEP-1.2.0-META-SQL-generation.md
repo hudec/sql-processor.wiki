@@ -37,3 +37,16 @@ Put the cursor at the end of this file and press a Ctrl-Space. A content assist 
 
 The sample of generated META SQL statements can be seen in the [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/statements.qry]].
 
+### global-sequence
+
+### table-sequence
+
+### global-identity
+
+### table-identity
+
+### column-meta-type
+
+### statement-meta-type
+
+### make-it-final
