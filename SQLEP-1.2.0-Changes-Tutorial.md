@@ -60,5 +60,37 @@ In the case the Boolean named filter `SURROUND_QUERY_LIKE_PARTIAL` is set to `tr
 All these control directives in turn switch on the validation and content assist. The content assist can also help to establish the control directives itself (using `Ctrl+Space`).
 
 ###POJO modelling and generation
-There are new methods in POJO models:
+There is a new method `enumInit` in POJO models, like in the POJO `Person` in the following example:
 
+    enumInit ::: library contacts
+
+The related enum in the generated Java class is created:
+
+    public enum Association {
+      library, contacts
+    }
+
+The enum `Association` is automatically generated for all POJO associations (many-to-one and one-to-many) in the the case the following is in the `definition.qry`:
+  
+    pojogen-generate-methods enumInit;
+  
+Another alternative is to have the method `toInit`:
+
+    toInit ::: library contacts
+
+The related methods and enum are generated, as can be see in the [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src-gen/org/sqlproc/sample/simple/model/Person.java]].
+
+The enum `Association` and methods `xxxInit` are automatically generated for all POJO associations (many-to-one and one-to-many) in the the case the following is in the `definition.qry`:
+  
+    pojogen-generate-methods toInit;
+
+The usage is the following - in the META SQL (also can be generated) we can have
+
+    GET_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person=p,dbcol=personLibrary=p1,dbcol=media=m,...
+      select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
+         {? :library^^call=toInit | , %m1.MEDIA_ID @library==movie.id^^id, ...}
+         {? :contacts^^call=toInit | , %c.ID @contacts.id^^id, ...}
+      from %%PERSON p
+      {? :library^^call=toInit | left join %%PERSON_LIBRARY p1 on %p.ID = %p1.PERSON_ID ...}
+      {? :contacts^^call=toInit | left join %%CONTACT c on %p.ID = %c.PERSON_ID ...}
+    ...
