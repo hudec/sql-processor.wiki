@@ -114,9 +114,9 @@ This new plugin is going to be released as the SQL Processor 1.8.1. The new feat
 There are new and upgraded tutorials describing the SQL Processor Eclipse plugin (SQLEP) 1.1.0
 
 * [[Coding Standards]] - how to set up the IDE
-* [[Eclipse plugin tutorial]] - it enables smart artifacts definition/writing
-* [[New Eclipse plugin tutorial]] - POJO modelling and source code generation
-* [[New Eclipse plugin tutorial 2]] - POJO model generation based on DB model
+* [[SQLEP 1.1.0 Basic Tutorial]] - it enables smart artifacts definition/writing
+* [[SQLEP 1.1.0 POJO modelling]] - POJO modelling and source code generation
+* [[SQLEP 1.1.0 POJO generation]] - POJO model generation based on DB model
 
 ### October 21th, 2012 - Version 1.8.0
 
@@ -137,7 +137,7 @@ The new SQL Processor Eclipse plugin 1.1.0 can be downloaded as binaries from
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.1.0.jar]]
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.1.0.jar]]
 
-For the new features please see [[New Eclipse plugin tutorial]]
+For the new features please see [[SQLEP 1.1.0 POJO modelling]]
 
 ### September 12th, 2012 - Eclipse plugin 1.1.0
 
