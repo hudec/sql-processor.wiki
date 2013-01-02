@@ -82,7 +82,7 @@ META types are described in [[Input values]] or [[Output values]]. To force SQLE
 
     metagen-column-meta-type CONTACT PHONE_NUMBER->phone;
 
-This should be described also for the statement and column, like in the following snippet
+This can be described also for the statement and column, like in the following snippet
 
     metagen-statement-meta-type INSERT_CONTACT PHONE_NUMBER->phone;
 
@@ -93,4 +93,9 @@ In this case one of the following statement is generated for the table `CONTACT`
       {= values (:id^^idsel=SEL1, :person.id, :address, :phoneNumber^phone) }
     ;
 
-### make-it-final
+###Final statements
+The statement can be assigned using the `final=` in the META SQL statement header (described in [[SQLEP 1.2.0 Changes Tutorial]]). This is an indicator fot the META SQL generator to not overwrite this statement in the `metagen` template usage. To force SQLEP to mark all generated statements as final, we can use
+
+    metagen-make-it-final;
+
+
