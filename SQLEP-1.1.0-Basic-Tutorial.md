@@ -1,13 +1,13 @@
 ##Introduction
-The SQL Processor Eclipse plugin (SQLEP) enables smart edition of the SQL Processor (SQLP) artefacts (the META SQL statements and so on). It works in a very simple fashion. After the installation every file with the extension `qry` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
+The SQL Processor Eclipse plugin (SQLEP) enables smart edition of the SQL Processor (SQLP) artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation every file with the extension `qry` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
 
 [[plugin11-overview.png]]
 
 It is based on the [Xtext](http://www.eclipse.org/Xtext/) and offers all its advanced features, like syntax colloring, code completion, outline, validation and so on. <br>
-The Xtext based grammar is more advanced compared to the ANTLR based grammar used in the runtime. To prevent the runtime errors due to this restriction, the rule of thumb is to put all advanced artefacts into a separate file. For example, you can use the next two files 
+The Xtext based grammar is more advanced compared to the ANTLR based grammar used in the runtime. To prevent the runtime errors due to this restriction, the rule of thumb is to put all advanced artifacts into a separate file. For example, you can use the next two files 
 
-* `statements.qry` contains the standard SQLP artefacts (**runtime artefacts**), as they are described in [[Meta SQL Statements]]. This file is used in the runtime, as it's described in [[Simple Tutorial]] for example.
-* `definitions.qry` contains only artefacts (**control artefacts**), which are used by the SQLEP itself. In fact they are control directives, which help the Eclipse plugin to model the relationships between the runtime artefacts.
+* `statements.qry` contains the standard SQLP artifacts (**runtime artifacts**), as they are described in [[Meta SQL Statements]]. This file is used in the runtime, as it's described in [[Simple Tutorial]] for example.
+* `definitions.qry` contains only artifacts (**control artifacts**), which are used by the SQLEP itself. In fact they are control directives, which help the Eclipse plugin to model the relationships between the runtime artifacts.
 
 ##Installation
 The simplest way to install the SQL Processor plugin is to copy the following jars into dropins directory:
@@ -57,7 +57,7 @@ Now, to enable the dynamic input values (=identifiers) processing, they should b
 These definitions contain 3 columns
 
 * `ident` is a keyword
-* the name of the META SQL statement (the runtime artefact)
+* the name of the META SQL statement (the runtime artifact)
 * the symbolic name of the POJO (previously defined)
 
 As a result, the validation of all dynamic input values in the META SQL statements (`ALL_PEOPLE`, `LIKE_PEOPLE` and `INSERT_PERSON`) is activated. It can be seen in the following picture, where the dynamic input value `id1` is not an attribute in the POJO `org.sqlproc.sample.simple.model.Person`:
@@ -83,10 +83,10 @@ The next picture presents the content assist in action. When you press a Ctrl-Sp
 
 [[plugin-col-assist.png]]
 
-**In fact, everywhere, where the POJO attribute is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identify all incorrect usage of them. This can speed up the process of the SQL Processor artefacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect POJO objects usage.**
+**In fact, everywhere, where the POJO attribute is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identify all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect POJO objects usage.**
 
 ##Database objects 
-The database columns and tables used in the runtime artefacts can be processed in a couple of ways:
+The database columns and tables used in the runtime artifacts can be processed in a couple of ways:
 
 * the database tables validation
 * the database tables content assist
@@ -183,19 +183,19 @@ The `%p.NAME1` is not a valid column in the table `PERSON` identified with the p
 
 [[plugin-column-validation.png]]
 
-**In fact, everywhere, where the database table (view) or column is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identify all incorrect usage of them. This can speed up the process of the SQL Processor artefacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect database objects usage.**
+**In fact, everywhere, where the database table (view) or column is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identify all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect database objects usage.**
 
 ##Outline
-Plugin provides an outline view to help you navigate your models. By default, it provides a hierarchical view on your SQL Processor runtime artefacts and allows you to sort tree elements alphabetically. Selecting an element in the outline highlights the corresponding element in the text editor. You can choose to synchronize the outline with the editor by clicking the Link with Editor button. 
+Plugin provides an outline view to help you navigate your models. By default, it provides a hierarchical view on your SQL Processor runtime artifacts and allows you to sort tree elements alphabetically. Selecting an element in the outline highlights the corresponding element in the text editor. You can choose to synchronize the outline with the editor by clicking the Link with Editor button. 
 
 [[plugin-outline.png]]
 
-There are 3 types of the SQLP runtime artefacts - optional features (OPT), meta statements (SQL) and mapping rules (OUT). In the outline view there's also a possibility to filter these artefacts by types (OPT, SQL, OUT). 
+There are 3 types of the SQLP runtime artifacts - optional features (OPT), meta statements (SQL) and mapping rules (OUT). In the outline view there's also a possibility to filter these artifacts by types (OPT, SQL, OUT). 
 
 ##General content assist
 The Content assist can help with the code completion not only for the SQL columns and POJO attributes. It covers all Xtext grammar keywords and a couple of enumerations.
 
-For example, it can help with the SQL Processor artefacts types proposing their possible values:
+For example, it can help with the SQL Processor artifacts types proposing their possible values:
 
 [[plugin-metatype.png]]
 

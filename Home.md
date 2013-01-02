@@ -10,7 +10,7 @@ Based on the inputs the final SQL query/statement is generated. The parameters a
 
 * a list of **result class** instances (or data transfer objects or the **output values**). Each result class instance is created using the Reflection API, again without any Java plumbing code. 
 
-The **SQL Processor Eclipse Plugin (SQLEP)** enables smart edition of the SQL Processor (SQLP) artefacts, POJO and DAO modelling and SQLP artefacts generation based on DB model (including all META SQL statements, POJO and DAO Java code).
+The **SQL Processor Eclipse Plugin (SQLEP)** enables smart edition of the SQL Processor (SQLP) artifacts, POJO and DAO modelling and SQLP artifacts generation based on DB model (including all META SQL statements, POJO and DAO Java code).
 
 ###Available resources
 The SQL Processor is available from the next Maven repos:
@@ -50,7 +50,7 @@ The SQL Processor Javadoc is available at
 * [[Enumerations]] - the enumeration based input/output values
 * [[Optional features]] - the optional features
 * [[Plugin mechanism]] - the plugins to alter the implementation
-* [[Meta SQL Statements]] - the artefacts definition in the meta statements file
+* [[Meta SQL Statements]] - the artifacts definition in the meta statements file
 * [[Using the API]] - the primary SQL Processor contracts
 * [[Perform a new release]] - HOWTO perform a new SQL Processor release
 * [[SQLP 1.9.0 Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
@@ -58,7 +58,7 @@ The SQL Processor Javadoc is available at
 
 ###The Eclipse Plugin (SQLEP) Tutorials
 
-* [[SQLEP 1.1.0 Basic Tutorial]] - it enables smart artefacts definition/writing
+* [[SQLEP 1.1.0 Basic Tutorial]] - it enables smart artifacts definition/writing
 * [[SQLEP 1.1.0 POJO modelling]] - POJO modelling and source code generation
 * [[SQLEP 1.1.0 POJO generation]] - POJO model generation based on DB model
 * [[SQLEP 1.2.0 Changes Tutorial]] - changes and improvements in SQLEP version 1.2.0
