@@ -17,14 +17,19 @@ and in `statements.qry`:
       {= values (:id^long^seq=SEQ1, :name) }
     ;
 
-The new way is to put these control directives alongside META SQL statements. This is the way, how the code generator works. So in `definitions.qry` there's only:
+The new way is to put these control directives alongside META SQL statements. This is the way, how the META SQL generator works. So in `definitions.qry` there's only:
 
     table person PERSON;
 
 and in `statements.qry`:
 
     INSERT_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
-      insert into %%PERSON (%FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN, %VERSION)
-      {= values (:id^^idsel=SEL1, :firstName, :lastName, :dateOfBirth, :ssn, :version) }
+      insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN, %VERSION)
+      {= values (:id^^seq=SEQ1, :firstName, :lastName, :dateOfBirth, :ssn, :version) }
     ;
 
+It this statement the control directives have the following meaning
+
+* `final=` is the indicator for the META SQL generator to not overwrite this statement (another tutorial)
+* `identx=Person` - is a reference to POJO `Person` 
+* `colx=Person` - is a reference to POJO `Person`
