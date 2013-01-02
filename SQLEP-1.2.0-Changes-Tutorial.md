@@ -9,7 +9,7 @@ All new features are presented in the next samples
 There's a new way how to write some control directives, namely
 
 * **ident**, **identx** for dynamic input values identification (input forms)
-* **col**, **colx** for output values identification (result classes)
+* **col**, **colx**, **out**, **outx** for output values identification (result classes)
 * **dbcol** for database tables/columns identification
 
 The old way (still valid) is to have for example in `definitions.qry`:
@@ -39,5 +39,16 @@ and in `statements.qry`:
 It this statement the control directives have the following meaning
 
 * `final=` is the indicator for the META SQL generator to not overwrite this statement (another tutorial)
-* `identx=Person` - is a reference to POJO `Person` 
-* `colx=Person` - is a reference to POJO `Person`
+* `identx=Person` - is a reference to POJO `Person`, in this case in `pojo.qry`
+* `colx=Person` - is a reference to POJO `Person`, in this case in `pojo.qry`
+* `dbcol=person` - is a reference to `person` in `statements.qry`, which is DB table `PERSON`
+
+In the case there are several tables in META SQL statement, the prefix can be used as in `dbcol=person=p`:
+
+    INSERT_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person=p)=
+      insert into %%p.PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN, %VERSION)
+      {= values (:id^^seq=SEQ1, :firstName, :lastName, :dateOfBirth, :ssn, :version) }
+    ;
+
+
+
