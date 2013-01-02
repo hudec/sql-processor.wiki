@@ -330,5 +330,5 @@ SQLEP has defined 2 more advanced templates to improve the coding efficiency:
 * change this directive to `database-is-offline` (and save this file) and back to `database-is-online` (and save this file)
 
 ##### Warning
-The SQL Processor Eclipse plugin (SQLEP) Tutorial for the former SQLP release can be found here [[Eclipse plugin tutorial 1]]
+The SQL Processor Eclipse plugin (SQLEP) Tutorial for the former SQLP release can be found here [[SQLEP 1.0.0 Basic Tutorial]]
 
