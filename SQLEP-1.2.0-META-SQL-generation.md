@@ -48,14 +48,14 @@ or
 
 The sequence definition should be of course defined in the `statements.qry`, like in the following snippet
 
-SEQ1(OPT)=select RUIAN_SEQUENCE.nextval from dual;
+    SEQ1(OPT)=select RUIAN_SEQUENCE.nextval from dual;
 
 The following statement is generated for the table `PERSON`:
 
-INSERT_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
-  insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
-  {= values (:id^^seq=SEQ1, :firstName, :lastName, :dateOfBirth, :ssn) }
-;
+    INSERT_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+      insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
+      {= values (:id^^seq=SEQ1, :firstName, :lastName, :dateOfBirth, :ssn) }
+    ;
 
 
 ### global-identity
