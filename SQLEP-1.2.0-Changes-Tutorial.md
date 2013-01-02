@@ -1,3 +1,11 @@
+###Samples
+
+All new features are presented in the next samples
+
+* [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]] - the advanced JDBC based application with generated POJO, DAO, META SQL
+* [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-dao]] - the advanced Spring based application with generated POJO, DAO, META SQL, DAO interface is separated from implementation
+
+###Control directives
 There's a new way how to write some control directives, namely
 
 * **ident**, **identx** for dynamic input values identification (input forms)
