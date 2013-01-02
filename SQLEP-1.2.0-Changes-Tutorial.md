@@ -1,1 +1,17 @@
-TODO
+There's a new way how to write some control directives, namely
+
+* ident, identx for dynamic input values identification (input forms)
+* col, colx for output values identification (result classes)
+* dbcol for database tables/columns identification
+
+The old way (still valid) is to have for example in `definitions.qry`:
+    identx INSERT_PERSON Person;
+    table person PERSON;
+    dbcol INSERT_PERSON person;
+
+and in `statements.qry':
+    INSERT_PERSON(CRUD)=
+      insert into %%PERSON (%ID, %NAME)
+    {= values (:id^long^seq=SEQ1, :name) }
+    ;
+
