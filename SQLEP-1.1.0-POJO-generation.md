@@ -341,7 +341,7 @@ We can model three methods in POJOs as is described in [[SQLEP 1.1.0 POJO modell
     pojogen-generate-methods toString equals hashCode;
 
 ### Interfaces
-All the generated Java classes can be forced to implement required interfaces as is described in [[New eclipse plugin tutorial]]. For example to force the SQLEP to generate proper model utilizing interfaces `java.io.Reader` and `java.io.Serializable`, use
+All the generated Java classes can be forced to implement required interfaces as is described in [[SQLEP 1.1.0 POJO modelling]]. For example to force the SQLEP to generate proper model utilizing interfaces `java.io.Reader` and `java.io.Serializable`, use
 
     pojogen-implements-interfaces java.io.Serializable java.io.Reader;
 
