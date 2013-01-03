@@ -192,4 +192,4 @@ the next code is created
       ...
     }
 
-For more information regarding inheritance, please see [[Inheritance Tutorial]] and [[More Inheritance Tutorial]].
+For more information regarding inheritance, please see the Tutorials [[Inheritance Tutorial]] and [[More Inheritance Tutorial]].
