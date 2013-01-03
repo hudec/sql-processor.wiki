@@ -8,8 +8,8 @@ All new features are presented in the next samples
 
 The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.2.0 are
 
-    DAO modelling and source code generation
-    DAO layer generation based on DB model
+* DAO modelling and source code generation
+* DAO layer generation based on DB model
 
 The best approach is to put all new control directives into a separate file dao.qry. It has to be located alongside the statements.qry (contains the runtime SQLP artifacts), definitions.qry (contains the control artifacts described in the tutorial SQLEP 1.1.0 Basic Tutorial) and pojo.qry (contains the POJO model described in the tutorial [[SQLEP 1.1.0 POJO modelling]]):
 
