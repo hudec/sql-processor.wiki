@@ -162,5 +162,5 @@ In generated code the following scaffold methods are created
 * public List&lt;Pojo&gt; list(Pojo pojo, SqlControl sqlControl)
 * public List&lt;Pojo&gt; list(Pojo pojo)
 
-It means, every CRUD and SELECT statements there are a couple of methods. In the case the POJOs, META SQL statements and DAOs are generated based on DB model, all generated artifacts are created in compatible fashion.
+It means, that for every CRUD and SELECT statements there are a couple of methods. In the case the POJOs, META SQL statements and DAOs are generated based on DB model, all generated artifacts are created in a compatible fashion.
 
