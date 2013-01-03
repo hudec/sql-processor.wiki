@@ -85,3 +85,22 @@ To force this feature in the IDE, the project has to be imported with the follow
             ....
     </build>
 
+###Packages
+The top level element in the DAO modelling is the package:
+
+    package org.sqlproc.sample.simple.dao {
+      ...
+    }
+
+There can be a couple of packages and any package can have a suffix
+
+    package org.sqlproc.sample.simple.model {
+      ...
+    }
+
+    package org.sqlproc.sample.simple.model.impl suffix Impl {
+      ...
+    }
+
+In the previous example the package `org.sqlproc.sample.simple.model.impl` has a suffix `Impl`. The result effect is that every generated Java class has a name suffix with the same value.
+ 
