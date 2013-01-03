@@ -105,9 +105,13 @@ There can be a couple of packages and any package can have a suffix
 In the previous example the package `org.sqlproc.sample.simple.model.impl` has a suffix `Impl`. The result effect is that every generated Java class has a name suffix with the same value.
  
 ###DAOs
-Inside the package there are pojos' definitions
+Inside the package there are DAOs' definitions
 
       dao LibraryDao :: Library {
+        ...
+      }
+
+      dao MovieDao :: Movie {
         ...
       }
 
