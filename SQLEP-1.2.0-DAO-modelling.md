@@ -142,4 +142,25 @@ All the generated Java classes can be forced to extend one Java class. It can be
         ...
     }
 
+###Methods
+Inside the DAO there's an indicator `scaffold` (in this version of the SQLEP not required), that tha basic methods have to be created
+
+    final dao LibraryDao :: Library {
+      scaffold
+    }
+
+In generated code the following scaffold methods are created
+
+* public Pojo insert(Pojo pojo, SqlControl sqlControl)
+* public Pojo insert(Pojo pojo)
+* public Pojo get(Pojo pojo, SqlControl sqlControl)
+* public Pojo get(Pojo pojo)
+* public int update(Pojo pojo, SqlControl sqlControl)
+* public int update(Pojo pojo)
+* public int delete(Pojo pojo, SqlControl sqlControl)
+* public int delete(Pojo pojo)
+* public List<Pojo> list(Pojo pojo, SqlControl sqlControl)
+* public List<Pojo> list(Pojo pojo)
+
+It means, every CRUD and SELECT statements there are a couple of methods. In the case the POJOs, META SQL statements and DAOs are generated based on DB model, all generated artifacts are created in compatible fashion.
 
