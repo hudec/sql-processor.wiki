@@ -143,7 +143,7 @@ All the generated Java classes can be forced to extend one Java class. It can be
     }
 
 ###Methods
-Inside the DAO there's an indicator `scaffold` (in this version of the SQLEP not required), that tha basic methods have to be created
+Inside the DAO there's an indicator `scaffold` (in this version of the SQLEP not required), that the basic methods have to be created
 
     final dao LibraryDao :: Library {
       scaffold
