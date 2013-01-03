@@ -164,3 +164,32 @@ In generated code the following scaffold methods are created
 
 It means, that for every CRUD and SELECT statements there are a couple of methods. In the case the POJOs, META SQL statements and DAOs are generated based on DB model, all generated artifacts are created in a compatible fashion.
 
+###Inheritance
+In the case of any kind of supported POJO inheritance, there should be an indicator, which class have to be created as the result of the SQL statement execution. For the following snippet
+
+    dao PaymentDao :: Payment {
+      scaffold
+      billingDetails ::: BA ::BankAccount CC ::CreditCard
+    }
+
+the next code is created
+
+    public List<Payment> list(Payment payment, SqlControl sqlControl) {
+      ...
+      sqlControl = getMoreResultClasses(payment, sqlControl);
+      List<Payment> paymentList = sqlEnginePayment.query(sqlSessionFactory.getSqlSession(), Payment.class, payment, sqlControl);
+      ...
+    }
+
+    SqlControl getMoreResultClasses(Payment payment, SqlControl sqlControl) {
+      ...
+      if (payment != null && payment.toInit(Payment.Association.billingDetails.name())) {
+        if (moreResultClasses == null)
+          moreResultClasses = new HashMap<String, Class<?>>();
+        moreResultClasses.put("BA", BankAccount.class);
+        moreResultClasses.put("CC", CreditCard.class);
+      }
+      ...
+    }
+
+For more information regarding inheritance, please see [[Inheritance Tutorial]] and [[More Inheritance Tutorial]].
