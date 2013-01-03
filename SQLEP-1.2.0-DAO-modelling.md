@@ -193,3 +193,22 @@ the next code is created
     }
 
 For more information regarding inheritance, please see the Tutorials [[Inheritance Tutorial]] and [[More Inheritance Tutorial]].
+
+###Implementation separated from interface
+The correct approach to DAO layer is to have the implementation separated from the interface. For example for the following snippet
+
+    package org.sqlproc.sample.simple.dao {
+
+      implementation-package impl
+
+      ...
+      final dao LibraryDao :: Library {
+        scaffold
+      }
+      ...
+    }
+
+the DAO interface `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao` and the DAO implementation `LibraryDaoImpl.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao/impl`. The implementation subdirectory is controlled by the control directive `implementation-package impl`.
+
+##DAO generation based on DB model
+Please see [[SQLEP 1.2.0 DAO generation]]
