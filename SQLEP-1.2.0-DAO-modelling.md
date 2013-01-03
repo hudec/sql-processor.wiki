@@ -104,3 +104,38 @@ There can be a couple of packages and any package can have a suffix
 
 In the previous example the package `org.sqlproc.sample.simple.model.impl` has a suffix `Impl`. The result effect is that every generated Java class has a name suffix with the same value.
  
+###DAOs
+Inside the package there are pojos' definitions
+
+      dao LibraryDao :: Library {
+        ...
+      }
+
+After the keyword `dao` there's a DAO name and the related POJO name. DAO can be accompanied with the modifiers
+
+* prefix `abstract` - the result Java class is abstract
+* prefix `final` - the DAO definition won't be overwritten in the case the DAOs are generated from DB model
+* postfix `extends AnotherDao` - the result Java class extends AnotherDao class
+* postfix `serializable someNumber` - the result Java class is serializable with the specific value of serialVersionUID
+
+All the generated Java classes can be forced to implement required interfaces. It can be done as in the following example
+
+    package org.sqlproc.sample.simple.dao {
+
+      implements org.sqlproc.sample.simple.dao.BaseDao
+
+      dao LibraryDao :: Library {
+        ...
+    }
+
+All the generated Java classes can be forced to extend one Java class. It can be done as in the following example
+
+    package org.sqlproc.sample.simple.dao {
+
+      extends org.sqlproc.sample.simple.dao.impl.BaseDaoImpl
+
+      dao LibraryDao :: Library {
+        ...
+    }
+
+
