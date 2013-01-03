@@ -14,3 +14,74 @@ The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.2.0 are
 The best approach is to put all new control directives into a separate file dao.qry. It has to be located alongside the statements.qry (contains the runtime SQLP artifacts), definitions.qry (contains the control artifacts described in the tutorial [[SQLEP 1.1.0 Basic Tutorial]]) and pojo.qry (contains the POJO model described in the tutorial [[SQLEP 1.1.0 POJO modelling]]):
 
 [[plugin12-dao.png]]
+
+##DAO modelling and source code generation
+The SQLEP enables DAO definition using the Xtext grammar, like in the following snippet from the `dao.qry`:
+
+    package org.sqlproc.sample.simple.dao {
+
+      final dao LibraryDao :: Library {
+        scaffold
+      }
+    }
+
+After saving the `dao.qry` - the DAO `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao`:
+
+    package org.sqlproc.sample.simple.dao;
+
+    import java.util.HashMap;
+    // other imports
+
+    public class LibraryDao {
+      protected final Logger logger = LoggerFactory.getLogger(getClass());
+
+      private SqlEngineFactory sqlEngineFactory;
+      private SqlSessionFactory sqlSessionFactory;
+    	
+      public LibraryDao(SqlEngineFactory sqlEngineFactory, SqlSessionFactory sqlSessionFactory) {
+        this.sqlEngineFactory = sqlEngineFactory;
+        this.sqlSessionFactory = sqlSessionFactory;
+      }
+  
+  
+      public Library insert(Library library, SqlControl sqlControl) {
+        if (logger.isTraceEnabled()) {
+          logger.trace("insert library: " + library + " " + sqlControl);
+        }
+        SqlCrudEngine sqlInsertLibrary = sqlEngineFactory.getCheckedCrudEngine("INSERT_LIBRARY");
+        int count = sqlInsertLibrary.insert(sqlSessionFactory.getSqlSession(), library);
+        if (logger.isTraceEnabled()) {
+          logger.trace("insert library result: " + count + " " + library);
+        }
+        return (count > 0) ? library : null;
+      }
+
+      // other methods
+    }
+
+To force this feature in the IDE, the project has to be imported with the following snippet in the `pom.xml`:
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>1.7</version>
+                <executions>
+                    <execution>
+                        <id>add-source</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>src-gen</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            ....
+    </build>
+
