@@ -35,6 +35,9 @@ As a final step the DAO layer can be generated. There are several control direct
 
     }
 
+Put the cursor inside the curly brackets and press a Ctrl-Space. A content assist is activated and in the popup menu a couple of templates is offered. Select the new advanced template **daogen - DAO generator**. A block of model code is generated based on the DB layout. For every database table (and so for every POJO) one DAO class is created. For every basic META SQl statement (INSERT, GET, UPDATE, DELETE, SELECT) a couple of methods are created.
+
+For example let's have the following Oracle tables:
 
 ### ignore-tables
 
