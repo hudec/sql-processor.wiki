@@ -23,3 +23,16 @@ The basic API is described in [[Using the API]]. All principal methods have an a
 This is used primarily in generated DAO classes ([[
 SQLEP 1.2.0 DAO modelling]]).
 
+###Session factory
+Alongside the SQL Engine factory (described in [[Stacks Tutorial]]), there's a new SQL Session factory `SqlSessionFactory` ([[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSessionFactory.java]]). For every stack there's a special implementation
+
+* JDBC - `JdbcSessionFactory`
+* Spring - `SpringSessionFactory`
+* Hibernate - `HibernateSessionFactory`
+
+The primary goal is to simplify the API, main for generated DAO layer. Every DAO instance in fact requires two principal attributes
+
+* SQL Engine Factory
+* SQL Session Factory
+
+* 
