@@ -14,12 +14,11 @@ All the SQL Processor artifacts can be persisted in the meta statements file.  T
 * it is possible to have one meta statements file for every type of target database (Oracle, MySQL, ...), so SQL statements can be optimized for this database 
 * in the case this meta statements file can be reloaded in the runtime, all SQL statements can also be changed/optimized in the runtime
 
-There are two loaders. which can read and process (= pre-compile) these artifacts:
+There is a loader. which can read and process (= pre-compile) these artifacts:
 
 * `SqlProcessorLoader` is a new loader. It supports the new style of the SQL Processor artifacts definition.
-* `SqlEngineLoader` is an old loader. It reads the SQL Processor artifacts from the property file. This loader is going to be deprecated.
 
-##The new style of meta statements definition
+##The meta statements definition
 
 All the SQL Processor artifacts are defined in one file with the suffix `qry ` by default.
 
@@ -76,8 +75,7 @@ The optional feature describing the ORACLE sequence with the name `SEQ1`:
 
 ###Filters to support multiple databases
 
-
-The SQL Processor artifacts in the meta statements file can be filtered based on the prefix of the properties name. This can help to have one property file for several databases at the same time. In the runtime, based on the prefix value, the correct subset of properties is selected.
+The SQL Processor artifacts in the meta statements file can be filtered based on the value in the header of the statement. This can help to have one meta statements file for several databases at the same time. In the runtime, based on the filter value, the correct subset of statements is selected.
 
 This is presented in the following example using the meta statements file `statements.qry`:
 
@@ -98,11 +96,10 @@ In the case the next code is used to load the statements definition
 
 the following artifacts are loaded
 
-* the standard artifacts (`QRY_xxx`, `CRUD_xxx`, `OUT_xxx`, `SET_xxx`)
-* the artifacts with the prefix HSQLDB (`HSQLDB_QRY_xxx`, `HSQLDB_CRUD_xxx`, `HSQLDB_OUT_xxx`, `HSQLDB_SET_xxx`)
+* the standard artifacts, which have no filter value in the header of the statement
+* the artifacts which have filter value HSQLDB in the header of the statement
 
 In the case the following code is used to load the statements definition
-
 
     JdbcEngineFactory factory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
@@ -111,7 +108,7 @@ In the case the following code is used to load the statements definition
 
 the next artifacts are loaded
 
-* the standard artifacts (`QRY_xxx`, `CRUD_xxx`, `OUT_xxx`, `SET_xxx`)
-* the artifacts with the prefix ORACLE (`ORACLE_QRY_xxx`, `ORACLE_CRUD_xxx`, `ORACLE_OUT_xxx`, `ORACLE_SET_xxx`)
+* the standard artifacts, which have no filter value in the header of the statement
+* the artifacts which have filter value HSQLDB in the header of the statement
 
-So, we can pick up for example the correct sequence definition using the correct prefix based on the database in the runtime. This can also help to have HSQLDB for the Junit tests and Oracle for the runtime, for example.
+So, we can pick up for example the correct sequence definition using the correct filter based on the database in the runtime. This can also help to have HSQLDB for the Junit tests and Oracle for the runtime, for example.
