@@ -31,6 +31,11 @@ As a next step the META SQL statements should be generated. The steps are descri
 
 As a final step the DAO layer can be generated. There are several control directives `daogen-...`, which are devoted to this process. The initial content of the `dao.qry` can be for example
 
+    package org.sqlproc.sample.simple.dao {
+
+    }
+
+
 ### ignore-tables
 
 ### only-tables
