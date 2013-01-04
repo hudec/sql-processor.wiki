@@ -10,5 +10,16 @@ The new features of the SQL Processor (SQLP) version 1.9.0 are
     * extended plugins `IsEmptyPlugin` and `IsTruePlugin`
     * new DDL loader `DDLLoader`
 
-TODO
+###Extended API
+The basic API is described in [[Using the API]]. All principal methods have an alternative with compound parametes in [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java]]. The class `SqlControl` include the following parameters
+
+* `staticInputValues`
+* `maxTimeout`
+* `maxResults`
+* `firstResult`
+* `order`
+* `moreResultClasses`
+
+This is used primarily in generated DAO classes ([[
+SQLEP 1.2.0 DAO modelling]]).
 
