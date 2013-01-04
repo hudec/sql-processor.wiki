@@ -54,16 +54,33 @@ The selection can be a negative one - the tables `LIBRARY` and `MOVIE` are not p
     daogen-ignore-tables LIBRARY MOVIE;
 
 ### Interfaces
-All the generated DAO classes can be forced to implement required interfaces as is described in [[SQLEP 1.2.0 DAO modelling]]. For example to force the SQLEP to generate proper DAO utilizing interfaces `org.sqlproc.sample.simple.dao.BaseDao` and `java.io.Serializable`, use
+All the generated DAO classes can be forced to implement required interfaces as is described in [[SQLEP 1.2.0 DAO modelling]]. For example to force the SQLEP to generate proper DAO utilizing interfaces `org.sqlproc.sample.simple.dao.BaseDao` and `java.io.Serializable`, use in `definitions.qry`
 
     daogen-implements-interfaces org.sqlproc.sample.simple.dao.BaseDao java.io.Serializable java.io.Reader;
 
 ### Parent DAO
-All the generated Java classes can be forced to extend one Java class as is described in [[SQLEP 1.2.0 DAO modelling]]. For example to force the SQLEP to generate proper DAO utilizing Java class `org.sqlproc.sample.simple.dao.impl.BaseDaoImpl`, use
+All the generated Java classes can be forced to extend one Java class as is described in [[SQLEP 1.2.0 DAO modelling]]. For example to force the SQLEP to generate proper DAO utilizing Java class `org.sqlproc.sample.simple.dao.impl.BaseDaoImpl`, use in `definitions.qry`
 
     daogen-extends-class org.sqlproc.sample.simple.dao.impl.BaseDaoImpl;
 
-### implementation-package
+
+###Implementation separated from interface
+The correct approach to DAO layer is to have the implementation separated from the interface. For example for the following snippet
+
+    package org.sqlproc.sample.simple.dao {
+
+      implementation-package impl
+
+      ...
+      final dao LibraryDao :: Library {
+        scaffold
+      }
+      ...
+    }
+
+the DAO interface `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao` and the DAO implementation `LibraryDaoImpl.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao/impl`. The implementation subdirectory is controlled by the control directive `implementation-package impl`. To force the generator to create this control directives, use in `definitions.qry`
+
+    daogen-implementation-package impl;
 
 ### make-it-final
 
