@@ -44,15 +44,26 @@ The process of the DAO layer generation is controlled by the control directives
 * pojogen-*
 * daogen-*
 
-### ignore-tables
+### Tables/POJOs selection
+We can create DAO only for selected tables in the target database. The selection can be a positive one - only tables `BOOK` and `PERSON` are processed
 
-### only-tables
+    daogen-only-tables BOOK PERSON;
+
+The selection can be a negative one - the tables `LIBRARY` and `MOVIE` are not processed
+
+    daogen-ignore-tables LIBRARY MOVIE;
+
+### Interfaces
+All the generated DAO classes can be forced to implement required interfaces as is described in [[SQLEP 1.2.0 DAO modelling]]. For example to force the SQLEP to generate proper DAO utilizing interfaces `org.sqlproc.sample.simple.dao.BaseDao` and `java.io.Serializable`, use
+
+    daogen-implements-interfaces org.sqlproc.sample.simple.dao.BaseDao java.io.Serializable java.io.Reader;
+
+### Parent DAO
+All the generated Java classes can be forced to extend one Java class as is described in [[SQLEP 1.2.0 DAO modelling]]. For example to force the SQLEP to generate proper DAO utilizing Java class `org.sqlproc.sample.simple.dao.impl.BaseDaoImpl`, use
+
+    daogen-extends-class org.sqlproc.sample.simple.dao.impl.BaseDaoImpl;
 
 ### implementation-package
-
-### implements-interfaces
-
-### extends-class
 
 ### make-it-final
 
