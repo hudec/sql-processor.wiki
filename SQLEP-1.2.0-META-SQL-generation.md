@@ -4,7 +4,7 @@ All new features are presented in the next samples
 * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]] - the advanced JDBC based application with generated POJO, DAO, META SQL
 * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-dao]] - the advanced Spring based application with generated POJO, DAO, META SQL, DAO interface is separated from implementation
 
-###Introduction
+##META SQL generation based on DB model
 The next new feature of the SQLEP is the ability to generate the META SQL statements based on DB layout. It can significantly help to improve coding efficiency. The generated SQL can be taken as the first step in a new project, mainly for CRUD statements. Later the generated statements can be manually overwritten and improved.
 
 The usage is rather simple. Let's have the following control directives in the `definitions.qry`, as is described in [[SQLEP 1.2.0 Changes Tutorial]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]]):
