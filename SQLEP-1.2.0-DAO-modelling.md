@@ -14,7 +14,7 @@ The best approach is to put all new control directives into a separate file dao.
 
 [[plugin12-dao.png]]
 
-##DAO modelling and source code generation
+###DAO modelling and source code generation
 The SQLEP enables DAO definition using the Xtext grammar, like in the following snippet from the `dao.qry`:
 
     package org.sqlproc.sample.simple.dao {
