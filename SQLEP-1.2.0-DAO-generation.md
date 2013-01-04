@@ -78,9 +78,13 @@ The correct approach to DAO layer is to have the implementation separated from t
       ...
     }
 
-the DAO interface `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao` and the DAO implementation `LibraryDaoImpl.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao/impl`. The implementation subdirectory is controlled by the control directive `implementation-package impl`. To force the generator to create this control directives, use in `definitions.qry`
+the DAO interface `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao` and the DAO implementation `LibraryDaoImpl.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao/impl`. The implementation subdirectory is controlled by the control directive `implementation-package impl`. To force the generator to create this control directive, use in `definitions.qry`
 
     daogen-implementation-package impl;
 
-### make-it-final
+###Final DAOs
+The DAO can be assigned using the `final` in the DAO declaration (described in [[SQLEP 1.2.0 DAO modelling]]). This is an indicator for the DAO generator to not overwrite this class in the next `daogen` template usage. To force SQLEP to mark all generated DAOs as final, we can use
+
+    daogen-make-it-final;
+
 
