@@ -11,7 +11,7 @@ The new features of the SQL Processor (SQLP) version 1.9.0 are
     * new DDL loader `DDLLoader`
 
 ###Extended API
-The basic API is described in [[Using the API]]. All principal methods have an alternative with compound parametes in [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java]]. The class `SqlControl` include the following parameters
+The basic API is described in [[Using the API]]. All principal methods have an alternative with compound parameter in `SqlControl` ([[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java]]). This class includes the following parameters
 
 * `staticInputValues`
 * `maxTimeout`
