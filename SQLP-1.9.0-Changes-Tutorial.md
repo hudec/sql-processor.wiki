@@ -35,4 +35,7 @@ The primary goal is to simplify the API, main for generated DAO layer. Every DAO
 * SQL Engine Factory
 * SQL Session Factory
 
-* 
+The usage can be seen in the sample [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/java/org/sqlproc/sample/simple/Main.java]].
+
+
+ 
