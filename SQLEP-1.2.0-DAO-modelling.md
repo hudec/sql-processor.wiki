@@ -4,8 +4,7 @@ All new features are presented in the next samples
 * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]] - the advanced JDBC based application with generated POJO, DAO, META SQL
 * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-dao]] - the advanced Spring based application with generated POJO, DAO, META SQL, DAO interface is separated from implementation
 
-##Introduction
-
+###Introduction
 The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.2.0 are
 
 * DAO modelling and source code generation
