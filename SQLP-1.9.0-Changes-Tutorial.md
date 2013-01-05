@@ -2,13 +2,12 @@
 The new features of the SQL Processor (SQLP) version 1.9.0 are
 
 * optional features within the statement scope
-* extended SELECT statement LIKE support
-* extended API 
-    * compound parameters in `SqlControl`
-    * new SQL session factory `SqlSessionFactory`
-    * extended engine factory `SqlEngineFactory`
-    * extended plugins `IsEmptyPlugin` and `IsTruePlugin`
-    * new DDL loader `DDLLoader`
+* extended search based on text fragments
+* compound parameters in `SqlControl`
+* new SQL session factory `SqlSessionFactory`
+* extended engine factory `SqlEngineFactory`
+* extended plugins `IsEmptyPlugin` and `IsTruePlugin`
+* new DDL loader `DDLLoader`
 
 ###Statement optional features
 Optional features are described in the Tutorial [[Optional features]]. Up to the previous release of the SQLP, there was only possibility to specify these values within the global scope. Now it's possible to specify them in the statement (instance of the `SqlEngine`) scope. There are two ways, how to utilize this feature
@@ -23,8 +22,23 @@ Optional features are described in the Tutorial [[Optional features]]. Up to the
     SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,identx=Person,colx=Person,...
       select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
 
-###Extended API
-The basic API is described in [[Using the API]]. All principal methods have an alternative with compound parameter in `SqlControl` ([[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java]]). This class includes the following parameters
+###Extended search based on text fragments
+A search based on text fragments is described in the Tutorial [[Optional features]]. Up to the previous release of the SQLP, it requires the following optional features defined in `statements.qry`
+
+    SURROUND_QUERY_LIKE(BOPT)=true;
+
+Now it's possible to distinguish between search based on the index (`SELECT ... WHERE :name LIKE 'PER%'`)
+
+    SURROUND_QUERY_LIKE_PARTIAL(BOPT)=true;
+
+and full scan of the DB table (`SELECT ... WHERE :name LIKE '%PER%'`)
+
+    SURROUND_QUERY_LIKE_FULL(BOPT)=true;
+
+Remember, the optional features can be defined in the statement scope.
+
+###Compound parameters
+The basic API is described in [[Using the API]]. All principal methods have an alternative with compound parameters in `SqlControl` ([[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java]]). This class includes the following parameters
 
 * `staticInputValues`
 * `maxTimeout`
