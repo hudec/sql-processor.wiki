@@ -134,7 +134,7 @@ The next way is to specify the optional feature `EMPTY_USE_METHOD_IS_NULL` for t
 
 which has the same effect, as the supplement value `isDef` in the statement.
 
-The last possibility is to specify, the all `null` values are treated as empty, for example in the global scope
+The last possibility is to specify, that the all `null` values are treated as empty, for example in the global scope
 
     EMPTY_FOR_NULL(BOPT)=true;
  
