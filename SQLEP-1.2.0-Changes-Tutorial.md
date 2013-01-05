@@ -127,7 +127,7 @@ The related enum in the generated Java class is created:
       dateOfBirth, ssn, passport
     }
 
-The enum `Attribute` is automatically generated for all POJO attributes, which can have `NULL` value in DB (the are not required) in the case the following is in the `definition.qry`:
+The enum `Attribute` is automatically generated for all POJO attributes, which can have `NULL` value in DB (they are not required) in the case the following is in the `definition.qry`:
   
     pojogen-generate-methods enumDef;
   
