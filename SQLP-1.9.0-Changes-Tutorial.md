@@ -7,6 +7,7 @@ The new features of the SQL Processor (SQLP) version 1.9.0 are
 * new SQL session factory `SqlSessionFactory`
 * extended engine factory `SqlEngineFactory`
 * extended plugins `IsEmptyPlugin` and `IsTruePlugin`
+* extended `null` values handling in the update statements
 * new DDL loader `DDLLoader`
 
 ###Statement optional features
