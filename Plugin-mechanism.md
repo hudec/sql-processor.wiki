@@ -2,7 +2,7 @@ The **plugins** are used to alter the behavior of the SQL Processor. They are de
 
 The next plugins' contracts are defined:
 
-* **IsEmptyPlugin** to alter the behavior of the **isEmpty** function. This function is described in [[Basic META SQL]].
+* **IsEmptyPlugin** to alter the behavior of the **isNotEmpty** function. This function is described in [[Basic META SQL]].
 * **IsTruePlugin** to alter the behavior of the **isTrue** function. This function is described in [[Basic META SQL]].
 * **IsEmptyPlugin** for the COUNT SQL construction. It is based on the transformation from the SELECT command. 
 * **SqlFromToPlugin** for the FROM-TO SQL construction. It is based on the database specific transformation using the SQL Processor optional features. 
@@ -11,11 +11,11 @@ The next plugins' contracts are defined:
 
 For more information regarding these plugins please see the Javadoc. All optional features are defined in https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlFeature.java, where you can find their description. 
 
-The standard implemetation of the SQL Processor plugins is in `DefaultSqlPlugins`. This implementation can be overriden partially for any plugin using the factory mechanism.
+The standard implementation of the SQL Processor plugins is in `DefaultSqlPlugins`. This implementation can be overridden partially for any plugin using the factory mechanism.
 
 ###Simple usage
 
-Let's have a table `PERSON` and a POJO `Person` as in the [[Simple Tutorial]]. We'd like to have a list of all people in this table, which were ceated by some end user. We want to ignore all records, which we created by `SYSTEM`. The META SQL query can be for example:
+Let's have a table `PERSON` and a POJO `Person` as in the [[Simple Tutorial]]. We'd like to have a list of all people in this table, which were created by some end user. We want to ignore all records, which we created by `SYSTEM`. The META SQL query can be for example:
 
     ALL_PEOPLE_CREATED_BY(QRY)=
       select ID @id, NAME @name
