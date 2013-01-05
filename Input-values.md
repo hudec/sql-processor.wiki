@@ -121,7 +121,7 @@ The schema of a static input value (=constant) with an extended META type is sho
     * any other value is the type of the embedded attribute in a search form. It's used mainly in the case the embedded attribute is a container.
     * any other value with a prefix `=` is the generic type of the embedded attribute in a search form. It's used mainly in the case the embedded attribute is of abstract type. For the usage please see the tutorial [[Inheritance Tutorial]].
 
-The standard usage of this supplement information is in `isEmpty()` method to detect the “emptiness” of an input value:
+The standard usage of this supplement information is in `isNotEmpty()` method to detect the “emptiness” of an input value:
 
 * `:ident^metaType^any` or `$constant^metaType^any` is _non-empty_ for any input value. It's used to bind an input value to the final SQL query prepared statement without any restriction.
 * `:ident^metaType^null` or `$constant^metaType^null` is _non-empty_ for null input value
