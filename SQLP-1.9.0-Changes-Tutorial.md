@@ -11,9 +11,17 @@ The new features of the SQL Processor (SQLP) version 1.9.0 are
     * new DDL loader `DDLLoader`
 
 ###Statement optional features
-Optional features are described in [[Optional features]]. Up to the previous release of the SQLP, there was only possibility to specify these values within the global scope. Now it's possible to specify then in the statement (instance of the `SqlEngine`) scope.
+Optional features are described in the Tutorial [[Optional features]]. Up to the previous release of the SQLP, there was only possibility to specify these values within the global scope. Now it's possible to specify them in the statement (instance of the `SqlEngine`) scope. There are two ways, how to utilize this feature
 
-TODO
+* using the API, for example
+
+    SqlQueryEngine sqlEnginePerson = sqlEngineFactory.getCheckedQueryEngine("SELECT_PERSON");
+    sqlEnginePerson.setFeature("SURROUND_QUERY_LIKE_PARTIAL", Boolean.TRUE);
+
+* in the header of the META SQL statement, for example
+
+    SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,identx=Person,colx=Person,...
+      select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
 
 ###Extended API
 The basic API is described in [[Using the API]]. All principal methods have an alternative with compound parameter in `SqlControl` ([[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java]]). This class includes the following parameters
