@@ -64,5 +64,21 @@ The primary goal is to simplify the API, main for generated DAO layer. Every DAO
 
 The usage can be seen in the sample [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/java/org/sqlproc/sample/simple/Main.java]].
 
+###Extended Engine factory
+The Engine factory is described in the Tutorial [[Stacks Tutorial]]. The basic methods, how to create an instance of the META SQL statement are
+
+    SqlQueryEngine getQueryEngine(String name);
+    SqlCrudEngine getCrudEngine(String name);
+    SqlProcedureEngine getProcedureEngine(String name);
+
+These methods return `null` value in the case there's no META SQL statement with the required name. The new methods
+
+    SqlQueryEngine getCheckedQueryEngine(String name);
+    SqlCrudEngine getCheckedCrudEngine(String name);
+    SqlProcedureEngine getCheckedProcedureEngine(String name);
+
+throw an `SqlEngineException` in the case there's no META SQL statement with the required name. The primary goal is to make the generated DAO layer more robust.
+
+
 
  
