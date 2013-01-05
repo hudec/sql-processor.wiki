@@ -81,7 +81,7 @@ These methods return `null` value in the case there's no META SQL statement with
 throw an `SqlEngineException` in the case there's no META SQL statement with the required name. The primary goal is to make the generated DAO layer more robust.
 
 ###Extended plugins
-The business contract of the plugins `IsEmptyPlugin` and `IsTruePlugin` have benn changed
+The business contract of the plugins `IsEmptyPlugin` and `IsTruePlugin` has been changed
 
     boolean isNotEmpty(String attributeName, Object obj, Object parentObj, SqlMetaType sqlMetaType,
             String sqlMetaTypeExt, boolean inSqlSetOrInsert, Map<String, String> values, Map<String, Object> features) throws IllegalArgumentException;
@@ -89,7 +89,7 @@ The business contract of the plugins `IsEmptyPlugin` and `IsTruePlugin` have ben
     public boolean isTrue(String attributeName, Object obj, Object parentObj, SqlMetaType sqlMetaType,
             String sqlMetaTypeExt, Map<String, String> values, Map<String, Object> features);
 
-The primary goal is to handle the new  - TODO
+The primary goal is to handle the new methods `toInit` and `isDef` (in fact they are META SQL supplement values) described in [[SQLEP 1.2.0 Changes Tutorial]].
 
 ###How to load DDL statements
 There's a new helper class `DDLLoader`, which can help to load DDL statements (the supported grammar for the DDL file is simplified). The usage is simple
