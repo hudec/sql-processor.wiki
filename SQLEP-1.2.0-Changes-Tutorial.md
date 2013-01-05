@@ -66,7 +66,7 @@ In the META SQL header can be specified also an optional feature, which is in th
     SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,identx=Person,colx=Person,dbcol=person=p,dbcol=personLibrary=p1,dbcol=media=m...
       select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
 
-In this case the Boolean named optional feature `SURROUND_QUERY_LIKE_PARTIAL` is set to `true`. For more info please see the new features in SQLP 1.9.0.
+In this case the Boolean named optional feature `SURROUND_QUERY_LIKE_PARTIAL` is set to `true`. For more info please see the Tutorial [[SQLP 1.9.0 Changes Tutorial]].
 
 All these control directives in turn switch on the validation and content assist. The content assist can also help to establish the control directives itself (using `Ctrl+Space`).
 
