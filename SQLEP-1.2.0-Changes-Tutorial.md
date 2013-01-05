@@ -61,12 +61,12 @@ In the case there are several tables in META SQL statement, the prefix can be us
       {= values (:id^^seq=SEQ1, :firstName, :lastName, :dateOfBirth, :ssn, :version) }
     ;
 
-In the META SQL header can be placed also a filter, which is in this case related only to this statement, like in the following snippet:
+In the META SQL header can be placed also an optional feature, which is in this case related only to this statement, like in the following snippet:
 
     SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,identx=Person,colx=Person,dbcol=person=p,dbcol=personLibrary=p1,dbcol=media=m...
       select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
 
-In the case the Boolean named filter `SURROUND_QUERY_LIKE_PARTIAL` is set to `true`. For more info please see the new features in SQLP 1.9.0.
+In the case the Boolean named optional feature `SURROUND_QUERY_LIKE_PARTIAL` is set to `true`. For more info please see the new features in SQLP 1.9.0.
 
 All these control directives in turn switch on the validation and content assist. The content assist can also help to establish the control directives itself (using `Ctrl+Space`).
 
