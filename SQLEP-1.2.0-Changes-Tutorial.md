@@ -62,6 +62,7 @@ In the case there are several tables in META SQL statement, the prefix can be us
     ;
 
 In the META SQL header can be specified also an optional feature, which is in this case related only to this statement, like in the following snippet:
+
     SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,identx=Person,colx=Person,dbcol=person=p,dbcol=personLibrary=p1,dbcol=media=m...
       select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
 
