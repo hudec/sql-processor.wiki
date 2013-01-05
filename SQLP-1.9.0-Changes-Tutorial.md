@@ -79,6 +79,11 @@ These methods return `null` value in the case there's no META SQL statement with
 
 throw an `SqlEngineException` in the case there's no META SQL statement with the required name. The primary goal is to make the generated DAO layer more robust.
 
+###How to load DDL statements
+There's a new helper class `DDLLoader`, which can help to load DDL statements (the supported grammar for the DDL file is simplified). The usage is simple
 
+    List<String> ddls = DDLLoader.getDDLs(this.getClass(), "hsqldb.ddl");
+
+In the next version of the SQLP the will be new feature - batches support. So it will be easy to execute the loaded DDL statements in the runtime.
 
  
