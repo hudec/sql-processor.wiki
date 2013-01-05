@@ -185,7 +185,26 @@ In this case the following constant values are created in the `Person` class
       ...
     }
 
-TODO
+This constant values can be in turn used to control the ordering of the SELECT output. To achieve this goal, the META SQL statement should contain the appropriate ordering directives. For more information please see the Tutorial [[SQLEP 1.2.0 META SQL generation]]. In the case the POJOs are generated based on DB model, all attributes have assigned indexes based on DB indexes. 
+
+###Optimistic locking
+There's a new attribute postfix `optLock` like in the following POJO snippet
+
+    final pojo Person serializable 1  {
+      ...
+       ssn : java.lang.String
+       version : java.lang.Integer optLock
+       passport : java.lang.String
+      ...
+    }
+
+In this case the related generated UPDATE and DELETE META SQL statements are built in a special fashion. The DB column `VERSION` and the attribute `version` are used in the optimistic locking mechanism. For more information please see the Tutorial [[SQLEP 1.2.0 META SQL generation]]. 
+
+In the case in the `definitions.qry` there is a control directive 
+
+   pojogen-version-column VERSION;
+
+the generated POJOs attributes with the name `version` have assigned this postfix `optLock`. 
 
 ###POJO generation
 As it can be seen from the previous samples, the control directive `pojogen-generate-methods` for methods generation can have now the next values
