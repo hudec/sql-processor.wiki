@@ -202,7 +202,7 @@ In this case the related generated UPDATE and DELETE META SQL statements are bui
 
 In the case in the `definitions.qry` there is a control directive 
 
-   pojogen-version-column VERSION;
+    pojogen-version-column VERSION;
 
 the generated POJOs attributes with the name `version` have assigned this postfix `optLock`. 
 
