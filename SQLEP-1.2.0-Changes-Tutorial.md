@@ -158,9 +158,7 @@ It the case the attribute `firstName` is `null` in the POJO `Person`
   * if the method `isDef` for value `firstName` returns `true`, the row in the table `PERSON` is updated with `NULL` value 
   * otherwise the SQLP ignores the update statement `{ ,%FIRST_NAME = :firstName^^call=isDef }`
 
-The same is true for the attributes `lastName` and `dateOfBirth`.
-
-It can be activated like in the following snippet
+The same is true for the attributes `lastName` and `dateOfBirth`. It can be activated like in the following snippet
 
     Person person = new Person();
     person.setId(1L);
