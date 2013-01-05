@@ -166,6 +166,25 @@ The same is true for the attributes `lastName` and `dateOfBirth`. It can be acti
     person.setNull(Person.Attribute.ssn);
     int count = personDao.update(person);
 
+###Indexes
+There's a new attribute postfix `index` like in the following POJO snippet
+
+    final pojo Person serializable 1  {
+      id : java.lang.Long primaryKey index 1
+      firstName : java.lang.String required
+      lastName : java.lang.String required index 2
+      dateOfBirth : java.util.Date
+      ...
+    }
+
+In this case the following constant values are created in the `Person` class
+
+    public class Person extends BaseModelImpl implements Serializable {
+      public static final int ORDER_BY_ID = 1;
+      public static final int ORDER_BY_LAST_NAME = 2;
+      ...
+    }
+
 ###POJO generation
 As it can be seen from the previous samples, the control directive `pojogen-generate-methods` for methods generation can have now the next values
 
