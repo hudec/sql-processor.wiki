@@ -185,6 +185,8 @@ In this case the following constant values are created in the `Person` class
       ...
     }
 
+TODO
+
 ###POJO generation
 As it can be seen from the previous samples, the control directive `pojogen-generate-methods` for methods generation can have now the next values
 
