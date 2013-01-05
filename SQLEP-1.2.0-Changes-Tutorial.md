@@ -150,10 +150,15 @@ The usage is the following - in the META SQL (which can be also generated) we ca
       { ,%LAST_NAME = :lastName^^call=isDef }
       { ,%DATE_OF_BIRTH = :dateOfBirth^^call=isDef }
       { ,%SSN = :ssn^^call=isDef }
+      ...
     }
-...
 
-In the case the method `isNull` for value `firstName` returns `true`, the row in the table `PERSON` is updated with `NULL` value. The standard behaviour is the SQLP ignores the update statement `{ ,%FIRST_NAME = :firstName^^call=isDef }` in the case the attribute `firstName` is null in the POJO `Person`. The same is for attributes `lastName` and `dateOfBirth`.
+It the case the attribute `firstName` is `null` in the POJO `Person`
+
+  * if the method `isDef` for value `firstName` returns `true`, the row in the table `PERSON` is updated with `NULL` value 
+  * otherwise the SQLP ignores the update statement `{ ,%FIRST_NAME = :firstName^^call=isDef }`
+
+ The same is true for the attributes `lastName` and `dateOfBirth`.
 
 It can be activated like in the following snippet
 
