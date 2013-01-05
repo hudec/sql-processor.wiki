@@ -13,12 +13,12 @@ The new features of the SQL Processor (SQLP) version 1.9.0 are
 ###Statement optional features
 Optional features are described in the Tutorial [[Optional features]]. Up to the previous release of the SQLP, there was only possibility to specify these values within the global scope. Now it's possible to specify them in the statement (instance of the `SqlEngine`) scope. There are two ways, how to utilize this feature
 
-* using the API, for example
+#####using the API, for example
 
     SqlQueryEngine sqlEnginePerson = sqlEngineFactory.getCheckedQueryEngine("SELECT_PERSON");
     sqlEnginePerson.setFeature("SURROUND_QUERY_LIKE_PARTIAL", Boolean.TRUE);
 
-* in the header of the META SQL statement, for example
+#####in the header of the META SQL statement, for example
 
     SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,identx=Person,colx=Person,...
       select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
