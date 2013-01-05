@@ -47,7 +47,7 @@ and in `statements.qry`:
       {= values (:id^^seq=SEQ1, :firstName, :lastName, :dateOfBirth, :ssn, :version) }
     ;
 
-It this statement the control directives are placed in the META SQL header and have the following meaning
+It this statement the control directives are specified in the META SQL header and have the following meaning
 
 * `final=` is the indicator for the META SQL generator to not overwrite this statement (another tutorial)
 * `identx=Person` - is a reference to POJO `Person`, in this case in `pojo.qry`
@@ -61,8 +61,7 @@ In the case there are several tables in META SQL statement, the prefix can be us
       {= values (:id^^seq=SEQ1, :firstName, :lastName, :dateOfBirth, :ssn, :version) }
     ;
 
-In the META SQL header can be placed also an optional feature, which is in this case related only to this statement, like in the following snippet:
-
+In the META SQL header can be specified also an optional feature, which is in this case related only to this statement, like in the following snippet:
     SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,identx=Person,colx=Person,dbcol=person=p,dbcol=personLibrary=p1,dbcol=media=m...
       select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
 
