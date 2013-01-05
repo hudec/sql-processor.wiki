@@ -91,6 +91,35 @@ The business contract of the plugins `IsEmptyPlugin` and `IsTruePlugin` has been
 
 The primary goal is to handle the new methods `toInit` and `isDef` (in fact they are META SQL supplement values) described in [[SQLEP 1.2.0 Changes Tutorial]].
 
+###Extended null values handling in the update statements
+The standard behaviour of the next META SQL statement
+
+    UPDATE_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+      update %%PERSON
+      {= set
+        { ,%FIRST_NAME = :firstName }
+      }
+      {= where
+        {& %ID = :id^^notnull }
+      }
+    ;
+
+is to update the column `FIRST_NAME` regardless of the `firstName` attribute value. So also in the case the value of the attribute is `null`, the DB column is updated with `NULL` value.
+
+Much more sophisticated way is to control, when the `null` value can be updated. There are several way, how to reach this functionality. The most advanced way is described in the Tutorial[[SQLEP 1.2.0 Changes Tutorial]]. The META SQL statement is in this case
+
+    UPDATE_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+      update %%PERSON
+      {= set
+        { ,%FIRST_NAME = :firstName^^call=isDef }
+      }
+      {= where
+        {& %ID = :id^^notnull }
+      }
+    ;
+
+and the detection of the empty value of the attribute `firstName` is delegated to the method `idDef` of the class `Person`. 
+
 ###How to load DDL statements
 There's a new helper class `DDLLoader`, which can help to load DDL statements (the supported grammar for the DDL file is simplified). The usage is simple
 
