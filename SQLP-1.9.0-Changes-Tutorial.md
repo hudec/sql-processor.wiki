@@ -106,7 +106,7 @@ The standard behaviour of the next META SQL statement
 
 is to update the column `FIRST_NAME` regardless of the `firstName` attribute value. So also in the case the value of the attribute is `null`, the DB column is updated with `NULL` value.
 
-Much more sophisticated way is to control, when the `null` value can be updated. There are several way, how to reach this functionality. The most advanced way is described in the Tutorial[[SQLEP 1.2.0 Changes Tutorial]]. The META SQL statement is in this case
+Much more sophisticated way is to control, when the `null` value can be updated. There are several way, how to reach this functionality. The most advanced way is described in the Tutorial [[SQLEP 1.2.0 Changes Tutorial]]. The META SQL statement is in this case
 
     UPDATE_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
       update %%PERSON
@@ -120,6 +120,24 @@ Much more sophisticated way is to control, when the `null` value can be updated.
 
 and the detection of the empty value of the attribute `firstName` is delegated to the method `idDef` of the class `Person`. 
 
+The next way is to specify the optional feature `EMPTY_USE_METHOD_IS_NULL` for the META SQL statement
+
+    UPDATE_PERSON(CRUD,BOPT=EMPTY_USE_METHOD_IS_NULL=true,final=,identx=Person,colx=Person,dbcol=person)=
+      update %%PERSON
+      {= set
+        { ,%FIRST_NAME = :firstName }
+      }
+      {= where
+        {& %ID = :id^^notnull }
+      }
+    ;
+
+which has the same effect, as the supplement value `isDef` in the statement.
+
+The last possibility is to specify, the all `null` values are treated as empty, for example in the global scope
+
+    EMPTY_FOR_NULL(BOPT)=true;
+ 
 ###How to load DDL statements
 There's a new helper class `DDLLoader`, which can help to load DDL statements (the supported grammar for the DDL file is simplified). The usage is simple
 
