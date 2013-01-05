@@ -43,7 +43,7 @@ The emptiness of a dynamic input value depends on the Java type of the related a
 * for the rest Java types it must be not null
 * an enumeration based attribute is treated in a special way, please see the advanced tutorial
 
-The `isEmpty()` method in `SqlUtils` method is responsible for the emptiness detection.
+The `isNotEmpty()` method in the SQLP plugins is responsible for the emptiness detection.
 
 The schema of a dynamic input value (=identifier) is the next one:
 
@@ -70,7 +70,7 @@ The emptiness of a static input value depends on the Java type of the related at
 * for the rest Java types it must be not null
 * an enumeration based attribute is treated in a special way, please see the advanced tutorial
 
-The `isEmpty()` method in `SqlUtils` method is responsible for the emptiness detection.
+The `isNotEmpty()` method in the SQLP plugins is responsible for the emptiness detection.
 
 The schema of a static input value (=constant) is the next one: 
 
