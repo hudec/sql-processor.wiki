@@ -108,7 +108,7 @@ The usage is the following - in the META SQL (which can be also generated) we ca
 
 In the case the method `toInit` for value `library` returns `true`, the select of table `PERSON` is joined to the table `PERSON_LIBRARY`. In the case the method `toInit` for value `contacts` returns `true`, the select of table `PERSON` is joined to the table `CONTACT`.
 
-It can be activated in the following case
+It can be activated like in the following snippet
 
     Person person = new Person();
     person.setId(andrej.getId());
@@ -155,7 +155,7 @@ The usage is the following - in the META SQL (which can be also generated) we ca
 
 In the case the method `isNull` for value `firstName` returns `true`, the row in the table `PERSON` is updated with `NULL` value. The standard behaviour is the SQLP ignores the update statement `{ ,%FIRST_NAME = :firstName^^call=isDef }` in the case the attribute `firstName` is null in the POJO `Person`. The same is for attributes `lastName` and `dateOfBirth`.
 
-It can be activated in the following case
+It can be activated like in the following snippet
 
     Person person = new Person();
     person.setId(1L);
