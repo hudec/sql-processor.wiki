@@ -68,7 +68,7 @@ The SQL Processor Javadoc is available at
 
 ## News
 
-### January 4th, 2013 - new Tutorials
+### January 5th, 2013 - new Tutorials
 
 * [[SQLEP 1.2.0 Changes Tutorial]] - changes and improvements in SQLEP version 1.2.0
 * [[SQLEP 1.2.0 META SQL generation]] - META SQL statements generation based on DB model
