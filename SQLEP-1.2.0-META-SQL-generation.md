@@ -175,11 +175,12 @@ The generated SELECT META SQL query contains the following snippet
       {#2 order by %p.LAST_NAME }
     ;
 
-To obtain the list 
+To obtain the list of people sorted in descending order based on the last name, we can use
+
+      person = new Person(); // no WHERE conditions
+      list = personDao.list(person, new SqlStandardControl().setDescOrder(Person.ORDER_BY_ID));
 
 ###Optimistic locking
-
-TODO
 
 TODO
  
