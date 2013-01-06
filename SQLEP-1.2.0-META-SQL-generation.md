@@ -217,7 +217,7 @@ Controlling the number of updated/deleted rows, we can force the optimistic lock
       person.setVersion(andrej.getVersion());
       person.setFirstName("Andrioša");
       person.setNull(Person.Attribute.ssn);
-      count = main.personDao.update(person);
+      count = personDao.update(person);
       if (count != 1)
         throw new RuntimeException("The row with ID "+person.getId()+" has been meanwhile changed");
 
