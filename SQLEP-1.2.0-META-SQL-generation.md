@@ -181,6 +181,44 @@ To obtain the list of people sorted in descending order based on the last name, 
       list = personDao.list(person, new SqlStandardControl().setDescOrder(Person.ORDER_BY_ID));
 
 ###Optimistic locking
+In the case in the definitions.qry there is a control directive
 
-TODO
+    pojogen-version-column VERSION;
+
+where `VERSION` is the DB column name, the generated UPDATE and DELETE META SQL statements are built in a special fashion. For example in the case the table `PERSON` contains the column `VERSION`, the META SQLs are
+
+    UPDATE_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+      update %%PERSON
+      {= set
+        { ,%FIRST_NAME = :firstName^^call=isDef }
+        { ,%LAST_NAME = :lastName^^call=isDef }
+        { ,%DATE_OF_BIRTH = :dateOfBirth^^call=isDef }
+        { ,%SSN = :ssn^^call=isDef }
+        { ,%VERSION = %VERSION + 1 }
+      }
+      {= where
+        {& %ID = :id^^notnull }
+        {& %VERSION = :version^^notnull }
+      }
+    ;
+
+    DELETE_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+      delete from %%PERSON
+      {= where
+        {& %ID = :id^^notnull }
+        {& %VERSION = :version^^notnull }
+      }
+    ;
+
+Controlling the number of updated/deleted rows, we can force the optimistic locking mechanism
+
+      Person person = new Person();
+      person.setId(andrej.getId());
+      person.setVersion(andrej.getVersion());
+      person.setFirstName("Andrioša");
+      person.setNull(Person.Attribute.ssn);
+      count = main.personDao.update(person);
+      if (count != 1)
+        throw new RuntimeException("The row with ID "+person.getId()+" has been meanwhile changed");
+
  
