@@ -133,11 +133,53 @@ For the inheritance **table per class hierarchy utilizing the discriminator** de
 ###NULL values update
 The generated META SQL statements (namely UPDATE) contain code to enable update DB columns with `NULL` values. This feature can be activated in the runtime using the methods `enumDef` and `isDef`. More details can be found in [[SQLEP 1.2.0 Changes Tutorial]].
 
+###Ordering in SELECT
+Ordering is described in the Tutorial [[Basic META SQL]]. In the case the POJOs are generated based on DB model, the next artefacts are generated for all one column based indexes (including primary keys)
+
+* all POJO attributes have assigned indexes postfix (described in [[SQLEP 1.2.0 Changes Tutorial]])
+* all POJO classes have related constants (described in [[SQLEP 1.2.0 Changes Tutorial]])
+* all SELECT META SQL queries have ordering directives
+
+For example there are the next indexes in table `PERSON`
+
+* primary key `ID`
+* for column `LAST_NAME`
+
+The generated POJO `Person` contains the following snippet 
+
+    final pojo Person serializable 1  {
+      id : java.lang.Long primaryKey index 1
+      firstName : java.lang.String required
+      lastName : java.lang.String required index 2
+      dateOfBirth : java.util.Date
+      ...
+    }
+
+The created class `Person` contains the following snippet 
+
+    public class Person extends BaseModelImpl implements Serializable {
+      public static final int ORDER_BY_ID = 1;
+      public static final int ORDER_BY_LAST_NAME = 2;
+      ...
+    }
+
+The generated SELECT META SQL query contains the following snippet 
+
+    SELECT_PERSON(QRY,final=,identx=Person,colx=Person,dbcol=person=p,dbcol=personLibrary=p1,...)=
+      select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
+      from %%PERSON p
+      {= where
+        ...
+      }
+      {#1 order by %p.ID }
+      {#2 order by %p.LAST_NAME }
+    ;
+
+To obtain the list 
+
 ###Optimistic locking
 
 TODO
-
-###Ordering in SELECT
 
 TODO
  
