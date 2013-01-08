@@ -2,7 +2,9 @@
 All new features are presented in the next samples
 
 * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]] - the advanced JDBC based application with generated POJO, DAO, META SQL
+    * generated DAO can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/dao.qry]]
 * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-dao]] - the advanced Spring based application with generated POJO, DAO, META SQL, DAO interface is separated from implementation
+    * generated DAO can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-dao/src/main/resources/dao.qry]]
 
 ###Important
 **All generated artefacts (POJO, META SQL, DAO) are created in a compatible fashion. For any generator to produce correct code, first the file `definitions.qry` should be opened in IDE.**
