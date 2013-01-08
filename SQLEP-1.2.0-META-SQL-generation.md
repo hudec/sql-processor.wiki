@@ -1,5 +1,5 @@
 ###Samples
-All new features are presented in the samples at [[Advances Samples]].
+All new features are presented in the samples [[Advances Samples]].
 
 ###Important
 **All generated artefacts (POJO, META SQL, DAO) are created in a compatible fashion. For any generator to produce correct code, first the file `definitions.qry` should be opened in IDE.**
