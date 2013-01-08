@@ -1,5 +1,5 @@
 ###Samples
-All new features are presented in the samples at [[Advances Samples]].
+All new features are presented in the samples [[Advances Samples]].
 
 ###Introduction
 The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.2.0 are
