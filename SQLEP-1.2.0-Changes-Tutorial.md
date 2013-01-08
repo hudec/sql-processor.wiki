@@ -1,5 +1,5 @@
 ###Samples
-All new features are presented in the samples at [[Advances Samples]].
+All new features are presented in the samples [[Advances Samples]].
 
 ###On the fly database
 Database can be created on the fly using the new control directive `database-ddl-create`, like in the following snippet in the `definitions.qry`:
