@@ -2,7 +2,11 @@
 All new features are presented in the next samples
 
 * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]] - the advanced JDBC based application with generated POJO, DAO, META SQL
+    * control directives can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.qry]]
+    * generated POJO can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/pojo.qry]]
 * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-dao]] - the advanced Spring based application with generated POJO, DAO, META SQL, DAO interface is separated from implementation
+    * control directives can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-dao/src/main/resources/definitions.qry]]
+    * generated POJO can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-dao/src/main/resources/pojo.qry]]
 
 ###On the fly database
 Database can be created on the fly using the new control directive `database-ddl-create`, like in the following snippet in the `definitions.qry`:
