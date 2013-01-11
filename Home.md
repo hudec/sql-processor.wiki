@@ -20,9 +20,9 @@ The SQL Processor is available from the next Maven repos:
 
 The SQL Processor Javadoc is available at
 
-* [[http://sql-processor.org/javadoc/1.9.0/core/index.html]]
-* [[http://sql-processor.org/javadoc/1.9.0/hibernate/index.html]]
-* [[http://sql-processor.org/javadoc/1.9.0/spring/index.html]]
+* [[http://sql-processor.org/javadoc/1.9.1/core/index.html]]
+* [[http://sql-processor.org/javadoc/1.9.1/hibernate/index.html]]
+* [[http://sql-processor.org/javadoc/1.9.1/spring/index.html]]
 
 ###Tutorials
 * [[10 minutes Tutorial]] - new SQLP 1.9.0 smart features
@@ -75,6 +75,16 @@ The SQL Processor Javadoc is available at
 * [[SQLEP 1.2.0 DAO modelling]] - DAO modelling and source code generation
 * [[SQLEP 1.2.0 DAO generation]] - DAO model generation based on DB model
 * [[SQLP 1.9.0 Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
+
+
+### January 11th, 2013 - Version 1.9.1
+
+The SQLP version 1.9.1 is ready and released. At the same time the SQLEP version 1.2.1 is ready and released. The plugin can be downloaded from 
+
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.2.1.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.2.1.jar]]
+
+This is primarily a fix release. Minor changes are going to be described in upcoming tutorials.
 
 ### January 1st, 2013 - Version 1.9.0
 
