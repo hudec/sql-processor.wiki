@@ -68,15 +68,6 @@ The SQL Processor Javadoc is available at
 
 ## News
 
-### January 5th, 2013 - new Tutorials
-
-* [[SQLEP 1.2.0 Changes Tutorial]] - changes and improvements in SQLEP version 1.2.0
-* [[SQLEP 1.2.0 META SQL generation]] - META SQL statements generation based on DB model
-* [[SQLEP 1.2.0 DAO modelling]] - DAO modelling and source code generation
-* [[SQLEP 1.2.0 DAO generation]] - DAO model generation based on DB model
-* [[SQLP 1.9.0 Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
-
-
 ### January 11th, 2013 - Version 1.9.1
 
 The SQLP version 1.9.1 is ready and released. At the same time the SQLEP version 1.2.1 is ready and released. The plugin can be downloaded from 
@@ -85,6 +76,14 @@ The SQLP version 1.9.1 is ready and released. At the same time the SQLEP version
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.2.1.jar]]
 
 This is primarily a fix release. Minor changes are going to be described in upcoming tutorials.
+
+### January 5th, 2013 - new Tutorials
+
+* [[SQLEP 1.2.0 Changes Tutorial]] - changes and improvements in SQLEP version 1.2.0
+* [[SQLEP 1.2.0 META SQL generation]] - META SQL statements generation based on DB model
+* [[SQLEP 1.2.0 DAO modelling]] - DAO modelling and source code generation
+* [[SQLEP 1.2.0 DAO generation]] - DAO model generation based on DB model
+* [[SQLP 1.9.0 Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
 
 ### January 1st, 2013 - Version 1.9.0
 
