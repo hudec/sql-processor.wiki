@@ -1,4 +1,4 @@
-**How to release for example the version 1.6.1 and prepare 1.7.0-SNAPSHOT**
+**How to release for example the version 1.9.1 and prepare 1.9.2-SNAPSHOT**
 
 ### Check your GPG public key is uploaded
 gpg --gen-key<br>
@@ -6,8 +6,17 @@ gpg --send-keys xxx<br>
 gpg --output mykey.asc --export -a xxx<br>
 make it public at http://pgp.mit.edu:11371/<br>
 
-### Do the new local release and prepare the next release
-in ~/git/sql-processor<br>
+### Prepare the new release - SQLEP, archetypes and samples
+gedit ~/git/sql-processor/scripts/change-version-partial.xml<br>
+1.9.1-SNAPSHOT to 1.9.1<br>
+1.2.1-SNAPSHOT to 1.2.1<br>
+1.2.1.qualifier to 1.2.1<br>
+and<br>
+cd ~/git/sql-processor/scripts/<br>
+ant -f change-version-partial.xml<br>
+
+### Do the new release and prepare the next release - SQLP
+cd ~/git/sql-processor<br>
 mvn release:clean<br>
 mvn release:prepare<br>
 mvn release:perform<br>
@@ -22,32 +31,22 @@ release it<br>
 
 ### Check it at
 https://oss.sonatype.org/content/groups/public/org/sqlproc/<br>
+### After cca 8 hours check it at
 http://repo2.maven.org/maven2/org/sqlproc/<br>
 
-### Do sample release
+### Prepare the next release - SQLEP, archetypes and samples
 gedit ~/git/sql-processor/scripts/change-version.xml<br>
-1.6.1-SNAPSHOT to 1.6.1 <br>
+1.9.1 to 1.9.2-SNAPSHOT<br>
+1.2.1 to 1.2.2-SNAPSHOT<br>
+1.2.1 to 1.2.2.qualifier<br>
 and<br>
 cd ~/git/sql-processor/scripts/<br>
-ant -f change-version.xml<br>
-cd ~/git/sql-processor/sql-samples/<br>
-mvn clean install<br>
-cd ~/git/sql-processor<br>
-git add .<br>
-git ci -m "[maven-release-plugin] prepare release sql-processor-samples-1.6.1"<br>
-git tag -a sql-processor-samples-1.6.1 -m "[maven-release-plugin] release sql-processor-samples-1.6.1"<br>
-git push<br>
-git push origin --tags<br>
-
-### Prepare the next sample release
-gedit ~/git/sql-processor/scripts/change-version.xml<br>
-1.6.1 to 1.7.0-SNAPSHOT<br>
-and<br>
-cd ~/git/sql-processor/scripts/<br>
-ant -f change-version.xml<br>
+ant -f change-version-partial.xml<br>
 cd ~/git/sql-processor<br>
 mvn clean install<br>
 cd ~/git/sql-processor/sql-samples/<br>
+mvn clean install<br>
+cd ~/git/sql-processor/sql-processor-eclipse/<br>
 mvn clean install<br>
 cd ~/git/sql-processor<br>
 git add .<br>
@@ -56,19 +55,34 @@ git push<br>
 mvn deploy<br>
 
 ### Make javadoc public<br>
-git co sql-processor-parent-1.6.1<br>
+git co sql-processor-parent-1.9.1<br>
 mvn javadoc:javadoc<br>
-mkdir -p ~/git/hudec.github.com/javadoc/1.6.1/core<br>
-cp -r sql-processor/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.6.1/core<br>
-mkdir -p ~/git/hudec.github.com/javadoc/1.6.1/hibernate<br>
-cp -r sql-processor-hibernate/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.6.1/hibernate<br>
-mkdir -p ~/git/hudec.github.com/javadoc/1.6.1/spring<br>
-cp -r sql-processor-spring/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.6.1/spring<br>
+mkdir -p ~/git/hudec.github.com/javadoc/1.9.1/core<br>
+cp -r sql-processor/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.9.1/core<br>
+mkdir -p ~/git/hudec.github.com/javadoc/1.9.1/hibernate<br>
+cp -r sql-processor-hibernate/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.9.1/hibernate<br>
+mkdir -p ~/git/hudec.github.com/javadoc/1.9.1/spring<br>
+cp -r sql-processor-spring/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.9.1/spring<br>
 cd ~/git/hudec.github.com<br>
 git add .<br>
-git ci -m "Javadoc 1.6.1"<br>
+git ci -m "Javadoc 1.9.1"<br>
 git push<br>
 edit https://github.com/hudec/sql-processor/wiki - update Javadoc reference<br>
+cd ~/git/sql-processor<br>
+git co master<br>
+git st<br>
+
+### Make SQLEP public<br>
+git co sql-processor-parent-1.9.1<br>
+cd ~/git/sql-processor/sql-processor-eclipse/<br>
+mvn clean install<br>
+cp ./org.sqlproc.dsl/target/org.sqlproc.dsl-1.2.1.jar ~/git/hudec.github.com/plugins<br>
+cp ./org.sqlproc.dsl.ui/target/org.sqlproc.dsl.ui-1.2.1.jar ~/git/hudec.github.com/plugins<br>
+cd ~/git/hudec.github.com<br>
+git add .<br>
+git ci -m "SQLEP 1.2.1"<br>
+git push<br>
+edit https://github.com/hudec/sql-processor/wiki - update SQLEP reference<br>
 cd ~/git/sql-processor<br>
 git co master<br>
 git st<br>
