@@ -1,9 +1,8 @@
-
 ### October 28th, 2012
 
 There are new and upgraded tutorials describing the SQL Processor Eclipse plugin (SQLEP) 1.1.0
 
-* [[Coding Standards]] - how to set up the IDE
+* [[IDE Setup and Coding Standards]] - how to set up the IDE
 * [[SQLEP 1.1.0 Basic Tutorial]] - it enables smart artifacts definition/writing
 * [[SQLEP 1.1.0 POJO modelling]] - POJO modelling and source code generation
 * [[SQLEP 1.1.0 POJO generation]] - POJO model generation based on DB model
