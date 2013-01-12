@@ -140,37 +140,4 @@ For it's requirements please see [[Coding Standards]]. This new plugin is going 
 
 The working sample is [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]].
 
-### March 1st, 2012 - Version 1.7.1
-
-The version 1.7.1 is ready and released. The new features are:
-
-* DB2 is the 6th directly supported database
-* MSSQL is the 7th directly supported database
-* New tutorial [[Advanced Catalog (Spring) Sample]] for 
-
-* * the second level cache usage
-* * the SQL Processor (statements execution) statistics
-
-### February 6th, 2012 - Version 1.7.0
-
-The version 1.7.0 is ready and released. The new features are:
-
-* Informix is the 5th directly supported database
-* Plugin mechanism to enable more intrusive change of the SQL Processor behavior 
-* Enable SQL hints like /*+ append */
-* Improved Spring Catalog sample to demonstrate the second level cache usage
-* Improved Spring Catalog sample to demonstrate the Javasimon statistics utilization
-* Enable META type extensions like personId^^id
-
-### February 5th, 2012 - Eclipse plugin 1.0.0
-
-The SQL Processor Eclipse plugin 1.0.0 can be downloaded as binaries from
-
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-1.0.0.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.0.0.jar]]
-
-The new features are:
-
-* new **pojos**, **tables** and **upd-opt** templates
-
 ### The older news can be found at [[News]]
