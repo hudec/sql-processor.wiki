@@ -35,7 +35,7 @@ The upcoming SQL Processor Eclipse plugin 1.1.0 can be downloaded as binaries fr
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.1.0-SNAPSHOT.jar]]
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.1.0-SNAPSHOT.jar]]
 
-For it's requirements please see [[Coding Standards]]. This new plugin is going to be released as the SQL Processor 1.8.0. The new features are:
+For it's requirements please see [[IDE Setup and Coding Standards]]. This new plugin is going to be released as the SQL Processor 1.8.0. The new features are:
 
 * POJO modelling and source code generation
 * POJO model generation based on DB model
