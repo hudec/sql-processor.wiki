@@ -28,47 +28,7 @@ The SQL Processor Eclipse Plugin is available from the next P2 repos:
 * [[http://sql-processor.org/plugins/milestones/]]
 * [[http://sql-processor.org/plugins/releases/]] - available soon
 
-###[[Tutorials]]
-* [[10 minutes Tutorial]] - new SQLP 1.9.0 smart features
-* [[Simple Tutorial]] - an introduction to the SQL Processor and a simple usage demo
-* [[CRUD Tutorial]] - a simple CRUD usage demo
-* [[Associations Tutorial]] - a simple associations usage demo
-* [[Inheritance Tutorial]] - a simple inheritance (table per subclass) usage demo
-* [[More Inheritance Tutorial]] - a simple inheritance (table per class hierarchy) usage demo
-* [[Custom Types Tutorial]] - a simple custom types usage demo
-* [[Stored Procedures Tutorial]] - a simple stored procedures usage demo
-* [[Coding Standards]] - coding standards for Eclipse IDE
-* [[Catalog (JPA) Sample]] - a simple web application on top of JPA and Hibernate ORM
-* [[Catalog (Hibernate) Sample]] - a simple web application on top of Hibernate ORM
-* [[Catalog (Spring) Sample]] - a simple web application on top of Spring DAO
-* [[Advanced Catalog (Spring) Sample]] - a simple web application presents the second level cache usage and the SQL Processor execution statistics 
-
-###The Reference Guide
-
-* [[Stacks Tutorial]] - overview of the SQL Processor collaborators (JDBC, Hibernate, Spring)
-* [[Basic META SQL]] -  the META SQL grammar and its usage
-* [[Advanced META SQL]] - more advanced META SQL usage
-* [[Input values]] - the dynamic/static input values and their META types
-* [[Mapping rules]] - the mapping rules grammar and its usage
-* [[Output values]] - the output values and their META types
-* [[Enumerations]] - the enumeration based input/output values
-* [[Optional features]] - the optional features
-* [[Plugin mechanism]] - the plugins to alter the implementation
-* [[Meta SQL Statements]] - the artifacts definition in the meta statements file
-* [[Using the API]] - the primary SQL Processor contracts
-* [[Perform a new release]] - HOWTO perform a new SQL Processor release
-* [[SQLP 1.9.0 Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
-* [[SQLP Archetypes]] - Maven archetypes to speed up development
-
-###The Eclipse Plugin (SQLEP) Tutorials
-
-* [[SQLEP 1.1.0 Basic Tutorial]] - it enables smart artifacts definition/writing
-* [[SQLEP 1.1.0 POJO modelling]] - POJO modelling and source code generation
-* [[SQLEP 1.1.0 POJO generation]] - POJO model generation based on DB model
-* [[SQLEP 1.2.0 Changes Tutorial]] - changes and improvements in SQLEP version 1.2.0
-* [[SQLEP 1.2.0 META SQL generation]] - META SQL statements generation based on DB model
-* [[SQLEP 1.2.0 DAO modelling]] - DAO modelling and source code generation
-* [[SQLEP 1.2.0 DAO generation]] - DAO model generation based on DB model
+**All the Tutorials and the Reference Guide can be found at [[Tutorials]].**
 
 ## News
 
