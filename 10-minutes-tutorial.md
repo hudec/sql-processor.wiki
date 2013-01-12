@@ -13,7 +13,7 @@ There are two Maven archetypes, we can use to establish the basic application in
 
 Of course, the supplied values can be changed based on the target application. For more info regarding the Maven archetypes, please see [[http://maven.apache.org/archetype/maven-archetype-plugin/]].
 
-###3. IDE usage
+###4. IDE usage
 Next we should import the created **simple** application as a Maven Project into IDE (STS). The basic layout is the next one
 
 
