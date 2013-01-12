@@ -1,4 +1,4 @@
-## SQL Processor - Data Driven Queries
+## SQL Processor - Data Driven Queries ([[Tutorials]])
 
 The **SQL Processor (SQLP)** is an engine producing the ANSI SQL statements and providing their execution without the necessity to write Java plumbing code related to the ORM or JDBC API. The input to the SQL Processor is
 
@@ -28,47 +28,7 @@ The SQL Processor Eclipse Plugin is available from the next P2 repos:
 * [[http://sql-processor.org/plugins/milestones/]]
 * [[http://sql-processor.org/plugins/releases/]] - available soon
 
-###Tutorials
-* [[10 minutes Tutorial]] - new SQLP 1.9.0 smart features
-* [[Simple Tutorial]] - an introduction to the SQL Processor and a simple usage demo
-* [[CRUD Tutorial]] - a simple CRUD usage demo
-* [[Associations Tutorial]] - a simple associations usage demo
-* [[Inheritance Tutorial]] - a simple inheritance (table per subclass) usage demo
-* [[More Inheritance Tutorial]] - a simple inheritance (table per class hierarchy) usage demo
-* [[Custom Types Tutorial]] - a simple custom types usage demo
-* [[Stored Procedures Tutorial]] - a simple stored procedures usage demo
-* [[Coding Standards]] - coding standards for Eclipse IDE
-* [[Catalog (JPA) Sample]] - a simple web application on top of JPA and Hibernate ORM
-* [[Catalog (Hibernate) Sample]] - a simple web application on top of Hibernate ORM
-* [[Catalog (Spring) Sample]] - a simple web application on top of Spring DAO
-* [[Advanced Catalog (Spring) Sample]] - a simple web application presents the second level cache usage and the SQL Processor execution statistics 
-
-###The Reference Guide
-
-* [[Stacks Tutorial]] - overview of the SQL Processor collaborators (JDBC, Hibernate, Spring)
-* [[Basic META SQL]] -  the META SQL grammar and its usage
-* [[Advanced META SQL]] - more advanced META SQL usage
-* [[Input values]] - the dynamic/static input values and their META types
-* [[Mapping rules]] - the mapping rules grammar and its usage
-* [[Output values]] - the output values and their META types
-* [[Enumerations]] - the enumeration based input/output values
-* [[Optional features]] - the optional features
-* [[Plugin mechanism]] - the plugins to alter the implementation
-* [[Meta SQL Statements]] - the artifacts definition in the meta statements file
-* [[Using the API]] - the primary SQL Processor contracts
-* [[Perform a new release]] - HOWTO perform a new SQL Processor release
-* [[SQLP 1.9.0 Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
-* [[SQLP Archetypes]] - Maven archetypes to speed up development
-
-###The Eclipse Plugin (SQLEP) Tutorials
-
-* [[SQLEP 1.1.0 Basic Tutorial]] - it enables smart artifacts definition/writing
-* [[SQLEP 1.1.0 POJO modelling]] - POJO modelling and source code generation
-* [[SQLEP 1.1.0 POJO generation]] - POJO model generation based on DB model
-* [[SQLEP 1.2.0 Changes Tutorial]] - changes and improvements in SQLEP version 1.2.0
-* [[SQLEP 1.2.0 META SQL generation]] - META SQL statements generation based on DB model
-* [[SQLEP 1.2.0 DAO modelling]] - DAO modelling and source code generation
-* [[SQLEP 1.2.0 DAO generation]] - DAO model generation based on DB model
+###All the Tutorials and the Reference Guide can be found at [[Tutorials]]
 
 ## News
 
@@ -179,38 +139,5 @@ For it's requirements please see [[Coding Standards]]. This new plugin is going 
 * POJO model generation based on DB model
 
 The working sample is [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]].
-
-### March 1st, 2012 - Version 1.7.1
-
-The version 1.7.1 is ready and released. The new features are:
-
-* DB2 is the 6th directly supported database
-* MSSQL is the 7th directly supported database
-* New tutorial [[Advanced Catalog (Spring) Sample]] for 
-
-* * the second level cache usage
-* * the SQL Processor (statements execution) statistics
-
-### February 6th, 2012 - Version 1.7.0
-
-The version 1.7.0 is ready and released. The new features are:
-
-* Informix is the 5th directly supported database
-* Plugin mechanism to enable more intrusive change of the SQL Processor behavior 
-* Enable SQL hints like /*+ append */
-* Improved Spring Catalog sample to demonstrate the second level cache usage
-* Improved Spring Catalog sample to demonstrate the Javasimon statistics utilization
-* Enable META type extensions like personId^^id
-
-### February 5th, 2012 - Eclipse plugin 1.0.0
-
-The SQL Processor Eclipse plugin 1.0.0 can be downloaded as binaries from
-
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-1.0.0.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.0.0.jar]]
-
-The new features are:
-
-* new **pojos**, **tables** and **upd-opt** templates
 
 ### The older news can be found at [[News]]

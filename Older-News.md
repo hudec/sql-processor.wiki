@@ -1,3 +1,36 @@
+### March 1st, 2012 - Version 1.7.1
+
+The version 1.7.1 is ready and released. The new features are:
+
+* DB2 is the 6th directly supported database
+* MSSQL is the 7th directly supported database
+* New tutorial [[Advanced Catalog (Spring) Sample]] for 
+
+* * the second level cache usage
+* * the SQL Processor (statements execution) statistics
+
+### February 6th, 2012 - Version 1.7.0
+
+The version 1.7.0 is ready and released. The new features are:
+
+* Informix is the 5th directly supported database
+* Plugin mechanism to enable more intrusive change of the SQL Processor behavior 
+* Enable SQL hints like /*+ append */
+* Improved Spring Catalog sample to demonstrate the second level cache usage
+* Improved Spring Catalog sample to demonstrate the Javasimon statistics utilization
+* Enable META type extensions like personId^^id
+
+### February 5th, 2012 - Eclipse plugin 1.0.0
+
+The SQL Processor Eclipse plugin 1.0.0 can be downloaded as binaries from
+
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-1.0.0.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.0.0.jar]]
+
+The new features are:
+
+* new **pojos**, **tables** and **upd-opt** templates
+
 ### February 6th, 2012 - Version 1.7.0
 
 The version 1.7.0 is ready and released. The new features are:
@@ -49,7 +82,7 @@ The SQL Processor Eclipse plugin BETA-1 can be downloaded as binaries from
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-0.9.1-SNAPSHOT.jar]]
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-0.9.1-SNAPSHOT.jar]]
 
-Regarding the tutorial please see [[Eclipse plugin tutorial]].
+Regarding the tutorial please see [[SQLEP 1.1.0 Basic Tutorial]].
 
 ### July 7th, 2011 - Version 1.6.0
 
@@ -57,7 +90,7 @@ The version 1.6.0 is ready and released. The new features are:
 
 * **Due to a new style of the SQL Processor artifacts (Meta SQL statements and so on) definition, all Wiki tutorials have been rewritten**.
 * new ANTLR grammar common for the SQL Processor artifacts (used in the runtime) aligned with new Xtext grammar used for their smart edition (used by the Eclipse plugin), please see the tutorial [[Meta SQL Statements]]
-* new SQL Processor Eclipse plugin in Beta version (requires Xtext 2.0), please see the tutorial [[Eclipse plugin tutorial]]
+* new SQL Processor Eclipse plugin in Beta version (requires Xtext 2.0), please see the tutorial [[SQLEP 1.1.0 Basic Tutorial]]
 * minor fixes, please see the issues for the Milestone 1.6
 
 ### May 28th, 2011 - Version 1.5.0
