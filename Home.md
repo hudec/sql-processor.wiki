@@ -28,7 +28,7 @@ The SQL Processor Eclipse Plugin is available from the next P2 repos:
 * [[http://sql-processor.org/plugins/milestones/]]
 * [[http://sql-processor.org/plugins/releases/]] - available soon
 
-**All the Tutorials and the Reference Guide can be found at [[Tutorials]].**
+###All the Tutorials and the Reference Guide can be found at [[Tutorials]].
 
 ## News
 
