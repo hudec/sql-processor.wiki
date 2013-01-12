@@ -96,48 +96,4 @@ This new plugin is going to be released as the SQL Processor 1.8.1. The new feat
     * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]]
     * [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-spring-pojo]]
 
-### October 28th, 2012
-
-There are new and upgraded tutorials describing the SQL Processor Eclipse plugin (SQLEP) 1.1.0
-
-* [[Coding Standards]] - how to set up the IDE
-* [[SQLEP 1.1.0 Basic Tutorial]] - it enables smart artifacts definition/writing
-* [[SQLEP 1.1.0 POJO modelling]] - POJO modelling and source code generation
-* [[SQLEP 1.1.0 POJO generation]] - POJO model generation based on DB model
-
-### October 21th, 2012 - Version 1.8.0
-
-The version 1.8.0 is ready and released. The reasons to release it:
-
-* compatibility with the Eclipse plugin 1.1.0
-* Maven 3
-* Libraries upgrade 
-    * Hibernate 4.1.x (not compatible with Hibernate 3!)
-    * Spring 3.1.x
-    * Wicket 1.5.x (samples)
-    * STS 3.0.x (dev)
-
-### October 12th, 2012 - Eclipse plugin 1.1.0
-
-The new SQL Processor Eclipse plugin 1.1.0 can be downloaded as binaries from
-
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.1.0.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.1.0.jar]]
-
-For the new features please see [[SQLEP 1.1.0 POJO modelling]]
-
-### September 12th, 2012 - Eclipse plugin 1.1.0
-
-The upcoming SQL Processor Eclipse plugin 1.1.0 can be downloaded as binaries from
-
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.1.0-SNAPSHOT.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.1.0-SNAPSHOT.jar]]
-
-For it's requirements please see [[Coding Standards]]. This new plugin is going to be released as the SQL Processor 1.8.0. The new features are:
-
-* POJO modelling and source code generation
-* POJO model generation based on DB model
-
-The working sample is [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]].
-
-### The older news can be found at [[News]]
+### The older news can be found at [[Older News]]
