@@ -24,6 +24,10 @@ The SQL Processor Javadoc is available at
 * [[http://sql-processor.org/javadoc/1.9.1/hibernate/index.html]]
 * [[http://sql-processor.org/javadoc/1.9.1/spring/index.html]]
 
+The SQL Processor Eclipse Plugin is available from the next P2 repos:
+* [[http://sql-processor.org/plugins/milestones/]]
+* [[http://sql-processor.org/plugins/releases/]] - available soon
+
 ###Tutorials
 * [[10 minutes Tutorial]] - new SQLP 1.9.0 smart features
 * [[Simple Tutorial]] - an introduction to the SQL Processor and a simple usage demo
