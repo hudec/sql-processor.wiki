@@ -1,4 +1,4 @@
-###Tutorial
+###Basic Tutorials
 * [[10 minutes Tutorial]] - new SQLP 1.9.0 smart features
 * [[Simple Tutorial]] - an introduction to the SQL Processor and a simple usage demo
 * [[CRUD Tutorial]] - a simple CRUD usage demo
