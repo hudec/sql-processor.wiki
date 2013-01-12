@@ -47,7 +47,7 @@ and the plugins:
 * Xpand SDK	1.1.1
 * Xtext SDK	2.0.1
 
-##Details of settings
+##Details of Eclipse settings
 
 * General/Workspace
     * Text File Encoding = UTF-8
@@ -76,7 +76,7 @@ and the plugins:
              * ${tags}
              */
 
-##Build the SQL Processor
+##Build the SQL Processor (SQLP)
 All the SQL Processor projects are based on the Maven
 
 * Maven 3 for the SQLP 1.8.0 and newer
@@ -89,7 +89,7 @@ The import of type "Maven/Existing Maven Projects" into the STS/Eclipse has to b
     cd sql-samples
     mvn clean install
 
-##Build the Eclipse Plugin
+##Build the Eclipse Plugin (SQLEP)
 To edit/modify the Eclipse Plugin, the import of type "General/Existing Projects into Worskpace" into the STS/Eclipse has to be used. Of course, also the standard command line build can be used. In this case the Maven 3 is required. For example the commands can be used
 
     cd sql-processor/sql-processor-eclipse
