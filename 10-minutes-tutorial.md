@@ -1,1 +1,1 @@
-TODO
+###How to setup a simple application in 10 minutes
