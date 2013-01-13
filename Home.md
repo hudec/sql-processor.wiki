@@ -26,8 +26,9 @@ The SQL Processor Javadoc is available at
 
 The SQL Processor Eclipse Plugin is available from the next P2 repos:
 * [[http://sql-processor.org/plugins/milestones/]]
-* [[http://sql-processor.org/plugins/releases/]] - available soon
+* [[http://sql-processor.org/plugins/releases/]]
 
+###The primary SQL Processor site can be found at [[http://sql-processor.org/]]
 ###All the Tutorials and the Reference Guide can be found at [[Tutorials]]
 
 ## News
