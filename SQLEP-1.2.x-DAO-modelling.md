@@ -207,4 +207,4 @@ The correct approach to DAO layer is to have the implementation separated from t
 the DAO interface `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao` and the DAO implementation `LibraryDaoImpl.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao/impl`. The implementation subdirectory is controlled by the control directive `implementation-package impl`.
 
 ##DAO generation based on DB model
-Please see [[SQLEP 1.2.0 DAO generation]]
+Please see [[SQLEP 1.2.x DAO generation]]
