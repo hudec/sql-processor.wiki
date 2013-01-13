@@ -149,7 +149,7 @@ There's a new helper class `DDLLoader`, which can help to load DDL statements (t
 In the next version of the SQLP the will be new feature - batches support. So it will be easy to execute the loaded DDL statements in the runtime.
 
 ###Simple batches
-The usage is straightforward. Let's say we have a DDL HSQLDB script `hsqldb.ddl`. To load these DDL commands and execute the, we can use the next code (for the JDBC stack)
+The usage is straightforward. Let's say we have a DDL HSQLDB script `hsqldb.ddl`. To load these DDL statements and execute them, we can use the next code (for the JDBC stack)
 
     List<String> ddls = DDLLoader.getDDLs(this.getClass(), "hsqldb.ddl");
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
