@@ -15,4 +15,12 @@ Next we should import the created **simple** application as a Maven Project into
 
 [[10min-1.png]]
 
-TODO
+The key resources are
+
+* `definitions.qry` - control directives
+* `pojo.qry` - POJO model generated from DB layout
+* `dao.qry` - DAO model generated from DB layout
+* `statements.qry` - META SQL statements generated from DB layout
+
+Because this application is running on top of the HSQLDB database, the DB layout is established using the DDL script `hsqldb.ddl`.
+
