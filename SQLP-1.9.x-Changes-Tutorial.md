@@ -52,7 +52,7 @@ The basic API is described in [[Using the API]]. All principal methods have an a
 * `order`
 * `moreResultClasses`
 
-This is used primarily in generated DAO classes ([[SQLEP 1.2.0 DAO modelling]]). The implementation class for the interface `SqlControl` is `SqlStandardControl`.
+This is used primarily in generated DAO classes ([[SQLEP 1.2.x DAO modelling]]). The implementation class for the interface `SqlControl` is `SqlStandardControl`.
 
 ###Session factory
 Alongside the SQL Engine factory (described in [[Stacks Tutorial]]), there's a new SQL Session factory `SqlSessionFactory` ([[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSessionFactory.java]]). For every stack there's a special implementation
@@ -92,7 +92,7 @@ The business contract of the plugins `IsEmptyPlugin` and `IsTruePlugin` has been
     public boolean isTrue(String attributeName, Object obj, Object parentObj, SqlMetaType sqlMetaType,
             String sqlMetaTypeExt, Map<String, String> values, Map<String, Object> features);
 
-The primary goal is to handle the new methods `toInit` and `isDef` (in fact they are META SQL supplement values) described in [[SQLEP 1.2.0 Changes Tutorial]].
+The primary goal is to handle the new methods `toInit` and `isDef` (in fact they are META SQL supplement values) described in [[SQLEP 1.2.x Changes Tutorial]].
 
 ###Extended null values handling in the update statements
 The standard behaviour of the next META SQL statement
@@ -109,7 +109,7 @@ The standard behaviour of the next META SQL statement
 
 is to update the column `FIRST_NAME` regardless of the `firstName` attribute value. So also in the case the value of the attribute is `null`, the DB column is updated with `NULL` value.
 
-Much more sophisticated way is to control, when the `null` value can be updated. There are several ways, how to reach this functionality. The most advanced way is described in the Tutorial [[SQLEP 1.2.0 Changes Tutorial]]. The META SQL statement is in this case
+Much more sophisticated way is to control, when the `null` value can be updated. There are several ways, how to reach this functionality. The most advanced way is described in the Tutorial [[SQLEP 1.2.x Changes Tutorial]]. The META SQL statement is in this case
 
     UPDATE_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
       update %%PERSON
