@@ -1,3 +1,18 @@
+###Introduction
+The new features of the SQL Processor Eclipse Plugin (SQLEP) version 1.2.0 are
+
+* on the fly database
+* enhanced control directives
+* POJO methods enumInit and toInit
+* POJO methods enumDef and isDef
+* indexes and sorting
+* optimistic locking
+* enhanced POJO generation
+
+The new features of the SQL Processor Eclipse Plugin (SQLEP) version 1.2.1 is
+
+* compound indexes
+
 ###Samples
 All new features are presented in the samples [[Advances Samples]].
 
