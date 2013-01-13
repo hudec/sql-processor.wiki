@@ -3,9 +3,9 @@
 There are new and upgraded tutorials describing the SQL Processor Eclipse plugin (SQLEP) 1.1.0
 
 * [[IDE Setup and Coding Standards]] - how to set up the IDE
-* [[SQLEP 1.1.0 Basic Tutorial]] - it enables smart artifacts definition/writing
-* [[SQLEP 1.1.0 POJO modelling]] - POJO modelling and source code generation
-* [[SQLEP 1.1.0 POJO generation]] - POJO model generation based on DB model
+* [[SQLEP 1.1.x Basic Tutorial]] - it enables smart artifacts definition/writing
+* [[SQLEP 1.1.x POJO modelling]] - POJO modelling and source code generation
+* [[SQLEP 1.1.x POJO generation]] - POJO model generation based on DB model
 
 ### October 21th, 2012 - Version 1.8.0
 
@@ -26,7 +26,7 @@ The new SQL Processor Eclipse plugin 1.1.0 can be downloaded as binaries from
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.1.0.jar]]
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.1.0.jar]]
 
-For the new features please see [[SQLEP 1.1.0 POJO modelling]]
+For the new features please see [[SQLEP 1.1.x POJO modelling]]
 
 ### September 12th, 2012 - Eclipse plugin 1.1.0
 
@@ -126,7 +126,7 @@ The SQL Processor Eclipse plugin BETA-1 can be downloaded as binaries from
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-0.9.1-SNAPSHOT.jar]]
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-0.9.1-SNAPSHOT.jar]]
 
-Regarding the tutorial please see [[SQLEP 1.1.0 Basic Tutorial]].
+Regarding the tutorial please see [[SQLEP 1.1.x Basic Tutorial]].
 
 ### July 7th, 2011 - Version 1.6.0
 
@@ -134,7 +134,7 @@ The version 1.6.0 is ready and released. The new features are:
 
 * **Due to a new style of the SQL Processor artifacts (Meta SQL statements and so on) definition, all Wiki tutorials have been rewritten**.
 * new ANTLR grammar common for the SQL Processor artifacts (used in the runtime) aligned with new Xtext grammar used for their smart edition (used by the Eclipse plugin), please see the tutorial [[Meta SQL Statements]]
-* new SQL Processor Eclipse plugin in Beta version (requires Xtext 2.0), please see the tutorial [[SQLEP 1.1.0 Basic Tutorial]]
+* new SQL Processor Eclipse plugin in Beta version (requires Xtext 2.0), please see the tutorial [[SQLEP 1.1.x Basic Tutorial]]
 * minor fixes, please see the issues for the Milestone 1.6
 
 ### May 28th, 2011 - Version 1.5.0
