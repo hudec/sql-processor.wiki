@@ -133,7 +133,7 @@ The generated META SQL statements (namely UPDATE) contain code to enable update 
 ###Ordering in SELECT
 Ordering is described in the Tutorial [[Basic META SQL]]. In the case the POJOs are generated based on DB model, the next artefacts are generated for all one column based indexes (including primary keys)
 
-* all POJO attributes have assigned indexes postfix (described in [[SQLEP 1.2.x Changes Tutorial]])
+* all POJO attributes have assigned indexes postfix (described in [[SQLEP 1.2.x Changes Tutorial]]) or methods `index=NNN`
 * all POJO classes have related constants (described in [[SQLEP 1.2.x Changes Tutorial]])
 * all SELECT META SQL queries have ordering directives
 
@@ -142,7 +142,23 @@ For example there are the next indexes in table `PERSON`
 * primary key `ID`
 * for column `LAST_NAME`
 
-The generated POJO `Person` contains the following snippet 
+In the case there is a control directive
+
+    pojogen-generate-methods index=;
+
+the generated POJO `Person` contains the following snippet 
+
+    final pojo Person serializable 1  {
+      id : java.lang.Long primaryKey
+      firstName : java.lang.String required
+      lastName : java.lang.String required
+      ...
+      index=1 ::: id
+      index=2 ::: lastName firstName
+      index=3 ::: lastName
+    }
+
+otherwise the generated POJO `Person` contains the following snippet 
 
     final pojo Person serializable 1  {
       id : java.lang.Long primaryKey index 1
@@ -156,11 +172,33 @@ The created class `Person` contains the following snippet
 
     public class Person extends BaseModelImpl implements Serializable {
       public static final int ORDER_BY_ID = 1;
+      public static final int ORDER_BY_LAST_NAME_FIRST_NAME = 2;
+      public static final int ORDER_BY_LAST_NAME = 3;
+      ...
+    }
+
+or
+
+    public class Person extends BaseModelImpl implements Serializable {
+      public static final int ORDER_BY_ID = 1;
       public static final int ORDER_BY_LAST_NAME = 2;
       ...
     }
 
 The generated SELECT META SQL query contains the following snippet 
+
+    SELECT_PERSON(QRY,final=,identx=Person,colx=Person,dbcol=person=p,dbcol=personLibrary=p1,...)=
+      select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
+      from %%PERSON p
+      {= where
+        ...
+      }
+      {#1 order by %p.ID }
+      {#2 order by %p.LAST_NAME, %p.FIRST_NAME }
+      {#3 order by %p.LAST_NAME }
+    ;
+
+or
 
     SELECT_PERSON(QRY,final=,identx=Person,colx=Person,dbcol=person=p,dbcol=personLibrary=p1,...)=
       select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
