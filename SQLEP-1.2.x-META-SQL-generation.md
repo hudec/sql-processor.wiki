@@ -7,7 +7,7 @@ All new features are presented in the samples [[Advances Samples]].
 ##META SQL generation based on DB model
 The next new feature of the SQLEP is the ability to generate the META SQL statements based on DB layout. It can significantly help to improve coding efficiency. The generated SQL can be taken as the first step in a new project, mainly for CRUD statements. Later the generated statements can be manually overwritten and improved.
 
-The usage is rather simple. Let's have the following control directives in the `definitions.qry`, as is described in [[SQLEP 1.2.0 Changes Tutorial]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]]):
+The usage is rather simple. Let's have the following control directives in the `definitions.qry`, as is described in [[SQLEP 1.2.x Changes Tutorial]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]]):
 
     database-is-online;
     database-jdbc-driver org.hsqldb.jdbcDriver;
@@ -16,13 +16,13 @@ The usage is rather simple. Let's have the following control directives in the `
     database-login-password "";
     database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.qry
 
-Next the template `tables` should be used to generate the following snippet in `definitions.qry` (it's described in [[SQLEP 1.1.0 Basic Tutorial]]):
+Next the template `tables` should be used to generate the following snippet in `definitions.qry` (it's described in [[SQLEP 1.1.x Basic Tutorial]]):
 
     table person PERSON;
     table personLibrary PERSON_LIBRARY;
     ...
 
-As a further step the POJOs should be generated. The steps are described in [[SQLEP 1.1.0 POJO generation]].
+As a further step the POJOs should be generated. The steps are described in [[SQLEP 1.1.x POJO generation]].
 
 As a final step the META SQL statements can be generated. There are several control directives `metagen-...`, which are devoted to this process. The initial content of the `statements.qry` can be for example
 
@@ -103,15 +103,15 @@ In this case one of the following statement is generated for the table `CONTACT`
     ;
 
 ###Final statements
-The statement can be assigned using the `final=` in the META SQL statement header (described in [[SQLEP 1.2.0 Changes Tutorial]]). This is an indicator for the META SQL generator to not overwrite this statement in the next `metagen` template usage. To force SQLEP to mark all generated statements as final, we can use
+The statement can be assigned using the `final=` in the META SQL statement header (described in [[SQLEP 1.2.x Changes Tutorial]]). This is an indicator for the META SQL generator to not overwrite this statement in the next `metagen` template usage. To force SQLEP to mark all generated statements as final, we can use
 
     metagen-make-it-final;
 
 ###Associations
-The generated META SQL statements (namely GET and SELECT) automatically contain first level JOINs for all one-to-many, many-to-one and many-to-many associations. These JOINs can be activated in the runtime using the methods `enumInit` and `toInit`. More details can be found in [[SQLEP 1.2.0 Changes Tutorial]].
+The generated META SQL statements (namely GET and SELECT) automatically contain first level JOINs for all one-to-many, many-to-one and many-to-many associations. These JOINs can be activated in the runtime using the methods `enumInit` and `toInit`. More details can be found in [[SQLEP 1.2.x Changes Tutorial]].
 
 ###Inheritance
-The generated META SQL statements automatically reflect supported types of inheritance. For the inheritance **table per subclass** described in [[SQLEP 1.1.0 POJO generation]] for example for the table `MOVIE` the following GET statement is generated
+The generated META SQL statements automatically reflect supported types of inheritance. For the inheritance **table per subclass** described in [[SQLEP 1.1.x POJO generation]] for example for the table `MOVIE` the following GET statement is generated
 
     GET_MOVIE(CRUD,final=,identx=Movie,colx=Movie,dbcol=movie=m,dbcol=media=m1,dbcol=performer=p)=
       select %m.MEDIA_ID @id^^id, %m.URLIMDB @urlimdb, %m.PLAYLENGTH @playlength, %m1.TITLE @title, %m1.AUTHOR @author.id^^id
@@ -120,7 +120,7 @@ The generated META SQL statements automatically reflect supported types of inher
       join %%MEDIA m1 on %m.MEDIA_ID = %m1.ID
       ...
 
-For the inheritance **table per class hierarchy utilizing the discriminator** described in [[SQLEP 1.1.0 POJO generation]] for example for the table `BANK_ACCOUNT` the following GET statement is generated
+For the inheritance **table per class hierarchy utilizing the discriminator** described in [[SQLEP 1.1.x POJO generation]] for example for the table `BANK_ACCOUNT` the following GET statement is generated
 
     GET_BANK_ACCOUNT(CRUD,final=,identx=BankAccount,colx=BankAccount,dbcol=billingDetails=b,dbcol=subscriber=s)=
       select %b.BA_ACCOUNT @baAccount, %b.ID @id^^id, %b.SUBSCRIBER @subscriber.id^^id, %b.TYPE @type
@@ -128,13 +128,13 @@ For the inheritance **table per class hierarchy utilizing the discriminator** de
       ...
 
 ###NULL values update
-The generated META SQL statements (namely UPDATE) contain code to enable update DB columns with `NULL` values. This feature can be activated in the runtime using the methods `enumDef` and `isDef`. More details can be found in [[SQLEP 1.2.0 Changes Tutorial]].
+The generated META SQL statements (namely UPDATE) contain code to enable update DB columns with `NULL` values. This feature can be activated in the runtime using the methods `enumDef` and `isDef`. More details can be found in [[SQLEP 1.2.x Changes Tutorial]].
 
 ###Ordering in SELECT
 Ordering is described in the Tutorial [[Basic META SQL]]. In the case the POJOs are generated based on DB model, the next artefacts are generated for all one column based indexes (including primary keys)
 
-* all POJO attributes have assigned indexes postfix (described in [[SQLEP 1.2.0 Changes Tutorial]])
-* all POJO classes have related constants (described in [[SQLEP 1.2.0 Changes Tutorial]])
+* all POJO attributes have assigned indexes postfix (described in [[SQLEP 1.2.x Changes Tutorial]])
+* all POJO classes have related constants (described in [[SQLEP 1.2.x Changes Tutorial]])
 * all SELECT META SQL queries have ordering directives
 
 For example there are the next indexes in table `PERSON`
