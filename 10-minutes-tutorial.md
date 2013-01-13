@@ -1,10 +1,10 @@
 The SQL Processor (SQLP) is the runtime engine processing the META SQL statements. The SQL Processor Eclipse Plugin (SQLEP) enables smart edition of the SQLP artifacts including the META SQL statements. Next you can find a tutorial, how to setup a simple JDBC application using SQLP and SQLEP in a couple of minutes. 
 
 ###1. IDE Setup
-How to setup the IDE can be found at [[IDE Setup and Coding Standards]]
+How to setup the IDE can be found at [[IDE Setup and Coding Standards]].
 
 ###2. SQLEP Installation
-To use the smart SQLEP edition, the next Eclipse update site can be used [[http://sql-processor.org/plugins/releases/]] (coming soon for SQLEP version 1.2.2).
+To use the smart SQLEP edition, the next Eclipse update site can be used [[http://sql-processor.org/plugins/releases/]].
  
 ###3. Project creation
 There are two Maven archetypes, we can use to establish the basic application infrastructure - one for JDBC stack and one for Spring stack (for more info please see [[Stacks Tutorial]]). Next we are going to create the simple JDBC application:
