@@ -1,6 +1,3 @@
-###Samples
-All new features are presented in the samples [[Advances Samples]].
-
 ###Introduction
 The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.2.0 are
 
@@ -11,6 +8,10 @@ The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.2.1 is
 
 * SqlSession as an optional parameter for all generated DAO
 
+###Samples
+All new features are presented in the samples [[Advances Samples]].
+
+###Control directives location
 The best approach is to put all new control directives into a separate file dao.qry. It has to be located alongside the statements.qry (contains the runtime SQLP artifacts), definitions.qry (contains the control artifacts described in the tutorial [[SQLEP 1.1.x Basic Tutorial]]) and pojo.qry (contains the POJO model described in the tutorial [[SQLEP 1.1.x POJO modelling]]):
 
 [[plugin12-dao.png]]
