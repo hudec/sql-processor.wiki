@@ -3,17 +3,14 @@ The SQL Processor (SQLP) is the runtime engine processing the META SQL statement
 ###1. IDE Setup
 How to setup the IDE can be found at [[IDE Setup and Coding Standards]].
 
-###2. SQLEP Installation
-To use the smart SQLEP edition, the next Eclipse update site can be used [[http://sql-processor.org/plugins/releases/]].
- 
-###3. Project creation
+###2. Project creation
 There are two Maven archetypes, we can use to establish the basic application infrastructure - one for JDBC stack and one for Spring stack (for more info please see [[Stacks Tutorial]]). Next we are going to create the simple JDBC application:
 
     mvn archetype:generate -DarchetypeGroupId=org.sqlproc -DarchetypeArtifactId=sqlproc-archetype-simple-jdbc -DgroupId=org.sample -DartifactId=simple -Dversion=1.0-SNAPSHOT -Dpackage=org.sample -DarchetypeVersion=1.9.1
 
 Of course, the supplied values can be changed based on the target application. For more info regarding the Maven archetypes, please see [[http://maven.apache.org/archetype/maven-archetype-plugin/]].
 
-###4. IDE usage
+###3. IDE usage
 Next we should import the created **simple** application as a Maven Project into IDE (STS). The basic layout is the next one
 
 
