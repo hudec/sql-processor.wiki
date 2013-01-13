@@ -235,3 +235,27 @@ The next control directives related to POJO generation are new in this SQLEP rel
 * `make-it-final` - all POJOS are generated with the `final` modifier. In this case the next POJO generation skip these final POJOs
 * `version-column` - assigns the name of DB column (= POJO attribute), which can be used for the optimistic locking. For more details please see the tutorial describing META SQL generation.
 * `not-abstract-tables` - suppress POJO to be abstract (for example for any kind of inheritance)
+
+###Compound indexes
+There's a new method `index=NNN` like in the following POJO snippet
+
+    final pojo Person serializable 1  {
+      id : java.lang.Long primaryKey
+      firstName : java.lang.String required
+      lastName : java.lang.String required
+      ...
+      index=1 ::: id
+      index=2 ::: lastName firstName
+      index=3 ::: lastName
+    }
+
+As it can be seen, the second index is in fact a compound index on attributes `lastName` and `firstName`. In this case the following constant values are created in the `Person` class
+
+    public class Person extends BaseModelImpl implements Serializable {
+      public static final int ORDER_BY_ID = 1;
+      public static final int ORDER_BY_LAST_NAME_FIRST_NAME = 2;
+      public static final int ORDER_BY_LAST_NAME = 3;
+      ...
+    }
+
+This constant values can be in turn used to control the ordering of the SELECT output. To achieve this goal, the META SQL statement should contain the appropriate ordering directives. For more information please see the Tutorial [[SQLEP 1.2.x META SQL generation]]. In the case the POJOs are generated based on DB model, all POJOs have assigned methods `index=NNN` based on DB indexes. 
