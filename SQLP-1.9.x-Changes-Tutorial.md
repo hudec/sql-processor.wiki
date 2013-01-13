@@ -10,6 +10,10 @@ The new features of the SQL Processor (SQLP) version 1.9.0 are
 * extended `null` values handling in the update statements
 * new DDL loader `DDLLoader`
 
+The new features of the SQL Processor (SQLP) version 1.9.1 is
+
+* simple batches support
+
 ###Statement optional features
 Optional features are described in the Tutorial [[Optional features]]. Up to the previous release of the SQLP, there was only possibility to specify these values within the global scope. Now it's possible to specify them in the statement (instance of the `SqlEngine`) scope. There are two ways, how to utilize this feature
 
@@ -144,4 +148,12 @@ There's a new helper class `DDLLoader`, which can help to load DDL statements (t
 
 In the next version of the SQLP the will be new feature - batches support. So it will be easy to execute the loaded DDL statements in the runtime.
 
- 
+###Simple batches
+The usage is straightforward. Let's say we have a DDL HSQLDB script `hsqldb.ddl`. To load these DDL commands and execute the, we can use the next code (for the JDBC stack)
+
+    List<String> ddls = DDLLoader.getDDLs(this.getClass(), "hsqldb.ddl");
+    Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+
+    SqlSession sqlSession = sessionFactory.getSqlSession();
+    sqlSession.executeBatch(ddls.toArray(new String[0]));
