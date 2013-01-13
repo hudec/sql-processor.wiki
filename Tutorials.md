@@ -26,15 +26,15 @@
 * [[Meta SQL Statements]] - the artifacts definition in the meta statements file
 * [[Using the API]] - the primary SQL Processor contracts
 * [[Perform a new release]] - HOWTO perform a new SQL Processor release
-* [[SQLP 1.9.0 Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
+* [[SQLP 1.9.x Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
 * [[SQLP Archetypes]] - Maven archetypes to speed up development
 
 ###The Eclipse Plugin (SQLEP) Tutorials
 * [[SQLEP 1.1.0 Basic Tutorial]] - it enables smart artifacts definition/writing
 * [[SQLEP 1.1.0 POJO modelling]] - POJO modelling and source code generation
 * [[SQLEP 1.1.0 POJO generation]] - POJO model generation based on DB model
-* [[SQLEP 1.2.0 Changes Tutorial]] - changes and improvements in SQLEP version 1.2.0
-* [[SQLEP 1.2.0 META SQL generation]] - META SQL statements generation based on DB model
-* [[SQLEP 1.2.0 DAO modelling]] - DAO modelling and source code generation
-* [[SQLEP 1.2.0 DAO generation]] - DAO model generation based on DB model
+* [[SQLEP 1.2.x Changes Tutorial]] - changes and improvements in SQLEP version 1.2.0
+* [[SQLEP 1.2.x META SQL generation]] - META SQL statements generation based on DB model
+* [[SQLEP 1.2.x DAO modelling]] - DAO modelling and source code generation
+* [[SQLEP 1.2.x DAO generation]] - DAO model generation based on DB model
 
