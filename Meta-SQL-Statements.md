@@ -6,7 +6,7 @@ The SQL Processor works with a set of artifacts:
 * the explicit mapping rules
 * the optional features
 
-The syntax and semantics of these artifacts are defined in a grammar. In the version 1.5 the SQL Processor has a new ANTLR grammar defined in `SqlProcessor.g`. This grammar is used in the runtime and is fully backward compatible. In the version 1.6 the SQL Processor has a new Xtext grammar defined in `ProcessorDsl.xtext`. This grammar offers a little bit more features and it's used for editing purposes (please see the [[SQLEP 1.1.0 Basic Tutorial]]).
+The syntax and semantics of these artifacts are defined in a grammar. In the version 1.5 the SQL Processor has a new ANTLR grammar defined in `SqlProcessor.g`. This grammar is used in the runtime and is fully backward compatible. In the version 1.6 the SQL Processor has a new Xtext grammar defined in `ProcessorDsl.xtext`. This grammar offers a little bit more features and it's used for editing purposes (please see the [[SQLEP 1.1.x Basic Tutorial]]).
 
 All the SQL Processor artifacts can be persisted in the meta statements file.  This strategy has several advantages:
 
