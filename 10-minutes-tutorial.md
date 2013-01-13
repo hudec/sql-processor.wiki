@@ -13,5 +13,6 @@ Of course, the supplied values can be changed based on the target application. F
 ###3. IDE usage
 Next we should import the created **simple** application as a Maven Project into IDE (STS). The basic layout is the next one
 
+[[10min-1.png]]
 
 TODO
