@@ -44,11 +44,11 @@ This is primarily a fix release. Minor changes are going to be described in upco
 
 ### January 5th, 2013 - new Tutorials
 
-* [[SQLEP 1.2.0 Changes Tutorial]] - changes and improvements in SQLEP version 1.2.0
-* [[SQLEP 1.2.0 META SQL generation]] - META SQL statements generation based on DB model
-* [[SQLEP 1.2.0 DAO modelling]] - DAO modelling and source code generation
-* [[SQLEP 1.2.0 DAO generation]] - DAO model generation based on DB model
-* [[SQLP 1.9.0 Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
+* [[SQLEP 1.2.x Changes Tutorial]] - changes and improvements in SQLEP version 1.2.0
+* [[SQLEP 1.2.x META SQL generation]] - META SQL statements generation based on DB model
+* [[SQLEP 1.2.x DAO modelling]] - DAO modelling and source code generation
+* [[SQLEP 1.2.x DAO generation]] - DAO model generation based on DB model
+* [[SQLP 1.9.x Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
 
 ### January 1st, 2013 - Version 1.9.0
 
