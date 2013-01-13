@@ -18,9 +18,15 @@ Next we should import the created **simple** application as a Maven Project into
 The key resources are
 
 * `definitions.qry` - control directives
-* `pojo.qry` - POJO model generated from DB layout
-* `dao.qry` - DAO model generated from DB layout
-* `statements.qry` - META SQL statements generated from DB layout
+* `hsqldb.ddl` - the DDL script used to establish the DB layout 
 
-Because this application is running on top of the HSQLDB database, the DB layout is established using the DDL script `hsqldb.ddl`.
+The rest artifacts are generated from this DB model
+
+* `pojo.qry` - POJO model and the related Java classes in src-gen: `Contact`, `Person`
+* `dao.qry` - DAO model and the related Java classes in src-gen: `ContactDao`, `PersonDao`
+* `statements.qry` - META SQL statements - CRUD and SELECT commands
+
+So the only manually written code is Java class `Main`.
+
+###4. Project modification
 
