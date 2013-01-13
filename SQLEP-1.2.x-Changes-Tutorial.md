@@ -63,7 +63,7 @@ In the META SQL header can be specified also an optional feature, which is in th
     SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,identx=Person,colx=Person,dbcol=person=p,dbcol=personLibrary=p1,dbcol=media=m...
       select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
 
-In this case the Boolean named optional feature `SURROUND_QUERY_LIKE_PARTIAL` is set to `true`. For more info please see the Tutorial [[SQLP 1.9.0 Changes Tutorial]].
+In this case the Boolean named optional feature `SURROUND_QUERY_LIKE_PARTIAL` is set to `true`. For more info please see the Tutorial [[SQLP 1.9.x Changes Tutorial]].
 
 All these control directives in turn switch on the validation and content assist. The content assist can also help to establish the control directives itself (using `Ctrl+Space`).
 
@@ -182,7 +182,7 @@ In this case the following constant values are created in the `Person` class
       ...
     }
 
-This constant values can be in turn used to control the ordering of the SELECT output. To achieve this goal, the META SQL statement should contain the appropriate ordering directives. For more information please see the Tutorial [[SQLEP 1.2.0 META SQL generation]]. In the case the POJOs are generated based on DB model, all attributes have assigned indexes based on DB indexes. 
+This constant values can be in turn used to control the ordering of the SELECT output. To achieve this goal, the META SQL statement should contain the appropriate ordering directives. For more information please see the Tutorial [[SQLEP 1.2.x META SQL generation]]. In the case the POJOs are generated based on DB model, all attributes have assigned indexes based on DB indexes. 
 
 ###Optimistic locking
 There's a new attribute postfix `optLock` like in the following POJO snippet
@@ -195,7 +195,7 @@ There's a new attribute postfix `optLock` like in the following POJO snippet
       ...
     }
 
-In this case the related generated UPDATE and DELETE META SQL statements are built in a special fashion. The DB column `VERSION` and the attribute `version` are used in the optimistic locking mechanism. For more information please see the Tutorial [[SQLEP 1.2.0 META SQL generation]]. 
+In this case the related generated UPDATE and DELETE META SQL statements are built in a special fashion. The DB column `VERSION` and the attribute `version` are used in the optimistic locking mechanism. For more information please see the Tutorial [[SQLEP 1.2.x META SQL generation]]. 
 
 In the case in the `definitions.qry` there is a control directive 
 
