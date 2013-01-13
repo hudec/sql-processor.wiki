@@ -92,6 +92,33 @@ edit https://github.com/hudec/sql-processor/wiki - update News<br>
 cd ~/git/sql-processor.wiki/<br>
 git pull<br>
 
+### Do the new release and prepare the next release - only SQLEP
+cd ~/git/sql-processor/sql-processor-eclipse/org.sqlproc.dsl.parent<br>
+mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.2<br>
+sed -i  's/.qualifier//g' ../org.sqlproc.dsl.updatesite/category.xml<br>
+mvn clean install<br>
+cd ~/git/hudec.github.com/plugins/releases/<br>
+find . -name "*.jar" -exec git rm {} \;<br>
+unzip ~/git/sql-processor/sql-processor-eclipse/org.sqlproc.dsl.updatesite/target/org.sqlproc.dsl.updatesite-1.2.2.zip<br>
+git add .<br>
+git ci -m "SQLEP 1.2.2"<br>
+git push<br>
+cd ~/git/sql-processor/sql-processor-eclipse/<br>
+git add .<br>
+git ci -m "[maven-release-plugin] prepare release sql-processor-eclipse-1.2.2"<br>
+git tag -a -m "[maven-release-plugin] prepare release sql-processor-eclipse-1.2.2" sql-processor-plugin-1.2.2<br>
+git push<br>
+git push --tags<br>
+<br>
+cd ~/git/sql-processor/sql-processor-eclipse/org.sqlproc.dsl.parent<br>
+mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.3-SNAPSHOT<br>
+sed -i 's/1.2.2/1.2.3\.qualifier/g' ../org.sqlproc.dsl.updatesite/category.xml<br>
+mvn clean install<br>
+cd ~/git/sql-processor/sql-processor-eclipse/<br>
+git add .<br>
+git ci -m "[maven-release-plugin] prepare for next development iteration"<br>
+git push<br>
+
 ### settings.xml content
     <?xml version="1.0" encoding="UTF-8"?>
     <settings>
