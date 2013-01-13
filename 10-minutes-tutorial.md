@@ -26,7 +26,8 @@ The rest artifacts are generated from this DB model
 * `dao.qry` - DAO model and the related Java classes in src-gen: `ContactDao`, `PersonDao`
 * `statements.qry` - META SQL statements - CRUD and SELECT commands
 
-So the only manually written code is Java class `Main`.
+So the only manually written code is Java class `Main`. All artifacts are described in the Wiki Tutorials located at [[Tutorials]].
+
 
 ###4. Project modification
 
