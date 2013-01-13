@@ -7,6 +7,10 @@ The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.2.0 are
 * DAO modelling and source code generation
 * DAO layer generation based on DB model
 
+The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.2.1 is
+
+* SqlSession as an optional parameter for all generated DAO
+
 The best approach is to put all new control directives into a separate file dao.qry. It has to be located alongside the statements.qry (contains the runtime SQLP artifacts), definitions.qry (contains the control artifacts described in the tutorial [[SQLEP 1.1.x Basic Tutorial]]) and pojo.qry (contains the POJO model described in the tutorial [[SQLEP 1.1.x POJO modelling]]):
 
 [[plugin12-dao.png]]
@@ -206,5 +210,17 @@ The correct approach to DAO layer is to have the implementation separated from t
 
 the DAO interface `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao` and the DAO implementation `LibraryDaoImpl.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao/impl`. The implementation subdirectory is controlled by the control directive `implementation-package impl`.
 
+###SqlSession as an optional parameter
+All methods in created DAO classes have an alternative with `SqlSession` parameter. For example 
+in `PersonDao` there is
+
+    public List<Payment> list(Payment payment, SqlControl sqlControl)
+
+and also
+
+    public List<Payment> list(SqlSession sqlSession, Payment payment, SqlControl sqlControl)
+
+It enables to share one session for all DAO invocations in one transaction.
+ 
 ##DAO generation based on DB model
 Please see [[SQLEP 1.2.x DAO generation]]
