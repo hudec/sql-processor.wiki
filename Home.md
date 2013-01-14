@@ -40,7 +40,7 @@ The SQL Processor Eclipse Plugin is available from the next P2 repos:
 * [[SQLEP 1.2.x DAO modelling]] - DAO modelling and source code generation
 * [[SQLP 1.9.x Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
 
-The SQLEP version 1.2.2 is ready and can be for the first time installed from P2 repository [[http://sql-processor.org/plugins/releases/]].
+The SQLEP version 1.2.2 is ready and can be for **the first time installed from P2 repository** [[http://sql-processor.org/plugins/releases/]].
 
 ### January 11th, 2013 - Version 1.9.1
 
