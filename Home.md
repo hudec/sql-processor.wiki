@@ -33,12 +33,27 @@ The SQL Processor Eclipse Plugin is available from the next P2 repos:
 
 ## News
 
+### January 14th, 2013 - updated Tutorials
+
+* [[SQLEP 1.2.x Changes Tutorial]] - changes and improvements in SQLEP version 1.2.0
+* [[SQLEP 1.2.x META SQL generation]] - META SQL statements generation based on DB model
+* [[SQLEP 1.2.x DAO modelling]] - DAO modelling and source code generation
+* [[SQLP 1.9.x Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
+
+The SQLEP version 1.2.2 is ready and can be for the first time installed from P2 repository [[http://sql-processor.org/plugins/releases/]].
+
 ### January 11th, 2013 - Version 1.9.1
 
 The SQLP version 1.9.1 is ready and released. At the same time the SQLEP version 1.2.1 is ready and released. The plugin can be downloaded from 
 
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.2.1.jar]]
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.2.1.jar]]
+
+New features
+
+* simple batch support
+* compound indexes
+* SqlSession as an optional parameter in DAO
 
 This is primarily a fix release. Minor changes are going to be described in upcoming tutorials.
 
