@@ -15,7 +15,7 @@ The control directives for POJOs and DB tables identification have been renamed
 * **outx** for output values identification - it references POJO entity
 * **col** for database tables/columns identification
 
-The following META statement in `statements.qry` can be seen
+This can be seen in the following snippet in `statements.qry`
 
     GET_BANK_ACCOUNT(CRUD,final=,inx=BankAccount,outx=BankAccount,col=billingDetails=b,col=subscriber=s)=
       select %b.BA_ACCOUNT @baAccount, %b.ID @id(id), %b.SUBSCRIBER @subscriber.id(id), %b.TYPE @type, %b.VERSION @version
@@ -30,3 +30,4 @@ The following META statement in `statements.qry` can be seen
       }
     ;
  
+Just to remember 
