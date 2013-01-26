@@ -14,3 +14,19 @@ The control directives for POJOs and DB tables identification have been renamed
 * **out** for output values identification - it references POJO class
 * **outx** for output values identification - it references POJO entity
 * **col** for database tables/columns identification
+
+The following META statement in `statements.qry` can be seen
+
+    GET_BANK_ACCOUNT(CRUD,final=,inx=BankAccount,outx=BankAccount,col=billingDetails=b,col=subscriber=s)=
+      select %b.BA_ACCOUNT @baAccount, %b.ID @id(id), %b.SUBSCRIBER @subscriber.id(id), %b.TYPE @type, %b.VERSION @version
+             {? :subscriber(call=toInit) | , %s.LIBRARY @subscriber.library.id, %s.CONTACT @subscriber.contact.id, %s.NAME @subscriber.name, %s.VERSION @subscriber.version }
+      from %%BILLING_DETAILS b
+      {? :subscriber(call=toInit) | left join %%SUBSCRIBER s on %b.SUBSCRIBER = %s.ID }
+      {= where
+        {& %b.BA_ACCOUNT = :baAccount }
+        {& %b.ID = :id }
+        {& %b.SUBSCRIBER = :subscriber.id }
+        {& %b.TYPE = :type }
+      }
+    ;
+ 
