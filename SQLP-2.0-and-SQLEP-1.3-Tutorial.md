@@ -11,13 +11,15 @@ The control directives for POJOs and DB tables identification have been renamed
 
 * **in** for dynamic input values identification - it references POJO class
 * **inx** for dynamic input values identification - it references POJO entity
+* **const** for static input values identification - it references POJO class
+* **constx** for static input values identification - it references POJO entity
 * **out** for output values identification - it references POJO class
 * **outx** for output values identification - it references POJO entity
-* **col** for database tables/columns identification
+* **tab** for database tables/columns identification
 
 This can be seen in the following snippet in `statements.qry`
 
-    GET_BANK_ACCOUNT(CRUD,final=,inx=BankAccount,outx=BankAccount,col=billingDetails=b,col=subscriber=s)=
+    GET_BANK_ACCOUNT(CRUD,final=,inx=BankAccount,outx=BankAccount,tab=billingDetails=b,tab=subscriber=s)=
       select %b.BA_ACCOUNT @baAccount, %b.ID @id(id), %b.SUBSCRIBER @subscriber.id(id), %b.TYPE @type, %b.VERSION @version
              {? :subscriber(call=toInit) | , %s.LIBRARY @subscriber.library.id, %s.CONTACT @subscriber.contact.id, %s.NAME @subscriber.name, %s.VERSION @subscriber.version }
       from %%BILLING_DETAILS b
