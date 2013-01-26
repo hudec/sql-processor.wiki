@@ -9,12 +9,12 @@ Unfortunately, the side effect is that the backward compatibility is broken.
 ###Control directives
 The control directives for POJOs and DB tables identification have been renamed
 
-* **in** for dynamic input values identification - it references POJO class
-* **inx** for dynamic input values identification - it references POJO entity
-* **const** for static input values identification - it references POJO class
-* **constx** for static input values identification - it references POJO entity
-* **out** for output values identification - it references POJO class
-* **outx** for output values identification - it references POJO entity
+* **in** for dynamic input values identification - it refers POJO class
+* **inx** for dynamic input values identification - it refers POJO entity
+* **const** for static input values identification - it refers POJO class
+* **constx** for static input values identification - it refers POJO entity
+* **out** for output values identification - it refers POJO class
+* **outx** for output values identification - it refers POJO entity
 * **tab** for database tables/columns identification
 
 This can be seen in the following snippet in `statements.qry`
