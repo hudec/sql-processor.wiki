@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 1.3
+
 ##Introduction
 
 In the version 1.3 the SQL Processor engine can also handle the inheritance strategy.
@@ -168,13 +170,8 @@ The table `PERSON_LIBRARY` provides the many-to-many relationship - every person
 
 Let's say we'd like to have a list of all people with their books and movies in their library. The result class is the Java class `Person`. The attribute for the library is a list `List<Media> library` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the media, as it's an abstract class. The META SQL query with the name `ALL_PEOPLE_LIBRARY` is defined in the meta statements file `statements.qry`:
 
-    LIKE_STRING(OPT)=like;
-    WILDCARD_CHARACTER(OPT)=%;
-    SURROUND_QUERY_LIKE(BOPT)=true;
-    SURROUND_QUERY_MIN_LEN(IOPT)=2;
-
     ALL_PEOPLE_LIBRARY(QRY)=
-      select p.ID @id^long^id, p.NAME @name, mo.MEDIA_ID @library==movie.id^long^id, bk.MEDIA_ID @library==book.id^long^id,
+      select p.ID @id(id), p.NAME @name, mo.MEDIA_ID @library(gtype=movie)id(id), bk.MEDIA_ID @library(gtype=book)id(id),
       m.TITLE @library.title, mo.URLIMDB @library.urlIMDB, mo.PLAYLENGTH @library.playLength, bk.ISBN @library.isbn
       from PERSON p left join PERSON_LIBRARY l on p.ID = l.PERSON_ID
       left join MEDIA m on m.ID = l.MEDIA_ID
@@ -187,20 +184,22 @@ Let's say we'd like to have a list of all people with their books and movies in 
       {#1 order by p.NAME, m.TITLE}
     ;
 
-We can see the next META SQL extensions:
+We can see the next output values modifiers:
 
-* `@id^long^id` is an embedded mapping rule. It tells the output value from the column `p.ID` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the main identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `Person` has to be created.
-* `@library==movie.id^long^id` is an embedded mapping rule. It tells the output value from the column `mo.MEDIA_ID` to be put into the attribute `library.id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect, when the new instance of the result class `Media` has to be created. Any subclass of `Media` which has to be created is identified with the extension `==movie`. It shows the name of the generic type of the collection library as a movie. It has to be defined with the first occurrence of any attribute from this class in the META SQL query. The relation between this name and the result class is provided in the runtime.
-* `@library==book.id^long^id` is an embedded mapping rule. It tells the output value from the column `bk.MEDIA_ID` to be put into the attribute `library.id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect, when the new instance of the result class `Media` has to be created. Any subclass of `Media` which has to be created is identified with the extension `==book`. It shows the name of the generic type of the collection library as a book. It has to be defined with the first occurrence of any attribute from this class in the META SQL query. The relation between this name and the result class is provided in the runtime. 
+* `@id(id)` is an embedded mapping rule. It tells the output value from the column `p.ID` to be put into the attribute `id`. What's new is the output value modifier at the end of the mapping rule inside the parenthesis `(id)`. This identifies the main identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `Person` has to be created.
+* `@library(gtype=movie)id(id)` is an embedded mapping rule. It tells the output value from the column `mo.MEDIA_ID` to be put into the attribute `library.id`. What's new is the output value modifier at the end of the mapping rule inside the parenthesis `(id)`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect, when the new instance of the result class `Media` has to be created. Any subclass of `Media` which has to be created is identified with the modifier `(gtype=movie)`. It shows the name of the generic type of the collection library as a `movie`. It has to be defined with the first occurrence of any attribute from this class in the META SQL query. The relation between this name and the result class is provided in the runtime.
+* `@library(gtype=book)id(id)` is an embedded mapping rule. It tells the output value from the column `bk.MEDIA_ID` to be put into the attribute `library.id`. What's new is the output value modifier at the end of the mapping rule inside the parenthesis `(id)`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect, when the new instance of the result class `Media` has to be created. Any subclass of `Media` which has to be created is identified with the modifier `(gtype=book)`. It shows the name of the generic type of the collection library as a book. It has to be defined with the first occurrence of any attribute from this class in the META SQL query. The relation between this name and the result class is provided in the runtime. 
 
 The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack):
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_LIBRARY");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
     Map<String, Class<?>> moreResultClasses = new HashMap<String, Class<?>>();
     moreResultClasses.put("movie", Movie.class);
