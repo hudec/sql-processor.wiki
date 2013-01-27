@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 1.3
+
 ##Introduction
 
 In the version 1.5 the SQL Processor engine can also handle the stored procedures invocation,
