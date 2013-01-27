@@ -68,3 +68,7 @@ In the new grammar for any input/output value there can be a list of modifiers e
         {& %VERSION = :version(notnull) }
       }
     ;
+
+Also the syntax colouring is utilized
+
+[[modifiers1.png]] 
