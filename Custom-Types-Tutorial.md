@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 1.3
+
 ##Introduction
 
 In the version 1.3 the SQL Processor engine can also handle custom META types.
@@ -215,6 +217,7 @@ This custom META type has to be registered in the SQL Processor:
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     sqlFactory.addCustomType(new PhoneNumberType());
 
 To use it, the table `CONTACT` from the [[CRUD Tutorial]] has to be extended:
@@ -247,15 +250,16 @@ To insert a new contact with the home phone number, we can use the following MET
 
     INSERT_CONTACT_CUSTOM(CRUD)=
       insert into CONTACT (id, person_id, address, phone_number)
-      {= values (:id^long^seq=SEQ1, :personId, :address, :homePhone^phone) }
+      {= values (:id(seq=SEQ1), :personId, :address, :homePhone(type=phone)) }
     ;
 
-We can see there's a new META type usage `^phone`. This is the name we used in `PhoneNumberType.getMetaTypes()`. The following usage is straightforward:
+We can see there's a new input/output value modifier `(type=phone)`. This is the name we used in `PhoneNumberType.getMetaTypes()`. In fact the modifier `(type=xxxx)` assigns the META type `xxxx` to the related input/output value. The following usage is straightforward:
 
     SqlCrudEngine sqlInsertContact = sqlFactory.getCrudEngine("INSERT_CONTACT_CUSTOM");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
     Contact contact = new Contact("Pepa address 1", new PhoneNumber(111, 222, 3333));
     contact.setPersonId(1);
@@ -264,17 +268,17 @@ We can see there's a new META type usage `^phone`. This is the name we used in `
 The usage of the custom META types in the queries is a similar one:
 
     ALL_PEOPLE_AND_CONTACTS_CUSTOM(QRY)=
-      select p.ID @id^long^id, p.NAME @name, c.ID @contacts.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address,
-      c.PHONE_NUMBER @contacts.homePhone^phone
+      select p.ID @id(id), p.NAME @name, c.ID @contacts.id(id), p.ID @contacts.personId, c.ADDRESS @contacts.address,
+      c.PHONE_NUMBER @contacts.homePhone(type=phone)
       from PERSON p left join CONTACT c on p.ID = c.PERSON_ID
       {= where
        {& c.ID=:id}
-       {& c.PHONE_NUMBER = :homePhone^phone}
+       {& c.PHONE_NUMBER = :homePhone(type=phone)}
       }
       {#1 order by p.NAME, c.ADDRESS}
     ;
 
-We can see there's again a new META type usage `^phone`.
+We can see there's again a new META type usage utilizing the modifier `(type=phone)`.
 
 ***
 
