@@ -32,4 +32,39 @@ This can be seen in the following snippet in `statements.qry`
       }
     ;
  
-Just to remember - TODO
+All these control directives in turn switch on the validation and content assist. The content assist can also help to establish the control directives itself (using Ctrl+Space).
+
+###Modifiers
+Up to the previous release of the SQLP the META types and other supplement values were used like in the following example presenting optimistic locking 
+
+    UPDATE_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+      update %%PERSON
+      {= set
+        { ,%FIRST_NAME = :firstName^^call=isDef }
+        { ,%LAST_NAME = :lastName^^call=isDef }
+        { ,%DATE_OF_BIRTH = :dateOfBirth^^call=isDef }
+        { ,%SSN = :ssn^^call=isDef }
+        { ,%VERSION = %VERSION + 1 }
+      }
+      {= where
+        {& %ID = :id^^notnull }
+        {& %VERSION = :version^^notnull }
+      }
+    ;
+
+In the new grammar for any input/output value there can be a list of modifiers enclosed in parenthesis, like in the following META SQL statement
+ 
+    UPDATE_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
+      update %%PERSON
+      {= set
+        { ,%FIRST_NAME = :firstName(call=isDef) }
+        { ,%LAST_NAME = :lastName(call=isDef) }
+        { ,%DATE_OF_BIRTH = :dateOfBirth(call=isDef) }
+        { ,%SSN = :ssn(call=isDef) }
+        { ,%VERSION = %VERSION + 1 }
+      }
+      {= where
+        {& %ID = :id(notnull) }
+        {& %VERSION = :version(notnull) }
+      }
+    ;
