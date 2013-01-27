@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 1.3
+
 ###Introduction
 The new features of the SQL Processor Eclipse Plugin (SQLEP) version 1.2.0 are
 
@@ -31,11 +33,12 @@ After the IDE restart and opening `definitions.qry` (or writing `database-is-off
 ###Control directives
 There's a new way how to write some control directives, namely
 
-* **ident**, **identx** for dynamic input values identification (input forms)
-* **col**, **colx**, **out**, **outx** for output values identification (result classes)
-* **dbcol** for database tables/columns identification
+* **in**, **inx** for dynamic input values identification (input forms)
+* **const**, **constx** for static input values identification (input forms)
+* **out**, **outx** for output values identification (result classes)
+* **tab** for database tables/columns identification
 
-The old way (still valid) is to have for example in `definitions.qry`:
+The old way (**no more valid!**) is to have for example in `definitions.qry`:
 
     identx INSERT_PERSON Person;
     table person PERSON;
@@ -45,7 +48,7 @@ and in `statements.qry`:
 
     INSERT_PERSON(CRUD)=
       insert into %%PERSON (%ID, %NAME)
-      {= values (:id^long^seq=SEQ1, :name) }
+      {= values (:id(type=long,seq=SEQ1), :name) }
     ;
 
 The new way is to put these control directives alongside META SQL statements. This is the way, how the META SQL generator works. So in `definitions.qry` there's only:
@@ -54,29 +57,29 @@ The new way is to put these control directives alongside META SQL statements. Th
 
 and in `statements.qry`:
 
-    INSERT_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+    INSERT_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
       insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN, %VERSION)
-      {= values (:id^^seq=SEQ1, :firstName, :lastName, :dateOfBirth, :ssn, :version) }
+      {= values (:id(seq=SEQ1), :firstName, :lastName, :dateOfBirth, :ssn, :version) }
     ;
 
 It this statement the control directives are specified in the META SQL header and have the following meaning
 
 * `final=` is the indicator for the META SQL generator to not overwrite this statement (another tutorial)
-* `identx=Person` - is a reference to POJO `Person`, in this case in `pojo.qry`
-* `colx=Person` - is a reference to POJO `Person`, in this case in `pojo.qry`
-* `dbcol=person` - is a reference to `person` in `statements.qry`, which is DB table `PERSON`
+* `inx=Person` - is a reference to POJO entity `Person`, in this case in `pojo.qry`
+* `outx=Person` - is a reference to POJO entity `Person`, in this case in `pojo.qry`
+* `tab=person` - is a reference to `person` in `statements.qry`, which is DB table `PERSON`
 
-In the case there are several tables in META SQL statement, the prefix can be used as in `dbcol=person=p`:
+In the case there are several tables in META SQL statement, the prefix can be used as in `tab=person=p`:
 
-    INSERT_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person=p)=
+    INSERT_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person=p)=
       insert into %%p.PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN, %VERSION)
-      {= values (:id^^seq=SEQ1, :firstName, :lastName, :dateOfBirth, :ssn, :version) }
+      {= values (:id(seq=SEQ1), :firstName, :lastName, :dateOfBirth, :ssn, :version) }
     ;
 
 In the META SQL header can be specified also an optional feature, which is in this case related only to this statement, like in the following snippet:
 
-    SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,identx=Person,colx=Person,dbcol=person=p,dbcol=personLibrary=p1,dbcol=media=m...
-      select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
+    SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,inx=Person,outx=Person,tab=person=p,tab=personLibrary=p1,tab=media=m...
+      select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
 
 In this case the Boolean named optional feature `SURROUND_QUERY_LIKE_PARTIAL` is set to `true`. For more info please see the Tutorial [[SQLP 1.9.x Changes Tutorial]].
 
@@ -109,13 +112,13 @@ The enum `Association` and methods `xxxInit` are automatically generated for all
 
 The usage is the following - in the META SQL (which can be also generated) we can have
 
-    GET_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person=p,dbcol=personLibrary=p1,dbcol=media=m,...
-      select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
-         {? :library^^call=toInit | , %m1.MEDIA_ID @library==movie.id^^id, ...}
-         {? :contacts^^call=toInit | , %c.ID @contacts.id^^id, ...}
+    GET_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person=p,tab=personLibrary=p1,tab=media=m,...
+      select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
+         {? :library(call=toInit) | , %m1.MEDIA_ID @library==movie.id(id), ...}
+         {? :contacts(call=toInit) | , %c.ID @contacts.id(id), ...}
       from %%PERSON p
-      {? :library^^call=toInit | left join %%PERSON_LIBRARY p1 on %p.ID = %p1.PERSON_ID ...}
-      {? :contacts^^call=toInit | left join %%CONTACT c on %p.ID = %c.PERSON_ID ...}
+      {? :library(call=toInit) | left join %%PERSON_LIBRARY p1 on %p.ID = %p1.PERSON_ID ...}
+      {? :contacts(call=toInit) | left join %%CONTACT c on %p.ID = %c.PERSON_ID ...}
     ...
 
 In the case the method `toInit` for value `library` returns `true`, the select of table `PERSON` is joined to the table `PERSON_LIBRARY`. In the case the method `toInit` for value `contacts` returns `true`, the select of table `PERSON` is joined to the table `CONTACT`.
@@ -155,20 +158,20 @@ The enum `Attribute` and methods `xxxNull` are automatically generated for all P
 
 The usage is the following - in the META SQL (which can be also generated) we can have
 
-    UPDATE_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+    UPDATE_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
       update %%PERSON
       {= set
-      { ,%FIRST_NAME = :firstName^^call=isDef }
-      { ,%LAST_NAME = :lastName^^call=isDef }
-      { ,%DATE_OF_BIRTH = :dateOfBirth^^call=isDef }
-      { ,%SSN = :ssn^^call=isDef }
+      { ,%FIRST_NAME = :firstName(call=isDef) }
+      { ,%LAST_NAME = :lastName(call=isDef) }
+      { ,%DATE_OF_BIRTH = :dateOfBirth(call=isDef) }
+      { ,%SSN = :ssn(call=isDef) }
       ...
     }
 
 It the case the attribute `firstName` is `null` in the POJO `Person`
 
   * if the method `isDef` for value `firstName` returns `true`, the row in the table `PERSON` is updated with `NULL` value 
-  * otherwise the SQLP ignores the update statement `{ ,%FIRST_NAME = :firstName^^call=isDef }`
+  * otherwise the SQLP ignores the update statement `{ ,%FIRST_NAME = :firstName(call=isDef) }`
 
 The same is true for the attributes `lastName` and `dateOfBirth`. It can be activated like in the following snippet
 
