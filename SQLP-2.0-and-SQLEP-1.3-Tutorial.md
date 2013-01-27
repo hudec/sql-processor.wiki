@@ -72,3 +72,14 @@ In the new grammar for any input/output value there can be a list of modifiers e
 Also the syntax colouring is utilized
 
 [[modifiers1.png]] 
+
+In the case there are several modifiers for the same input/output value, they are separated using the comma, without any space.
+
+To summarize all modifiers, the can be 
+
+* the Meta types `(type=eint)`
+* the custom types `(type=phone)`
+* the sequences usage `(seq=SEQ1)`
+* the identities usage `idsel=SEL1)`
+* the processing directives
+    * `any`
