@@ -38,7 +38,7 @@ There's a new way how to write some control directives, namely
 * **out**, **outx** for output values identification (result classes)
 * **tab** for database tables/columns identification
 
-The old way (**no more valid!**) is to have for example in `definitions.qry`:
+The old way (**no more valid**) is to have for example in `definitions.qry`:
 
     identx INSERT_PERSON Person;
     table person PERSON;
