@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 1.3
+
 ###Samples
 All new features are presented in the samples [[Advances Samples]].
 
@@ -26,8 +28,6 @@ As a further step the POJOs should be generated. The steps are described in [[SQ
 
 As a final step the META SQL statements can be generated. There are several control directives `metagen-...`, which are devoted to this process. The initial content of the `statements.qry` can be for example
 
-    SURROUND_QUERY_LIKE_PARTIAL(BOPT)=true;
-
     SEQ1(OPT)=call NEXT VALUE FOR HIBERNATE_SEQUENCE;
     SEL1(OPT)=call identity(); 
 
@@ -42,7 +42,7 @@ Put the cursor at the end of this file and press a Ctrl-Space. A content assist 
 
 The sample of generated META SQL statements can be seen in the [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/statements.qry]].
 
-The process of the META SQL statements generation is controlled by the control directives
+The process of the META SQL statements generation is controlled by the next control directives
 * `pojogen-*`
 * `metagen-*`
 
@@ -61,9 +61,9 @@ The sequence definition should be of course defined in the `statements.qry`, lik
 
 In this case the following statement is generated for the table `PERSON`:
 
-    INSERT_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+    INSERT_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
       insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
-      {= values (:id^^seq=SEQ1, :firstName, :lastName, :dateOfBirth, :ssn) }
+      {= values (:id(seq=SEQ1), :firstName, :lastName, :dateOfBirth, :ssn) }
     ;
 
 ###Identities
@@ -81,9 +81,9 @@ The identity SELECT definition should be of course defined in the `statements.qr
 
 In this case the following statement is generated for the table `PERSON`:
 
-    INSERT_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+    INSERT_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
       insert into %%PERSON (%FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
-      {= values (:id^^idsel=SEL1, :firstName, :lastName, :dateOfBirth, :ssn) }
+      {= values (:id(idsel=SEL1), :firstName, :lastName, :dateOfBirth, :ssn) }
     ;
 
 ###META Types
@@ -97,9 +97,9 @@ This can be described also for the statement and column, like in the following s
 
 In this case one of the following statement is generated for the table `CONTACT`:
 
-    INSERT_CONTACT(CRUD,final=,identx=Contact,colx=Contact,dbcol=contact)=
+    INSERT_CONTACT(CRUD,final=,inx=Contact,outx=Contact,tab=contact)=
       insert into %%CONTACT (%PERSON_ID, %ADDRESS, %PHONE_NUMBER)
-      {= values (:id^^idsel=SEL1, :person.id, :address, :phoneNumber^phone) }
+      {= values (:id(idsel=SEL1), :person.id, :address, :phoneNumber(type=phone)) }
     ;
 
 ###Final statements
@@ -113,8 +113,8 @@ The generated META SQL statements (namely GET and SELECT) automatically contain 
 ###Inheritance
 The generated META SQL statements automatically reflect supported types of inheritance. For the inheritance **table per subclass** described in [[SQLEP 1.1.x POJO generation]] for example for the table `MOVIE` the following GET statement is generated
 
-    GET_MOVIE(CRUD,final=,identx=Movie,colx=Movie,dbcol=movie=m,dbcol=media=m1,dbcol=performer=p)=
-      select %m.MEDIA_ID @id^^id, %m.URLIMDB @urlimdb, %m.PLAYLENGTH @playlength, %m1.TITLE @title, %m1.AUTHOR @author.id^^id
+    GET_MOVIE(CRUD,final=,inx=Movie,outx=Movie,tab=movie=m,tab=media=m1,tab=performer=p)=
+      select %m.MEDIA_ID @id(id), %m.URLIMDB @urlimdb, %m.PLAYLENGTH @playlength, %m1.TITLE @title, %m1.AUTHOR @author.id(id)
       ...
       from %%MOVIE m
       join %%MEDIA m1 on %m.MEDIA_ID = %m1.ID
@@ -122,8 +122,8 @@ The generated META SQL statements automatically reflect supported types of inher
 
 For the inheritance **table per class hierarchy utilizing the discriminator** described in [[SQLEP 1.1.x POJO generation]] for example for the table `BANK_ACCOUNT` the following GET statement is generated
 
-    GET_BANK_ACCOUNT(CRUD,final=,identx=BankAccount,colx=BankAccount,dbcol=billingDetails=b,dbcol=subscriber=s)=
-      select %b.BA_ACCOUNT @baAccount, %b.ID @id^^id, %b.SUBSCRIBER @subscriber.id^^id, %b.TYPE @type
+    GET_BANK_ACCOUNT(CRUD,final=,inx=BankAccount,outx=BankAccount,tab=billingDetails=b,tab=subscriber=s)=
+      select %b.BA_ACCOUNT @baAccount, %b.ID @id(id), %b.SUBSCRIBER @subscriber.id(id), %b.TYPE @type
       from %%BILLING_DETAILS b
       ...
 
@@ -187,8 +187,8 @@ or
 
 The generated SELECT META SQL query contains the following snippet 
 
-    SELECT_PERSON(QRY,final=,identx=Person,colx=Person,dbcol=person=p,dbcol=personLibrary=p1,...)=
-      select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
+    SELECT_PERSON(QRY,final=,inx=Person,outx=Person,tab=person=p,tab=personLibrary=p1,...)=
+      select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
       from %%PERSON p
       {= where
         ...
@@ -200,8 +200,8 @@ The generated SELECT META SQL query contains the following snippet
 
 or
 
-    SELECT_PERSON(QRY,final=,identx=Person,colx=Person,dbcol=person=p,dbcol=personLibrary=p1,...)=
-      select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
+    SELECT_PERSON(QRY,final=,inx=Person,outx=Person,tab=person=p,tab=personLibrary=p1,...)=
+      select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
       from %%PERSON p
       {= where
         ...
@@ -216,32 +216,32 @@ To obtain the list of people sorted in descending order based on the last name, 
       list = personDao.list(person, new SqlStandardControl().setDescOrder(Person.ORDER_BY_ID));
 
 ###Optimistic locking
-In the case in the definitions.qry there is a control directive
+In the case in the `definitions.qry` there is a control directive
 
     pojogen-version-column VERSION;
 
 where `VERSION` is the DB column name, the generated UPDATE and DELETE META SQL statements are built in a special fashion. For example in the case the table `PERSON` contains the column `VERSION`, the META SQLs are
 
-    UPDATE_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+    UPDATE_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
       update %%PERSON
       {= set
-        { ,%FIRST_NAME = :firstName^^call=isDef }
-        { ,%LAST_NAME = :lastName^^call=isDef }
-        { ,%DATE_OF_BIRTH = :dateOfBirth^^call=isDef }
-        { ,%SSN = :ssn^^call=isDef }
+        { ,%FIRST_NAME = :firstName(call=isDef) }
+        { ,%LAST_NAME = :lastName(call=isDef) }
+        { ,%DATE_OF_BIRTH = :dateOfBirth(call=isDef) }
+        { ,%SSN = :ssn(call=isDef) }
         { ,%VERSION = %VERSION + 1 }
       }
       {= where
-        {& %ID = :id^^notnull }
-        {& %VERSION = :version^^notnull }
+        {& %ID = :id(notnull) }
+        {& %VERSION = :version(notnull) }
       }
     ;
 
-    DELETE_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+    DELETE_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
       delete from %%PERSON
       {= where
-        {& %ID = :id^^notnull }
-        {& %VERSION = :version^^notnull }
+        {& %ID = :id(notnull) }
+        {& %VERSION = :version(notnull) }
       }
     ;
 
