@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 1.3
+
 This simple web application is used to present the very basic features of the SQL Processor.
 
 Catalog itself is based on _Wicket+Spring+Maven+Jetty_. In this version there's used Oracle or HSQLDB as a database. It's a simple web application, which enable you to do all CRUD operations on the database table `ITEM` using the SQL Processor. At he same time the SQL Processor is used for all queries execution. It produces a list of pets based on a search criteria.
@@ -12,10 +14,10 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
 
     `cd sql-processor`<br>
     `mvn clean install`<br>
-    `cd sql-samples`
 
 2. compile the SQL Processor samples
 
+    `cd sql-samples`
     `mvn clean install`
 
 3. run web application
@@ -39,9 +41,9 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
 
 3. create the user catalog/catalog123 with the appropriate privileges using Oracle XE admin web pages
 
-4. install into the Maven repository Oracle JDBC driver. You can find this driver at [[http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html]]. In this case the driver `ojdbc14-10.2.0.4.jar` is used. To install this driver into the Maven repository you can use
+4. install into the Maven repository Oracle JDBC driver. You can find this driver at [[http://www.oracle.com/technetwork/database/enterprise-edition/jdbc-112010-090769.html]]. In this case the driver `ojdbc6.jar` is used. To install this driver into the Maven repository you can use
 
-    `mvn install:install-file -DgroupId=com.oracle -DartifactId=ojdbc14 -Dversion=10.2.0.4 -Dpackaging=jar -Dfile=ojdbc14-10.2.0.4.jar`
+    `mvn install:install-file -DgroupId=com.oracle -DartifactId=ojdbc6 -Dversion=11.2.0.3 -Dpackaging=jar -Dfile=ojdbc6.jar`
 
 5. create and seed the table `ITEM`
 
