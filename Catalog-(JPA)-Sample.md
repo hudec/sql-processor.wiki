@@ -9,12 +9,9 @@ So this version of the Catalog sample presents **the coexistence of the Hibernat
 
     `git clone https://github.com/hudec/sql-processor.git`
 
-    `cd sql-processor/sql-samples`
-
-    `git checkout sql-processor-samples-1.6.0`
-
 2. compile the SQL Processor samples
 
+    `cd sql-processor/sql-samples`
     `mvn clean install`
 
 3. run web application
@@ -33,15 +30,13 @@ So this version of the Catalog sample presents **the coexistence of the Hibernat
 
     `cd sql-processor/sql-samples`
 
-    `git checkout sql-processor-samples-1.6.0`
-
 2. install Oracle XE, a good tutorial for Ubuntu you can find at [[http://mediakey.dk/~cc/ubuntu-howto-install-oracle/]]
 
-3. create the user _catalog_/_catalog123_ with the appropriate privileges using Oracle XE admin web pages
+3. create the user catalog/catalog123 with the appropriate privileges using Oracle XE admin web pages
 
-4. install into the Maven repository Oracle JDBC driver. You can find this driver at [[http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html]]. In this case the driver `ojdbc14-10.2.0.4.jar` is used. To install this driver into the Maven repository you can use
+4. install into the Maven repository Oracle JDBC driver. You can find this driver at [[http://www.oracle.com/technetwork/database/enterprise-edition/jdbc-112010-090769.html]]. In this case the driver `ojdbc6.jar` is used. To install this driver into the Maven repository you can use
 
-    `mvn install:install-file -DgroupId=com.oracle -DartifactId=ojdbc14 -Dversion=10.2.0.4 -Dpackaging=jar -Dfile=ojdbc14-10.2.0.4.jar`
+    `mvn install:install-file -DgroupId=com.oracle -DartifactId=ojdbc6 -Dversion=11.2.0.3 -Dpackaging=jar -Dfile=ojdbc6.jar`
 
 5. create and seed the table `ITEM`
 
@@ -66,11 +61,6 @@ you can use the SQL Developer from [[http://www.oracle.com/technetwork/developer
 ###The SQL Processor usage
 
 The Meta SQL query is defined in the meta statements file `statements.qry`:
-
-    LIKE_STRING(OPT)=like;
-    WILDCARD_CHARACTER(OPT)=%;
-    SURROUND_QUERY_LIKE(BOPT)=true;
-    SURROUND_QUERY_MIN_LEN(IOPT)=2;
 
     ITEMS(QRY)=
       select @itemid, @productid, @name, @description, @imageurl, @imagethumburl,
@@ -127,51 +117,58 @@ The data transport object (DTO) `ItemTO.java` is used to transport the query res
 
 The persistence layer contains DAO class `ItemDao.java` with the next code:
 
-    public class ItemDao extends HibernateDaoSupport {
-    ...
-        protected SqlEngineFactory sqlFactory;
+    public class ItemDao {
 
-        public List<ItemTO> find(ItemForm criteria) {
-            SqlSession session = new HibernateSimpleSession(getSession());
-            return getQueryEngine("ITEMS").query(session, ItemTO.class, criteria, null,
-                    SqlOrder.getOrder(criteria.getOrder()), 0, criteria.getCount(), criteria.getFirst());
-        }
+      protected SqlEngineFactory sqlFactory;
 
-        public int findCount(ItemForm criteria) {
-            SqlSession session = new HibernateSimpleSession(getSession());
-            return getQueryEngine("ITEMS").queryCount(session, criteria);
-        }
+      public Item findById(Session sqlSession, Serializable id) {
+        Item entity = (Item) sqlSession.get(Item.class, id);
+        return entity;
+      }
 
-        public SqlQueryEngine getQueryEngine(String name) {
-            SqlQueryEngine queryEngine = sqlFactory.getQueryEngine(name);
-            if (queryEngine == null)
-                throw new RuntimeException("Missing SqlQueryEngine " + name);
-            return queryEngine;
-        }
+      public Item store(Session sqlSession, Item entity) {
+        entity = (Item) sqlSession.merge(entity);
+        sqlSession.flush();
+        return entity;
+      }
 
-        public void setSqlFactory(SqlEngineFactory sqlFactory) {
-            this.sqlFactory = sqlFactory;
-        }
-    ...
+      public void remove(Session sqlSession, Item entity) {
+        sqlSession.delete(entity);
+        sqlSession.flush();
+      }
+
+      public List<ItemTO> find(SqlSession sqlSession, ItemForm criteria) {
+        return sqlFactory.getCheckedQueryEngine("ITEMS").query(sqlSession, ItemTO.class, criteria, null,
+                SqlOrder.getOrder(criteria.getOrder()), 0, criteria.getCount(), criteria.getFirst());
+      }
+
+      public int findCount(SqlSession sqlSession, ItemForm criteria) {
+        return sqlFactory.getCheckedQueryEngine("ITEMS").queryCount(sqlSession, criteria);
+      }
+
+      @Required
+      public void setSqlFactory(SqlEngineFactory sqlFactory) {
+        this.sqlFactory = sqlFactory;
+      }
     }
 
 The `sqlFactory` is injected into this DAO using the Spring DI in `applicationContext-business.xml`:
 
     ...
-        <bean id="dao" autowire="byType" abstract="true">
-            <property name="sessionFactory" ref="sessionFactory" />
-            <property name="sqlFactory" ref="sqlFactory" />
-        </bean>
+    <bean id="dao" autowire="byType" abstract="true">
+        <property name="sqlFactory" ref="sqlFactory" />
+    </bean>
 
-        <bean id="itemDao" class="org.sqlproc.sample.catalog.dao.ItemDao" parent="dao" />
+    <bean id="itemDao" class="org.sqlproc.sample.catalog.dao.ItemDao" parent="dao" />
 
-        <bean id="sqlFactory" class="org.sqlproc.engine.hibernate.HibernateEngineFactory">
-            <property name="metaFilesNames">
-                <list>
-                    <value>statements.qry</value>
-                </list>
-            </property>
-        </bean>
+    <bean id="sqlFactory" class="org.sqlproc.engine.hibernate.HibernateEngineFactory">
+        <property name="metaFilesNames">
+            <list>
+                <value>statements.qry</value>
+            </list>
+        </property>
+        <property name="filter" value="${db.type}" />
+    </bean>
     ...
 
 That's it. No plumbing code to build SQL query, to put data into the SQL prepared statement or to get the data from the query result set. Based on data in a search form the query can be
