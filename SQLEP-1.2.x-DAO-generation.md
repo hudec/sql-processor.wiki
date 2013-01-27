@@ -1,4 +1,4 @@
-###Notice - updated for SQLP 2 and SQLEP 3
+###Notice - updated for SQLP 2 and SQLEP 1.3
 
 ###Samples
 All new features are presented in the samples [[Advances Samples]].
