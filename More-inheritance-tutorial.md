@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 1.3
+
 ##Introduction
 
 In the version 1.5 the SQL Processor engine can also handle the next inheritance strategy.
@@ -6,7 +8,7 @@ This example is based on the [[Associations Tutorial]] with the model establishe
 ##Inheritance
 
 The inheritance can be achieved in a couple of ways. In the previous version the SQL Processor engine supports only one possibility – table per subclass. It represents **is a** (=inheritance) relationship as **has a** (=foreign key) relationship. This is presented in the [[Inheritance Tutorial]]. <br>
-Now the SQL Processor supports the next possibility - table per class hierarchy. It enables polymorphism by denormalizing the SQL schema, and utilize a type **discriminator column** that holds type information.
+Now the SQL Processor supports the next possibility - table per class hierarchy. It enables polymorphism by denormalizing the SQL schema, and utilizing a **discriminator column** that holds type information.
 
 To present this feature the previous simple model is extended – we have the new table `BILLING_DETAILS`:
 
@@ -245,14 +247,9 @@ The table `SUBSCRIBER` is represented by the class `Subscriber`:
 
 Let's say we'd like to have a list of all subscribers with their billing details. The result class is the Java class `Subscriber`. The attribute for the billing details is a list `List<BillingDetails> billingDetail` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the billing detail, as it's an abstract class. The META SQL query with the name `ALL_SUBSCRIBERS_BILLING_DETAILS` is defined in the meta statements file `statements.qry`:
 
-    LIKE_STRING(OPT)=like;
-    WILDCARD_CHARACTER(OPT)=%;
-    SURROUND_QUERY_LIKE(BOPT)=true;
-    SURROUND_QUERY_MIN_LEN(IOPT)=2;
-
     ALL_SUBSCRIBERS_BILLING_DETAILS(QRY)=
-      select s.ID @id^long^id, s.NAME @name, s.LIBRARY @library.id^long^id,
-      bd.TYPE @billingDetails==discriminator.type, bd.ID @billingDetails.id^long^id,
+      select s.ID @id(id), s.NAME @name, s.LIBRARY @library.id(id),
+      bd.TYPE @billingDetails(discr)type, bd.ID @billingDetails.id(id),
       bd.CC_NUMBER @billingDetails.number, bd.BA_ACCOUNT @billingDetails.account
       from SUBSCRIBER s left join BILLING_DETAILS bd on s.ID = bd.SUBSCRIBER
       {= where
@@ -261,21 +258,23 @@ Let's say we'd like to have a list of all subscribers with their billing details
       {#1 order by s.ID, bd.ID}
     ;
 
-We can see the next META SQL extensions:
+We can see the next output values modifiers:
 
-* `@id^long^id` is an embedded mapping rule. It tells the output value from the column `s.ID` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the main identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `Subscriber` has to be created.
-* `@library.id^long^id` is an embedded mapping rule. It tells the output value from the column `s.LIBRARY` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the sub-ordered identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `Library` has to be created.
-* `@billingDetails==discriminator.type` is an embedded mapping rule. It tells the output value from the column `bd.TYPE` to be put into the attribute `billingDetails.type` of type `String`. What's new is the META type extension `==discriminator`. It shows the name of the generic type of the collection library is going to be identified in the runtime based on the value of the column `bd.TYPE`. It has to be defined with the first occurrence of any attribute from this class in the META SQL query. 
-* `@billingDetails.id^long^id` is an embedded mapping rule. It tells the output value from the column `bd.ID` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the sub-ordered identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `BillingDetails` has to be created.
+* `@id(id)` is an embedded mapping rule. It tells the output value from the column `s.ID` to be put into the attribute `id`. What's new is the output value modifier at the end of the mapping rule inside the parenthesis `(id)`. This identifies the main identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `Subscriber` has to be created.
+* `@library.id(id)` is an embedded mapping rule. It tells the output value from the column `s.LIBRARY` to be put into the attribute `id`. What's new is the output value modifier at the end of the mapping rule inside the parenthesis `(id)`. This identifies the sub-ordered identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `Library` has to be created.
+* `@billingDetails(discr)type` is an embedded mapping rule. It tells the output value from the column `bd.TYPE` to be put into the attribute `billingDetails.type`. What's new is the partial output value modifier `(discr)`. It shows the name of the generic type of the collection library is going to be identified in the runtime based on the value of the column `bd.TYPE`. It has to be defined with the first occurrence of any attribute from this class in the META SQL query. 
+* `@billingDetails.id(id)` is an embedded mapping rule. It tells the output value from the column `bd.ID` to be put into the attribute `id`. What's new is the output value modifier at the end of the mapping rule inside the parenthesis `(id)`. This identifies the sub-ordered identifier of the result row and helps the SQL Processor to detect, when the new instance of the result class `BillingDetails` has to be created.
 
 The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack):
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_SUBSCRIBERS_BILLING_DETAILS");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
     Map<String, Class<?>> moreResultClasses = new HashMap<String, Class<?>>();
     moreResultClasses.put("BA", BankAccount.class);
