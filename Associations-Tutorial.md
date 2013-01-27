@@ -30,7 +30,7 @@ To present this feature, the simple model introduced in the [[Simple Tutorial]] 
       FOREIGN KEY (PERSON_ID) REFERENCES PERSON (ID) ON DELETE CASCADE
     ;
 
-This model enable a one-to-many association – one person can have multiple contacts. The related model consists of the Java classes `Person` and `Contact`:
+This model enables a one-to-many association – one person can have multiple contacts. The related model consists of the Java classes `Person` and `Contact`:
 
     package org.sqlproc.sample.simple.model;
 
