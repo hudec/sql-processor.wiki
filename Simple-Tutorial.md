@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 1.3
+
 ## Introduction
 
 The **SQL Processor** (SQLP) is an engine producing the ANSI SQL statements and providing their execution without the necessity to write Java plumbing code related to the ORM or JDBC API. The result is less code, reduced time for development and increased productivity.
@@ -150,10 +152,10 @@ The first parameter into the `query()` method is an SQL Processor session. The s
 
 To obtain a list of people, which have in their name a text fragment `an` and have this list sorted by the name in descending order, we have the next META SQL query in the meta statements file `statements.qry`:
 
-    LIKE_STRING(OPT)=like;
-    WILDCARD_CHARACTER(OPT)=%;
-    SURROUND_QUERY_LIKE(BOPT)=true;
-    SURROUND_QUERY_MIN_LEN(IOPT)=2;
+    SURROUND_QUERY_LIKE_FULL(BOPT)=true;
+    LIKE_STRING(OPT)=like; // this is not required, it's a default feature
+    WILDCARD_CHARACTER(OPT)=%; // this is not required, it's a default feature
+    SURROUND_QUERY_MIN_LEN(IOPT)=2; // this is not required, it's a default feature
 
     LIKE_PEOPLE(QRY)=
       select p.ID @id, p.NAME @name
