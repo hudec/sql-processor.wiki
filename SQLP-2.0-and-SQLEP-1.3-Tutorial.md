@@ -95,3 +95,8 @@ Some of these modifiers can be used only for the input values, some of them only
 * generic types `(gtype=movie)`
 * discriminators `(discr)`
 
+Again, the syntax colouring can help
+
+[[modifiers2.png]] 
+
+The content assist can also help to establish the modifiers (using Ctrl+Space).
