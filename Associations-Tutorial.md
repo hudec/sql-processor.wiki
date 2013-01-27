@@ -5,7 +5,7 @@ For the basic Simple Tutorial, please see [[Simple Tutorial]]. For the basic Sim
 
 ##Associations
 
-The associations deals with a **has-one** or a **has-many** type relationship. It can be provided by the SQL Processor engine right now only in one way – using **left joins** with the repeating subsets of joined results. To distinguish repeating subsets in the output values, the knowledge of **identifiers** is required. To enable identifications of identifiers, the META SQL is extended using a META type extension (=the supplement values).
+The associations deals with a **has-one** or a **has-many** type relationship. It can be provided by the SQL Processor engine right now only in one way – using **left joins** with the repeating subsets of joined results. To distinguish repeating subsets in the output values, the knowledge of **identifiers** is required. To enable identifications of identifiers, the output values modifiers can be utilized.
 
 To present this feature, the simple model introduced in the [[Simple Tutorial]] is extended – we have the modified table `PERSON`, the new table `CONTACT` and the foreign key `FK_CONTACT_PERSON`:
 
@@ -136,13 +136,8 @@ This model enable a one-to-many association – one person can have multiple con
 
 We'd like to have a list of all people with their contact cumulated in a list. The result class is the Java class `Person`. The attribute for the contacts is a list `List<Contact> contacts` - the usage of generics in this list can help the SQL Processor to identify the correct result class for the contacts. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS` is defined in the meta statements file `statements.qry`:
 
-    LIKE_STRING(OPT)=like;
-    WILDCARD_CHARACTER(OPT)=%;
-    SURROUND_QUERY_LIKE(BOPT)=true;
-    SURROUND_QUERY_MIN_LEN(IOPT)=2;
-
     ALL_PEOPLE_AND_CONTACTS(QRY)=
-      select p.ID @id^long^id, p.NAME @name, c.ID @contacts.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address
+      select p.ID @id(id), p.NAME @name, c.ID @contacts.id(id), p.ID @contacts.personId, c.ADDRESS @contacts.address
       from PERSON p left join CONTACT c on p.ID = c.PERSON_ID
       {= where
        {& id=:id}
@@ -151,25 +146,27 @@ We'd like to have a list of all people with their contact cumulated in a list. T
       {#1 order by p.NAME, c.ADDRESS}
     ;
 
-We can see the next META SQL extensions:
+We can see the next output values modifiers:
 
-* `@id^long^id` is an embedded mapping rule. It tells the output value from the column `p.ID` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the main identifier of the result row and helps the SQL Processor to detect when the new instance of the result class `Person` has to be created.
-* `@contacts.id^long^id` is an embedded mapping rule. It tells the output value from the column `c.ID` to be put into the attribute `contacts.id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect when the new instance of the result class `Contact` has to be created. 
+* `@id(id)` is an embedded mapping rule. It tells the output value from the column `p.ID` to be put into the attribute `id`. What's new is the output value modifier at the end of the mapping rule inside the parenthesis `(id)`. This identifies the main identifier of the result row and helps the SQL Processor to detect when the new instance of the result class `Person` has to be created.
+* `@contacts.id(id)` is an embedded mapping rule. It tells the output value from the column `c.ID` to be put into the attribute `contacts.id`. What's new is the output value modifier at the end of the mapping rule inside the parenthesis `(id)`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect when the new instance of the result class `Contact` has to be created. 
 
 The runtime usage is standard, like the next one (for the case the SQL Processor runs on top of the JDBC stack):
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
     List<Person> list = sqlEngine.query(session, Person.class);
 
 ##Collections
 
-An association one-to-many is related to the attribute, which is in fact a collection. In the previous example it was the attribute `contacts` in the class `Person`. The type of this attribute is an abstract interface `java.util.List`. The SQL Processor is trying to instantiate an adequate class, which implements this interface. The standard behavior is the next one
+An association one-to-many is related to the attribute, which is in fact a collection. In the previous example it was the attribute `contacts` in the class `Person`. The type of this attribute is an abstract interface `java.util.List`. The SQL Processor is trying to instantiate an adequate class, which implements this interface. The standard behaviour is the next one
 
 * for the interface `java.util.List` the class `java.util.ArrayList` is instantiated
 * for the interface `java.util.Set` the class `java.util.HashSet` is instantiated
@@ -177,7 +174,7 @@ An association one-to-many is related to the attribute, which is in fact a colle
 We can overwrite, which class is instantiated for collection of any type, like in the next example. We'd like to have the same list of all people with their contact cumulated in a list. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS2` is defined in the meta statements file `statements.qry`:
 
     ALL_PEOPLE_AND_CONTACTS2(QRY)=
-      select p.ID @id^long^id, p.NAME @name, c.ID @contacts=linked.id^long^id, p.ID @contacts.personId, c.ADDRESS @contacts.address
+      select p.ID @id(id), p.NAME @name, c.ID @contacts(dtype=linked)id(id), p.ID @contacts.personId, c.ADDRESS @contacts.address
       from PERSON p left join CONTACT c on p.ID = c.PERSON_ID
       {= where
        {& id=:id}
@@ -188,17 +185,19 @@ We can overwrite, which class is instantiated for collection of any type, like i
 
 We can see the next META SQL extensions:
 
-* `@id^long^id` is an embedded mapping rule. It tells the output value from the column `p.ID` to be put into the attribute `id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the main identifier of the result row and helps the SQL Processor to detect when the new instance of the result class `Person` has to be created.
-* `@contacts=linked.id^long^id` is an embedded mapping rule. It tells the output value from the column `c.ID` to be put into the attribute `contacts.id` of type `Long`. What's new is the META type extension at the end of the mapping rule `^id`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect when the new instance of the result class `Contact` has to be created. **The another new feature is the extension** `=linked`. It shows the name of the collection type is `linked`. It has to be defined with the first occurrence of any attribute from this collection in the META SQL query. The relation between this name and the collection class is provided in the runtime.
+* `@id(id)` is an embedded mapping rule. It tells the output value from the column `p.ID` to be put into the attribute `id`. What's new is the output value modifier at the end of the mapping rule inside the parenthesis `(id)`. This identifies the main identifier of the result row and helps the SQL Processor to detect when the new instance of the result class `Person` has to be created.
+* `@contacts(dtype=linked)id(id)` is an embedded mapping rule. It tells the output value from the column `c.ID` to be put into the attribute `contacts.id` of type `Long`. What's new is the output value modifier at the end of the mapping rule inside the parenthesis `(id)`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect when the new instance of the result class `Contact` has to be created. **The another new feature is the partial modifier** `(dtype=linked)`. It shows the name of the collection dynamic type is `linked`. It has to be defined with the first occurrence of any attribute from this collection in the META SQL query. The relation between this name and the collection class is provided in the runtime.
 
 The runtime usage is standard, like the next one (for the case the SQL Processor runs on top of the JDBC stack):
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS2");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
     Map<String, Class<?>> moreResultClasses = new HashMap<String, Class<?>>();
     moreResultClasses.put("linked", LinkedList.class);
