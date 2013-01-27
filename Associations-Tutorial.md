@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 1.3
+
 ##Introduction
 
 In the version 1.3 the SQL Processor engine can also handle associations **one-to-one**, **one-to-many** and **many-to-many**.
@@ -183,7 +185,7 @@ We can overwrite, which class is instantiated for collection of any type, like i
       {#1 order by p.NAME, c.ADDRESS}
     ;
 
-We can see the next META SQL extensions:
+We can see the next output values modifiers:
 
 * `@id(id)` is an embedded mapping rule. It tells the output value from the column `p.ID` to be put into the attribute `id`. What's new is the output value modifier at the end of the mapping rule inside the parenthesis `(id)`. This identifies the main identifier of the result row and helps the SQL Processor to detect when the new instance of the result class `Person` has to be created.
 * `@contacts(dtype=linked)id(id)` is an embedded mapping rule. It tells the output value from the column `c.ID` to be put into the attribute `contacts.id` of type `Long`. What's new is the output value modifier at the end of the mapping rule inside the parenthesis `(id)`. This identifies the identifier of the subset of the result row and helps the SQL Processor to detect when the new instance of the result class `Contact` has to be created. **The another new feature is the partial modifier** `(dtype=linked)`. It shows the name of the collection dynamic type is `linked`. It has to be defined with the first occurrence of any attribute from this collection in the META SQL query. The relation between this name and the collection class is provided in the runtime.
