@@ -1,6 +1,6 @@
 ## Introduction
 
-The **SQL Processor** is an engine producing the ANSI SQL statements and providing their execution without the necessity to write Java plumbing code related to the ORM or JDBC API. The result is less code, reduced time for development and increased productivity.
+The **SQL Processor** (SQLP) is an engine producing the ANSI SQL statements and providing their execution without the necessity to write Java plumbing code related to the ORM or JDBC API. The result is less code, reduced time for development and increased productivity.
 
 At the same time a lot of conversion and service related processes are treated generically behind the surface. Again, the result is less error rate and a more reliable application. The similar features are offered by a lot of ORM technologies. The uniqueness of the SQL Processor is in fact, that ANSI SQL is the central focus. A well written SQL query or statement is still better than any over-designed Java code, mainly for the enterprise databases with a high number of transactions. A lot of databases are still not normalized and SQL is certainly an advantage.
 
@@ -77,7 +77,22 @@ The related model is the Java class `Person`, which can be also used as a search
         }
     }
 
-We'd like to have a list of all people in this table. The result class is again the Java class `Person`. The META SQL query with the name `ALL_PEOPLE` and the mapping rule with the same name are defined in the meta statements file `statements.qry`:
+We'd like to have a list of all people in this table. The result class is again the Java class `Person`. The META SQL query with the name `ALL_PEOPLE` and the embedded mapping rules is defined in the meta statements file `statements.qry`:
+
+    ALL_PEOPLE(QRY)=
+      select ID @id, NAME @name
+      from PERSON
+      {= where
+       {& id=:id}
+       {& UPPER(name)=:+name}
+      }
+      {#1 order by ID}
+      {#2 order by NAME}
+    ;
+
+Every META SQL query definition begins with it's name (`ALL_PEOPLE`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type (`QRY`) of the SQL Processor artifact. In this case it's a META SQL query. At the end of the definition there's a semicolon.
+
+There's an alternative with the META SQL query without embedded mapping rules ('@'):
 
     ALL_PEOPLE(QRY)=
       select ID id, NAME name
@@ -90,28 +105,15 @@ We'd like to have a list of all people in this table. The result class is again 
       {#2 order by NAME}
     ;
 
-    ALL_PEOPLE(OUT)=
-      id name
-    ;
+and the explicit mapping rule
 
-Every META SQL query definition begins with it's name (`ALL_PEOPLE`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type (`QRY`) of the SQL Processor artifact. In this case it's a META SQL query. At the end of the definition there's a semicolon.
+    ALL_PEOPLE(OUT)=
+      id$id name$name
+    ;
 
 Every explicitly defined mapping rule begins with it's name (`ALL_PEOPLE`) followed by the left and right parenthesis. Next is the equals sign and the mapping rule definition itself. Inside the parenthesis there's a type (`OUT`) of the SQL Processor artifact. In this case it's an explicitly defined mapping rule. At the end of the definition there's a semicolon.
 
-Except the META SQL queries/statements and explicitly defined mapping rules there are also the optional features, which are used to control the SQL Processor behavior.
-
-The same meta statements file `statements.qry` with the implicitly defined mapping rule (=embedded in META SQL query) is the next one:
-
-    ALL_PEOPLE(QRY)=
-      select ID @id, NAME @name
-      from PERSON
-      {= where
-       {& id=:id}
-       {& UPPER(name)=:+name}
-      }
-      {#1 order by ID}
-      {#2 order by NAME}
-    ;
+Except the META SQL queries/statements and explicitly defined mapping rules there are also the optional features, which are used to control the SQL Processor behaviour.
 
 To create an instance of the SQL Processor engine (in the case it runs on top of the JDBC stack):
 
