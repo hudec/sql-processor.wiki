@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 1.3
+
 ##Introduction
 
 In the version 1.2 the SQL Processor engine can also handle the ANSI SQL CRUD statements. For the basic Simple Tutorial, please see the [[Simple Tutorial]]. Next only the CRUD statements are described.
