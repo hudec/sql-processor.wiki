@@ -68,11 +68,6 @@ you can use the SQL Developer from [[http://www.oracle.com/technetwork/developer
 
 The Meta SQL statements are defined in the meta statements file `statements.qry`:
 
-    LIKE_STRING(OPT)=like;
-    WILDCARD_CHARACTER(OPT)=%;
-    SURROUND_QUERY_LIKE(BOPT)=true;
-    SURROUND_QUERY_MIN_LEN(IOPT)=2;
-
     SEQ1(OPT,HSQLDB)=call next value for HIBERNATE_SEQUENCE;
     SEQ1(OPT,ORACLE)=select HIBERNATE_SEQUENCE.nextval from dual;
 
@@ -95,17 +90,17 @@ The Meta SQL statements are defined in the meta statements file `statements.qry`
       select @itemid, @productid, @name, @description, @imageurl, @imagethumburl,
              @image, @imagethumb, @price
       from item it
-      {= where it.itemid=:itemid^long^notnull}
+      {= where it.itemid=:itemid(notnull)}
     ;
 
     DELETE_ITEM(CRUD)=
       delete from item it
-      {= where it.itemid=:itemid^long^notnull}
+      {= where it.itemid=:itemid(notnull)}
     ;
 
     INSERT_ITEM(CRUD)=
       insert into item (itemid, productid, name, description, imageurl, imagethumburl, image, imagethumb, price)
-      {= values (:itemid^long^seq=SEQ1, :productid, :name, :description, :imageurl, :imagethumburl, :image, :imagethumb, :price) }
+      {= values (:itemid(seq=SEQ1), :productid, :name, :description, :imageurl, :imagethumburl, :image, :imagethumb, :price) }
     ;
 
     UPDATE_ITEM(CRUD)=
@@ -113,7 +108,7 @@ The Meta SQL statements are defined in the meta statements file `statements.qry`
       {= set it.productid = :productid, it.name = :name, it.description = :description,
           it.imageurl = :imageurl, it.imagethumburl = :imagethumburl, it.image = :image,
           it.imagethumb = :imagethumb, it.price = :price}
-      {= where it.itemid = :itemid^long^notnull}
+      {= where it.itemid = :itemid(notnull)}
     ;
 
 The search form `ItemForm.java` is used to transport the search criteria into the SQL Processor. It's a simple Java bean with the next attributes and setters/getters:
@@ -158,100 +153,61 @@ The persistence layer contains DAO class `ItemDao.java` with the next code:
 
     public class ItemDao {
 
-        protected final Logger logger = LoggerFactory.getLogger(getClass());
+      protected SqlEngineFactory sqlFactory;
 
-        protected JdbcTemplate jdbcTemplate;
-        protected SqlEngineFactory sqlFactory;
+      public Item findById(SqlSession session, Long id) {
+        Item item = sqlFactory.getCheckedCrudEngine("GET_ITEM").get(session, Item.class, new Item(id));
+        return item;
+      }
 
-        private SqlSession getSqlSession() {
-            SqlSession session = new SpringSimpleSession(jdbcTemplate);
-            return session;
-        }
+      public Item create(SqlSession session, Item item) {
+        sqlFactory.getCheckedCrudEngine("INSERT_ITEM").insert(session, item);
+        return item;
+      }
 
-        public Item findById(Long id) {
-            SqlSession session = getSqlSession();
-            Item item = getCrudEngine("GET_ITEM").get(session, Item.class, new Item(id));
-            logger.info("findById: " + item.toDebugString());
-            return item;
-        }
+      public Item update(SqlSession session, Item item) {
+        sqlFactory.getCheckedCrudEngine("UPDATE_ITEM").update(session, item);
+        return item;
+      }
 
-        public Item create(Item item) {
-            SqlSession session = getSqlSession();
-            logger.info("create: " + item.toDebugString());
-            getCrudEngine("INSERT_ITEM").insert(session, item);
-            logger.info("create: " + item.toDebugString());
-            return item;
-        }
+      public void delete(SqlSession session, Long id) {
+        sqlFactory.getCheckedCrudEngine("DELETE_ITEM").delete(session, new Item(id));
+      }
 
-        public Item update(Item item) {
-            SqlSession session = getSqlSession();
-            logger.info("update: " + item.toDebugString());
-            getCrudEngine("UPDATE_ITEM").update(session, item);
-            logger.info("update: " + item.toDebugString());
-            return item;
-        }
+      public List<ItemTO> find(SqlSession session, ItemForm criteria) {
+        return sqlFactory.getCheckedQueryEngine("ITEMS").query(session, ItemTO.class, criteria, null,
+                SqlOrder.getOrder(criteria.getOrder()), 0, criteria.getCount(), criteria.getFirst());
+      }
 
-        public void delete(Long id) {
-            SqlSession session = getSqlSession();
-            logger.info("delete: " + id);
-            getCrudEngine("DELETE_ITEM").delete(session, new Item(id));
-        }
+      public int findCount(SqlSession session, ItemForm criteria) {
+        return sqlFactory.getCheckedQueryEngine("ITEMS").queryCount(session, criteria);
+      }
 
-        public List<ItemTO> find(ItemForm criteria) {
-            SqlSession session = getSqlSession();
-            logger.info("find: " + criteria);
-            return getQueryEngine("ITEMS").query(session, ItemTO.class, criteria, null,
-                    SqlOrder.getOrder(criteria.getOrder()), 0, criteria.getCount(), criteria.getFirst());
-        }
-
-        public int findCount(ItemForm criteria) {
-            SqlSession session = getSqlSession();
-            logger.info("findCount: " + criteria);
-            return getQueryEngine("ITEMS").queryCount(session, criteria);
-        }
-
-        public SqlCrudEngine getCrudEngine(String name) {
-            SqlCrudEngine queryEngine = sqlFactory.getCrudEngine(name);
-            if (queryEngine == null)
-                throw new RuntimeException("Missing SqlQueryEngine " + name);
-            return queryEngine;
-        }
-
-        public SqlQueryEngine getQueryEngine(String name) {
-            SqlQueryEngine queryEngine = sqlFactory.getQueryEngine(name);
-            if (queryEngine == null)
-                throw new RuntimeException("Missing SqlQueryEngine " + name);
-            return queryEngine;
-        }
-
-        public void setJdbcTemplate(JdbcTemplate jdbcTemplate) {
-            this.jdbcTemplate = jdbcTemplate;
-        }
-
-        public void setSqlFactory(SqlEngineFactory sqlFactory) {
-            this.sqlFactory = sqlFactory;
-        }
+      @Required
+      public void setSqlFactory(SqlEngineFactory sqlFactory) {
+        this.sqlFactory = sqlFactory;
+      }
     }
 
 Instead of Hibernate `SessionFactory` the Spring `JdbcTemplate` is used.
 The `sqlFactory` is injected into this DAO using the Spring DI in `applicationContext-business.xml`:
 
     ...
-        <bean id="dao" autowire="byType" abstract="true">
-            <property name="jdbcTemplate" ref="jdbcTemplate" />
-            <property name="sqlFactory" ref="sqlFactory" />
-        </bean>
+    <bean id="dao" autowire="byType" abstract="true">
+        <property name="sqlFactory" ref="sqlFactory" />
+    </bean>
 
-        <bean id="itemDao" class="org.sqlproc.sample.catalog.dao.ItemDao" parent="dao" />
+    <bean id="itemDao" class="org.sqlproc.sample.catalog.dao.ItemDao" parent="dao" />
 
-        <bean id="sqlFactory" class="org.sqlproc.engine.jdbc.JdbcEngineFactory">
-            <property name="metaFilesNames">
-                <list>
-                    <value>statements.qry</value>
-                </list>
-            </property>
-            <property name="filter" value="${db.type}" />
-        </bean>
+    <bean id="sqlFactory" class="org.sqlproc.engine.jdbc.JdbcEngineFactory">
+        <property name="metaFilesNames">
+            <list>
+                <value>statements.qry</value>
+            </list>
+        </property>
+        <property name="filter" value="${db.type}" />
+        <property name="monitorFactory" ref="sqlMonitorFactory"/>
+    </bean>
     ...
 
 That's it. No plumbing code to build the SQL query, to put data into the SQL prepared statement or to get the data from the query result set. Based on data in a search form the query can be
