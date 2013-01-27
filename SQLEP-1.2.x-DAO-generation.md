@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 3
+
 ###Samples
 All new features are presented in the samples [[Advances Samples]].
 
@@ -36,13 +38,13 @@ Put the cursor inside the curly brackets and press a Ctrl-Space. A content assis
 
 The samples of generated META SQL statements can be seen in the [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud/src-gen/org/sqlproc/sample/simple/dao]].
 
-The process of the DAO layer generation is controlled by the control directives
+The process of the DAO layer generation is controlled by the next control directives
 
 * pojogen-*
 * daogen-*
 
 ### Tables/POJOs selection
-We can create DAO only for selected tables in the target database. The selection can be a positive one - only tables `BOOK` and `PERSON` are processed
+We can create DAO only for selected tables in the target database. The selection can be a positive one - only the tables `BOOK` and `PERSON` are processed
 
     daogen-only-tables BOOK PERSON;
 
