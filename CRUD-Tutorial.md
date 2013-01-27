@@ -19,7 +19,7 @@ Of course we have to take into account there's an auto-generated identity column
 
     INSERT_PERSON(CRUD)=
       insert into PERSON (name)
-      {= values (:id^long^idsel=SEL1, :name) }
+      {= values (:id(idsel=SEL1), :name) }
     ;
 
 In this case the SQL SELECT query `SEL1=call identity()` is used to obtain the value of the auto-generated identity. This query is executed immediately after the INSERT statement. This is done automatically, behind the surface.
@@ -30,7 +30,7 @@ Another possibility is to use the sequence, like in the next example:
 
     INSERT_PERSON(CRUD)=
       insert into PERSON (id, name)
-      {= values (:id^long^seq=SEQ1, :name) }
+      {= values (:id(seq=SEQ1), :name) }
     ;
 
 The sequence `PERSON_SEQUENCE` can be created in the following way (for HSQLDB):
@@ -41,8 +41,8 @@ In the previously used META SQL statement `INSERT_PERSON(CRUD)`:
 
 * `insert into PERSON (id, name)` is a standard SQL fragment for the insert statement.
 * `{= values` is a marker for _VALUES_ fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword _VALUES_ will become a prefix of this fragment.
-* `(:id^long^seq=SEQ1, :name)` is a list of the input values. The input values can be accompanied with a META type information, like `long` for the input value `id`. Moreover, the input values can be accompanied with a META type extension, like `seq=SEQ1` for the input value `id`. This extension indicates, that for `ID` column the sequence `SEQ1` will be used.
-* `(:id^long^seq=SEL1, :name)` is a list of the input values. The input values can be accompanied with a META type information, like `long` for the input value `id`. Moreover, the input values can be accompanied with a META type extension, like `seq=SEL1` for the input value `id`. This extension indicates, that for `ID` column the select `SEL1` will be used immediately after the insert statement. 
+* `(:id(seq=SEQ1), :name)` is a list of the input values. The input values can be accompanied with modifiers in parenthesis, like `seq=SEQ1` for the input value `id`. This modifier indicates, that for `ID` column the sequence `SEQ1` will be used.
+* `(:id(seq=SEL1), :name)` is a list of the input values. The input values can be accompanied with modifiers in parenthesis, like `seq=SEL1` for the input value `id`. This modifier indicates, that for `ID` column the select `SEL1` will be used immediately after the insert statement. 
 
 There's also an optional feature
 
