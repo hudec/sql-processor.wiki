@@ -1,4 +1,4 @@
-###Notice - updated for SQLP 2 and SQLEP 3
+###Notice - updated for SQLP 2 and SQLEP 1.3
 
 ###Introduction
 The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.2.0 are
