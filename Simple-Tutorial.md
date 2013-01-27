@@ -92,7 +92,7 @@ We'd like to have a list of all people in this table. The result class is again 
 
 Every META SQL query definition begins with it's name (`ALL_PEOPLE`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type (`QRY`) of the SQL Processor artifact. In this case it's a META SQL query. At the end of the definition there's a semicolon.
 
-There's an alternative with the META SQL query without embedded mapping rules ('@'):
+There's an alternative with the META SQL query without embedded mapping rules (`@`):
 
     ALL_PEOPLE(QRY)=
       select ID id, NAME name
@@ -117,8 +117,9 @@ Except the META SQL queries/statements and explicitly defined mapping rules ther
 
 To create an instance of the SQL Processor engine (in the case it runs on top of the JDBC stack):
 
-    JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-    sqlFactory.setMetaFilesNames("statements.qry");
+    JdbcEngineFactory factory = new JdbcEngineFactory();
+    factory.setMetaFilesNames("statements.qry");
+    factory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("ALL_PEOPLE");
 
 The `JdbcEngineFactory` instance is settled with the name of the meta statements file (`statements.qry`). Before the first `SqlQueryEngine` instantiation the meta statements file is read and all the META SQL statements and mapping rules in this file are pre-compiled. The `SqlQueryEngine` is the SQL Processor engine itself. It contains the pre-compiled META SQL query, the mapping rule, the optional features and the optional ordering directives.
@@ -126,7 +127,8 @@ The `JdbcEngineFactory` instance is settled with the name of the meta statements
 Next we need an `SqlSession` instance. For the case of the JDBC stack it's just a wrapper around a database connection:
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
 To obtain a list of all people:
 
