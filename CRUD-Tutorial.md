@@ -56,10 +56,12 @@ To persist a new `Person` data into the database (in the case the SQL Processor 
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("INSERT_PERSON");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
     person = new Person();
     person.setName("Jan");
@@ -85,16 +87,18 @@ In the previously used META SQL query `GET_PERSON(CRUD)`:
 
 * `select @id, @name from PERSON` is a standard SQL fragment. From this fragment the character `@` is removed. It it used to correlate the aliases of query results with the attributes in the result class.
 * `{= where` is a marker for the _WHERE_ fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND_/_OR_ keywords will be stripped.
-* `id=:id` is a conditional SQL fragment. The input value here is `:id`, and it should be not null, so the final SQL query will contain the next fragment `id=:id` and value of `id` attribute will be seeded into a prepared statement. 
+* `id=:id` is a conditional SQL fragment. The input value here is `:id`, and it should not be null, so the final SQL query will contain the next fragment `id=:id` and value of `id` attribute will be seeded into a prepared statement. 
 
 To get a `Person` data from the database for a person with some id value (in the case the SQL Processor runs on top of the JDBC stack):
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("GET_PERSON");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
     Person person = new Person();
     person.setId(1);
@@ -109,7 +113,7 @@ The **UPDATE** part of CRUD is in fact an SQL **UPDATE** statement. The related 
     UPDATE_PERSON(CRUD)=
       update PERSON
       {= set name = :name}
-      {= where {& id = :id^long^notnull}}
+      {= where {& id = :id(notnull)}}
     ;
 
 In the previously used META SQL statement `UPDATE_PERSON(CRUD)`:
@@ -118,16 +122,18 @@ In the previously used META SQL statement `UPDATE_PERSON(CRUD)`:
 * `{= set` is a marker for the _SET_ fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword _SET_ will become a prefix of this fragment.
 * `name = :name}` next is a list of the input values, which have to be updated.
 * `{= where` is a marker for the _WHERE_ fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND_/_OR_ keywords will be stripped.
-* `{& id=:id^long^notnull}` is a conditional SQL fragment of type _AND_. Everything between `{&` and `}` will become a part of the final SQL query only in the case all input values in this conditional fragment are non-empty. At the same time there's a META type `long` defined and a META type extension `notnull` defined. This `notnull` means the attribute id is checked for the null value. In the positive case an `IllegalArgumentExcpetion` is thrown. This prevents updating all rows in database at the same time. 
+* `{& id=:id(notnull)}` is a conditional SQL fragment of type _AND_. Everything between `{&` and `}` will become a part of the final SQL query only in the case all input values in this conditional fragment are non-empty. At the same time there's a modifier `notnull` defined. This `notnull` means the attribute `id` is checked for the null value. In the positive case an `IllegalArgumentExcpetion` is thrown. This prevents updating all rows in database at the same time. 
 
 To update a `Person` data to the database for a person with some id value (in the case the SQL Processor runs on top of the JDBC stack):
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("UPDATE_PERSON");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
     Person person = new Person();
     person.setId(1);
@@ -142,23 +148,25 @@ The **DELETE** part of CRUD is in fact an SQL **DELETE** statement. The related 
 
     DELETE_PERSON(CRUD)=
       delete from PERSON
-      {= where {& id = :id^long^notnull}}
+      {= where {& id = :id(notnull)}}
     ;
 
 In the previously used META SQL statement `DELETE_PERSON(CRUD)`:
 
 * `delete from PERSON` is a standard SQL fragment for a delete statement.
 * `{= where` is a marker for the _WHERE_ fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND_/_OR_ keywords will be stripped.
-* `{& id=:id^long^notnull}` is a conditional SQL fragment of type _AND_. Everything between `{&` and `}` will become a part of the final SQL query only in the case all input values in this conditional fragment are non-empty. At the same time there's a META type `long` defined and a META type extension `notnull` defined. This `notnull` means the attribute `id` is checked for null value. In the positive case an `IllegalArgumentExcpetion` is thrown. This prevents all rows in the database from being deleted at the same time. 
+* `{& id=:id(notnull)}` is a conditional SQL fragment of type _AND_. Everything between `{&` and `}` will become a part of the final SQL query only in the case all input values in this conditional fragment are non-empty. At the same time there's a modifier `notnull` defined. This `notnull` means the attribute `id` is checked for null value. In the positive case an `IllegalArgumentExcpetion` is thrown. This prevents all rows in the database from being deleted at the same time. 
 
 To delete a `Person` data from the database for a person with some id value (in the case the SQL Processor runs on top of the JDBC stack):
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("DELETE_PERSON");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
     Person person = new Person();
     person.setId(1);
