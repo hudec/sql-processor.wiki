@@ -112,20 +112,18 @@ Moreover, the connection to the database should be established, like in the foll
 
 The `database-...` are keywords. Of course, the declared JDBC driver has to be on the classpath. Next, all used tables should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). 
 
-**Important - the next is no more true**. For the new way please see [[SQLP 2.0 and SQLEP 1.3 Tutorial]]. 
+The following snippet lists all database tables used in this sample:
 
-_The following snippet lists all database tables used in this sample:_
+    table person PERSON;
+    table contact CONTACT;
+    table media MEDIA;
+    ...
 
-    _table person PERSON;_
-    _table contact CONTACT;_
-    _table media MEDIA;_
-    _..._
+These definitions contain 3 columns
 
-_These definitions contain 3 columns_
-
-_* `table` is a keyword_
-_* the symbolic name of the table_
-_* the table name in the database_
+* `table` is a keyword
+* the symbolic name of the table
+* the table name in the database
 
 In the case the database connection is in progress, you can use the content assist to pick up the correct table name. It can be seen in the following picture
 
