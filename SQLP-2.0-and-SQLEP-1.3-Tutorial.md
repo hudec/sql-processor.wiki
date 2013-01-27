@@ -75,11 +75,23 @@ Also the syntax colouring is utilized
 
 In the case there are several modifiers for the same input/output value, they are separated using the comma, without any space.
 
-To summarize all modifiers, the can be 
+To summarize all modifiers, they can be 
 
-* the Meta types `(type=eint)`
-* the custom types `(type=phone)`
-* the sequences usage `(seq=SEQ1)`
-* the identities usage `idsel=SEL1)`
-* the processing directives
+* Meta types `(type=eint)`
+* custom types `(type=phone)`
+* sequences usage `(seq=SEQ1)`
+* identities usage `(idsel=SEL1)`
+* processing directives
     * `any`
+    * `null`
+    * `notnull`
+    * `id`
+* associations handling `(call=toInit)`
+* null attributes handling `(call=isDef)`
+
+Some of these modifiers can be used only for the input values, some of them only for the output values. For the output values there can be used also partial modifiers
+
+* dynamic types `(dtype=alist)`
+* generic types `(gtype=movie)`
+* discriminators `(discr)`
+
