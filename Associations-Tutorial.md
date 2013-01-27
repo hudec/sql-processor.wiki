@@ -134,7 +134,7 @@ This model enables a one-to-many association – one person can have multiple co
 
     }
 
-We'd like to have a list of all people with their contact cumulated in a list. The result class is the Java class `Person`. The attribute for the contacts is a list `List<Contact> contacts` - the usage of generics in this list can help the SQL Processor to identify the correct result class for the contacts. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS` is defined in the meta statements file `statements.qry`:
+We'd like to have a list of all people with their contacts cumulated in a list. The result class is the Java class `Person`. The attribute for the contacts is a list `List<Contact> contacts` - the usage of generics in this list can help the SQL Processor to identify the correct result class for the contacts. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS` is defined in the meta statements file `statements.qry`:
 
     ALL_PEOPLE_AND_CONTACTS(QRY)=
       select p.ID @id(id), p.NAME @name, c.ID @contacts.id(id), p.ID @contacts.personId, c.ADDRESS @contacts.address
