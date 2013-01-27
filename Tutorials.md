@@ -1,5 +1,6 @@
 ###Important
-In the SQLP version 2.0 and SQLEP version 1.3 the grammars (ANTLR and XText) have been rewritten. More details can be found in [[SQLP 2.0 and SQLEP 1.3 Tutorial]].  
+In the SQLP version 2.0 and SQLEP version 1.3 the grammars (ANTLR and XText) have been rewritten. More details can be found in [[SQLP 2.0 and SQLEP 1.3 Tutorial]]. 
+Before any SQLP/SQLEP usage, the IDE should be prepared  as in [[IDE Setup and Coding Standards]].
 
 ###Basic Tutorials
 * [[10 minutes Tutorial]] - new SQLP 1.9.0 smart features
