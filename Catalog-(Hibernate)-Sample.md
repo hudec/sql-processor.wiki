@@ -36,7 +36,7 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
 
 3. create the user catalog/catalog123 with the appropriate privileges using Oracle XE admin web pages
 
-4. install into the Maven repository Oracle JDBC driver. You can find this driver at [[http://www.oracle.com/technetwork/database/enterprise-edition/jdbc-112010-090769.html]]. In this case the driver `ojdbc14-10.2.0.4.jar` is used. To install this driver into the Maven repository you can use
+4. install into the Maven repository Oracle JDBC driver. You can find this driver at [[http://www.oracle.com/technetwork/database/enterprise-edition/jdbc-112010-090769.html]]. In this case the driver `ojdbc6.jar` is used. To install this driver into the Maven repository you can use
 
     `mvn install:install-file -DgroupId=com.oracle -DartifactId=ojdbc6 -Dversion=11.2.0.3 -Dpackaging=jar -Dfile=ojdbc6.jar`
 
