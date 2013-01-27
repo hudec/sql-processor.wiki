@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 3
+
 ###Introduction
 The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.2.0 are
 
@@ -12,7 +14,7 @@ The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.2.1 is
 All new features are presented in the samples [[Advances Samples]].
 
 ###Control directives location
-The best approach is to put all new control directives into a separate file dao.qry. It has to be located alongside the statements.qry (contains the runtime SQLP artifacts), definitions.qry (contains the control artifacts described in the tutorial [[SQLEP 1.1.x Basic Tutorial]]) and pojo.qry (contains the POJO model described in the tutorial [[SQLEP 1.1.x POJO modelling]]):
+The best approach is to put all new control directives into a separate file `dao.qry`. It has to be located alongside the `statements.qry` (contains the runtime SQLP artifacts), `definitions.qry` (contains the control artifacts described in the tutorial [[SQLEP 1.1.x Basic Tutorial]]) and `pojo.qry` (contains the POJO model described in the tutorial [[SQLEP 1.1.x POJO modelling]]):
 
 [[plugin12-dao.png]]
 
@@ -103,7 +105,7 @@ There can be a couple of packages and any package can have a suffix
       ...
     }
 
-In the previous example the package `org.sqlproc.sample.simple.model.impl` has a suffix `Impl`. The result effect is that every generated Java class has a name suffix with the same value.
+In the previous example the package `org.sqlproc.sample.simple.model.impl` has a suffix `Impl`. The result effect is that every generated Java class has a name suffix of the same value.
  
 ###DAOs
 Inside the package there are DAOs' definitions
