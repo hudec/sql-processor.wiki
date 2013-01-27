@@ -27,15 +27,15 @@ For the Oracle it can be
 The META SQL statement with the name `SIMPLE_FUNCTION` is defined in the meta statements file `statements.qry`:
 
     SIMPLE_FUNCTION(CALL)=
-      :<1^stamp = call an_hour_before(:time)
+      :<1(type=stamp) = call an_hour_before(:time)
     ;
 
-This META SQL statement definition begins with it's name (`SIMPLE_FUNCTION`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type (CALL) of the SQL Processor artifact. In this case it's a META SQL callable statement (which identifies that the `CallableStatement` is used in the process of the stored procedures execution). At the end of the definition there's a semicolon.
+This META SQL statement definition begins with it's name (`SIMPLE_FUNCTION`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type `(CALL)` of the SQL Processor artifact. In this case it's a META SQL callable statement (which identifies that the `CallableStatement` is used in the process of the stored procedures execution). At the end of the definition there's a semicolon.
 
 In this statement:
 
 * `:time` identifies an input value, which is used as the stored procedure parameter of type `IN`. The other possibility is to use `:<time` to assign an input value, which is in fact the stored procedure parameter of type `OUT`. In this case the input form is used as the output result class. To combine the both of approaches, we can have `:=time` as the stored procedure parameter of type `INOUT`.
-* `:<1^stamp` identifies an input value, which is used as the stored procedure parameter of type `OUT`. The name of the (procedure) parameter is `1`, which means this is the first parameter of the `CallableStatement` of type `OUT`. The `stamp` is the standard META type, which means this is the timestamp.
+* `:<1(type=stamp)` identifies an input value, which is used as the stored procedure parameter of type `OUT`. The name of the (procedure) parameter is `1`, which means this is the first parameter of the `CallableStatement` of type `OUT`. The `stamp` is the standard META type, which means this is the timestamp.
 
 
 For the HSQLDB it's another story, as this function returns in fact a result set with one column
@@ -50,13 +50,13 @@ For this case the META SQL statement with the name `SIMPLE_FUNCTION` is defined 
       call an_hour_before(:time)
     ;
     SIMPLE_FUNCTION(OUT)=
-      1$stamp
+      1$1(type=stamp)
     ;
 
 In this statement:
 
 * `:time` identify an input value, which is used as the stored procedure parameter of type `IN`. The other possibility is to use `:<time` to assign an input value, which is in fact the stored procedure parameter of type `OUT`. In this case the input form is used as the output result class. To combine both of approaches, we can have `:=time` as the stored procedure parameter of type `INOUT`.
-* `1$stamp` identifies one output mapping item. The name of the (procedure) output column is `1`, which means that it's the first column in the result set (for the case of HSQLDB). The `stamp` is the standard META type, which means this is the timestamp.
+* `1$1(type=stamp)` identifies one output mapping item. The name of the (procedure) output column is `1`, which means that it's the first column in the result set (for the case of HSQLDB). The `stamp` is the standard META type, which means this is the timestamp.
 
 Let's have an input form
 
@@ -70,10 +70,12 @@ The runtime usage is the next one (for the case the SQL Processor runs on top of
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlProcedureEngine sqlEngine = sqlFactory.getProcedureEngine("SIMPLE_FUNCTION");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
     FormSimpleFunction f = new FormSimpleFunction();
     f.setTime(new java.sql.Timestamp(new Date().getTime()));
@@ -142,10 +144,12 @@ The runtime usage is the next one (for the case the SQL Processor runs on top of
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlProcedureEngine sqlEngine = sqlFactory.getProcedureEngine("INSERT_PERSON");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
     Person p = new Person("Katka");
     sqlEngine.callUpdate(session, p);
@@ -215,7 +219,7 @@ For the Oracle it can be
 The META SQL statement with the name `INSERT_PERSON` is defined in the meta statements file `statements.qry`:
 
     INSERT_PERSON(CALL)=
-      :<1^oracle_cursor = call new_person_ret(:name)
+      :<1(type=oracle_cursor) = call new_person_ret(:name)
     ;
     INSERT_PERSON(OUT)=
       id name
@@ -224,22 +228,24 @@ The META SQL statement with the name `INSERT_PERSON` is defined in the meta stat
 As you can see, the META SQL statement has again the type `CALL`, which identifies that the `CallableStatement` is used in the process of the stored procedures execution. In this statement:
 
 * `:name` identifies an input value, which is used as the stored procedure parameter of type `IN`. The other possibility is to use `:<name` to assign an input value, which is in fact the stored procedure parameter of type `OUT`. In this case the input form is used as the output result class. To combine the both of approaches, we can have `:=name` as the stored procedure parameter of type `INOUT`.
-* `<1^oracle_cursor`  identifies an input value, which is used as the stored procedure parameter of type `OUT`. The name of the (procedure) parameter is `1`, which means this is the first parameter of the `CallableStatement` of type `OUT`. The `oracle_cursor` is the special META type, which is an Oracle extension type dedicated to CURSOR.
+* `<1(type=oracle_cursor)`  identifies an input value, which is used as the stored procedure parameter of type `OUT`. The name of the (procedure) parameter is `1`, which means this is the first parameter of the `CallableStatement` of type `OUT`. The `oracle_cursor` is the special META type, which is an Oracle extension type dedicated to CURSOR.
 * `id name` is a standard mapping rule.
 
 The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack): 
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlProcedureEngine sqlEngine = sqlFactory.getProcedureEngine("INSERT_PERSON");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
     Person p = new Person("Katka");
     List<Person> list = callableEngine.callQuery(session, Person.class, p);
 
-For the Oracle there's also another poosibility to return the result set as a column:
+For the Oracle there's also another possibility to return the result set as a column:
 
     CREATE OR REPLACE PROCEDURE new_person_ret_proc (result_cur IN OUT SYS_REFCURSOR, name IN VARCHAR2)
     AS 
