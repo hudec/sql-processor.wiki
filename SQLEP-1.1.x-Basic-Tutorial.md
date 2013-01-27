@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 1.3
+
 ##Introduction
 The SQL Processor Eclipse plugin (SQLEP) enables smart edition of the SQL Processor (SQLP) artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation every file with the extension `qry` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
 
@@ -47,18 +49,19 @@ These definitions contain 3 columns
 * the symbolic name of the POJO used in the next definitions
 * the full Java class name of the POJO. All the classes should be on the classpath of any project opened in the Eclipse/STS IDE.
 
-Now, to enable the dynamic input values (=identifiers) processing, they should be defined, like in the following snippet:
+**Important - the next is no more true**. For the new way please see [[SQLP 2.0 and SQLEP 1.3 Tutorial]]. 
 
-    ident ALL_PEOPLE person;
-    ident LIKE_PEOPLE person;
-    ident INSERT_PERSON person;
-    ...
+_Now, to enable the dynamic input values (=identifiers) processing, they should be defined, like in the following snippet:_
 
-These definitions contain 3 columns
+    _ident ALL_PEOPLE person;_
+    _ident LIKE_PEOPLE person;_
+    _ident INSERT_PERSON person;_
+    _..._
 
-* `ident` is a keyword
-* the name of the META SQL statement (the runtime artifact)
-* the symbolic name of the POJO (previously defined)
+_These definitions contain 3 columns_
+_* `ident` is a keyword_
+_* the name of the META SQL statement (the runtime artifact)_
+_* the symbolic name of the POJO (previously defined)_
 
 As a result, the validation of all dynamic input values in the META SQL statements (`ALL_PEOPLE`, `LIKE_PEOPLE` and `INSERT_PERSON`) is activated. It can be seen in the following picture, where the dynamic input value `id1` is not an attribute in the POJO `org.sqlproc.sample.simple.model.Person`:
 
@@ -68,12 +71,14 @@ Similarly the content assist is activated. When you press a Ctrl-Space after a `
 
 [[plugin-ident-assist.png]]
 
-To enable the static input values (=constants) processing, the keyword `const` instead of `ident` should be used. To enable the explicit output values (=output mapping rules) processing, the keyword `out` instead of `ident` should be used. Similarly to enable the output values (=columns) processing, the keyword `col` instead of `ident` should be used, like in the following snippet: 
+**Important - the next is no more true**. For the new way please see [[SQLP 2.0 and SQLEP 1.3 Tutorial]]. 
 
-    col ALL_PEOPLE person;
-    col LIKE_PEOPLE person;
-    col GET_PERSON person;
-    ...
+_To enable the static input values (=constants) processing, the keyword `const` instead of `ident` should be used. To enable the explicit output values (=output mapping rules) processing, the keyword `out` instead of `ident` should be used. Similarly to enable the output values (=columns) processing, the keyword `col` instead of `ident` should be used, like in the following snippet: _
+
+    _col ALL_PEOPLE person;_
+    _col LIKE_PEOPLE person;_
+    _col GET_PERSON person;_
+    _..._
 
 The following picture presents the output value validation in progress - the `id2` isn't an attribute in the POJO `org.sqlproc.sample.simple.model.Person`:
 
@@ -105,18 +110,22 @@ Moreover, the connection to the database should be established, like in the foll
     database-login-password sqlsample;
     database-active-schema SQLSAMPLE;
 
-The `database-...` are keywords. Of course, the declared JDBC driver has to be on the classpath. Next, all used tables should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). The following snippet lists all database tables used in this sample:
+The `database-...` are keywords. Of course, the declared JDBC driver has to be on the classpath. Next, all used tables should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]). 
 
-    table person PERSON;
-    table contact CONTACT;
-    table media MEDIA;
-    ...
+**Important - the next is no more true**. For the new way please see [[SQLP 2.0 and SQLEP 1.3 Tutorial]]. 
 
-These definitions contain 3 columns
+_The following snippet lists all database tables used in this sample:_
 
-* `table` is a keyword
-* the symbolic name of the table
-* the table name in the database
+    _table person PERSON;_
+    _table contact CONTACT;_
+    _table media MEDIA;_
+    _..._
+
+_These definitions contain 3 columns_
+
+_* `table` is a keyword_
+_* the symbolic name of the table_
+_* the table name in the database_
 
 In the case the database connection is in progress, you can use the content assist to pick up the correct table name. It can be seen in the following picture
 
@@ -128,7 +137,7 @@ The following picture presents the table name validation in progress - the `CONT
 
 In the META SQL statements all database tables names can be declared with the prefix `%%`. For example in the statement `ALL_PEOPLE` there's a usage `%%PERSON`:
 
-    ALL_PEOPLE(QRY)=
+    ALL_PEOPLE(QRY,tab=person)=
       select %ID @id, %NAME @name
       from %%PERSON
       {= where
@@ -145,27 +154,29 @@ In the runtime, the control character sequence `%%` is ignored. It is only recog
 
 To enable these features, the usage of the database table in this META SQL statement has to be defined, like in the following snippet:
 
-    dbcol ALL_PEOPLE person;
-    dbcol LIKE_PEOPLE person;
-    dbcol INSERT_PERSON person;
-    ...
-    dbcol ALL_PEOPLE_AND_CONTACTS person prefix p;
-    dbcol ALL_PEOPLE_AND_CONTACTS contact prefix c;
-    dbcol ALL_PEOPLE_AND_CONTACTS2 person prefix p;
-    dbcol ALL_PEOPLE_AND_CONTACTS2 contact prefix c;
-    ...
+**Important - the next is no more true**. For the new way please see [[SQLP 2.0 and SQLEP 1.3 Tutorial]]. 
 
-These definitions contain 3 or 5 columns
+_    dbcol ALL_PEOPLE person;_
+    _dbcol LIKE_PEOPLE person;_
+    _dbcol INSERT_PERSON person;_
+    _..._
+    _dbcol ALL_PEOPLE_AND_CONTACTS person prefix p;_
+    _dbcol ALL_PEOPLE_AND_CONTACTS contact prefix c;_
+    _dbcol ALL_PEOPLE_AND_CONTACTS2 person prefix p;_
+    _dbcol ALL_PEOPLE_AND_CONTACTS2 contact prefix c;_
+    _..._
 
-* `dbcol` is a keyword
-* the META SQL statement name
-* the symbolic name of the table (defined previously)
-* `prefix` is a keyword
-* the prefix value used in the META SQL statement
+_These definitions contain 3 or 5 columns_
+
+_* `dbcol` is a keyword_
+_* the META SQL statement name_
+_* the symbolic name of the table (defined previously)_
+_* `prefix` is a keyword_
+_* the prefix value used in the META SQL statement_
 
 The result effect is that all the database columns usages are validated and the content assist can be utilized. In the META SQL statements all database columns names can be declared with the prefix `%`. For example in the statement `ALL_ALL_PEOPLE_AND_CONTACTS` there's a usage `%c.ID`:
 
-    ALL_PEOPLE_AND_CONTACTS(QRY)=
+    ALL_PEOPLE_AND_CONTACTS(QRY,tab=person)=
       select %p.ID @id^long^id, %p.NAME @name, %c.ID @contacts.id^long^id, %p.ID @contacts.personId, %c.ADDRESS @contacts.address
       from %%PERSON p left join %%CONTACT c on %p.ID = %c.PERSON_ID
       {= where
@@ -266,45 +277,38 @@ Now we define the next control directives in `definitions.qry`:
     database-active-schema SQLSAMPLE;
 
     pojo person org.sqlproc.engine.model.Person;
-
-    ident GET_PERSON person;
-
-    col GET_PERSON person;
-
     table person PERSON;
 
-    dbcol GET_PERSON person;
-
-When the definition file is actually finished, we can switch to the meta statement file. We put the cursor after the term `GET_PERSON(CRUD)=` and press `Ctrl+Space`. The list of basic CRUD templates is shown and we can pick up the select CRUD statement. The result is:
+When the definition file is actually finished, we can switch to the meta statement file. We put the cursor after the term `GET_PERSON(CRUD,in=person,out=person,tab=person)=` and press `Ctrl+Space`. The list of basic CRUD templates is shown and we can pick up the select CRUD statement. The result is:
 
 [[plugin-template.png]]
 
 Some POJO attributes' names can be invalid as they are derived from the the names of the database columns using the camel case algorithm. We can utilize again the content assist to fix them based on the real attributes names. The result `statemets.qry` is the next one:
 
-    GET_PERSON(CRUD)=
+    GET_PERSON(CRUD,in=person,out=person,tab=person)=
         select %ID @id, %BIRTHDATE @birthDate, %CREATEDDATE @createdDate, %CREATEDBY @createdBy, %LASTUPDATED @lastUpdated, %LASTUPDATEDBY @lastUpdatedBy, %VERSION @version, %NAME_FIRST @first, %NAME_LAST @last
         from %%PERSON
         {= where
-      {& %ID = :id}
-      {& %BIRTHDATE = :birthDate}
-      {& %CREATEDDATE = :createdDate}
-      {& %CREATEDBY = :createdDy}
-      {& %LASTUPDATED = :lastUpdated}
-      {& %LASTUPDATEDBY = :lastUpdatedBy}
-      {& %VERSION = :version}
-      {& %NAME_FIRST = :first}
-      {& %NAME_LAST = :last}
+          {& %ID = :id}
+          {& %BIRTHDATE = :birthDate}
+          {& %CREATEDDATE = :createdDate}
+          {& %CREATEDBY = :createdDy}
+          {& %LASTUPDATED = :lastUpdated}
+          {& %LASTUPDATEDBY = :lastUpdatedBy}
+          {& %VERSION = :version}
+          {& %NAME_FIRST = :first}
+          {& %NAME_LAST = :last}
         }
     ;
 
 Optimistic update is a special case, where the VERSION column (number) plays an important role. When you update the record, the VERSION value will be increased by 1.
 
-    UPDATE_PERSON(CRUD)=
+    UPDATE_PERSON(CRUD,in=person,out=person,tab=person)=
       update PERSON
       {= set (VERSION = :version + 1, BIRTHDATE = :birthDate, CREATEDDATE = :createdDate, CREATEDBY = :createdBy, LASTUPDATED = :lastUpdated, LASTUPDATEDBY = :lastUpdatedBy, CONTACT = :contact, SSN_NUMBER = :ssnNumber, SSN_COUNTRY = :ssnCountry, NAME_FIRST = :nameFirst, NAME_LAST = :nameLast, SEX = :sex, CLOTHES_SIZE = :clothesSize)}
       {= where
-      {& ID = :id }
-      {& VERSION = :version }
+        {& ID = :id }
+        {& VERSION = :version }
       }
     ;
 
