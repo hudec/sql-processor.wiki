@@ -205,7 +205,7 @@ The runtime usage is standard, like the next one (for the case the SQL Processor
     moreResultClasses.put("linked", LinkedList.class);
     List<Person> list = sqlEngine.query(session, Person.class, moreResultClasses);
 
-The map `moreResultClasses` provides **the relationship between the collections type names in the META SQL query and the real implementation of that collections**. In this case instead of `java.util.List` the `java.util.LinkedList` is instantiated.
+The map `moreResultClasses` provides **the relationship between the collections type names in the META SQL query and the real implementation of that collections**. In this case instead of `java.util.ArrayList` the `java.util.LinkedList` is instantiated.
 
 ***
 
