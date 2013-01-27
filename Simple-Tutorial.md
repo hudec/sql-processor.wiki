@@ -119,9 +119,9 @@ Except the META SQL queries/statements and explicitly defined mapping rules ther
 
 To create an instance of the SQL Processor engine (in the case it runs on top of the JDBC stack):
 
-    JdbcEngineFactory factory = new JdbcEngineFactory();
-    factory.setMetaFilesNames("statements.qry");
-    factory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
+    JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
+    sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("ALL_PEOPLE");
 
 The `JdbcEngineFactory` instance is settled with the name of the meta statements file (`statements.qry`). Before the first `SqlQueryEngine` instantiation the meta statements file is read and all the META SQL statements and mapping rules in this file are pre-compiled. The `SqlQueryEngine` is the SQL Processor engine itself. It contains the pre-compiled META SQL query, the mapping rule, the optional features and the optional ordering directives.
