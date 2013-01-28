@@ -1,3 +1,5 @@
+###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+
 ##Eclipse / STS
 
 ###STS for the SQLP 1.9.0+ and SQLEP 1.2.0+
