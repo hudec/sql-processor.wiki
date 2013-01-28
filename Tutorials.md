@@ -11,7 +11,7 @@ Before any SQLP/SQLEP usage, the IDE should be prepared  as is described in [[ID
 * [[More Inheritance Tutorial]] - a simple inheritance (table per class hierarchy) usage demo
 * [[Custom Types Tutorial]] - a simple custom types usage demo
 * [[Stored Procedures Tutorial]] - a simple stored procedures usage demo
-* [[IDE Setup and Coding Standards]] - coding standards for Eclipse IDE
+* [[IDE Setup and Coding Standards]] - IDE setup and coding standards for Eclipse / STS
 * [[Catalog (JPA) Sample]] - a simple web application on top of JPA and Hibernate ORM
 * [[Catalog (Hibernate) Sample]] - a simple web application on top of Hibernate ORM
 * [[Catalog (Spring) Sample]] - a simple web application on top of Spring DAO
