@@ -1,5 +1,5 @@
 ###META SQL
-**META SQL** is an **ANSI SQL** extension based on **ANTLR** defined **grammar**. Based on data provided by a user (or an application) the final SQL statement is generated. From the point of view of SQL Processor an SQL statement is a stream of text. In this text special patterns are identified and processed.
+**META SQL** is an **ANSI SQL** extension based on **ANTLR** defined **grammar**. Based on data provided by a user (or an application) the final SQL statement is generated. From the point of view of SQL Processor the SQL statement is a stream of text. In this text special patterns are identified and processed.
 A META SQL statement definition itself begins with a left curly bracket `{` and ends with a right curly bracket `}`. The input values are identified in a text stream with a colon character `:` or a dollar sign `$`. The output mapping rules are identified in a text stream with an at sign `@`. In the SQL Processor 1.6 there are two more control characters - `%` and `%%`. These are use by the SQL Processor Eclipse plugin. In the runtime they are ignored.
 
 The SQL Processor query definition as a stream of a text is shown here:
