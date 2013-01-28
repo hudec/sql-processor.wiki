@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 1.3
+
 ## Introduction
 
 In the version 1.4 the SQL Processor can cooperate with several persistence related technology:
@@ -14,7 +16,7 @@ In the SQL Processor core package the JDBC API is used to provide all database r
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor</artifactId>
-            <version>1.9.1</version>
+            <version>2.0.0</version>
         </dependency>
 
 ###Hibernate stack
@@ -29,12 +31,12 @@ To run the SQL Processor on top of the Hibernate stack, the following configurat
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor</artifactId>
-            <version>1.9.1</version>
+            <version>2.0.0</version>
         </dependency>
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor-hibernate</artifactId>
-            <version>1.9.1</version>
+            <version>2.0.0</version>
         </dependency>
 
 ###Spring DAO stack
@@ -45,12 +47,12 @@ To run the SQL Processor on top of the Spring DAO stack, the following configura
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor</artifactId>
-            <version>1.9.1</version>
+            <version>2.0.0</version>
         </dependency>
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor-spring</artifactId>
-            <version>1.9.1</version>
+            <version>2.0.0</version>
         </dependency>
 
 ##Engine factories
@@ -66,6 +68,7 @@ Using the setters a lot of factory attributes can be set before the initializati
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry"); // meta statements file
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
 
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc/]].
@@ -82,6 +85,7 @@ Using the setters a lot of factory attributes can be set before the initializati
 
     HibernateEngineFactory sqlFactory = new HibernateEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry"); // meta statements file
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
 
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-hibernate/]].
@@ -98,6 +102,7 @@ Using the setters a lot of factory attributes can be set before the initializati
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry"); // meta statements file
+    sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
 
 Another possibility is to use the Spring DI:
@@ -113,6 +118,7 @@ with the following snippet in the applicationContext.xml:
                 <value>statements.qry</value>
             </list>
         </property>
+        <property name="filter" value="${db.type}" />
         <property name="customTypes">
             <list>
                 <bean class="org.sqlproc.sample.simple.type.PhoneNumberType"></bean>
@@ -130,23 +136,18 @@ To call any method of the SQL Processor engine the instance of the `SqlSession` 
 
     DriverManager.registerDriver(new org.hsqldb.jdbcDriver());
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = new JdbcSimpleSession(connection);
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+    SqlSession session = sessionFactory.getSqlSession();
 
-The `JdbcSimpleSession` is a simple wrapper around the JDBC Connection. Another possibility is to use a dynamic proxy `JdbcSession` for the JDBC Connection:
-
-    DriverManager.registerDriver(new org.hsqldb.jdbcDriver());
-    Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-    SqlSession session = JdbcSession.generateProxy(connection);
-
-In both cases the database connection should be open.
+`SqlSession` can be implemented by `JdbcSession` or `JdbcSimpleSession`.  Both of them built on top of JDBC Connection.
 
 ###Hibernate stack
 
 To call any method of the SQL Processor engine the instance of the `SqlSession` has to be establish. There are several ways, like the next one:
 
     Configuration configuration = new Configuration().configure("hibernate.cfg.xml");
-    SqlEngineFactory sessionFactory = configuration.buildSessionFactory();
-    SqlSession session = HibernateSession.generateProxy(sessionFactory.openSession());
+    SqlSessionFactory sessionFactory = new HibernateSessionFactory(configuration.buildSessionFactory());
+    SqlSession session = sessionFactory.getSqlSession();
 
 with the following snippet in the `hibernate.cfg.xml`:
 
@@ -162,14 +163,15 @@ with the following snippet in the `hibernate.cfg.xml`:
         <property name="hibernate.connection.autocommit">true</property>
     </hibernate-configuration>
 
-The `HibernateSession` is a dynamic proxy for the Hibernate Session. Another possibility is to use a simple wrapper `HibernateSimpleSession` around the Hibernate Session
+`SqlSession` can be implemented by `HibernateSession` or `HibernateSimpleSession`. Both of them built on top of Hibernate Session.
 
 ###Spring DAO stack
 
 To call any method of the SQL Processor engine the instance of the `SqlSession` has to be establish. There are several ways, like the next one:
 
     JdbcTemplate jdbcTemplate = context.getBean("jdbcTemplate", JdbcTemplate.class);
-    SqlSession session = new SpringSimpleSession(jdbcTemplate);
+    SqlSessionFactory = context.getBean("sessionFactory", SqlSessionFactory.class);
+    SqlSession session = sessionFactory.getSqlSession();
 
 with the following snippet in the `applicationContext.xml`:
 
@@ -185,4 +187,8 @@ with the following snippet in the `applicationContext.xml`:
         <property name="dataSource" ref="dataSource" />
     </bean>
 
-The `SpringSimpleSession` is a simple wrapper around the Spring `JdbcTemplate`. 
+    <bean id="sessionFactory" class="org.sqlproc.engine.spring.SpringSessionFactory">
+        <constructor-arg ref="jdbcTemplate" />
+    </bean>
+
+`SqlSession` can be implemented by `SpringSimpleSession`. The `SpringSimpleSession` is a simple wrapper around the Spring `JdbcTemplate`. 
