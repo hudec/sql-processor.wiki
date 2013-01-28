@@ -54,7 +54,7 @@ Special characters and tokens are:
 * _PLUS_ is a plus character `+` - means the input value is converted to upper-case
 * _MINUS_ is a minus character `-` - means the input value is converted to lower-case
 * _IDENT_ is a Java identifier. It's the name of the attribute in a search form. 
-* _IDENT_DOT_ is a Java identifier followed by a colon. It's the name of the embedded attribute in a search form.  
+* _IDENT_DOT_ is a complex Java identifier. It's the name of the embedded attribute in a search form.  
 
 ###Static input values
 A **static input value** is simply a value of an attribute from a search form. This value is embedded directly into the final SQL statement. All search methods for the SQL Processor Engine can have one search form for dynamic input values and one search form for static input values as parameters. Obviously a search form for static input values can't be filled by an end user (to protect a database against SQL query injection). So this form is used mainly by an application layer in a web application for example. 
@@ -81,7 +81,7 @@ Special characters and tokens are:
 * _PLUS_ is a plus character `+` - means the input value is converted to upper-case
 * _MINUS_ is a minus character `-` - means the input value is converted to lower-case
 * _IDENT_ is a Java identifier. It's the name of the attribute in a search form. 
-* _IDENT_DOT_ is a Java identifier followed by a colon. It's the name of the embedded attribute in a search form. 
+* _IDENT_DOT_ is a complex Java identifier. It's the name of the embedded attribute in a search form. 
 
 ###Embedded mapping rules
 The **mapping rules** are a prescription how to fill the instances of the result class with the output values from an SQL query execution. In fact, it's a list of database columns or aliases values of which are seeded into the instances of the result class. These rules can be defined explicitly or implicitly. In the second case they are identified in the META SQL query with the prefix `@` followed by the alias/attribute name. More on mapping rules is shown in the separate tutorial.
