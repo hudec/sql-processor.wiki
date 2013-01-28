@@ -1,3 +1,5 @@
+###Notice - updated for SQLP 2 and SQLEP 1.3
+
 This is a light modification of the simple web application introduced in [[Catalog (Spring) Sample]]. The next features are presented:
 
 * the second level cache usage
