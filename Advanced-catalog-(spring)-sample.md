@@ -10,41 +10,29 @@ We can utilize the Spring cache abstraction as is described at [[http://static.s
 
     public class ItemDao {
 
-        ...
+      ...
+      @Cacheable(value = "itemCache", key = "#id")
+      public Item findById(SqlSession session, Long id) {
+        Item item = sqlFactory.getCheckedCrudEngine("GET_ITEM").get(session, Item.class, new Item(id));
+        return item;
+      }
 
-        @Cacheable(value = "itemCache", key = "#id")
-        public Item findById(Long id) {
-            SqlSession session = getSqlSession();
-            Item item = getCrudEngine("GET_ITEM").get(session, Item.class, new Item(id));
-            logger.info("findById: " + item.toDebugString());
-            return item;
-        }
+      @CacheEvict(value = "itemCache", key = "#item.itemid")
+      public Item create(SqlSession session, Item item) {
+        sqlFactory.getCheckedCrudEngine("INSERT_ITEM").insert(session, item);
+        return item;
+      }
 
-        @CacheEvict(value = "itemCache", key = "#item.itemid")
-        public Item create(Item item) {
-            SqlSession session = getSqlSession();
-            logger.info("create: " + item.toDebugString());
-            getCrudEngine("INSERT_ITEM").insert(session, item);
-            logger.info("create: " + item.toDebugString());
-            return item;
-        }
+      @CacheEvict(value = "itemCache", key = "#item.itemid")
+      public Item update(SqlSession session, Item item) {
+        sqlFactory.getCheckedCrudEngine("UPDATE_ITEM").update(session, item);
+        return item;
+      }
 
-        @CacheEvict(value = "itemCache", key = "#item.itemid")
-        public Item update(Item item) {
-            SqlSession session = getSqlSession();
-            logger.info("update: " + item.toDebugString());
-            getCrudEngine("UPDATE_ITEM").update(session, item);
-            logger.info("update: " + item.toDebugString());
-            return item;
-        }
-
-        @CacheEvict(value = "itemCache", key = "#id")
-        public void delete(Long id) {
-            SqlSession session = getSqlSession();
-            logger.info("delete: " + id);
-            getCrudEngine("DELETE_ITEM").delete(session, new Item(id));
-        }
-
+      @CacheEvict(value = "itemCache", key = "#id")
+      public void delete(SqlSession session, Long id) {
+        sqlFactory.getCheckedCrudEngine("DELETE_ITEM").delete(session, new Item(id));
+      }
         ...
     }
 
@@ -52,48 +40,23 @@ The simplistic approach is used. In all CRUD operations with the exception of `R
 
 We can use for example the OSS **Ehcache**. To integrate it, the `applicationContext-business.xml` has to be modified:
 
-    <beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xmlns:tx="http://www.springframework.org/schema/tx" xmlns:context="http://www.springframework.org/schema/context"
-        xmlns:cache="http://www.springframework.org/schema/cache" xmlns:p="http://www.springframework.org/schema/p"
-        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
-                            http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.0.xsd
-	                    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.0.xsd
-                            http://www.springframework.org/schema/cache http://www.springframework.org/schema/cache/spring-cache-3.1.xsd">
+    <beans ...>
 
-        <context:annotation-config />
+      <context:annotation-config />
 
-        <!-- define cache annotation driver - for DAO class proxy target class = true, for DAO interface false (default) -->
-        <cache:annotation-driven proxy-target-class="true"/>
-    
-        <bean id="cacheFactory" class="org.springframework.cache.ehcache.EhCacheManagerFactoryBean" p:config-location="classpath:ehcache.xml"/>   
-    
-        <bean id="cacheManager" class="org.springframework.cache.ehcache.EhCacheCacheManager" p:cache-manager-ref="cacheFactory"/>
-    ...
+      <!-- define cache annotation driver - for DAO class proxy target class = true, for DAO interface false (default) -->
+      <cache:annotation-driven proxy-target-class="true"/>
+      <bean id="cacheFactory" class="org.springframework.cache.ehcache.EhCacheManagerFactoryBean" p:config-location="classpath:ehcache.xml"/>   
+      <bean id="cacheManager" class="org.springframework.cache.ehcache.EhCacheCacheManager" p:cache-manager-ref="cacheFactory"/>
 
-Also the Ehcache configuration must be established in `ehcache.xml`:
+    ...    
+    </beans>
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <ehcache xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:noNamespaceSchemaLocation="http://ehcache.org/ehcache.xsd" updateCheck="false">
-
-        <diskStore path="java.io.tmpdir"/>
-
-        <defaultCache eternal="false" maxElementsInMemory="1000"
-            overflowToDisk="false" diskPersistent="false" timeToIdleSeconds="0"
-            timeToLiveSeconds="600" memoryStoreEvictionPolicy="LRU" statistics="true" />
-
-        <cache name="itemCache" eternal="false"
-            maxElementsInMemory="100" overflowToDisk="false" diskPersistent="false"
-            timeToIdleSeconds="0" timeToLiveSeconds="300"
-            memoryStoreEvictionPolicy="LRU" statistics="true" />
-
-    </ehcache>
-
-Of course the `pom.xml` must include the `Ehcache` dependency.
+The complete application context can be found at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/catalog-spring/business/src/main/resources/applicationContext-business.xml]]. Of course the `pom.xml` must include the `Ehcache` dependency.
 
 ####SQL Processor execution statistics
 
-In the production the monitoring of the SQL statements execution is a must. The SQL Processor has the interface `SqlMonitor`, which is devoted to these purposes. In the process of all the META SQL statements execution the simple implemetation of this interface `SqlEmptyMonitor` is called by default. We can supply an enhanced implementation of this interface `SimonSqlMonitor`:
+In the production the monitoring of the SQL statements execution is a must. The SQL Processor has the interface `SqlMonitor`, which is devoted to these purposes. In the process of all the META SQL statements execution the simple implementation of this interface `SqlEmptyMonitor` is called by default. We can supply an enhanced implementation of this interface `SimonSqlMonitor`:
 
     public class SimonSqlMonitor implements SqlMonitor {
 
@@ -289,7 +252,7 @@ To put it all together in the `applicationContext-business.xml`:
     </bean>
     ...
 
-Next, we have to run the Catalog sample using the next commands:
+The complete application context can be found at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/catalog-spring/business/src/main/resources/applicationContext-business.xml]]. Next, we have to run the Catalog sample using the next commands:
 
     export MAVEN_OPTS="-Dcom.sun.management.jmxremote -Djava.rmi.server.hostname=localhost -Dcom.sun.management.jmxremote.port=8090 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false"
     cd catalog-spring/web
