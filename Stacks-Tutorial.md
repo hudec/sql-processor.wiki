@@ -14,7 +14,7 @@ In the SQL Processor core package the JDBC API is used to provide all database r
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor</artifactId>
-            <version>1.5.0</version>
+            <version>1.9.1</version>
         </dependency>
 
 ###Hibernate stack
@@ -29,12 +29,12 @@ To run the SQL Processor on top of the Hibernate stack, the following configurat
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor</artifactId>
-            <version>1.5.0</version>
+            <version>1.9.1</version>
         </dependency>
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor-hibernate</artifactId>
-            <version>1.5.0</version>
+            <version>1.9.1</version>
         </dependency>
 
 ###Spring DAO stack
@@ -45,12 +45,12 @@ To run the SQL Processor on top of the Spring DAO stack, the following configura
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor</artifactId>
-            <version>1.5.0</version>
+            <version>1.9.1</version>
         </dependency>
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor-spring</artifactId>
-            <version>1.5.0</version>
+            <version>1.9.1</version>
         </dependency>
 
 ##Engine factories
