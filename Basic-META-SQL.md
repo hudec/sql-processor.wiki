@@ -248,7 +248,7 @@ Let's have a query
 * otherwise there's no _WHERE_ fragment in the final query
 
 ###Special fragment WHERE
-Special fragment **WHERE** is used to delimit an SQL command _WHERE_ and switch a special handling of input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND_/_OR_ keywords will be stripped. This can help for example with the embedded conditional fragments of type **AND** and **OR**. 
+Special fragment **WHERE** is used to delimit an SQL command _WHERE_ and switch a special handling of input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND/OR_ keywords will be stripped. This can help for example with the embedded conditional fragments of type **AND** and **OR**. 
 
 Let's have a query
 
@@ -272,7 +272,7 @@ Let's have a statement
 
     INSERT_PERSON(CRUD)=
       insert into PERSON (id, name)
-      {= values (:id^long^seq=SEQ1, :name) }
+      {= values (:id(seq=SEQ1), :name) }
     ;
 
 * the generated input value `:id` is inserted into column `id`. The sequence `SEQ1` is used to generate this value. This sequence has to be defined as an optional feature `SEQ1(OPT)=…`. 
@@ -286,7 +286,7 @@ Let's have a statement
     UPDATE_PERSON(CRUD)=
       update PERSON
       {= set name = :name}
-      {= where {& id = :id^long^notnull}}
+      {= where {& id = :id(notnull)}}
     ;
 
 * the input value `:name` is updated the column `name`' regardless if it's empty or not. 
