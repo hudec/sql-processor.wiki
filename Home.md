@@ -40,6 +40,11 @@ The SQLP 2.0.0 and SQLEP 1.3.0 snapshots are ready. This version is not backward
 * the unified grammar
 * the simplified terminology
 
+The SQLEP can be downloaded directly from 
+
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.3.0-SNAPSHOT.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.3.0-SNAPSHOT.jar]]
+
 More details can be found in [[SQLP 2.0 and SQLEP 1.3 Tutorial]]. 
 
 ### January 14th, 2013 - updated Tutorials
