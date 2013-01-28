@@ -1,3 +1,5 @@
+###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+
 All conditional SQL fragments can be embedded. The basic rule is that there must be at least one space between the consecutive left curly braces, which delimit the beginning of the related conditional SQL fragments.
 In the following paragraph is one example for it.
 
@@ -65,4 +67,4 @@ Let's have a query
       {#1 order by id}
     ;
 
-In this example `:nameSet` and `$idSet` are a collections. The next fragments `p.ID in (...)` and `p. NAME_LAST in (? ? ...)` will become a part of the final SQL query. Between round brackets there will be a comma separated list of all values in the collection for static input values. Or there will be a list of question marks for all values in the collection for dynamic input values. This is true only in the case these collections are not null and not empty.
+In this example `:nameSet` and `$idSet` are collections. The next fragments `p.ID in (...)` and `p. NAME_LAST in (? ? ...)` will become a part of the final SQL query. Between round brackets there will be a comma separated list of all values in the collection for static input values. Or there will be a list of question marks for all values in the collection for dynamic input values. This is true only in the case these collections are not null and not empty.
