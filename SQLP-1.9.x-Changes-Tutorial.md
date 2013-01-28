@@ -1,3 +1,5 @@
+###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+
 ###Introduction
 The new features of the SQL Processor (SQLP) version 1.9.0 are
 
@@ -24,8 +26,8 @@ Optional features are described in the Tutorial [[Optional features]]. Up to the
 
 #####in the header of the META SQL statement, for example
 
-    SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,identx=Person,colx=Person,...
-      select %p.ID @id^^id, %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
+    SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,inx=Person,outx=Person,...
+      select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
 
 ###Extended search based on text fragments
 A search based on text fragments is described in the Tutorial [[Optional features]]. Up to the previous release of the SQLP, it requires the following optional features defined in `statements.qry`
@@ -97,13 +99,13 @@ The primary goal is to handle the new methods `toInit` and `isDef` (in fact they
 ###Extended null values handling in the update statements
 The standard behaviour of the next META SQL statement
 
-    UPDATE_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+    UPDATE_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
       update %%PERSON
       {= set
         { ,%FIRST_NAME = :firstName }
       }
       {= where
-        {& %ID = :id^^notnull }
+        {& %ID = :id(notnull) }
       }
     ;
 
@@ -111,13 +113,13 @@ is to update the column `FIRST_NAME` regardless of the `firstName` attribute val
 
 Much more sophisticated way is to control, when the `null` value can be updated. There are several ways, how to reach this functionality. The most advanced way is described in the Tutorial [[SQLEP 1.2.x Changes Tutorial]]. The META SQL statement is in this case
 
-    UPDATE_PERSON(CRUD,final=,identx=Person,colx=Person,dbcol=person)=
+    UPDATE_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
       update %%PERSON
       {= set
-        { ,%FIRST_NAME = :firstName^^call=isDef }
+        { ,%FIRST_NAME = :firstName(call=isDef) }
       }
       {= where
-        {& %ID = :id^^notnull }
+        {& %ID = :id(notnull) }
       }
     ;
 
@@ -125,13 +127,13 @@ and the detection of the empty value of the attribute `firstName` is delegated t
 
 The next way is to specify the optional feature `EMPTY_USE_METHOD_IS_NULL` for the META SQL statement
 
-    UPDATE_PERSON(CRUD,BOPT=EMPTY_USE_METHOD_IS_NULL=true,final=,identx=Person,colx=Person,dbcol=person)=
+    UPDATE_PERSON(CRUD,BOPT=EMPTY_USE_METHOD_IS_NULL=true,final=,inx=Person,outx=Person,tab=person)=
       update %%PERSON
       {= set
         { ,%FIRST_NAME = :firstName }
       }
       {= where
-        {& %ID = :id^^notnull }
+        {& %ID = :id(notnull) }
       }
     ;
 
