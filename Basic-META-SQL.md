@@ -120,7 +120,7 @@ A **logical value** of  an input value (dynamic or static) depends on the Java t
 * String - if the related attribute length is greater than zero. A special case is a token `false`, which is evaluated as false.
 * an enumeration based attribute is treated in a special way, please see the advanced tutorial
 
-The `isTrue()` method in the `SqlUtils` method is responsible for this detection.
+The `isTrue()` method in the SQLP plugins is responsible for this detection.
 
 The first **alternative SQL** fragment will become a part of the final SQL statement in the case that the boolean expression is evaluated as true. The optional second alternative SQL fragment will become part of the final SQL statement in the case that the boolean expression is evaluated as false.
 
