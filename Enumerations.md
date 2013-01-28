@@ -1,8 +1,8 @@
 ###Enumeration based input values
-In the case an input value is enumeration based, the relation between a database value and an input value needn't be straightforward. For the usage of such input values two special META types have been introduced
+In the case an input value is enumeration based, the relation between a database value and an input value needn't be straightforward. For the usage of such input values two special modifiers (META enumeration types) have been introduced
 
-* `ENUM_STRING` for the case that a database column is of type _VARCHAR_ (or a similar one)
-* `ENUM_INT` for the case that a database column is of type _NUMERIC_ (or a similar one)
+* `estring` for the case that a database column is of type _VARCHAR_ (or a similar one)
+* `eint` for the case that a database column is of type _NUMERIC_ (or a similar one)
 
 Let's look at a query
 
@@ -10,7 +10,7 @@ Let's look at a query
       select p.ID, p.SEX
       from PERSON p
       {= where
-       {& p.SEX = :sex^estring}
+       {& p.SEX = :sex(type=estring)}
       }
       {#1 order by id}
     ;
@@ -72,19 +72,19 @@ Input values can also be collections of enumerations. In this case the usage is
       select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX
       from PERSON p
       {= where
-       {& p.SEX in $sexs^estring}
-       {& p.COUNTRY in $ssn.countries^estring}
-       {& p.CLOTHES_SIZE in (:clothesSizes^eint)}
+       {& p.SEX in $sexs(type=estring)}
+       {& p.COUNTRY in $ssn.countries(type=estring)}
+       {& p.CLOTHES_SIZE in (:clothesSizes(type=eint))}
       }
       {#1 order by id}
     ;
 
-The explicit declaration of `estring` and `eint` isn't required. The SQL Processor can derive these META types based on the type of input value related attribute.
+The explicit declaration of `estring` and `eint` isn't required. The SQL Processor can derive these META enumerations types (modifiers) based on the type of input value related attribute.
 
 ###Conditional query IF
 An enumeration based input value in a boolean expression can be evaluated in the following way
 
-* if there's a supplement information in a META type usage, the value of an input value is compared to this supplement information
+* if there's a value modifier alongside the META enumeration type, the value of an input value is compared to this value modifier
 
 Let's look at a query
 
@@ -92,9 +92,9 @@ Let's look at a query
       select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX, p.CLOTHES_SIZE clothesSize
       from PERSON p
       {= where
-       {? :sex^estring^MALE | AND p.SEX = 'M'}
-       {? $ssn.country^estring^US | AND p.SSN_COUNTRY = 'US'}
-       {? :clothesSize^eint^MIDDLE | AND p.CLOTHES_SIZE = 1}
+       {? :sex(type=estring,MALE) | AND p.SEX = 'M'}
+       {? $ssn.country(type=estring,US) | AND p.SSN_COUNTRY = 'US'}
+       {? :clothesSize(type=eint,MIDDLE) | AND p.CLOTHES_SIZE = 1}
       }
       {#1 order by id}
     ;
@@ -104,7 +104,7 @@ Let's look at a query
 * in the case the input value `$clothesSize` is an enumeration instance `MIDDLE` , the condition `AND p.CLOTHES_SIZE = 1` will become a part of the final _WHERE_
 
 ###Enumeration based output values
-In the case an output value is enumeration based, the relation between a database value and an output value needn't be straightforward. For the usage of such an output value two special META types have been introduced
+In the case an output value is enumeration based, the relation between a database value and an output value needn't be straightforward. For the usage of such an output value two special modifiers (META enumeration types) have been introduced
 
 * `ENUM_STRING` for the case a database column is of type _VARCHAR_ (or a similar one)
 * `ENUM_INT` for the case a database column is of type _NUMERIC_ (or a similar one)
