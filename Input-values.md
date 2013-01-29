@@ -129,10 +129,10 @@ More modifiers can be specified for the input values. The treatment of these mod
 In this version of the SQL Processor mainly the next modifiers are supported (for the complete list please see [[
 SQLP 2.0 and SQLEP 1.3 Tutorial]])
 
-    * **any** – to detect the _empty_ value and _true_ value
-    * **null** – to detect the _empty_ value and _true_ value
-    * **notnull** – to detect the _empty_ value and _true_ value
-    * any other String or number can be taken as a value modifier (literal)
+* **any** – to detect the _empty_ value and _true_ value
+* **null** – to detect the _empty_ value and _true_ value
+* **notnull** – to detect the _empty_ value and _true_ value
+* any other String or number can be taken as a value modifier (literal)
 
 The standard usage of the these modifiers is in `isNotEmpty()` method to detect the “emptiness” of an input value:
 
