@@ -13,8 +13,31 @@ The schema of a static input value (=constant) with a META type is shown here:
 
 [[constant4.jpg]]
 
-* _CARET_ is a character caret `^` - it is used to separate an input value definition from a META type definition
-* _IDENT_ after the _CARET_ is an identifier of a META type
+* _EQUALS_ is a character caret `^`, _LESS_THAN_ is a character caret `<`and _MORE_THAN_ is a character caret `>` - all of them are used in stored procedures handling. For more information please see [[Stored Procedures Tutorial]].
+* _PLUS_ is a character caret `+`, _MINUS_ is a character caret `-` - all of them are used for uppercase/lowercase conversion of the input value
+* _IDENT_ or _IDENT_DOT_ is Java identifier. There can be also _NUMBER_, which can be used in stored procedures handling.
+* _LPAREN_ is a character caret `(` - it is used to separate an input value definition from modifiers definition
+* _IDENT_ after the _LPAREN_ is a modifier (for example a META type) 
+* _NUMBER_ after the _LPAREN_ is a value modifier 
+* _RPAREN_ is a character caret `)` - it is used to separate an input value definition from modifiers definition
+
+Modifiers can be attached also to a partial input value. In this case it's a partial modifier. The example of standard modifier is `(type=date)`
+
+    ANSI_BASIC_3(QRY)=
+      select %p.ID @id, %p.NAME_FIRST @name.first, %p.BIRTHDATE @birthDate(type=date)
+      from %%PERSON p
+    ;
+
+The example of a partial modifier is `(gtype=movie)`
+
+    BASIC_2_LEFT_JOIN_2(QRY)=
+      select l.ID @id(type=long,id), pm.ID @media.id(type=long,id), 
+             m.TITLE @media.media(gtype=movie)title, m.ID @media.media.id(type=long,id)
+      from LIBRARY l left join PHYSICALMEDIA pm on l.ID = pm.LIBRARY
+      left join MEDIA_PHYSICALMEDIA mpm on mpm.PHYSICALMEDIA = pm.ID
+      left join MEDIA m on m.ID = mpm.MEDIA
+    ;
+
 
 ###JDBC META types
 The SQL Processor has defined a list of already provided JDBC META types. These types are used in the case the SQL Processor works on top of the JDBC stack or the Spring DAO stack.
