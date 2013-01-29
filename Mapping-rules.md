@@ -18,11 +18,11 @@ Let's look at an explicit mapping rule
 
 The schema of an explicit mapping rule with a META type is shown here: 
 
-[[mappingRules.jpg]]
+[[mappingRule2.jpg]]
 
 Every partial mapping rule (for one output value) has the following schema:
 
-[[mappingRule.jpg]]
+[[mappingItem2.jpg]]
  
 * _IDENT_ is a name of a database column or alias
 * _STRING_ is a dollar sign `$` - it's used as a separator
