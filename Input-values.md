@@ -1,4 +1,4 @@
-A dynamic or static input value definition in META SQL can be extended with the information about the type. The type defines a mapping from a Java type to a JDBC datatype and is known as a **META type**. The transformation to a JDBC datatype is done in two steps
+A dynamic or static input value can be accompanied with  a list of modifiers enclosed in parenthesis. One type of the modifier is an information about the type. The type defines a mapping from a Java type to a JDBC datatype and is known as a **META type**. The transformation to a JDBC datatype is done in two steps
 
 * in the **first step** a possible conversion of input value is done inside the SQL Processor engine
 * in the **second step** there's invoked a standard mapping mechanism based on the stack devoted type and/or a Java type. The stack devoted type can be for example a JDBC type or a Hibernate type.
@@ -7,11 +7,11 @@ In most cases it's not necessary to define a META type. A Java type of an input 
 
 The schema of a dynamic input value (=identifier) with a META type is shown here: 
 
-[[identifier2.jpg]]
+[[identifier4.jpg]]
 
 The schema of a static input value (=constant) with a META type is shown here: 
 
-[[constant2.jpg]]
+[[constant4.jpg]]
 
 * _CARET_ is a character caret `^` - it is used to separate an input value definition from a META type definition
 * _IDENT_ after the _CARET_ is an identifier of a META type
