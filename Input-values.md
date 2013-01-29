@@ -1,4 +1,6 @@
-A dynamic or static input value can be accompanied with  a list of modifiers enclosed in parenthesis. One type of the modifier is an information about the type. The type defines a mapping from a Java type to a JDBC datatype and is known as a **META type**. The transformation to a JDBC datatype is done in two steps
+###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+
+A dynamic or static input value can be accompanied with  a list of **modifiers** enclosed in parenthesis. One type of the modifier is an information about the type. The type defines a mapping from a Java type to a JDBC datatype and is known as a **META type**. The transformation to a JDBC datatype is done in two steps
 
 * in the **first step** a possible conversion of input value is done inside the SQL Processor engine
 * in the **second step** there's invoked a standard mapping mechanism based on the stack devoted type and/or a Java type. The stack devoted type can be for example a JDBC type or a Hibernate type.
@@ -123,50 +125,39 @@ Here is another simple example with the explicitly defined Hibernate types of in
       }
     ;
 
-###META types extension
-A META type definition can be extended with a supplementary information. The treatment of this supplementary information depends on the context in which it is used.
+###More modifiers
+More modifiers can be specified for the input values. The treatment of these modifiers depends on the context in which they are used.
 
-The schema of a dynamic input value (=identifier) with an extended META type is shown here: 
+In this version of the SQL Processor mainly the next modifiers are supported (for the complete list please see [[
+SQLP 2.0 and SQLEP 1.3 Tutorial]])
 
-[[identifier3.jpg]]
+    * **any** – to detect the _empty_ value and _true_ value
+    * **null** – to detect the _empty_ value and _true_ value
+    * **notnull** – to detect the _empty_ value and _true_ value
+    * any other String or number can be taken as a value modifier (literal)
 
-The schema of a static input value (=constant) with an extended META type is shown here: 
+The standard usage of the these modifiers is in `isNotEmpty()` method to detect the “emptiness” of an input value:
 
-[[constant3.jpg]]
-
-* the second _CARET_ is a character caret `^` - it is used to separate a META type definition from a supplement information definition
-* _IDENT_ or _NUMBER_ after the second CARET – any text or numeric value, which is used as a supplement information. In this version of the SQL Processor the next supplement keys are supported
-    * **any** – to detect the _empty_ value and _true_ value, please see below
-    * **null** – to detect the _empty_ value and _true_ value, please see below
-    * **notnull** – to detect the _empty_ value and _true_ value, please see below
-* in the case the supplement information is in form _IDENT EQUALS IDENT_, the first _IDENT_ is a key, and the second _IDENT_ is a value. In this version of the SQL Processor the next supplement keys are supported
-    * **seq** – for a sequence usage inside an INSERT statement. For the usage please see the tutorial [[CRUD Tutorial]].
-    * **idsel** – for a _SELECT_ query to obtain the value of the auto-generated identity. For the usage please see the tutorial [[CRUD Tutorial]].
-    * any other value is the type of the embedded attribute in a search form. It's used mainly in the case the embedded attribute is a container.
-    * any other value with a prefix `=` is the generic type of the embedded attribute in a search form. It's used mainly in the case the embedded attribute is of abstract type. For the usage please see the tutorial [[Inheritance Tutorial]].
-
-The standard usage of this supplement information is in `isNotEmpty()` method to detect the “emptiness” of an input value:
-
-* `:ident^metaType^any` or `$constant^metaType^any` is _non-empty_ for any input value. It's used to bind an input value to the final SQL query prepared statement without any restriction.
-* `:ident^metaType^null` or `$constant^metaType^null` is _non-empty_ for null input value
-* `:ident^metaType^notnull` or `$constant^metaType^notnull` is used to control the input values. In the case the input values is null, the `IllegalArgumentExcpetion` is thrown. 
+* `:ident(any)` or `$constant(any)` is _non-empty_ for any input value. It's used to bind an input value to the final SQL query prepared statement without any restriction.
+* `:ident(null)` or `$constant(null)` is _non-empty_ for null input value
+* `:ident(notnull)` or `$constant(notnull)` is used to control the input values. In the case the input values is null, the `IllegalArgumentExcpetion` is thrown. 
 
 Let's have a query
 
     QUERY(QRY)=
       select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last
       from PERSON p
-      {= where p.id = :id^long^any
-      {& p.NAME_FIRST = :name.first^string^null}}
+      {= where p.id = :id(any)
+      {& p.NAME_FIRST = :name.first(null)}}
     ;
 
 * in the case `:name.first` input value isn't null, the final SQL query will become `select p.ID id, p.NAME_FIRST first, p.NAME_LAST last from PERSON p where p.id = ?` 
 * in the case `:name.first` input value is null, the final SQL query will become `select p.ID id, p.NAME_FIRST first, p.NAME_LAST last from PERSON p where p.id = ? AND  p.NAME_FIRST = ?` and null value is bounded to the condition `p.NAME_FIRST = ?`
 
-Another standard usage of this supplement information is in `isTrue()` method to detect a boolean value in conditional query of type **IF**:
+Another standard usage of the these modifiers is in `isTrue()` method to detect a boolean value in conditional query of type **IF**:
 
-* `:ident^metaType^null` or `$constant^metaType^null` is true for null input value
-* `:ident^metaType^someValue` or `$constant^metaType^someValue` is true for the case the input value is someValue
+* `:ident(null)` or `$constant(null)` is true for null input value
+* `:ident(someValue)` or `$constant(someValue)` is true for the case the input value is someValue
 
 Let's have a query
 
@@ -174,8 +165,8 @@ Let's have a query
       select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last
       from PERSON p
       {= where
-       {? :id^long^null | AND p.ID is null | AND p.ID = :id}
-       {? :version^long^1 | AND (p.VERSION = 1 OR p.VERSION is null)}
+       {? :id(null) | AND p.ID is null | AND p.ID = :id}
+       {? :version(1) | AND (p.VERSION = 1 OR p.VERSION is null)}
       }
     ;
 
@@ -183,7 +174,7 @@ Let's have a query
 * in the case the input value `:id` isn't null, the condition `AND p.ID = ?` will become a part of the final _WHERE_
 * in the case the input value `:version` is `1`, the condition `AND (p.VERSION = 1 OR p.VERSION is null)` will become a part of the final _WHERE_
 
-Mainly the supplement information **null** can help with databases, for which null value can't be bounded to the final SQL query prepared statement.
+Mainly the modifier **null** can help with databases, for which null value can't be bounded to the final SQL query prepared statement.
 
 ###Custom types
 Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For this case it's possible to register custom META types.
