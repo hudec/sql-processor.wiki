@@ -13,13 +13,13 @@ The schema of a static input value (=constant) with a list of modifiers is shown
 
 [[constant4.jpg]]
 
-* _EQUALS_ is a character caret `=`, _LESS_THAN_ is a character caret `<`and _MORE_THAN_ is a character caret `>` - all of them are used in stored procedures handling. For more information please see [[Stored Procedures Tutorial]].
-* _PLUS_ is a character caret `+`, _MINUS_ is a character caret `-` - all of them are used for uppercase/lowercase conversion of the input value
-* _IDENT_ or _IDENT_DOT_ is Java identifier. There can be also _NUMBER_, which can be used in stored procedures handling.
-* _LPAREN_ is a character caret `(` - it is used to separate an input value definition from modifiers definition
+* _EQUALS_ is a character `=`, _LESS_THAN_ is a character `<`and _MORE_THAN_ is a character `>` - all of them are used in stored procedures handling. For more information please see [[Stored Procedures Tutorial]].
+* _PLUS_ is a character `+`, _MINUS_ is a character `-` - all of them are used for uppercase/lowercase conversion of the input value
+* _IDENT_ or _IDENT_DOT_ is Java identifier. There can be also a _NUMBER_, which can be used in stored procedures handling.
+* _LPAREN_ is a character `(` - it is used to separate an input value definition from modifiers definition
 * _IDENT_ after the _LPAREN_ is a modifier (for example a META type) 
 * _NUMBER_ after the _LPAREN_ is a value modifier 
-* _RPAREN_ is a character caret `)` - it is used to separate an input value definition from modifiers definition
+* _RPAREN_ is a character `)` - it is used to separate an input value definition from modifiers definition
 
 Modifiers can be attached also to a partial input value. In this case it's a partial modifier. The example of standard modifier is a META type `(type=date)`
 
