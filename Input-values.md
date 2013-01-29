@@ -1,13 +1,6 @@
 ###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
 
-A dynamic or static input value can be accompanied with  a list of **modifiers** enclosed in parenthesis. One type of the modifier is an information about the type. The type defines a mapping from a Java type to a JDBC datatype and is known as a **META type**. The transformation to a JDBC datatype is done in two steps
-
-* in the **first step** a possible conversion of input value is done inside the SQL Processor engine
-* in the **second step** there's invoked a standard mapping mechanism based on the stack devoted type and/or a Java type. The stack devoted type can be for example a JDBC type or a Hibernate type.
-
-In most cases it's not necessary to define a META type. A Java type of an input value attribute (of a search form) is enough for this transformation. It's required only in special cases, like binary data.
-
-The schema of a dynamic input value (=identifier) with a list of modifiers is shown here: 
+A dynamic or static input value can be accompanied with  a list of **modifiers** enclosed in parenthesis. The schema of a dynamic input value (=identifier) with a list of modifiers is shown here: 
 
 [[identifier4.jpg]]
 
@@ -41,7 +34,12 @@ You can see, that the META type has to have a prefix `type`. The example of a pa
       left join MEDIA m on m.ID = mpm.MEDIA
     ;
 
+So as it can be seen, one type of the modifier is an information about the type. The type defines a mapping from a Java type to a JDBC datatype and is known as a **META type**. The transformation to a JDBC datatype is done in two steps
 
+* in the **first step** a possible conversion of input value is done inside the SQL Processor engine
+* in the **second step** there's invoked a standard mapping mechanism based on the stack devoted type and/or a Java type. The stack devoted type can be for example a JDBC type or a Hibernate type.
+
+In most cases it's not necessary to define a META type. A Java type of an input value attribute (of a search form) is enough for this transformation. It's required only in special cases, like binary data.
 ###JDBC META types
 The SQL Processor has defined a list of already provided JDBC META types. These types are used in the case the SQL Processor works on top of the JDBC stack or the Spring DAO stack.
 
