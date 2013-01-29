@@ -125,6 +125,7 @@ SQLP 2.0 and SQLEP 1.3 Tutorial]])
 * **any** – to detect the _empty_ value and _true_ value
 * **null** – to detect the _empty_ value and _true_ value
 * **notnull** – to detect the _empty_ value and _true_ value
+* **type** is the type of the attribute in a search form.
 * any other String or number can be taken as a value modifier (literal)
 
 The standard usage of the these modifiers is in `isNotEmpty()` method to detect the “emptiness” of an input value:
