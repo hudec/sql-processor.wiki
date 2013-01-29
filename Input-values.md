@@ -17,21 +17,14 @@ The schema of a static input value (=constant) with a list of modifiers is shown
 * _COMMA_ is a character `,` - it is used to separate multiple modifiers in parenthesis
 * _RPAREN_ is a character `)` - it is used to separate an input value definition from modifiers definition
 
-Modifiers can be attached also to a partial input value. In this case it's a partial modifier. The example of standard modifier is a META type `(type=date)`
+The example of standard modifier is a META type `(type=date)`
 
-    ANSI_BASIC_3(QRY)=
-      select %p.ID @id, %p.NAME_FIRST @name.first, %p.BIRTHDATE @birthDate(type=date)
-      from %%PERSON p
-    ;
-
-You can see, that the META type has to have a prefix `type`. The example of a partial modifier is a generic type `(gtype=movie)` used for example in inheritance 
-
-    BASIC_2_LEFT_JOIN_2(QRY)=
-      select l.ID @id(type=long,id), pm.ID @media.id(type=long,id), 
-             m.TITLE @media.media(gtype=movie)title, m.ID @media.media.id(type=long,id)
-      from LIBRARY l left join PHYSICALMEDIA pm on l.ID = pm.LIBRARY
-      left join MEDIA_PHYSICALMEDIA mpm on mpm.PHYSICALMEDIA = pm.ID
-      left join MEDIA m on m.ID = mpm.MEDIA
+    QUERY(QRY)=
+      select t.t_int n_int
+      from TYPES t
+      {= where
+       {& t_int = :t_int(type=int)}
+      }
     ;
 
 So as it can be seen, one type of the modifier is an information about the type. The type defines a mapping from a Java type to a JDBC datatype and is known as a **META type**. The transformation to a JDBC datatype is done in two steps
