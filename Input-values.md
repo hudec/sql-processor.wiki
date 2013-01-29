@@ -19,6 +19,7 @@ The schema of a static input value (=constant) with a list of modifiers is shown
 * _LPAREN_ is a character `(` - it is used to separate an input value definition from modifiers definition
 * _IDENT_ after the _LPAREN_ is a modifier (for example a META type) 
 * _NUMBER_ after the _LPAREN_ is a value modifier 
+* _COMMA_ is a character `,` - it is used to separate multiple modifiers in parenthesis
 * _RPAREN_ is a character `)` - it is used to separate an input value definition from modifiers definition
 
 Modifiers can be attached also to a partial input value. In this case it's a partial modifier. The example of standard modifier is a META type `(type=date)`
@@ -60,22 +61,22 @@ Here is a simple example with the explicitly defined types of input values:
       t.a_blob, t.a_clob
       from TYPES t
       {= where
-       {& t_int = :t_int^int}
-       {& t_long = :t_long^long}
-       {& t_byte = :t_byte^byte}
-       {& t_short = :t_short^short}
-       {& t_float = :t_float^float}
-       {& t_double = :t_double^double}
-       {& t_char = :t_char^char}
-       {& t_string = :t_string^string}
-       {& t_boolean = :t_boolean^boolean}
-       {& t_date = :t_date^date}
-       {& t_time = :t_time^time}
-       {& t_datetime = :t_datetime^datetime}
-       {& t_timestamp = :t_timestamp^timestamp}
-       {& t_date = :t_timestamp_as_date^date}
-       {& t_time = :t_timestamp_as_time^time}
-       {& t_datetime = :t_timestamp_as_datetime^datetime}
+       {& t_int = :t_int(type=int)}
+       {& t_long = :t_long(type=long)}
+       {& t_byte = :t_byte(type=byte)}
+       {& t_short = :t_short(type=short)}
+       {& t_float = :t_float(type=float)}
+       {& t_double = :t_double(type=double)}
+       {& t_char = :t_char(type=char)}
+       {& t_string = :t_string(type=string)}
+       {& t_boolean = :t_boolean(type=boolean)}
+       {& t_date = :t_date(type=date)}
+       {& t_time = :t_time(type=time)}
+       {& t_datetime = :t_datetime(type=datetime)}
+       {& t_timestamp = :t_timestamp(type=timestamp)}
+       {& t_date = :t_timestamp_as_date(type=date)}
+       {& t_time = :t_timestamp_as_time(type=time)}
+       {& t_datetime = :t_timestamp_as_datetime(type=datetime)}
       }
     ;
 
@@ -102,23 +103,23 @@ Here is another simple example with the explicitly defined Hibernate types of in
       t.a_blob, t.a_clob
       from TYPES t
       {= where
-       {& t_int = :t_int^h_INTEGER}
-       {& t_long = :t_long^h_LONG}
-       {& t_byte = :t_byte^h_BYTE}
-       {& a_byte = :an_byte^h_BINARY}
-       {& t_short = :t_short^h_SHORT}
-       {& t_float = :t_float^h_FLOAT}
-       {& t_double = :t_double^h_DOUBLE}
-       {& t_char = :t_char^h_CHARACTER}
-       {& t_string = :t_string^h_STRING}
-       {& t_boolean = :t_boolean^h_BOOLEAN}
-       {& t_date = :t_date^h_DATE}
-       {& t_time = :t_time^h_TIME}
-       {& t_datetime = :t_datetime^datetime}
-       {& t_timestamp = :t_timestamp^h_TIMESTAMP}
-       {& t_date = :t_timestamp_as_date^h_DATE}
-       {& t_time = :t_timestamp_as_time^h_TIME}
-       {& t_datetime = :t_timestamp_as_datetime^datetime}
+       {& t_int = :t_int^h_INTEGER)}
+       {& t_long = :t_long(type=h_LONG)}
+       {& t_byte = :t_byte(type=h_BYTE)}
+       {& a_byte = :an_byte(type=h_BINARY)}
+       {& t_short = :t_short(type=h_SHORT)}
+       {& t_float = :t_float(type=h_FLOAT)}
+       {& t_double = :t_double(type=h_DOUBLE)}
+       {& t_char = :t_char(type=h_CHARACTER)}
+       {& t_string = :t_string(type=h_STRING)}
+       {& t_boolean = :t_boolean(type=h_BOOLEAN)}
+       {& t_date = :t_date(type=h_DATE)}
+       {& t_time = :t_time(type=h_TIME)}
+       {& t_datetime = :t_datetime(type=datetime)}
+       {& t_timestamp = :t_timestamp(type=h_TIMESTAMP)}
+       {& t_date = :t_timestamp_as_date(type=h_DATE)}
+       {& t_time = :t_timestamp_as_time(type=h_TIME)}
+       {& t_datetime = :t_timestamp_as_datetime(type=datetime)}
       }
     ;
 
