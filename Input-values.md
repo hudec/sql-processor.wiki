@@ -96,7 +96,7 @@ Here is another simple example with the explicitly defined Hibernate types of in
       t.a_blob, t.a_clob
       from TYPES t
       {= where
-       {& t_int = :t_int^h_INTEGER)}
+       {& t_int = :t_int(type=h_INTEGER)}
        {& t_long = :t_long(type=h_LONG)}
        {& t_byte = :t_byte(type=h_BYTE)}
        {& a_byte = :an_byte(type=h_BINARY)}
