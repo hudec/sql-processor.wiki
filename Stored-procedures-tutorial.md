@@ -266,7 +266,7 @@ For the Oracle there's also another possibility to return the result set as a co
 and the appropriate META SQL statement is:
 
     INSERT_PERSON(CALL)=
-      call new_person_ret_proc(:<1^oracle_cursor, :name)
+      call new_person_ret_proc(:<1(type=oracle_cursor), :name)
     ;
     INSERT_PERSON(OUT)=
       id name
