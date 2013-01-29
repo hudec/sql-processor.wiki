@@ -125,8 +125,8 @@ In this version of the SQL Processor mainly the next modifiers are supported (fo
 SQLP 2.0 and SQLEP 1.3 Tutorial]])
 
 * **id** – to identify the identity column. For the usage please see the tutorial [[Associations Tutorial]] or [[Inheritance Tutorial]].
-* **type** is the type of the embedded attribute in a result class. It's used mainly in the case the embedded attribute is a container. For the usage please see the tutorial [[Associations Tutorial]].
-* **gtype** is the generic type of the embedded attribute in a result class. It's used mainly in the case the embedded attribute is of abstract type. For the usage please see the tutorial [[Inheritance Tutorial]].
+* **type** is the type of the embedded attribute in a result class.
+* **gtype** is the generic type of the embedded attribute in a result class. It's used mainly in the case the embedded attribute is a collection of abstract type. For the usage please see the tutorial [[Inheritance Tutorial]].
 * **dtype** is the dynamic type of the embedded attribute in a result class. It's used mainly in the case the embedded attribute is of collection type. For the usage please see the tutorial [[Associations Tutorial]].
 
 ###Custom types
