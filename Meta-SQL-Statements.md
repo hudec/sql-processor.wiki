@@ -1,3 +1,5 @@
+###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+
 ##Introduction
 
 The SQL Processor works with a set of artifacts:
@@ -49,8 +51,8 @@ For example the the META SQL query with the name `QUERY1` and the implicit (embe
       select p.ID @id, p.SSN_NUMBER @ssn, p.SSN_COUNTRY @country, p.SEX @sex
       from PERSON p
       {= where
-       {& p.SEX = :sex^estring}
-       {& p.COUNTRY = $ssn.country^estring}
+       {& p.SEX = :sex(type=estring)}
+       {& p.COUNTRY = $ssn.country(type=estring)}
       }
       {#1 order by id}
     ;
@@ -61,13 +63,13 @@ The META SQL query with the name `QUERY2` and the explicit mapping rule with the
       select p.ID, p.SSN_NUMBER ssn, p.SSN_COUNTRY country, p.SEX
       from PERSON p
       {= where
-       {& p.SEX = :sex^estring}
-       {& p.COUNTRY = $ssn.country^estring}
+       {& p.SEX = :sex(type=estring)}
+       {& p.COUNTRY = $ssn.country(type=estring)}
       }
       {#1 order by id}
     ;
 
-    QUERY2(OUT)=id$Long$id ssn$string$ssn.number country$estring$ssn.country sex$estring$sex;
+    QUERY2(OUT)=id$id ssn$ssn.number country$ssn.country(type=eint) sex$sex(type=estring);
 
 The optional feature describing the ORACLE sequence with the name `SEQ1`:
 
@@ -84,7 +86,7 @@ This is presented in the following example using the meta statements file `state
 
     INSERT_PERSON(CRUD)=
       insert into PERSON (id, name)
-      {= values (:id^long^seq=SEQ1, :name) }
+      {= values (:id(seq=SEQ1), :name) }
     ;
 
 In the case the next code is used to load the statements definition
