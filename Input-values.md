@@ -5,11 +5,11 @@ A dynamic or static input value can be accompanied with  a list of modifiers enc
 
 In most cases it's not necessary to define a META type. A Java type of an input value attribute (of a search form) is enough for this transformation. It's required only in special cases, like binary data.
 
-The schema of a dynamic input value (=identifier) with a META type is shown here: 
+The schema of a dynamic input value (=identifier) with a list of modifiers is shown here: 
 
 [[identifier4.jpg]]
 
-The schema of a static input value (=constant) with a META type is shown here: 
+The schema of a static input value (=constant) with a list of modifiers is shown here: 
 
 [[constant4.jpg]]
 
@@ -21,14 +21,14 @@ The schema of a static input value (=constant) with a META type is shown here:
 * _NUMBER_ after the _LPAREN_ is a value modifier 
 * _RPAREN_ is a character caret `)` - it is used to separate an input value definition from modifiers definition
 
-Modifiers can be attached also to a partial input value. In this case it's a partial modifier. The example of standard modifier is `(type=date)`
+Modifiers can be attached also to a partial input value. In this case it's a partial modifier. The example of standard modifier is a META type `(type=date)`
 
     ANSI_BASIC_3(QRY)=
       select %p.ID @id, %p.NAME_FIRST @name.first, %p.BIRTHDATE @birthDate(type=date)
       from %%PERSON p
     ;
 
-The example of a partial modifier is `(gtype=movie)`
+You can see, that the META type has to have a prefix `type`. The example of a partial modifier is a generic type `(gtype=movie)` used for example in inheritance 
 
     BASIC_2_LEFT_JOIN_2(QRY)=
       select l.ID @id(type=long,id), pm.ID @media.id(type=long,id), 
