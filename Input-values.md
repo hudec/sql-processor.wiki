@@ -17,7 +17,7 @@ The schema of a static input value (=constant) with a list of modifiers is shown
 * _COMMA_ is a character `,` - it is used to separate multiple modifiers in parenthesis
 * _RPAREN_ is a character `)` - it is used to separate an input value definition from modifiers definition
 
-The example of standard modifier is a META type `(type=date)`
+The example of a standard modifier is a META type `(type=date)`
 
     QUERY(QRY)=
       select t.t_int n_int
