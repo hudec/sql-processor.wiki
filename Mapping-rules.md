@@ -26,8 +26,7 @@ Every partial mapping rule (for one output value) has the following schema:
  
 * _IDENT_ is a name of a database column or alias
 * _STRING_ is a dollar sign `$` - it's used as a separator
-* _IDENT_ is a Java identifier. It's the name of the attribute in the result class. It can be omitted in the case it's the same as a name of a database column (or alias)
-* _IDENT_DOT_ is a Java identifier followed by a colon. It's the name of the embedded attribute in a result class.  
+* _IDENT_ or _IDENT_DOT_ is a Java identifier. There can be also a _NUMBER_, which can be used in stored procedures handling. In fact it's the name of the embedded attribute in a result class.  
 
 Remark on mapping rules:
 **The explicit mapping rules must describe exactly all output values from the final SQL query execution. There can't be missing output value mappings or more output value mappings in the explicit mapping rules.**
@@ -71,18 +70,7 @@ Let's look at a query with embedded mapping rules
 * the output value from the column `last` is seeded into the embedded attribute `name.last`
 * the output value from the column `ssn` is seeded into the embedded attribute `ssn.number`
 
-The schema of an implicit mapping rule (=column) with a META type is shown here: 
-
-[[column.jpg]]
-
-Special characters and tokens are shown here:
-
-* _IDENT_ is a Java identifier. It's the name of the attribute in the result class.
-* _IDENT_DOT_ is a Java identifier followed by a colon. It's the name of the embedded attribute in the result class.  
-* _CARET_ is a character caret `^` - it is used to separate a mapping rule definition from a META type definition
-* _IDENT_ after the _CARET_ is an identifier of a META type 
-
-In the case of implicit mapping rules the list of all output values is dynamically generated based on the META SQL query. There's no restriction as for the explicit mapping rules.
+All Java identifiers in implicit mapping rules have a prefix `@`. In the case of these implicit mapping rules the list of all output values is dynamically generated based on the META SQL query. There's no restriction as for the explicit mapping rules.
 
 The implicit and explicit mapping rules can be combined. In this case the list of all output values are dynamically generated based on the META SQL query. The META type definition is on the other side taken from the explicit mapping rules. The _IDENT_ of the implicit mapping rule must point to the explicit mapping rule, as in the next example
 
@@ -97,6 +85,5 @@ The implicit and explicit mapping rules can be combined. In this case the list o
     ;
     QUERY(OUT)=
       first$name.first last$name.last ssn$ssn.number
-      country$ssn.country birthDate$birthDate createdDate$createdDate
-      lastUpdated$lastUpdated
+      country$ssn.country
     ;
