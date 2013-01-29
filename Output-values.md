@@ -118,24 +118,16 @@ The example with a mapping rule based mainly on explicitly defined Hibernate typ
 
 For more detailed definitions of the related db table structure and the related result class definition for this example please see Junit tests for the SQL Processor.
 
+###More modifiers
+More modifiers can be specified for the output values. The treatment of these modifiers depends on the context in which they are used.
 
-###META types extension
-A META type definition can be extended with a supplementary information. The treatment of this supplementary information depends on the context in which it is used.
+In this version of the SQL Processor mainly the next modifiers are supported (for the complete list please see [[
+SQLP 2.0 and SQLEP 1.3 Tutorial]])
 
-The schema of an explicit mapping rule with an extended META type is shown here: 
-
-[[mappingValues.jpg]]
-
-The schema of an implicit mapping rule with an extended META type is shown here: 
-
-[[column2.jpg]]
-
-* the second _CARET_ is a character caret `^` - it is used to separate a META type definition from a supplement information definition
-* _IDENT_ or _NUMBER_ after the second CARET – any text or numeric value, which is used as a supplement information. In this version of the SQL Processor the next supplement keys are supported
-    * **id** – to identify the identity column. For the usage please see the tutorial [[Associations Tutorial]] or [[Inheritance Tutorial]].
-* in the case the supplement information is in form _IDENT EQUALS IDENT_, the first _IDENT_ is a key, and the second _IDENT_ is a value. In this version of the SQL Processor the next supplement keys are supported
-    * **type** is the type of the embedded attribute in a search form. It's used mainly in the case the embedded attribute is a container. For the usage please see the tutorial [[Associations Tutorial]].
-    * **gtype** is the generic type of the embedded attribute in a search form. It's used mainly in the case the embedded attribute is of abstract type. For the usage please see the tutorial [[Inheritance Tutorial]].
+* **id** – to identify the identity column. For the usage please see the tutorial [[Associations Tutorial]] or [[Inheritance Tutorial]].
+* **type** is the type of the embedded attribute in a result class. It's used mainly in the case the embedded attribute is a container. For the usage please see the tutorial [[Associations Tutorial]].
+* **gtype** is the generic type of the embedded attribute in a result class. It's used mainly in the case the embedded attribute is of abstract type. For the usage please see the tutorial [[Inheritance Tutorial]].
+* **dtype** is the dynamic type of the embedded attribute in a result class. It's used mainly in the case the embedded attribute is of collection type. For the usage please see the tutorial [[Inheritance Tutorial]].
 
 ###Custom types
 Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For this case it's possible to register custom META types.
