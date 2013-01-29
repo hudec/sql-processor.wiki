@@ -84,6 +84,5 @@ The implicit and explicit mapping rules can be combined. In this case the list o
       order by id
     ;
     QUERY(OUT)=
-      first$name.first last$name.last ssn$ssn.number
-      country$ssn.country
+      first$name.first last$name.last ssn$ssn.number country$ssn.country
     ;
