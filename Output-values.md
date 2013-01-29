@@ -17,7 +17,7 @@ The schema of an output value in expliicit mapping rule (=mappingItem) with a li
 * _COMMA_ is a character `,` - it is used to separate multiple modifiers in parenthesis
 * _RPAREN_ is a character `)` - it is used to separate an input value definition from modifiers definition
 
-Modifiers can be attached also to a partial input value. In this case it's a partial modifier. The example of standard modifier is a META type `(type=date)`
+Modifiers can be attached also to a partial output value. In this case it's a partial modifier. The example of standard modifier is a META type `(type=date)`
 
     ANSI_BASIC_3(QRY)=
       select %p.ID @id, %p.NAME_FIRST @name.first, %p.BIRTHDATE @birthDate(type=date)
@@ -34,23 +34,13 @@ You can see, that the META type has to have a prefix `type`. The example of a pa
       left join MEDIA m on m.ID = mpm.MEDIA
     ;
 
-A mapping rule can be extended with the information about the type. This type defines a mapping from a JDBC datatype to a Java type (known as a **META type**) and is described in a composed type conversion prescription. 
+So as it can be seen, one type of the modifier is an information about the type. The type defines a mapping from a JDBC datatype to a Java type (known as a **META type**) and is described in a composed type conversion prescription. 
 The transformation from an JDBC datatype is done in two steps
 
 * in the first step there's invoked a standard mapping mechanism based on the stack devoted type and/or a Java type. The stack devoted type can be for example a JDBC type or a Hibernate type.
 * in the optional second step a possible conversion of an output value is done inside the SQL Processor engine
 
 In most cases it's not necessary to define a META type. A Java type of an output value attribute (of a result class) is enough for this transformation. It's required only in special cases, like binary data, enumeration based output values and so on.
-
-The schema of an explicit mapping rule with a META type is shown here: 
-
-[[mappingType.jpg]]
-
-The schema of an implicit mapping rule with a META type is shown here: 
-
-[[column.jpg]]
-
-* the last _IDENT_ is an identifier of a META type
 
 ###JDBC META types
 The SQL Processor has defined a list of already provided JDBC META types. These types are used in the case the SQL Processor works on top of the JDBC stack or the Spring DAO stack.
