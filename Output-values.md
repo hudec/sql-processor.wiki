@@ -10,6 +10,30 @@ The schema of an output value in expliicit mapping rule (=mappingItem) with a li
 [[mappingItem3.png]]
 [[mappingItem4.png]]
 
+* _IDENT_ or _IDENT_DOT_ is a Java identifier. There can be also a _NUMBER_, which can be used in stored procedures handling.
+* _LPAREN_ is a character `(` - it is used to separate an input value definition from modifiers definition
+* _IDENT_ after the _LPAREN_ is a modifier (for example a META type) 
+* _NUMBER_ after the _LPAREN_ is a value modifier 
+* _COMMA_ is a character `,` - it is used to separate multiple modifiers in parenthesis
+* _RPAREN_ is a character `)` - it is used to separate an input value definition from modifiers definition
+
+Modifiers can be attached also to a partial input value. In this case it's a partial modifier. The example of standard modifier is a META type `(type=date)`
+
+    ANSI_BASIC_3(QRY)=
+      select %p.ID @id, %p.NAME_FIRST @name.first, %p.BIRTHDATE @birthDate(type=date)
+      from %%PERSON p
+    ;
+
+You can see, that the META type has to have a prefix `type`. The example of a partial modifier is a generic type `(gtype=movie)` used for example in inheritance 
+
+    BASIC_2_LEFT_JOIN_2(QRY)=
+      select l.ID @id(type=long,id), pm.ID @media.id(type=long,id), 
+             m.TITLE @media.media(gtype=movie)title, m.ID @media.media.id(type=long,id)
+      from LIBRARY l left join PHYSICALMEDIA pm on l.ID = pm.LIBRARY
+      left join MEDIA_PHYSICALMEDIA mpm on mpm.PHYSICALMEDIA = pm.ID
+      left join MEDIA m on m.ID = mpm.MEDIA
+    ;
+
 A mapping rule can be extended with the information about the type. This type defines a mapping from a JDBC datatype to a Java type (known as a **META type**) and is described in a composed type conversion prescription. 
 The transformation from an JDBC datatype is done in two steps
 
