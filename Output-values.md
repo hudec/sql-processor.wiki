@@ -37,8 +37,8 @@ You can see, that the META type has to have a prefix `type`. The example of a pa
 So as it can be seen, one type of the modifier is an information about the type. The type defines a mapping from a JDBC datatype to a Java type (known as a **META type**) and is described in a composed type conversion prescription. 
 The transformation from an JDBC datatype is done in two steps
 
-* in the first step there's invoked a standard mapping mechanism based on the stack devoted type and/or a Java type. The stack devoted type can be for example a JDBC type or a Hibernate type.
-* in the optional second step a possible conversion of an output value is done inside the SQL Processor engine
+* in the **first step** there's invoked a standard mapping mechanism based on the stack devoted type and/or a Java type. The stack devoted type can be for example a JDBC type or a Hibernate type.
+* in the optional **second step** a possible conversion of an output value is done inside the SQL Processor engine
 
 In most cases it's not necessary to define a META type. A Java type of an output value attribute (of a result class) is enough for this transformation. It's required only in special cases, like binary data, enumeration based output values and so on.
 
@@ -62,17 +62,18 @@ The example with a mapping rule based on the explicitly defined META types
       where id=1
     ;
     QUERY(OUT)=
-      n_int$int t_int$int
-      n_long$long t_long$long
-      n_byte$byte t_byte$byte
-      n_short$short t_short$short
-      n_float$float t_float$float
-      n_double$double t_double$double
-      n_char$char t_char$char
-      t_string$string
-      t_time$time t_date$date t_datetime$datetime t_timestamp$timestamp
-      t_timestamp_as_date$date t_timestamp_as_time$time t_timestamp_as_datetime$datetime
-      n_boolean$boolean t_boolean$boolean
+      n_int$n_int(type=int) t_int$t_int(type=int)
+      n_long$n_long(type=long) t_long$t_long(type=long)
+      n_byte$n_byte(type=byte) t_byte$t_byte(type=byte)
+      n_short$n_short(type=short) t_short$t_short(type=short)
+      n_float$n_float(type=float) t_float$t_float(type=float)
+      n_double$n_double(type=double) t_double$t_double(type=double)
+      n_char$n_char(type=char) t_char$t_char(type=char)
+      t_string$t_string(type=string)
+      t_time$t_time(type=time) t_date$t_date(type=date) t_datetime$t_datetime(type=datetime) t_timestamp$t_timestamp(type=timestamp)
+      n_boolean$n_boolean(type=boolean) t_boolean$t_boolean(type=boolean)
+      t_big_integer$t_big_integer(type=bigint) t_big_decimal$t_big_decimal(type=bigdec)
+      an_byte$an_byte(type=bytes) at_byte$at_byte(type=bytes)
     ;
 
 ###Hibernate META types
@@ -100,20 +101,19 @@ The example with a mapping rule based mainly on explicitly defined Hibernate typ
       where id=1
     ;
     QUERY(OUT)=
-      n_int$h_INTEGER t_int$h_INTEGER
-      n_long$h_LONG t_long$h_LONG
-      n_byte$h_BYTE t_byte$h_BYTE
-      n_short$h_SHORT t_short$h_SHORT
-      n_float$h_FLOAT t_float$h_FLOAT
-      n_double$h_DOUBLE t_double$h_DOUBLE
-      n_char$h_CHARACTER t_char$h_CHARACTER
-      t_string$h_STRING
-      t_time$h_TIME t_date$h_DATE t_datetime$h_TIMESTAMP t_timestamp$h_TIMESTAMP
-      t_timestamp_as_date$h_DATE t_timestamp_as_time$h_TIME t_timestamp_as_datetime$h_TIMESTAMP
-      n_boolean$h_BOOLEAN t_boolean$h_BOOLEAN
-      t_big_integer$h_BIG_INTEGER t_big_decimal$h_BIG_DECIMAL
-      an_byte$h_BINARY at_byte$h_WRAPPER_BINARY a_text$h_TEXT
-      a_blob$h_BLOB a_clob$h_CLOB
+      n_int$n_int(type=h_INTEGER) t_int$t_int(type=h_INTEGER)
+      n_long$n_long(type=h_LONG) t_long$t_long(type=h_LONG)
+      n_byte$n_byte(type=h_BYTE) t_byte$t_byte(type=h_BYTE)
+      n_short$n_short(type=h_SHORT) t_short$t_short(type=h_SHORT)
+      n_float$n_float(type=h_FLOAT) t_float$t_float(type=h_FLOAT)
+      n_double$n_double(type=h_DOUBLE) t_double$t_double(type=h_DOUBLE)
+      n_char$n_char(type=h_CHARACTER) t_char$t_char(type=h_CHARACTER)
+      t_string$t_string(type=h_STRING)
+      t_time$t_time(type=h_TIME) t_date$t_date(type=h_DATE) t_datetime$t_datetime(type=h_TIMESTAMP) t_timestamp$t_timestamp(type=h_TIMESTAMP)
+      n_boolean$n_boolean(type=h_BOOLEAN) t_boolean$t_boolean(type=h_BOOLEAN)
+      t_big_integer$t_big_integer(type=h_BIG_INTEGER) t_big_decimal$t_big_decimal(type=h_BIG_DECIMAL)
+      an_byte$an_byte(type=h_BINARY) at_byte$at_byte(type=h_WRAPPER_BINARY) a_text$a_text(type=h_TEXT)
+      a_blob$a_blob(type=h_BLOB) a_clob$a_clob(type=h_CLOB)
     ;
 
 For more detailed definitions of the related db table structure and the related result class definition for this example please see Junit tests for the SQL Processor.
