@@ -41,15 +41,15 @@ There's a new META SQL statement modifier **creator**. The goal is to change the
          */
         @Override
         public boolean isTrue(String attributeName, Object obj, Object parentObj, SqlMetaType sqlMetaType,
-            String sqlModifier, Map<String, String> values, Map<String, Object> features) {
-            if (MODIFIER_CREATOR.equalsIgnoreCase(sqlModifier)) {
+            String inOutModifier, Map<String, String> values, Map<String, Object> features) {
+            if (MODIFIER_CREATOR.equalsIgnoreCase(inOutModifier)) {
                 if (obj != null) {
                     if (obj instanceof String) {
                         final String str = ((String) obj).trim();
                         return (str.length() > 0 && !str.equalsIgnoreCase("SYSTEM"));
                     }
                 } else {
-                    throw new IllegalArgumentException("obj with sqlModifier '" + MODIFIER_CREATOR
+                    throw new IllegalArgumentException("obj with inOutModifier '" + MODIFIER_CREATOR
                             + "' should not be null");
                 }
             }
