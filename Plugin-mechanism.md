@@ -27,24 +27,12 @@ Let's have a table `PERSON` and a POJO `Person` as in the [[Simple Tutorial]]. W
       {#2 order by NAME}
     ;
 
-There's a new META Type extension **creator**. The goal is to change the **isTrue** function implementation for the case the input value is accompanied with this META type extension. For the case the input value is `String` and has a value other than `SYSTEM`, it's true and the SQL fragment `AND p.CREATED_BY = :createdBy` will become a part of the final ANSI SQL statement. The implementation can be a slight modification of the standard implementation:
+There's a new META SQL statement modifier **creator**. The goal is to change the **isTrue** function implementation for the case the input value is accompanied with this modifier. For the case the input value is `String` and has a value other than `SYSTEM`, it's true and the SQL fragment `AND p.CREATED_BY = :createdBy` will become a part of the final ANSI SQL statement. The implementation can be a slight modification of the standard implementation:
 
-    public class CustomizedIsTruePlugin implements IsTruePlugin {
+    public class CustomizedIsTruePlugin extends DefaultSqlPlugins {
 
         /**
-         * The supplement value used to detect the empty value and true value. For the usage please see the Wiki Tutorials.
-         */
-        public static final String SUPPVAL_NOTNULL = "notnull";
-        /**
-         * The supplement value used to detect the empty value and true value. For the usage please see the Wiki Tutorials.
-         */
-        public static final String SUPPVAL_ANY = "any";
-        /**
-         * The supplement value used to detect the empty value and true value. For the usage please see the Wiki Tutorials.
-         */
-        public static final String SUPPVAL_NULL = "null";
-        /**
-         * The test supplement value used to detect the record creator.
+         * The modifier used to detect the record creator.
          */
         private static final String SUPPVAL_CREATOR = "creator";
 
@@ -52,8 +40,8 @@ There's a new META Type extension **creator**. The goal is to change the **isTru
          * {@inheritDoc}
          */
         @Override
-        public boolean isTrue(Object obj, SqlMetaType sqlMetaType, String sqlMetaTypeExt) {
-            if (SUPPVAL_CREATOR.equalsIgnoreCase(sqlMetaTypeExt)) {
+        public boolean isTrue(String attributeName, Object obj, Object parentObj, SqlMetaType sqlMetaType,
+            String sqlMetaTypeExt, Map<String, String> values, Map<String, Object> features) {
                 if (obj != null) {
                     if (obj instanceof String) {
                         final String str = ((String) obj).trim();
@@ -64,52 +52,9 @@ There's a new META Type extension **creator**. The goal is to change the **isTru
                             + "' should not be null");
                 }
             }
-            if (sqlMetaTypeExt == null) {
-                if (obj != null) {
-                    if (obj instanceof Boolean) {
-                        return ((Boolean) obj).booleanValue();
-                    } else if (obj instanceof String) {
-                        String str = ((String) obj).trim();
-                        return (str.length() > 0 && !str.equalsIgnoreCase("false"));
-                    } else if (obj instanceof Number) {
-                        return ((Number) obj).longValue() > 0;
-                    } else if (obj.getClass().isEnum()) {
-                        return true;
-                    } else {
-                        return true; // not null
-                    }
-                }
-                return false;
-            } else {
-                if (obj == null) {
-                    if (sqlMetaTypeExt.toLowerCase().equalsIgnoreCase(SUPPVAL_NULL))
-                        return true;
-                    else
-                        return false;
-                } else {
-                    if (obj.getClass().isEnum()) {
-                        if (obj.toString().equals(sqlMetaTypeExt)) {
-                            return true;
-                        } else if (sqlMetaType == SqlProcessContext.getTypeFactory().getEnumStringType()) {
-                            return sqlMetaTypeExt.equals(SqlUtils.getEnumToValue(obj));
-                        } else if (sqlMetaType == SqlProcessContext.getTypeFactory().getEnumIntegerType()) {
-                            return sqlMetaTypeExt.equals(SqlUtils.getEnumToValue(obj).toString());
-                        } else {
-                            Object enumVal = SqlUtils.getEnumToValue(obj);
-                            if (enumVal.toString().equals(sqlMetaTypeExt))
-                                return true;
-                            return false;
-                        }
-                    } else {
-                        if (obj.toString().equals(sqlMetaTypeExt))
-                            return true;
-                        else
-                            return false;
-                    }
-                }
-            }
+            // the rest can be delegated to the standard implementation
+            return super.isTrue(attributeName, obj, parentObj, sqlMetaType, sqlMetaTypeExt, values, features);
         }
-
     }
 
 To activate this plugin, the `SimpleSqlPluginFactory` can be utilized:
