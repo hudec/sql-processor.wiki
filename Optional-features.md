@@ -58,5 +58,7 @@ In the case an input value is enumeration based, the relation between a database
 
 In the case an output value is enumeration based, the relation between a database value and an output value needn't be straightforward, as was explained in the previous chapter. The list of methods used in the conversion of database columns values to enumeration based output values can be configured using the optional feature `METHODS_ENUM_OUT`. The standard value is `fromCode`, `fromValue`, `valueOf`.
 
+For more information regarding enumeration handling please see [[Enumerations]].
+
 ###More optional features
 All optional features are defined in [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlFeature.java]], where you can find their description.
