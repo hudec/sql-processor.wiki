@@ -1,3 +1,5 @@
+###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+
 **How to release for example the version 1.9.1 and prepare 1.9.2-SNAPSHOT**
 
 ### Check your GPG public key is uploaded
