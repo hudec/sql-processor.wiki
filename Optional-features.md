@@ -48,8 +48,11 @@ produces the following SQL execution
 
     select p.ID id, p.NAME name from PERSON p where UPPER(name) like ? order by NAME DESC
 
-In the result list there are all table rows with column `name`, which contains the text fragment `jan` (case insensitive) for the case of `SURROUND_QUERY_LIKE_FULL`. Or nn the result list there are all table rows with column `name`, which begins with the text fragment `jan` (case insensitive) for the case of `SURROUND_QUERY_LIKE_PARTIAL`.
+In the result list there are all table rows with column `name`, which contains the text fragment `jan` (case insensitive) for the case of `SURROUND_QUERY_LIKE_FULL`. Or in the result list there are all table rows with column `name`, which begins with the text fragment `jan` (case insensitive) for the case of `SURROUND_QUERY_LIKE_PARTIAL`.
  
+###Scope
+Optional features can be defined in the global scope or in the statement scope. Fore more details please see [[SQLP 1.9.x Changes Tutorial]].
+
 ###Enumerations and database columns
 In the case an input value is enumeration based, the relation between a database value and an input value needn't be straightforward, as was explained in the previous chapter. The list of methods used in the conversion of enumeration based input values to database columns values can be configured using the optional feature `METHODS_ENUM_IN`. The standard value is `getCode`, `getValue`, `getName`, `name`.
 
