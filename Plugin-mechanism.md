@@ -34,26 +34,27 @@ There's a new META SQL statement modifier **creator**. The goal is to change the
         /**
          * The modifier used to detect the record creator.
          */
-        private static final String SUPPVAL_CREATOR = "creator";
+        private static final String MODIFIER_CREATOR = "creator";
 
         /**
          * {@inheritDoc}
          */
         @Override
         public boolean isTrue(String attributeName, Object obj, Object parentObj, SqlMetaType sqlMetaType,
-            String sqlMetaTypeExt, Map<String, String> values, Map<String, Object> features) {
+            String sqlModifier, Map<String, String> values, Map<String, Object> features) {
+            if (MODIFIER_CREATOR.equalsIgnoreCase(sqlModifier)) {
                 if (obj != null) {
                     if (obj instanceof String) {
                         final String str = ((String) obj).trim();
                         return (str.length() > 0 && !str.equalsIgnoreCase("SYSTEM"));
                     }
                 } else {
-                    throw new IllegalArgumentException("obj with sqlMetaTypeExt '" + SUPPVAL_CREATOR
+                    throw new IllegalArgumentException("obj with sqlModifier '" + MODIFIER_CREATOR
                             + "' should not be null");
                 }
             }
             // the rest can be delegated to the standard implementation
-            return super.isTrue(attributeName, obj, parentObj, sqlMetaType, sqlMetaTypeExt, values, features);
+            return super.isTrue(attributeName, obj, parentObj, sqlMetaType, sqlModifier, values, features);
         }
     }
 
