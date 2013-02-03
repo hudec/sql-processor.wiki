@@ -79,11 +79,11 @@ git co master<br>
 git st<br>
 
 ### Make SQLEP public<br>
-cd ~/git/sql-processor/sql-processor-eclipse/
+cd ~/git/sql-processor/sql-processor-eclipse/<br>
 git co sql-processor-parent-1.9.1<br>
 cd ~/git/sql-processor/sql-processor-eclipse/org.sqlproc.dsl.parent/<br>
 mvn clean install<br>
-cd ~/git/sql-processor/sql-processor-eclipse/
+cd ~/git/sql-processor/sql-processor-eclipse/<br>
 cp ./org.sqlproc.dsl/target/org.sqlproc.dsl-1.2.1.jar ~/git/hudec.github.com/plugins<br>
 cp ./org.sqlproc.dsl.ui/target/org.sqlproc.dsl.ui-1.2.1.jar ~/git/hudec.github.com/plugins<br>
 cd ~/git/hudec.github.com<br>
