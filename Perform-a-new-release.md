@@ -86,6 +86,9 @@ mvn clean install<br>
 cd ~/git/sql-processor/sql-processor-eclipse/<br>
 cp ./org.sqlproc.dsl/target/org.sqlproc.dsl-1.2.1.jar ~/git/hudec.github.com/plugins<br>
 cp ./org.sqlproc.dsl.ui/target/org.sqlproc.dsl.ui-1.2.1.jar ~/git/hudec.github.com/plugins<br>
+cd ~/git/hudec.github.com/plugins/releases/<br>
+find . -name "*.jar" -exec git rm {} \;<br>
+unzip ~/git/sql-processor/sql-processor-eclipse/org.sqlproc.dsl.updatesite/target/org.sqlproc.dsl.updatesite-1.2.1.zip<br>
 cd ~/git/hudec.github.com<br>
 git add .<br>
 git ci -m "SQLEP 1.2.1"<br>
