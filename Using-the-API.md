@@ -1,5 +1,7 @@
+###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+
 ###Queries
-The primary SQL Processor class for the META SQL query execution is `SqlQueryEngine`. The instance of this class holds one META SQL query, one optional explicit mapping rule and possibly a set of optional features. This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader` or `SqlEngineLoader`). 
+The primary SQL Processor class for the META SQL query execution is `SqlQueryEngine`. The instance of this class holds one META SQL query, one optional explicit mapping rule and possibly a set of optional features. This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader`). 
 The class `SqlQueryEngine` has a couple of overridden methods for
 
 * a query execution to obtain a list of result classes based on input values
@@ -64,7 +66,7 @@ There are also the ordering directives as convenient constants
     public static final SqlOrder DESC_ORDER = SqlOrder.getDescOrder(1);
 
 ###CRUD statements
-The primary SQL Processor class for the META SQL CRUD statement execution is `SqlCrudEngine`. The instance of this class holds one META SQL statement and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader` or `SqlEngineLoader`).
+The primary SQL Processor class for the META SQL CRUD statement execution is `SqlCrudEngine`. The instance of this class holds one META SQL statement and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader`).
 The class `SqlCrudEngine` has a couple of overridden methods for
 
 * an insert statement
@@ -120,7 +122,7 @@ The primary and the most complex SQL Processor engine execution methods are show
 The insert/update/delete methods return the number of affected rows in the target database. In the case of any problem the exception `SqlProcessorException` or `SqlRuntimeException` can be thrown. The method execution is thread safe. The execution context is inside an instance of `SqlContext` and in an SQL Engine session.
 
 ###Stored procedures
-The primary SQL Processor class for the stored procedures execution is `SqlProcedureEngine`. The instance of this class holds one META SQL statement, one optional explicit mapping rule and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader` or `SqlEngineLoader`).
+The primary SQL Processor class for the stored procedures execution is `SqlProcedureEngine`. The instance of this class holds one META SQL statement, one optional explicit mapping rule and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader`).
 The class `SqlProcedureEngine` has a couple of overridden methods for
 
 * to call the function, which returns a simple value
@@ -159,3 +161,16 @@ The primary and the most complex SQL Processor engine execution methods are show
         final int maxTimeout) throws SqlProcessorException, SqlRuntimeExceptionn;
 
 In the case of any problem the exception `SqlProcessorException` or `SqlRuntimeException` can be thrown. The method execution is thread safe. The execution context is inside an instance of `SqlContext` and in an SQL Engine session.
+
+###Compound parameters
+All principal methods have an alternative with compound parameters in `SqlControl` ([[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java]]). This interface includes the following getters 
+
+* `staticInputValues`
+* `maxTimeout`
+* `maxResults`
+* `firstResult`
+* `order`
+* `moreResultClasses`
+
+This is used primarily in generated DAO classes ([[SQLEP 1.2.x DAO modelling]]). The implementation class for the interface `SqlControl` is `SqlStandardControl`.
+
