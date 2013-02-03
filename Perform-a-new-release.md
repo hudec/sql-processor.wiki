@@ -16,6 +16,10 @@ gedit ~/git/sql-processor/scripts/change-version-partial.xml<br>
 and<br>
 cd ~/git/sql-processor/scripts/<br>
 ant -f change-version-partial.xml<br>
+cd ~/git/sql-processor<br>
+git add .<br>
+git ci -m "[maven-release-plugin] prepare release"<br>
+git push<br>
 
 ### Do the new release and prepare the next release - SQLP
 cd ~/git/sql-processor<br>
