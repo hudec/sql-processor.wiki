@@ -124,6 +124,12 @@ Just to verify the DB layout is established, delete the next two rows from `defi
     table contact CONTACT;
     table person PERSON;
 
-and press CRTL-SPACE and use the template **tables** to recreate both lines. Next delete in `pojo.qry` everything between `package org.sample.model {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **pojogen** to recreate POJOs. Similarly delete in `dao.qry` everything between `package org.sample.dao {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **daogen** to recreate POJOs. Finally delete in `statements.qry` everything after `SEQ1(OPT)=select SIMPLE_SEQUENCE.nextval from dual;` put the cursor after this line, press CRTL-SPACE and use the template **metagen** to recreate POJOs. 
+and press CRTL-SPACE and use the template **tables** to recreate both lines. 
 
-TODO
+Next delete in `pojo.qry` everything between `package org.sample.model {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **pojogen** to recreate POJOs. All related Java classes in `src-gen` are recreated.
+
+Similarly delete in `dao.qry` everything between `package org.sample.dao {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **daogen** to recreate POJOs.  All related Java classes in `src-gen` are recreated.
+
+Finally delete in `statements.qry` everything after `SEQ1(OPT)=select SIMPLE_SEQUENCE.nextval from dual;` put the cursor after this line, press CRTL-SPACE and use the template **metagen** to recreate POJOs. 
+
+Without any change the main Java class `Main` can be executed.
