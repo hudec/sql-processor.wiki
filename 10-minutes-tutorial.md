@@ -103,4 +103,21 @@ After all these changes the best approach is to restart the IDE. The basic layou
 
 [[10min-2.png]]
 
+The next step is to replace the identity `SEL1` (used in HSQLDB) with the sequence `SIMPLE_SEQUENCE`. In the `definitions.qry` replace 
+
+    metagen-global-identity SEL1;
+
+with
+
+    metagen-global-sequence SEQ1;
+
+and in `statements.qry`
+
+    SEL1(OPT)=call identity(); 
+
+with
+
+    SEQ1(OPT)=select SIMPLE_SEQUENCE.nextval from dual;
+
+For the sake 
 TODO
