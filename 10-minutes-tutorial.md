@@ -67,5 +67,23 @@ We'd like to use the same simple DB layout, but this time in Oracle. The DDL scr
         FOREIGN KEY (PERSON_ID) REFERENCES PERSON (ID) ON DELETE CASCADE
     ;
 
+We can use for example local Oracle XE (or any other Oracle instance), as it's described at [[Catalog (Spring) Sample]]. The same is true regarding Oracle JDBC driver, which should be installed in local Maven repository.
+
+Next we have to add Oracle JDCB driver to the sample `pom.xml`:
+
+    <properties>
+        ...
+        <version.oracle>11.2.0.3</version.oracle>
+    </properties>
+
+    <dependencies>
+        ...
+        <dependency>
+            <groupId>com.oracle</groupId>
+            <artifactId>ojdbc6</artifactId>
+            <version>${version.oracle}</version>
+        </dependency>
+        ...
+    </dependencies>
 
 TODO
