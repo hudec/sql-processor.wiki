@@ -86,4 +86,15 @@ Next we have to add Oracle JDCB driver to the sample `pom.xml`:
         ...
     </dependencies>
 
+and we have to modify the `definitions.qry` to create a link from SQLEP to Oracle instance:
+
+    resolve-pojo-on;
+    database-is-online;
+    database-jdbc-driver oracle.jdbc.OracleDriver;
+    database-has-url jdbc:oracle:thin:@127.0.0.1:1521:xe;
+    database-login-username simple;
+    database-login-password simple;
+    database-active-schema SIMPLE;
+    database-ddl-create oracle.ddl; // should be located in the same directory as definitions.qry
+
 TODO
