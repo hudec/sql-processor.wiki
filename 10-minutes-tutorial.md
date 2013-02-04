@@ -119,5 +119,19 @@ with
 
     SEQ1(OPT)=select SIMPLE_SEQUENCE.nextval from dual;
 
-For the sake 
+Just to verify the DB layout is established, delete the next two rows from `definitions.qry`
+
+    table contact CONTACT;
+    table person PERSON;
+
+and press CRTL-SPACE and use the template `tables` to recreate both lines. Next delete in `pojo.qry` everything between 
+
+    package org.sample.model {
+
+and the final 
+
+    }
+
+, put the cursor before the final `}` and press CRTL-SPACE and use the template `pojogen` to recreate POJOs.
+
 TODO
