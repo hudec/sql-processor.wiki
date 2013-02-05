@@ -132,4 +132,11 @@ Similarly delete in `dao.qry` everything between `package org.sample.dao {` and 
 
 Finally delete in `statements.qry` everything after `SEQ1(OPT)=select SIMPLE_SEQUENCE.nextval from dual;` put the cursor after this line, press CRTL-SPACE and use the template **metagen** to recreate POJOs. 
 
-Without any change the main Java class `Main` can be executed. - TODO - indexes
+Without any change the main Java class `Main` can be executed.
+
+###TODO 
+Oracle XE doesn't return in `DatabaseMetaData.getIndexInfo()` index types 3, but 1. In SQLEP 1.3.1 new control directive
+
+    database-index-types 1,3;
+
+is introduced to fix this problem.
