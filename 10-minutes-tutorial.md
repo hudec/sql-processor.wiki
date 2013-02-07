@@ -1,4 +1,5 @@
 ###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+###Notice - The presented sample requires at least SQLP 2.0.0 and SQLEP 1.3.1
 
 The SQL Processor (SQLP) is the runtime engine processing the META SQL statements. The SQL Processor Eclipse Plugin (SQLEP) enables smart edition of the SQLP artifacts including the META SQL statements. Next you can find a tutorial, how to setup a simple JDBC application using SQLP and SQLEP in a couple of minutes. 
 
