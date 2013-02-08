@@ -135,6 +135,7 @@ Finally delete in `statements.qry` everything after `SEQ1(OPT)=select SIMPLE_SEQ
 
 The next step is to replace in `Main` Java class the line
 
+    DriverManager.registerDriver(new org.hsqldb.jdbcDriver());
 
 with
 
@@ -142,6 +143,7 @@ with
 
 and
 
+    connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
 
 with
     
