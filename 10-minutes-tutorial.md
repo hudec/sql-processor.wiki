@@ -133,7 +133,15 @@ Similarly delete in `dao.qry` everything between `package org.sample.dao {` and 
 
 Finally delete in `statements.qry` everything after `SEQ1(OPT)=select SIMPLE_SEQUENCE.nextval from dual;` put the cursor after this line, press CRTL-SPACE and use the template **metagen** to recreate POJOs. 
 
-The next step is to replace in `Main` Java class the line
+The next step is to replace in `Main` Java class the line (required only for advanced features)
+
+    factory.setFilter(SqlFeature.HSQLDB);
+
+with
+
+    factory.setFilter(SqlFeature.ORACLE);
+
+next
 
     DriverManager.registerDriver(new org.hsqldb.jdbcDriver());
 
@@ -155,4 +163,10 @@ The username/password/schema can be modified to reflect the real values in your 
 Oracle XE doesn't return in `DatabaseMetaData.getIndexInfo()` index types 3, but 1. This is the rease the SQLEP 1.3.1 should be used.
 
 ###Notice
-To prevent DB recreation on every `Main` execution, the - TODO
+To prevent DB recreation on every `Main` execution, replace
+
+    sqlSession.executeBatch(ddls.toArray(new String[0]));
+
+with
+
+    sqlSession.executeBatch(new String[] { "delete from contact", "delete from person" });
