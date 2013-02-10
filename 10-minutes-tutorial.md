@@ -151,9 +151,8 @@ with
 
 The username/password/schema can be modified to reflect the real values in your Oracle instance.
 
-###TODO 
-Oracle XE doesn't return in `DatabaseMetaData.getIndexInfo()` index types 3, but 1. In SQLEP 1.3.1 new control directive
+###Notice
+Oracle XE doesn't return in `DatabaseMetaData.getIndexInfo()` index types 3, but 1. This is the rease the SQLEP 1.3.1 should be used.
 
-    database-index-types 1,3;
-
-is introduced to fix this problem.
+###Notice
+To prevent DB recreation on every `Main` execution, the - TODO
