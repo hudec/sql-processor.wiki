@@ -160,7 +160,7 @@ with
 The username/password/schema can be modified to reflect the real values in your Oracle instance.
 
 ###Notice
-Oracle XE doesn't return in `DatabaseMetaData.getIndexInfo()` index types 3, but 1. This is the rease the SQLEP 1.3.1 should be used.
+Oracle XE doesn't return in `DatabaseMetaData.getIndexInfo()` index type 3, but 1. This is the reason the SQLEP 1.3.1 should be used.
 
 ###Notice
 To prevent DB recreation on every `Main` execution, replace
