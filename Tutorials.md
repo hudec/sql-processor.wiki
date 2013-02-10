@@ -42,5 +42,5 @@ Before any SQLP/SQLEP usage, the IDE should be prepared  as is described in [[ID
 * [[SQLEP 1.2.x DAO modelling]] - DAO modelling and source code generation
 * [[SQLEP 1.2.x DAO generation]] - DAO model generation based on DB model
 * [[SQLP 2.0 and SQLEP 1.3 Tutorial]] - new grammars (ANTLR and XText)
-* [[SQLEP 1.3.1 Tutorial]] - extended index handling, some fixes
+* [[SQLEP 1.3.1 Tutorial]] - extended index generation handling, some fixes
 
