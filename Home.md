@@ -33,12 +33,12 @@ The SQL Processor Eclipse Plugin is available from the next P2 repos:
 
 ## News
 
-### February 10th, 2013 - new SQLEP snapshot
+### February 16th, 2013 - new SQLEP 1.3.1
 
-The SQLEP 1.3.1 snapshot is ready. More details can be found in [[SQLEP 1.3.1 Tutorial]]. The SQLEP can be downloaded from P2 repository or directly from 
+The SQLEP 1.3.1 is ready. More details can be found in [[SQLEP 1.3.1 Tutorial]]. The SQLEP can be downloaded from P2 repository or directly from 
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.3.1-SNAPSHOT.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.3.1-SNAPSHOT.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.3.1.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.3.1.jar]]
 
 ### February 3rd, 2013 - Version 2.0.0
 
