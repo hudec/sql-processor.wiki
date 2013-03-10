@@ -1,4 +1,5 @@
-TODO
+## TODO
+
  #129 	Show database and driver info
 
  #128 	Update archetypes for the latest SQLP and SQLEP
