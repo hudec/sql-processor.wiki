@@ -1,22 +1,22 @@
 TODO
-#129 	Show database and driver info
+ #129 	Show database and driver info
 
-#128 	Update archetypes for the latest SQLP and SQLEP
+ #128 	Update archetypes for the latest SQLP and SQLEP
 
-#127 	Cut semicolon at the end of the DDL
+ #127 	Cut semicolon at the end of the DDL
 
-#126 	DB Tables from several projects are mixed
+ #126 	DB Tables from several projects are mixed
 
-#125 	Advanced templates don't work for empty files with no directives
+ #125 	Advanced templates don't work for empty files with no directives
 
-#124 	Some attributes in where part of the SQL should be searched using like
+ #124 	Some attributes in where part of the SQL should be searched using like
 
-#123 	Attributes in DAO should have modifier protected
+ #123 	Attributes in DAO should have modifier protected
 
-#122 	Improved sequences and identities handling
+ #122 	Improved sequences and identities handling
 
-#121 	Simple samples for all kinds of databases
+ #121 	Simple samples for all kinds of databases
 
-#115 	Generate sequences based on DB
+ #115 	Generate sequences based on DB
 
-#118 	POJOs from several projects are mixed 
+ #118 	POJOs from several projects are mixed 
