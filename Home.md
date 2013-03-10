@@ -35,7 +35,7 @@ The SQL Processor Eclipse Plugin is available from the next P2 repos:
 
 ### March 10th, 2013 - new SQLEP and SQLP snapshots
 
-The SQLP 2.1.0 and SQLEP 1.4.0 snapshots are ready. More details can be found in upcoming [[SQLP 2.1 and SQLEP 1.4 Tutorial]]. 
+The SQLP 2.1.0 and SQLEP 1.4.0 snapshots are ready. More details can be found in the upcoming [[SQLP 2.1 and SQLEP 1.4 Tutorial]]. 
 
 ### February 16th, 2013 - new SQLEP 1.3.1
 
