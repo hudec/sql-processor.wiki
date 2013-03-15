@@ -41,7 +41,7 @@ https://oss.sonatype.org/content/groups/public/org/sqlproc/<br>
 http://repo2.maven.org/maven2/org/sqlproc/<br>
 
 ### Prepare the next release - SQLEP, archetypes and samples
-gedit ~/git/sql-processor/scripts/change-version.xml<br>
+gedit ~/git/sql-processor/scripts/change-version-partial.xml<br>
 1.9.1 to 1.9.2-SNAPSHOT<br>
 1.2.1 to 1.2.2-SNAPSHOT<br>
 1.2.1 to 1.2.2.qualifier<br>
