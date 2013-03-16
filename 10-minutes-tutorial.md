@@ -95,6 +95,10 @@ and we have to modify the `definitions.qry` to create a link from SQLEP to Oracl
 
 The username/password/schema can be modified to reflect the real values in your Oracle instance. Also, in the case the DB layout is created manually, we can comment the control directive `database-ddl-create`.
 
+Also, as we are going to use the sequence instead of the identity, we have to add the next snippet to `definitions.qry`
+
+    metagen-global-sequence SIMPLE_SEQUENCE;
+
 After all these changes the best approach is to restart the IDE. The basic layout is the next one
 
 [[10min-2b.png]]
