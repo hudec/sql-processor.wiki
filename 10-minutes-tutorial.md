@@ -134,10 +134,12 @@ with
 
 and
 
+    ddls = DDLLoader.getDDLs(this.getClass(), "hsqldb.ddl");
     connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
 
 with
     
+    ddls = DDLLoader.getDDLs(this.getClass(), "oracle.ddl");
     connection = DriverManager.getConnection("jdbc:oracle:thin:@127.0.0.1:1521:xe", "simple", "simple");
 
 The username/password/schema can be modified to reflect the real values in your Oracle instance.
