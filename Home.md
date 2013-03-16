@@ -20,9 +20,9 @@ The SQL Processor is available from the next Maven repos:
 
 The SQL Processor Javadoc is available at
 
-* [[http://sql-processor.org/javadoc/2.0.0/core/index.html]]
-* [[http://sql-processor.org/javadoc/2.0.0/hibernate/index.html]]
-* [[http://sql-processor.org/javadoc/2.0.0/spring/index.html]]
+* [[http://sql-processor.org/javadoc/2.1.0/core/index.html]]
+* [[http://sql-processor.org/javadoc/2.1.0/hibernate/index.html]]
+* [[http://sql-processor.org/javadoc/2.1.0/spring/index.html]]
 
 The SQL Processor Eclipse Plugin is available from the next P2 repos:
 * [[http://sql-processor.org/plugins/milestones/]]
@@ -33,7 +33,14 @@ The SQL Processor Eclipse Plugin is available from the next P2 repos:
 
 ## News
 
-### March 10th, 2013 - new SQLEP and SQLP snapshots
+### March 16th, 2013 - Version 2.1.0
+
+The SQLP 2.1.0 and SQLEP 1.4.0 are ready. More details can be found in the upcoming [[SQLP 2.1 and SQLEP 1.4 Tutorial]]. 
+
+The SQLEP can be downloaded from P2 repository or directly from 
+
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.4.0.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.4.0.jar]]
 
 The SQLP 2.1.0 and SQLEP 1.4.0 snapshots are ready. More details can be found in the upcoming [[SQLP 2.1 and SQLEP 1.4 Tutorial]]. 
 
