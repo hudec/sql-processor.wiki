@@ -97,23 +97,7 @@ The username/password/schema can be modified to reflect the real values in your 
 
 After all these changes the best approach is to restart the IDE. The basic layout is the next one
 
-[[10min-2.png]]
-
-The next step is to replace the identity `SEL1` (used in HSQLDB) with the sequence `SIMPLE_SEQUENCE`. In the `definitions.qry` replace 
-
-    metagen-global-identity SEL1;
-
-with
-
-    metagen-global-sequence SEQ1;
-
-and in `statements.qry`
-
-    SEL1(OPT)=call identity(); 
-
-with
-
-    SEQ1(OPT)=select SIMPLE_SEQUENCE.nextval from dual;
+[[10min-2b.png]]
 
 Just to verify the DB layout is established, delete the next two rows from `definitions.qry`
 
