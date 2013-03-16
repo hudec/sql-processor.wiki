@@ -152,3 +152,13 @@ To prevent DB recreation on every `Main` execution, replace
 with
 
     sqlSession.executeBatch(new String[] { "delete from contact", "delete from person" });
+
+###More samples
+At [[https://github.com/hudec/sql-processor/tree/master/simple-samples]] you can find the same simple samples for the next databases
+
+* DB2
+* HSQLDB
+* Informix
+* MySQL
+* Oracle
+* PostgreSQL
