@@ -114,19 +114,19 @@ Finally delete in `statements.qry` all the content, press CRTL-SPACE and use the
 
 The next step is to replace in `Main` Java class the line (required only for advanced features)
 
-    factory.setFilter(SqlFeature.HSQLDB);
-
-with
-
-    factory.setFilter(SqlFeature.ORACLE);
-
-next
-
     DriverManager.registerDriver(new org.hsqldb.jdbcDriver());
 
 with
 
     DriverManager.registerDriver(new oracle.jdbc.OracleDriver());
+
+next
+
+    factory.setFilter(SqlFeature.HSQLDB);
+
+with
+
+    factory.setFilter(SqlFeature.ORACLE);
 
 and
 
