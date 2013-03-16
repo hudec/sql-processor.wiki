@@ -42,8 +42,6 @@ The SQLEP can be downloaded from P2 repository or directly from
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.4.0.jar]]
 * [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.4.0.jar]]
 
-The SQLP 2.1.0 and SQLEP 1.4.0 snapshots are ready. More details can be found in the upcoming [[SQLP 2.1 and SQLEP 1.4 Tutorial]]. 
-
 ### February 16th, 2013 - new SQLEP 1.3.1
 
 The SQLEP 1.3.1 is ready. More details can be found in [[SQLEP 1.3.1 Tutorial]]. The SQLEP can be downloaded from P2 repository or directly from 
