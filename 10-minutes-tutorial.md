@@ -1,5 +1,4 @@
-###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
-###Notice - The presented sample requires at least SQLP 2.0.0 and SQLEP 1.3.1
+###Notice - The tutorial is updated for SQLP 2.1 and SQLEP 1.4 / Back to [[Tutorials]]
 
 The SQL Processor (SQLP) is the runtime engine processing the META SQL statements. The SQL Processor Eclipse Plugin (SQLEP) enables smart edition of the SQLP artifacts including the META SQL statements. Next you can find a tutorial, how to setup a simple JDBC application using SQLP and SQLEP in a couple of minutes. 
 
@@ -154,9 +153,6 @@ with
     connection = DriverManager.getConnection("jdbc:oracle:thin:@127.0.0.1:1521:xe", "simple", "simple");
 
 The username/password/schema can be modified to reflect the real values in your Oracle instance.
-
-###Notice
-Oracle XE doesn't return in `DatabaseMetaData.getIndexInfo()` index type 3, but 1. This is the reason the SQLEP 1.3.1 should be used.
 
 ###Notice
 To prevent DB recreation on every `Main` execution, replace
