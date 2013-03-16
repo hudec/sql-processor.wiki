@@ -9,7 +9,7 @@ The best IDE for the new version of the SQL Processor development is **STS**, th
 * EMF - Eclipse Modeling Framework SDK	2.8.3
 * MWE 2 language SDK	2.3.0
 * MWE 2 runtime SDK	2.3.0
-* Xpand SDK	1.2.1
+* Xpand SDK	1.2.1 (updated to 1.3.0)
 * Xtext SDK	2.3.1
 
 ###STS for the SQLP 1.9.0+ and SQLEP 1.2.0+
