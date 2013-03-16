@@ -9,7 +9,7 @@ How to setup the IDE can be found at [[IDE Setup and Coding Standards]].
 ###2. Project creation
 There are two Maven archetypes, we can use to establish the basic application infrastructure - one for JDBC stack and one for Spring stack (for more info please see [[Stacks Tutorial]]). Next we are going to create the simple JDBC application:
 
-    mvn archetype:generate -DarchetypeGroupId=org.sqlproc -DarchetypeArtifactId=sqlproc-archetype-simple-jdbc -DgroupId=org.sample -DartifactId=simple -Dversion=1.0-SNAPSHOT -Dpackage=org.sample -DarchetypeVersion=2.0.0
+    mvn archetype:generate -DarchetypeGroupId=org.sqlproc -DarchetypeArtifactId=sqlproc-archetype-simple-jdbc -DgroupId=org.sample -DartifactId=simple -Dversion=1.0-SNAPSHOT -Dpackage=org.sample -DarchetypeVersion=2.1.0 -DarchetypeCatalog=https://oss.sonatype.org/content/groups/public
 
 Of course, the supplied values can be changed based on the target application. For more info regarding the Maven archetypes, please see [[http://maven.apache.org/archetype/maven-archetype-plugin/]].
 
@@ -31,7 +31,6 @@ The rest artifacts are generated from this DB model
 
 So the only manually written code is Java class `Main`. All artifacts are described in the Wiki Tutorials located at [[Tutorials]].
 
-
 ###4. Change database type
 We'd like to use the same simple DB layout, but this time in Oracle. The DDL script `oracle.ddl` should be located in the same directory, as `definitions.qry`:
 
@@ -50,8 +49,7 @@ We'd like to use the same simple DB layout, but this time in Oracle. The DDL scr
     )
     
     ALTER TABLE PERSON ADD CONSTRAINT PK_PERSON
-        PRIMARY KEY (ID)
-    
+      PRIMARY KEY (ID)
     CREATE INDEX IX_PERSON_LAST_NAME ON PERSON (LAST_NAME)
 
     CREATE TABLE CONTACT (
@@ -62,11 +60,9 @@ We'd like to use the same simple DB layout, but this time in Oracle. The DDL scr
     )
 
     ALTER TABLE CONTACT ADD CONSTRAINT PK_CONTACT
-        PRIMARY KEY (ID)
-    
+      PRIMARY KEY (ID)
     ALTER TABLE CONTACT ADD CONSTRAINT FK_CONTACT_PERSON
-        FOREIGN KEY (PERSON_ID) REFERENCES PERSON (ID) ON DELETE CASCADE
-    
+      FOREIGN KEY (PERSON_ID) REFERENCES PERSON (ID) ON DELETE CASCADE
 
 We can use for example local Oracle XE (or any other Oracle instance), as it's described at [[Catalog (Spring) Sample]]. The same is true regarding Oracle JDBC driver, which should be installed in local Maven repository.
 
