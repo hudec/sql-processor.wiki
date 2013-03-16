@@ -110,7 +110,7 @@ Next delete in `pojo.qry` everything between `package org.sample.model {` and th
 
 Similarly delete in `dao.qry` everything between `package org.sample.dao {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **daogen** to recreate POJOs.  All related Java classes in `src-gen` are recreated.
 
-Finally delete in `statements.qry` everything after `SEQ1(OPT)=select SIMPLE_SEQUENCE.nextval from dual;` put the cursor after this line, press CRTL-SPACE and use the template **metagen** to recreate POJOs. 
+Finally delete in `statements.qry` all the content, press CRTL-SPACE and use the template **metagen** to recreate META SQL statements. 
 
 The next step is to replace in `Main` Java class the line (required only for advanced features)
 
