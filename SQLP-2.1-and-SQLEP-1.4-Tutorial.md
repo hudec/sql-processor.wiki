@@ -5,10 +5,13 @@ The new features of the SQL Processor (SQLP) version 2.1.0 and the SQL Processor
 * the direct DatabaseMetaData methods invocation
 * improved sequences and identities handling
 * extended simple samples for all kinds of databases
+* the 10 minutes Tutorial update
 
 ###The extended control directives
 
-## TODO
+
+
+### TODO
 
  #138 	DB2 simple sample 
  
