@@ -12,6 +12,20 @@ The new features of the SQL Processor (SQLP) version 2.1.0 and the SQL Processor
 ###The catalog filter
 Alongside the control directive `database-active-schema` there's a new control directive `database-in-catalog`. It enables the determination of the catalog as the filter for the database objects selection (for more info please see [[http://docs.oracle.com/javase/6/docs/api/java/sql/DatabaseMetaData.html]]). 
 
+###The database meta info
+We can ask for the database meta info like in the following code
+
+    database-show-database-info HSQL Database Engine,2.2.9,2,2;
+
+Simply set the cursor after the control control directive and press a Ctrl-Space.
+
+###The driver meta info
+We can ask for the JDBC driver meta info like in the following code
+
+    database-show-driver-info HSQL Database Engine Driver,2.2.9,2,2;
+
+Simply set the cursor after the control control directive and press a Ctrl-Space.
+
 ###The database type
 The POJO/DAO/META SQL generation is influenced by the type of the database. It is derived from the database meta information. In any case, it can be manually defined using the new control directive, as in the following code snippet
 
