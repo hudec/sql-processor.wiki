@@ -38,7 +38,7 @@ We can ask for the any `DatabaseMetaData` methods invocation output using the ne
 
     database-show-driver-output getSystemFunctions->DATABASE,IFNULL,USER;
 
-After the control directive there's a method name like `getSystemFunctions`. Pressing the CTRL-Space after the `->` the required information is presented.
+After the control directive there's a method name like `getSystemFunctions` in the previous example. Pressing the CTRL-Space after the `->` the required information is presented.
 
 ### TODO
 
