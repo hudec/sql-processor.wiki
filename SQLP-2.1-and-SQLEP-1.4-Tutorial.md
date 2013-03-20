@@ -1,3 +1,13 @@
+###Introduction
+The new features of the SQL Processor (SQLP) version 2.1.0 and the SQL Processor Eclipse Plugin (SQLEP) version 1.4.0 are
+
+* the extended control directives
+* the direct DatabaseMetaData methods invocation
+* improved sequences and identities handling
+* extended simple samples for all kinds of databases
+
+###The extended control directives
+
 ## TODO
 
  #138 	DB2 simple sample 
