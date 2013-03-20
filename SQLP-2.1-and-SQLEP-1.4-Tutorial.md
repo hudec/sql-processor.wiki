@@ -40,6 +40,8 @@ We can ask for the any `DatabaseMetaData` methods invocation output using the ne
 
 After the control directive there's a method name like `getSystemFunctions` in the previous example. Pressing the CTRL-Space after the `->` the required information is presented.
 
+###Improved sequences and identities handling
+
 ### TODO
 
  #138 	DB2 simple sample 
