@@ -33,6 +33,12 @@ We can ask for the JDBC driver meta info like in the following code
 
 Simply put the cursor after the control control directive and press a Ctrl-Space.
 
+###The DatabaseMetaData methods invocation
+We can ask for the any `DatabaseMetaData` methods invocation output using the new control directive like in the following code snippet
+
+    database-show-driver-output getSystemFunctions->DATABASE,IFNULL,USER;
+
+After the control directive there's a method name like `getSystemFunctions`. Pressing the CTRL-Space after the `->` the required information is presented.
 
 ### TODO
 
