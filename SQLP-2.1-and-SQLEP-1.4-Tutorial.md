@@ -9,8 +9,8 @@ The new features of the SQL Processor (SQLP) version 2.1.0 and the SQL Processor
 * extended simple samples for all kinds of databases
 * the 10 minutes Tutorial update
 
-###The extended control directives
-
+###The catalog filter
+Alongside the control directive `database-active-schema` there's a new control directive `database-in-catalog`. It enables the determination of the catalog as the filter for the database objects selection (for more info please see [[http://docs.oracle.com/javase/6/docs/api/java/sql/DatabaseMetaData.html]]). 
 
 
 ### TODO
