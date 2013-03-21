@@ -48,14 +48,14 @@ The updated SQLP is able to handle the sequences and identities automatically, w
     factory.setMetaFilesNames("statements.qry");
     factory.setFilter(SqlFeature.HSQLDB);
 
-In this case in the META SQL INSERT statement it's enough to use the real sequence name, like for the next HSQLDB sample
+In this case it's enough to use the real sequence name in the META SQL INSERT statement, like in the next HSQLDB sample
 
     INSERT_CONTACT(CRUD,final=,inx=Contact,outx=Contact,tab=contact)=
       insert into %%CONTACT (%ID, %PERSON_ID, %ADDRESS, %PHONE_NUMBER)
       {= values (:id(seq=SIMPLE_SEQUENCE), :person.id, :address, :phoneNumber) }
     ;
  
-or the identity abbreviation `IDSEL`, like for the next MySQL sample)
+or the identity abbreviation `IDSEL`, like in the next MySQL sample
 
     INSERT_CONTACT(CRUD,final=,inx=Contact,outx=Contact,tab=contact)=
       insert into %%CONTACT (%PERSON_ID, %ADDRESS, %PHONE_NUMBER)
@@ -73,6 +73,9 @@ The supported databases are
 *   PostgreSQL
 
 The excellent examples presenting these features are located at [[https://github.com/hudec/sql-processor/tree/master/simple-samples]].
+
+###Improved sequences and identities statements generation
+The SQLEP is able to generate the sequences statements (described in [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#sequences]]) or identities statements (described in [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#identities]]).
 
 ### TODO
 
