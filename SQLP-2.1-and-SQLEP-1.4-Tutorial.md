@@ -41,12 +41,26 @@ We can ask for the any `DatabaseMetaData` methods invocation output using the ne
 After the control directive there's a method name like `getSystemFunctions` in the previous example. Pressing the CTRL-Space after the `->` the required information is presented.
 
 ###Improved sequences and identities handling
-The sequences and identities usage is described in [[https://github.com/hudec/sql-processor/wiki/CRUD-Tutorial#insert-statement]]. The SQLEP is able to generate the sequences statements (described in [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#sequences]]) or identities statements (described in [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#identities]]).
-The updated SQLP is able to handle the sequences and identities automatically, without the necessity to specify the related statements. The only requirement is to define the database type in the runtime, like in the following example
+The sequences and identities usage is described in [[https://github.com/hudec/sql-processor/wiki/CRUD-Tutorial#insert-statement]]. 
+The updated SQLP is able to handle the sequences and identities automatically, without the necessity to specify the related statements. The main requirement is to define the database type in the runtime, like in the following example
 
     JdbcEngineFactory factory = new JdbcEngineFactory();
     factory.setMetaFilesNames("statements.qry");
     factory.setFilter(SqlFeature.HSQLDB);
+
+In this case in the META SQL INSERT statement it's enough to use the real sequence name, like for the next HSQLDB sample
+
+    INSERT_CONTACT(CRUD,final=,inx=Contact,outx=Contact,tab=contact)=
+      insert into %%CONTACT (%ID, %PERSON_ID, %ADDRESS, %PHONE_NUMBER)
+      {= values (:id(seq=SIMPLE_SEQUENCE), :person.id, :address, :phoneNumber) }
+    ;
+ 
+or the identity abbreviation `IDSEL`, like for the next MySQL sample)
+
+    INSERT_CONTACT(CRUD,final=,inx=Contact,outx=Contact,tab=contact)=
+      insert into %%CONTACT (%PERSON_ID, %ADDRESS, %PHONE_NUMBER)
+      {= values (:id(idsel), :person.id, :address, :phoneNumber) }
+    ;
 
 The supported databases are
 
