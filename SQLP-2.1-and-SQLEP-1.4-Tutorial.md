@@ -84,7 +84,7 @@ or
 
     metagen-generate-identities;
 
-In this case the SQLEP is trying to the best, and the output can be used as the first step for the next manual optimization.
+In this case the SQLEP is trying do the best, and the output can be used as the first step for the next manual optimization.
 
 ### TODO
 
