@@ -86,6 +86,16 @@ or
 
 In this case the SQLEP is trying do the best, and the output can be used as the first step for the next manual optimization.
 
+###10 minutes Tutorial update
+The [[10 minutes Tutorial]] is updated. The simple sample set-up is much simple. Also the transition from one database type to another one is very simple. At he same time at [[https://github.com/hudec/sql-processor/tree/master/simple-samples]] you can find the simple samples for the next databases
+
+* DB2
+* HSQLDB
+* Informix
+* MySQL
+* Oracle
+* PostgreSQ
+
 ### TODO
 
  #138 	DB2 simple sample 
