@@ -76,6 +76,15 @@ The excellent examples presenting these features are located at [[https://github
 
 ###Improved sequences and identities statements generation
 The SQLEP is able to generate the sequences statements (described in [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#sequences]]) or identities statements (described in [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#identities]]).
+There's a new way, how to force these artifacts generation using the control directive 
+
+    metagen-generate-sequences;
+
+or
+
+    metagen-generate-identities;
+
+In this case the SQLEP is trying to the best, and the output can be used as the first step for the next manual optimization.
 
 ### TODO
 
