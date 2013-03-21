@@ -96,6 +96,23 @@ The [[10 minutes Tutorial]] is updated. The simple sample set-up is much simple.
 * Oracle
 * PostgreSQ
 
+###Improved META SQL generation
+At [[https://github.com/hudec/sql-processor/wiki/Optional-features#search-based-on-text-fragments]] there's described the usage of **LIKE** in the META SQL statements. The standard fashion, how the SQLEP generates the META SQL statements is the next one
+
+* for all String base values the WHERE part of the generated statement contains the SQL fragment like in the next sample
+
+    {& UPPER(%p.FIRST_NAME) like :+firstName }
+
+* for all not-String base values the WHERE part of the generated statement contains the SQL fragment like in the next sample
+
+    {& %p.DATE_OF_BIRTH = :dateOfBirth }
+
+This behaviour can be changed using the control directives
+
+    metagen-like-columns PERSON DATE_OF_BIRTH;
+    metagen-not-like-columns PERSON FIRST_NAME;
+
+
 ### TODO
 
  #138 	DB2 simple sample 
