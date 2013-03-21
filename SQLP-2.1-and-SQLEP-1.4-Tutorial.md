@@ -101,11 +101,11 @@ At [[https://github.com/hudec/sql-processor/wiki/Optional-features#search-based-
 
 * for all String base values the WHERE part of the generated statement contains the SQL fragment like in the next sample
 
-    {& UPPER(%p.FIRST_NAME) like :+firstName }
+    `{& UPPER(%p.FIRST_NAME) like :+firstName }`
 
 * for all not-String base values the WHERE part of the generated statement contains the SQL fragment like in the next sample
 
-    {& %p.DATE_OF_BIRTH = :dateOfBirth }
+    `{& %p.DATE_OF_BIRTH = :dateOfBirth }`
 
 This behaviour can be changed using the control directives
 
@@ -113,36 +113,3 @@ This behaviour can be changed using the control directives
     metagen-not-like-columns PERSON FIRST_NAME;
 
 
-### TODO
-
- #138 	DB2 simple sample 
- 
- #136 	Proposals: add -> where appropriate 
-
- #135 	Generic DatabaseMetaData method invocation output 
-
- #134 	Catalog directive 
-
- #133 	Informix simple sample 
-
- #129 	Show database and driver info
-
- #128 	Update archetypes for the latest SQLP and SQLEP
-
- #127 	Cut semicolon at the end of the DDL
-
- #126 	DB Tables from several projects are mixed
-
- #125 	Advanced templates don't work for empty files with no directives
-
- #124 	Some attributes in where part of the SQL should be searched using like
-
- #123 	Attributes in DAO should have modifier protected
-
- #122 	Improved sequences and identities handling
-
- #121 	Simple samples for all kinds of databases
-
- #115 	Generate sequences based on DB
-
- #118 	POJOs from several projects are mixed 
