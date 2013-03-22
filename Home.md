@@ -33,6 +33,18 @@ The SQL Processor Eclipse Plugin is available from the next P2 repos:
 
 ## News
 
+### March 22th, 2013
+
+The SQLP 2.1.1 and SQLEP 1.5.0 snapshots are ready. The main goals are
+
+* the pojogen generates POJO based on DB procedures and functions
+* more to come
+
+The SQLEP can be downloaded directly from 
+
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.5.0-SNAPSHOT.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.5.0-SNAPSHOT.jar]]
+
 ### March 21th, 2013
 
 The tutorial [[SQLP 2.1 and SQLEP 1.4 Tutorial]] is ready.
