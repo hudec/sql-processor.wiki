@@ -33,11 +33,12 @@ The SQL Processor Eclipse Plugin is available from the next P2 repos:
 
 ## News
 
-### March 22th, 2013
+### March 27th, 2013
 
 The SQLP 2.1.1 and SQLEP 1.5.0 snapshots are ready. The main goals are
 
-* the pojogen generates POJO based on DB procedures and functions
+* the pojogen generates POJOs based on DB procedures and functions (Oracle, HSQLDB)
+* the metagen generates META SQL statements based on DB procedures and functions (Oracle, HSQLDB)
 * more to come
 
 The SQLEP can be downloaded directly from 
