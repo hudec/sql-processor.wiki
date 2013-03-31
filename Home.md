@@ -30,6 +30,7 @@ The SQL Processor Eclipse Plugin is available from the next P2 repos:
 
 ###The primary SQL Processor site can be found at [[http://sql-processor.org/]]
 ###All the Tutorials and the Reference Guide can be found at [[Tutorials]]
+###Using free continuous integration service [[https://buildhive.cloudbees.com/job/hudec/job/sql-processor/]]
 
 ## News
 
