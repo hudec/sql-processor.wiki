@@ -27,9 +27,9 @@ The SQL Processor Javadoc is available at
 * [[http://sql-processor.org/javadoc/2.1.1/spring/index.html]]
 
 ###More resources
-* the primary SQL Processor site can be found at [[http://sql-processor.org/]]
-* all the Tutorials and the Reference Guide can be found at [[Tutorials]]
-* continuous integration at [[https://buildhive.cloudbees.com/job/hudec/job/sql-processor/]]
+* The primary SQL Processor site can be found at [[http://sql-processor.org/]]
+* All the Tutorials and the Reference Guide can be found at [[Tutorials]]
+* Continuous integration at [[https://buildhive.cloudbees.com/job/hudec/job/sql-processor/]]
 
 ## News
 
