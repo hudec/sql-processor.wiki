@@ -12,6 +12,8 @@ Based on the inputs the final SQL query/statement is generated. The parameters a
 
 The **SQL Processor Eclipse Plugin (SQLEP)** enables smart edition of the SQL Processor (SQLP) artifacts, POJO and DAO modelling and SQLP artifacts generation based on DB model (including all META SQL statements, POJO and DAO Java code).
 
+This site is primarily dedicated to the SQLP. The SQLEP can found at https://github.com/hudec/sql-processor-eclipse/wiki.
+
 ###Available resources
 The SQL Processor is available from the next Maven repos:
 
@@ -24,31 +26,22 @@ The SQL Processor Javadoc is available at
 * [[http://sql-processor.org/javadoc/2.1.0/hibernate/index.html]]
 * [[http://sql-processor.org/javadoc/2.1.0/spring/index.html]]
 
-The SQL Processor Eclipse Plugin is available from the next P2 repos:
-* [[http://sql-processor.org/plugins/milestones/]]
-* [[http://sql-processor.org/plugins/releases/]]
-
-###The primary SQL Processor site can be found at [[http://sql-processor.org/]]
-###All the Tutorials and the Reference Guide can be found at [[Tutorials]]
-###Continuous integration at [[https://buildhive.cloudbees.com/job/hudec/job/sql-processor/]]
+###More resourced
+* the primary SQL Processor site can be found at [[http://sql-processor.org/]]
+* all the Tutorials and the Reference Guide can be found at [[Tutorials]]
+* continuous integration at [[https://buildhive.cloudbees.com/job/hudec/job/sql-processor/]]
 
 ## News
 
-### April 7th, 2013
+### April 10th, 2013
 
-The SQLP 2.1.1 and SQLEP 1.5.0 snapshots are ready. The main goals are
+The SQLP and SQLEP code and sites have been split 
+* SQLP [[https://github.com/hudec/sql-processor]]
+* SQLEP [[https://github.com/hudec/sql-processor-eclipse]]
 
-* the pojogen generates POJOs based on DB procedures and functions
-* the metagen generates META SQL statements based on DB procedures and functions
-* the daogen generates DAOs based on DB procedures and functions
-* supported databases: Oracle, HSQLDB, MySQL, PostgreSQL, Informix, DB2
-* Archetypes updated, JDBC and Spring stack
-* Simple samples updated for all supported databases
+### April 9th, 2013 - Version 2.1.1
 
-The SQLEP can be downloaded directly from 
-
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.5.0-SNAPSHOT.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.5.0-SNAPSHOT.jar]]
+At the same time the SQLP 2.1.1 is ready. This version is devoted to SQLEP 1.5.0. More details can be found in the upcoming [[SQLP 2.1.1 and SQLEP 1.5 Tutorial]].
 
 ### March 21th, 2013
 
