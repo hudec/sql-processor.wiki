@@ -41,7 +41,7 @@ The SQLP and SQLEP code and sites have been split
 
 ### April 9th, 2013 - Version 2.1.1
 
-At the same time the SQLP 2.1.1 is ready. This version is devoted to SQLEP 1.5.0. More details can be found in the upcoming [[SQLP 2.1.1 and SQLEP 1.5 Tutorial]].
+The SQLP version 2.1.1 is ready and released. This version is primarily devoted to the SQLEP 1.5.0. More details can be found in the upcoming [[SQLP 2.1.1 and SQLEP 1.5 Tutorial]].
 
 ### March 21th, 2013
 
