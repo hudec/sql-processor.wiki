@@ -154,31 +154,15 @@ Similarly delete in `dao.qry` everything between `package org.sample.dao {` and 
 
 Finally delete in `statements.qry` all the content, press CRTL-SPACE and use the template **metagen** to recreate META SQL statements. 
 
-The next step is to replace in `Main` Java class the line (required only for advanced features)
+The next step is to replace in `Main` Java class the constant values with the next ones
 
-    DriverManager.registerDriver(new org.hsqldb.jdbcDriver());
-
-with
-
-    DriverManager.registerDriver(new oracle.jdbc.OracleDriver());
-
-next
-
-    factory.setFilter(SqlFeature.HSQLDB);
-
-with
-
-    factory.setFilter(SqlFeature.ORACLE);
-
-and
-
-    ddls = DDLLoader.getDDLs(this.getClass(), "hsqldb.ddl");
-    connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
-
-with
-    
-    ddls = DDLLoader.getDDLs(this.getClass(), "oracle.ddl");
-    connection = DriverManager.getConnection("jdbc:oracle:thin:@127.0.0.1:1521:xe", "simple", "simple");
+    private static final Driver JDBC_DRIVER = new oracle.jdbc.OracleDriver();
+    private static final String DB_URL = "jdbc:oracle:thin:@127.0.0.1:1521:xe";
+    private static final String DB_USER = "simple";
+    private static final String DB_PASSWORD = "simple";
+    private static final String DB_TYPE = SqlFeature.ORACLE;
+    private static final String DB_DDL = "oracle.ddl";
+    private static final String[] DB_CLEAR = new String[] { "delete from contact", "delete from person" };
 
 The username/password/schema can be modified to reflect the real values in your Oracle instance.
 
