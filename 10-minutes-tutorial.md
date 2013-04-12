@@ -34,8 +34,11 @@ So the only manually written code is Java class `Main`. All artifacts are descri
 We'd like to use the same simple DB layout, but this time in Oracle. The DDL script `oracle.ddl` should be located in the same directory, as `definitions.qry`:
 
     DROP SEQUENCE SIMPLE_SEQUENCE
+
     DROP TABLE CONTACT CASCADE CONSTRAINTS
+
     DROP TABLE PERSON CASCADE CONSTRAINTS
+
     CREATE SEQUENCE SIMPLE_SEQUENCE INCREMENT BY 1 START WITH 100
 
     CREATE TABLE PERSON (
