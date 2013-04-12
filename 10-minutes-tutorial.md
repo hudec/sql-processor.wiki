@@ -36,7 +36,6 @@ We'd like to use the same simple DB layout, but this time in Oracle. The DDL scr
     DROP SEQUENCE SIMPLE_SEQUENCE
     DROP TABLE CONTACT CASCADE CONSTRAINTS
     DROP TABLE PERSON CASCADE CONSTRAINTS
-
     CREATE SEQUENCE SIMPLE_SEQUENCE INCREMENT BY 1 START WITH 100
 
     CREATE TABLE PERSON (
@@ -49,7 +48,8 @@ We'd like to use the same simple DB layout, but this time in Oracle. The DDL scr
     
     ALTER TABLE PERSON ADD CONSTRAINT PK_PERSON
       PRIMARY KEY (ID)
-    CREATE INDEX IX_PERSON_LAST_NAME ON PERSON (LAST_NAME)
+
+    CREATE  INDEX IX_PERSON_LAST_NAME ON PERSON (LAST_NAME)
 
     CREATE TABLE CONTACT (
       ID NUMBER(19) NOT NULL,
@@ -60,8 +60,56 @@ We'd like to use the same simple DB layout, but this time in Oracle. The DDL scr
 
     ALTER TABLE CONTACT ADD CONSTRAINT PK_CONTACT
       PRIMARY KEY (ID)
+
     ALTER TABLE CONTACT ADD CONSTRAINT FK_CONTACT_PERSON
       FOREIGN KEY (PERSON_ID) REFERENCES PERSON (ID) ON DELETE CASCADE
+
+    CREATE OR REPLACE PROCEDURE new_person (newid OUT NUMBER, date_of_birth IN DATE, ssn IN VARCHAR2, first_name IN VARCHAR2, last_name IN VARCHAR2)
+    IS
+    BEGIN
+    --   DECLARE
+       BEGIN
+          SELECT simple_sequence.nextval INTO newid FROM dual;
+          INSERT INTO PERSON (ID, FIRST_NAME, LAST_NAME, DATE_OF_BIRTH, SSN) 
+          VALUES (newid, first_name, last_name, date_of_birth, ssn);
+       END;
+    END new_person;
+
+    CREATE OR REPLACE FUNCTION NEW_PERSON_RET_RS (date_of_birth IN DATE, ssn IN VARCHAR2, first_name IN VARCHAR2, last_name IN VARCHAR2)
+    RETURN SYS_REFCURSOR
+    AS 
+      result_cur SYS_REFCURSOR;
+    BEGIN
+       DECLARE
+         newid NUMBER(19);
+       BEGIN
+          SELECT simple_sequence.nextval INTO newid FROM dual;
+          INSERT INTO PERSON (ID, FIRST_NAME, LAST_NAME, DATE_OF_BIRTH, SSN) 
+          VALUES (newid, first_name, last_name, date_of_birth, ssn);
+          OPEN result_cur FOR SELECT * FROM PERSON WHERE ID = newid;
+          RETURN result_cur;
+       END;
+    END new_person_ret_rs;
+
+    CREATE OR REPLACE PROCEDURE NEW_PERSON_OUT_RS (result_cur IN OUT SYS_REFCURSOR, date_of_birth IN DATE, ssn IN VARCHAR2, first_name IN VARCHAR2, last_name IN VARCHAR2)
+    AS 
+    BEGIN
+       DECLARE
+         newid NUMBER(19);
+       BEGIN
+          SELECT simple_sequence.nextval INTO newid FROM dual;
+          INSERT INTO PERSON (ID, FIRST_NAME, LAST_NAME, DATE_OF_BIRTH, SSN) 
+          VALUES (newid, first_name, last_name, date_of_birth, ssn);
+          OPEN result_cur FOR SELECT * FROM PERSON WHERE ID = newid;
+       END;
+    END new_person_out_rs;
+
+    CREATE OR REPLACE FUNCTION AN_HOUR_BEFORE (t IN DATE)
+    RETURN DATE
+    AS 
+    BEGIN
+       RETURN t - INTERVAL '1' HOUR;
+    END an_hour_before;
 
 We can use for example local Oracle XE (or any other Oracle instance), as it's described at [[Catalog (Spring) Sample]]. The same is true regarding Oracle JDBC driver, which should be installed in local Maven repository.
 
