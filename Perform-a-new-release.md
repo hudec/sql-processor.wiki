@@ -11,7 +11,6 @@ make it public at http://pgp.mit.edu:11371/<br>
 ### Prepare the new release - archetypes and samples
 gedit ~/git/sql-processor/scripts/change-version-partial.xml<br>
 1.9.1-SNAPSHOT to 1.9.1<br>
-and<br>
 cd ~/git/sql-processor/scripts/<br>
 ant -f change-version-partial.xml<br>
 cd ~/git/sql-processor<br>
@@ -41,7 +40,6 @@ http://repo2.maven.org/maven2/org/sqlproc/<br>
 ### Prepare the next release - archetypes and samples
 gedit ~/git/sql-processor/scripts/change-version-partial.xml<br>
 1.9.1 to 1.9.2-SNAPSHOT<br>
-and<br>
 cd ~/git/sql-processor/scripts/<br>
 ant -f change-version-partial.xml<br>
 cd ~/git/sql-processor<br>
@@ -55,6 +53,7 @@ git push<br>
 mvn deploy<br>
 
 ### Make javadoc public<br>
+cd ~/git/sql-processor<br>
 git co sql-processor-parent-1.9.1<br>
 mvn javadoc:javadoc<br>
 mkdir -p ~/git/hudec.github.com/javadoc/1.9.1/core<br>
@@ -78,28 +77,20 @@ cd ~/git/sql-processor.wiki/<br>
 git pull<br>
 
 ### Do the new release and prepare the next release - SQLEP
-cd ~/git/sql-processor/sql-processor-eclipse<br>
+cd ~/git/sql-processor-eclipse<br>
 mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.2<br>
 sed -i  's/.qualifier//g' org.sqlproc.dsl.updatesite/category.xml<br>
 mvn clean install<br>
-cd ~/git/hudec.github.com/plugins/releases/<br>
-find . -name "*.jar" -exec git rm {} \;<br>
-unzip ~/git/sql-processor/sql-processor-eclipse/org.sqlproc.dsl.updatesite/target/org.sqlproc.dsl.updatesite-1.2.2.zip<br>
-git add .<br>
-git ci -m "SQLEP 1.2.2"<br>
-git push<br>
-cd ~/git/sql-processor/sql-processor-eclipse/<br>
 git add .<br>
 git ci -m "[maven-release-plugin] prepare release sql-processor-eclipse-1.2.2"<br>
 git tag -a -m "[maven-release-plugin] prepare release sql-processor-eclipse-1.2.2" sql-processor-plugin-1.2.2<br>
 git push<br>
 git push --tags<br>
 <br>
-cd ~/git/sql-processor/sql-processor-eclipse<br>
+cd ~/git/sql-processor-eclipse<br>
 mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.3-SNAPSHOT<br>
 sed -i 's/1.2.2/1.2.3\.qualifier/g' org.sqlproc.dsl.updatesite/category.xml<br>
 mvn clean install<br>
-cd ~/git/sql-processor/sql-processor-eclipse/<br>
 git add .<br>
 git ci -m "[maven-release-plugin] prepare for next development iteration"<br>
 git push<br>
