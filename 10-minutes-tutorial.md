@@ -94,19 +94,6 @@ We'd like to use the same simple DB layout, but this time in Oracle. The DDL scr
        END;
     END new_person_ret_rs;
 
-    CREATE OR REPLACE PROCEDURE NEW_PERSON_OUT_RS (result_cur IN OUT SYS_REFCURSOR, date_of_birth IN DATE, ssn IN VARCHAR2, first_name IN VARCHAR2, last_name IN VARCHAR2)
-    AS 
-    BEGIN
-       DECLARE
-         newid NUMBER(19);
-       BEGIN
-          SELECT simple_sequence.nextval INTO newid FROM dual;
-          INSERT INTO PERSON (ID, FIRST_NAME, LAST_NAME, DATE_OF_BIRTH, SSN) 
-          VALUES (newid, first_name, last_name, date_of_birth, ssn);
-          OPEN result_cur FOR SELECT * FROM PERSON WHERE ID = newid;
-       END;
-    END new_person_out_rs;
-
     CREATE OR REPLACE FUNCTION AN_HOUR_BEFORE (t IN DATE)
     RETURN DATE
     AS 
@@ -152,7 +139,7 @@ Also, as we are going to use the sequence instead of the identity, we have to ad
 
 After all these changes the best approach is to restart the IDE. The basic layout is the next one
 
-[[10min-2b.png]]
+[[10min-2c.png]]
 
 Just to verify the DB layout is established, delete the next two rows from `definitions.qry`
 
