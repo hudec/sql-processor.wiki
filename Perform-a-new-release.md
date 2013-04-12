@@ -108,12 +108,12 @@ cd ~/git/hudec.github.com<br>
 git add .<br>
 git ci -m "SQLEP 1.2.2"<br>
 git push<br>
-edit https://github.com/hudec/sql-processor/wiki - update SQLEP reference<br>
+edit https://github.com/hudec/sql-processor-eclipse/wiki - update SQLEP reference<br>
 cd ~/git/sql-processor-eclipse<br>
 git co master<br>
 git st<br>
 
-### settings.xml content - 
+### settings.xml content - no more required for SQLP 2+
     <?xml version="1.0" encoding="UTF-8"?>
     <settings>
         <localRepository>/home/hudec/.m2/repository</localRepository>
