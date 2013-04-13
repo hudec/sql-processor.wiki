@@ -44,4 +44,5 @@ Before any SQLP/SQLEP usage, the IDE should be prepared  as is described in [[ID
 * [[SQLP 2.0 and SQLEP 1.3 Tutorial]] - new grammars (ANTLR and XText)
 * [[SQLEP 1.3.1 Tutorial]] - extended index generation handling, some fixes
 * [[SQLP 2.1 and SQLEP 1.4 Tutorial]] - improved DatabaseMetaData based directives
+* [[SQLP 2.1.1 and SQLEP 1.5 Tutorial]] - the artifacts generated based on DB procedures and functions
 
