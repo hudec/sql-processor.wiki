@@ -112,7 +112,31 @@ The parameters are the same as for `list()` methods, but instead of returning th
 ###New SQLP modifier anyset
 Basic modifiers for SQLP input values are described at [[https://github.com/hudec/sql-processor/wiki/Input-values#more-modifiers]]. The new modifier `anyset` is used with the collections input values. Let's say we have the next META SQL statement for database rows deletion
 
+    DELETE_CONTACT(CRUD)=
+      delete from CONTACT
+      {= where
+        {& %ID in :ids }
+      }
+    ;
 
+The standard SQLP behaviour is 
+* in the case the attribute ids (of any collection type) is null, the condition won't become a part of the final SQL statement. As a consequence, all rows are in this case deleted.
+* in the case the attribute ids (of any collection type) is empty, the condition won't become a part of the final SQL statement. As a consequence, all rows are in this case deleted.
+
+To prevent this accidental deletion, the next modifiers can be used
+
+    DELETE_CONTACT(CRUD)=
+      delete from CONTACT
+      {= where
+        {& %ID in :ids(anyset,notnull) }
+      }
+    ;
+
+The standard SQLP behaviour in this case is 
+* in the case the attribute ids (of any collection type) is null, the Exception is raised due to `notnull` modifier usage
+* in the case the attribute ids (of any collection type) is empty, the condition `ID in (null)` will become a part of the final SQL statement. As a consequence, no rows are in this case deleted. 
+
+The only exception is DB2, for which `(null)` isn't a valid SQL condition.
 
 
 
