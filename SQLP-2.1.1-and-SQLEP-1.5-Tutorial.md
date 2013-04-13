@@ -103,7 +103,10 @@ The method `anHourBefore` has the modifier `callFunction`, which is in fact the 
 As it can bee seen, all every procedure there's a one method in `ProceduresDao` and for every function there's a one method in `FunctionsDao`.
 
 ###New generated DAO method count()
-
+The basic generated DAO scaffold methods are described at [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-modelling#methods]]. The SQLEP 1.5 generates also the next methods used to count the database rows based on some criteria
+* public int count(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
+* public int count(Pojo pojo)
+ 
 TODO
 
 
