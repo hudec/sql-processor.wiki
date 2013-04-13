@@ -30,9 +30,13 @@ Next the template `procedures` should be used to generate the following snippet 
     procedure newPerson NEW_PERSON;
     procedure newPersonRetRs NEW_PERSON_RET_RS;
 
-Some of the procedures are in fact functions, like `AN_HOUR_BEFORE` in this sample. Unfortunately the JDBC class `DatabaseMetaData` for every database returns another set in meta data, ant mostly these data not not complete or correct. So we can used another advanced template `functions`, which is used to correct the definitions of some database procedures in the current schema. Just put the cursor anywhere in the `definitions.qry`, press CTRL-Space and pick up the `functions`:
+Some of the procedures are in fact functions, like `AN_HOUR_BEFORE` in this sample. Unfortunately the JDBC class `DatabaseMetaData` for every database returns another set of meta data, and mostly these data are not complete or correct. So we can used another advanced template `functions`, which is used to correct the definitions of some database procedures in the current schema. Just put the cursor anywhere in the `definitions.qry`, press CTRL-Space and pick up the `functions`:
 
     function anHourBefore AN_HOUR_BEFORE;
+
+Both templates can return also some system database procedures or functions. Just delete the lines not required in your application.
+
+Another lack of the JDBC 
 
 TODO
 
