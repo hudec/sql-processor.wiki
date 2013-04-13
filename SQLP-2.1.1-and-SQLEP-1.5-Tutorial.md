@@ -11,6 +11,18 @@ The new features of the SQL Processor (SQLP) version 2.1.1 and the SQL Processor
 * Simple samples updated for all supported databases
 * new SQLP modifier `anyset`
 
+###Procedures
+We can use the advanced template `procedures`, which loads the definitions of all database procedures in the current schema. Let's have the database structure, as is used in the simple sample based on HSQLDB [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/hsqldb.ddl]]. We should use the next control directives in the `definitions.qry`, as is described in SQLEP 1.2.x Changes Tutorial, to establish connection to the target database:
+
+    database-is-online;
+    database-jdbc-driver org.hsqldb.jdbcDriver;
+    database-has-url jdbc:hsqldb:mem:sqlproc;
+    database-login-username sa;
+    database-login-password "";
+    database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.qry
+
+The complete `definitions.qry` can be found at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/definitions.qry]].
+
 TODO
 
 
