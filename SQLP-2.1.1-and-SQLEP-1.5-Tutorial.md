@@ -23,6 +23,8 @@ We can use the advanced template `procedures`, which loads the definitions of al
 
 The complete `definitions.qry` can be found at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/definitions.qry]].
 
+Next the template `procedures` should be used to generate the following snippet in `definitions.qry`
+
 TODO
 
 
