@@ -102,6 +102,8 @@ The method `anHourBefore` has the modifier `callFunction`, which is in fact the 
 
 As it can bee seen, all every procedure there's a one method in `ProceduresDao` and for every function there's a one method in `FunctionsDao`.
 
+###New generated DAO method count()
+
 TODO
 
 
