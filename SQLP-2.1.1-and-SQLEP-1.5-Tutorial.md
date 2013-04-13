@@ -13,7 +13,7 @@ The new features of the SQL Processor (SQLP) version 2.1.1 and the SQL Processor
 * new SQLP modifier `anyset`
 
 ###Procedures and functions
-We can use the advanced template `procedures`, which loads the definitions of all database procedures in the current schema. Let's have the database structure, as is used in the simple sample based for HSQLDB database [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/hsqldb.ddl]]. We should use the next control directives in the `definitions.qry`, as is described in [[SQLEP 1.2.x Changes Tutorial]], to establish connection to the target database:
+We can use the advanced template **procedures**, which loads the definitions of all database procedures in the current schema. Let's have the database structure, as is used in the simple sample based for HSQLDB database [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/hsqldb.ddl]]. We should use the next control directives in the `definitions.qry`, as is described in [[SQLEP 1.2.x Changes Tutorial]], to establish connection to the target database:
 
     database-is-online;
     database-jdbc-driver org.hsqldb.jdbcDriver;
@@ -24,13 +24,13 @@ We can use the advanced template `procedures`, which loads the definitions of al
 
 The complete `definitions.qry` can be found at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/definitions.qry]].
 
-Next the template `procedures` should be used to generate the following snippet in `definitions.qry`. Just put the cursor anywhere in the `definitions.qry`, press CTRL-Space and pick up the `procedures`:
+Next the template **procedures** should be used to generate the following snippet in `definitions.qry`. Just put the cursor anywhere in the `definitions.qry`, press CTRL-Space and pick up the **procedures**:
 
     procedure anHourBefore AN_HOUR_BEFORE;
     procedure newPerson NEW_PERSON;
     procedure newPersonRetRs NEW_PERSON_RET_RS;
 
-Some of the procedures are in fact functions, like `AN_HOUR_BEFORE` in this sample. Unfortunately the JDBC class `DatabaseMetaData` for every database returns another set of meta data, and mostly these data are not complete or correct. So we can used another advanced template `functions`, which is used to correct the definitions of some database procedures in the current schema. Just put the cursor anywhere in the `definitions.qry`, press CTRL-Space and pick up the `functions`:
+Some of the procedures are in fact functions, like `AN_HOUR_BEFORE` in this sample. Unfortunately the JDBC class `DatabaseMetaData` for every database returns another set of meta data, and mostly these data are not complete or correct. So we can used another advanced template **functions**, which is used to correct the definitions of some database procedures in the current schema. Just put the cursor anywhere in the `definitions.qry`, press CTRL-Space and pick up the **functions**:
 
     function anHourBefore AN_HOUR_BEFORE;
 
@@ -46,7 +46,13 @@ In the case the procedure or function returns result set, we have to use the con
 
     metagen-procedure-result-set NEW_PERSON_RET_RS PERSON;
 
-The next step is very easy - just to regenerate POJOs, DAOs and META SQLs. 
+Next delete in `pojo.qry` everything between `package org.sample.model {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **pojogen** to recreate POJOs. All related Java classes in `src-gen` are recreated. We can see that for every procedure or function a new POJO is created. This POJO holds all input/output parameters used to invoke the procedure or function.
+
+Similarly delete in `dao.qry` everything between `package org.sample.dao {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **daogen** to recreate POJOs.  All related Java classes in `src-gen` are recreated.
+
+Finally delete in `statements.qry` all the content, press CRTL-SPACE and use the template **metagen** to recreate META SQL statements. 
+
+
 
 TODO
 
