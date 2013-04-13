@@ -35,7 +35,7 @@ The SQL Processor Javadoc is available at
 
 ### April 13th, 2013
 
-The new tutorial [[SQLP 2.1.1 and SQLEP 1.5 Tutorial]] is finished.
+The new tutorial [[SQLP 2.1.1 and SQLEP 1.5 Tutorial]] is ready.
 
 ### April 10th, 2013
 
