@@ -8,7 +8,7 @@ The new features of the SQL Processor (SQLP) version 2.1.1 and the SQL Processor
 * the daogen generates DAOs based on DB procedures and functions
 * supported databases: Oracle, HSQLDB, MySQL, PostgreSQL, Informix, DB2
 * extended DAO modelling grammar
-* new generated DAO method count()
+* new generated DAO method `count()`
 * Archetypes updated, JDBC and Spring stack
 * Simple samples updated for all supported databases
 * new SQLP modifier `anyset`
@@ -107,9 +107,11 @@ The basic generated DAO scaffold methods are described at [[https://github.com/h
 * public int count(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
 * public int count(Pojo pojo)
 
-The parameters are the as as for `list()` methods, but instead of returning the rows, it returns the count of rows. The search criteria for the rows selection are provided in `pojo` parameter.
+The parameters are the same as for `list()` methods, but instead of returning the rows, it returns the count of rows. The search criteria for the rows selection are provided in `pojo` parameter.
  
-TODO
+###New SQLP modifier anyset
+Basic modifiers for SQLP input values are described at [[https://github.com/hudec/sql-processor/wiki/Input-values#more-modifiers]]. The new modifier `anyset` is used with the collections input values. Let's say we have the next META SQL statement for database rows deletion
+
 
 
 
