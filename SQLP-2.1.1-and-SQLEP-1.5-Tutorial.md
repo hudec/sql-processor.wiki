@@ -8,6 +8,7 @@ The new features of the SQL Processor (SQLP) version 2.1.1 and the SQL Processor
 * the daogen generates DAOs based on DB procedures and functions
 * supported databases: Oracle, HSQLDB, MySQL, PostgreSQL, Informix, DB2
 * extended DAO modelling grammar
+* new generated DAO method count()
 * Archetypes updated, JDBC and Spring stack
 * Simple samples updated for all supported databases
 * new SQLP modifier `anyset`
@@ -52,7 +53,34 @@ Similarly delete in `dao.qry` everything between `package org.sample.dao {` and 
 
 Finally delete in `statements.qry` all the content, press CRTL-SPACE and use the template **metagen** to recreate META SQL statements.  The re-created `statements.qry` can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/statements.qry]]. 
 
+The final step is a pleasure - just used the generated code
 
+        // function
+        AnHourBefore anHourBefore = new AnHourBefore();
+        anHourBefore.setT(new java.sql.Timestamp(new Date().getTime()));
+        java.sql.Timestamp result = main.getFunctionsDao().anHourBefore(anHourBefore);
+        Assert.assertNotNull(result);
+
+        // procedures
+        NewPerson newPerson = new NewPerson();
+        newPerson.setFirstName("Maruska");
+        newPerson.setLastName("Maruskova");
+        newPerson.setSsn("999888777");
+        newPerson.setDateOfBirth(getAge(1969, 11, 1));
+        main.getProceduresDao().newPerson(newPerson);
+        Assert.assertNotNull(newPerson.getNewid());
+
+        NewPersonRetRs newPersonRetRs = new NewPersonRetRs();
+        newPersonRetRs.setFirstName("Beruska");
+        newPersonRetRs.setLastName("Beruskova");
+        newPersonRetRs.setSsn("888777666");
+        newPersonRetRs.setDateOfBirth(getAge(1969, 1, 21));
+        list = main.getProceduresDao().newPersonRetRs(newPersonRetRs);
+        Assert.assertNotNull(list);
+        Assert.assertEquals(1, list.size());
+        Assert.assertNotNull(list.get(0).getId());
+
+The complete code can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java]].
 
 TODO
 
