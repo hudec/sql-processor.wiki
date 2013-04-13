@@ -82,6 +82,26 @@ The final step is a pleasure - just used the generated code
 
 The complete code can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java]].
 
+###Extended DAO modelling
+The basic DAO modelling can be found at [[SQLEP 1.2.x DAO modelling]]. To support the procedures and functions, this grammar has been enhanced, as it can be seen in the next model
+
+    final dao ProceduresDao {
+      callUpdate newPerson _void ::: newPerson ::NewPerson
+      callQuery newPersonRetRs :java.util.List<:Person> ::: newPersonRetRs ::NewPersonRetRs
+    }
+
+    final dao FunctionsDao {
+      callFunction anHourBefore :java.sql.Timestamp ::: anHourBefore ::AnHourBefore
+    }
+
+The method `newPerson` has the modifier `callUpdate`, which is in fact the method used in the SQLP runtime (for more info please see the `SqlProcedureEngine`). Next there's a result type. In this case it's `_void`, so the procedure doesn't return any value. After the `:::` there's a list of procedure/method parameters. For the generated DAO there's only one parameter - the generated POJO for procedure or function. This POJO holds all real input/output parameters. In this case it's a POJO `NewPerson`.
+
+The method `newPersonRetRs` has the modifier `callQuery`, which is in fact the method used in the SQLP runtime (for more info please see the `SqlProcedureEngine`). Next there's a result type. In this case it's `java.util.List<:Person>`, so the procedure returns a list of POJO `Person`. After the `:::` there's a list of procedure/method parameters. For the generated DAO there's only one parameter - the generated POJO for procedure or function. This POJO holds all real input/output parameters. In this case it's a POJO `NewPersonRetRs`.
+
+The method `anHourBefore` has the modifier `callFunction`, which is in fact the method used in the SQLP runtime (for more info please see the `SqlProcedureEngine`). Next there's a result type. In this case it's `java.sql.Timestamp`, so the function returns a timestamp. After the `:::` there's a list of procedure/method parameters. For the generated DAO there's only one parameter - the generated POJO for procedure or function. This POJO holds all real input/output parameters. In this case it's a POJO `AnHourBefore`.
+
+As it can bee seen, all every procedure there's a one method in `ProceduresDao` and for every function there's a one method in `FunctionsDao`.
+
 TODO
 
 
