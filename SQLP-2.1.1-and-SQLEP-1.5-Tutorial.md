@@ -106,6 +106,8 @@ As it can bee seen, all every procedure there's a one method in `ProceduresDao` 
 The basic generated DAO scaffold methods are described at [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-modelling#methods]]. The SQLEP 1.5 generates also the next methods used to count the database rows based on some criteria
 * public int count(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
 * public int count(Pojo pojo)
+
+The parameters are the as as for `list()` methods, but instead of returning the rows, it returns the count of rows. The search criteria for the rows selection are provided in `pojo` parameter.
  
 TODO
 
