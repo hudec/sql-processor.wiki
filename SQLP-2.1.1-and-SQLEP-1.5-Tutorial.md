@@ -7,11 +7,12 @@ The new features of the SQL Processor (SQLP) version 2.1.1 and the SQL Processor
 * the metagen generates META SQL statements based on DB procedures and functions
 * the daogen generates DAOs based on DB procedures and functions
 * supported databases: Oracle, HSQLDB, MySQL, PostgreSQL, Informix, DB2
+* extended DAO modelling grammar
 * Archetypes updated, JDBC and Spring stack
 * Simple samples updated for all supported databases
 * new SQLP modifier `anyset`
 
-###Procedures
+###Procedures and functions
 We can use the advanced template `procedures`, which loads the definitions of all database procedures in the current schema. Let's have the database structure, as is used in the simple sample based for HSQLDB database [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/hsqldb.ddl]]. We should use the next control directives in the `definitions.qry`, as is described in [[SQLEP 1.2.x Changes Tutorial]], to establish connection to the target database:
 
     database-is-online;
@@ -23,7 +24,15 @@ We can use the advanced template `procedures`, which loads the definitions of al
 
 The complete `definitions.qry` can be found at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/definitions.qry]].
 
-Next the template `procedures` should be used to generate the following snippet in `definitions.qry`
+Next the template `procedures` should be used to generate the following snippet in `definitions.qry`. Just put the cursor anywhere in the `definitions.qry`, press CTRL-Space and pick up the `procedures`:
+
+    procedure anHourBefore AN_HOUR_BEFORE;
+    procedure newPerson NEW_PERSON;
+    procedure newPersonRetRs NEW_PERSON_RET_RS;
+
+Some of the procedures are in fact functions, like `AN_HOUR_BEFORE` in this sample. Unfortunately the JDBC class `DatabaseMetaData` for every database returns another set in meta data, ant mostly these data not not complete or correct. So we can used another advanced template `functions`, which is used to correct the definitions of some database procedures in the current schema. Just put the cursor anywhere in the `definitions.qry`, press CTRL-Space and pick up the `functions`:
+
+    function anHourBefore AN_HOUR_BEFORE;
 
 TODO
 
