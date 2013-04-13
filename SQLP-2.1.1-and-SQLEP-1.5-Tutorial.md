@@ -42,7 +42,11 @@ Another lack of the JDBC drivers is that they don't return the meta data regardi
 
 As obvious, everywhere the content assist can be utilized, like to pick up the correct function name `AN_HOUR_BEFORE` or the required META type `stamp`.
 
-Similarly 
+In the case the procedure or function returns result set, we have to use the control directive `metagen-procedure-result-set` or `metagen-function-result-set` to supply the info regarding this result set. For example in the following snippet the procedure `NEW_PERSON_RET_RS` returns the rows of table `PERSON`
+
+    metagen-procedure-result-set NEW_PERSON_RET_RS PERSON;
+
+The next step is very easy - just to regenerate POJOs, DAOs and META SQLs. 
 
 TODO
 
