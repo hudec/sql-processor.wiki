@@ -36,7 +36,13 @@ Some of the procedures are in fact functions, like `AN_HOUR_BEFORE` in this samp
 
 Both templates can return also some system database procedures or functions. Just delete the lines not required in your application.
 
-Another lack of the JDBC 
+Another lack of the JDBC drivers is that they don't return the meta data regarding functions' result. For example the Oracle JDBC driver is fine, but the HSQLDB is missing this feature. We can use the next control directive to fix up the missing info, like in the next code snippet
+
+    metagen-function-result AN_HOUR_BEFORE stamp;
+
+As obvious, everywhere the content assist can be utilized, like to pick up the correct function name `AN_HOUR_BEFORE` or the required META type `stamp`.
+
+Similarly 
 
 TODO
 
