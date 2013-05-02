@@ -33,6 +33,12 @@ The SQL Processor Javadoc is available at
 
 ## News
 
+### May 2nd, 2013 - new SQLP snapshot
+
+The SQLP 2.2.0 snapshots is ready. The main goal is
+
+* a dynamic SQL operator `:==`. For more info please see [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/test/java/org/sqlproc/engine/impl/TestOperators.java]].
+
 ### April 13th, 2013
 
 The new tutorial [[SQLP 2.1.1 and SQLEP 1.5 Tutorial]] is ready.
