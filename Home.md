@@ -22,9 +22,9 @@ The SQL Processor is available from the next Maven repos:
 
 The SQL Processor Javadoc is available at
 
-* [[http://sql-processor.org/javadoc/2.1.1/core/index.html]]
-* [[http://sql-processor.org/javadoc/2.1.1/hibernate/index.html]]
-* [[http://sql-processor.org/javadoc/2.1.1/spring/index.html]]
+* [[http://sql-processor.org/javadoc/2.2.0/core/index.html]]
+* [[http://sql-processor.org/javadoc/2.2.0/hibernate/index.html]]
+* [[http://sql-processor.org/javadoc/2.2.0/spring/index.html]]
 
 ###More resources
 * The primary SQL Processor site can be found at [[http://sql-processor.org/]]
@@ -33,11 +33,15 @@ The SQL Processor Javadoc is available at
 
 ## News
 
-### May 2nd, 2013 - new SQLP snapshot
+### May 10th, 2013 - Version 2.2.0
 
-The SQLP 2.2.0 snapshots is ready. The main goal is
+The SQLP version 2.2.0 is ready and released. The main goal is
 
 * a dynamic SQL operator `:==`. For more info please see [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/test/java/org/sqlproc/engine/impl/TestOperators.java]].
+* updated simple samples for dynamic SQL operator usage
+* updated simple samples for enumerations usage (generated based on check column constraints using SQLEP 1.6.0)
+
+More details can be found in the upcoming [[SQLP 2.2.0 and SQLEP 1.6 Tutorial]].
 
 ### April 13th, 2013
 
