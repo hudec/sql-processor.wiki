@@ -220,7 +220,7 @@ In the case of any problem this behaviour can be disabled using the control dire
     pojogen-skip-check-constraints;
 
 ###Annotations
-To enable modelling POJOs, which can be used for example for JPA based framework, the Xtext grammar has been extended. This is rather experimental feature. The best approach is to see an example
+To enable modelling POJOs, which can be used for example in JPA based frameworks, the Xtext grammar has been extended. This is rather experimental feature. The best approach is to see an example
 
     package org.sqlproc.sample.catalog.model {
 
@@ -239,3 +239,11 @@ To enable modelling POJOs, which can be used for example for JPA based framework
         ...
 
 The full sample can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/catalog-jpa/business/src/main/resources/pojo.qry]].
+
+For every **POJO** there can be a couple of annotations using the prefix `@`. For every POJO attribute there can be a couple of annotations using the prefix `@`. For every POJO **getter** there can be a couple of annotations using the prefix `@@`. Finally for every POJO **setter** there can be a couple of annotations using the prefix `@@@`. Of course these annotations are going to be in the generated Java source files. 
+
+Neither SQLP nor SQLEP internally works with annotations. So their definition is rather orthogonal for them. To preserve their definitions in `pojo.qry` in the case the POJOs are generated from DB, the next approach is recommended
+
+* do not make POJOs definitions final (so delete this modifier in the case it's used)
+* generate POJOs based on DB using the template pojogen. All annotations already defined for the generated POJOs are automatically taken into new POJOs definitions.
+* delete old POJOs definitions
