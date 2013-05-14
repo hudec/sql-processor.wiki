@@ -179,5 +179,32 @@ The values follow one of the next patterns
 For every modelled Enum the SQLEP generates one Java source file. In the runtime the SQLP automatically recognise the enumerations. More info can be found at [[Enumerations]].
 
 ###Enumerations based on constraints
+Let say we have the next (HSQLDB) DDL
+
+    CREATE TABLE PERSON
+    ...
+    ALTER TABLE PERSON ADD CONSTRAINT CHECK_PERSON_GENDER
+      CHECK (GENDER IN ('M', 'F', '0'))
+    ;
+    CREATE TABLE CONTACT
+    ALTER TABLE CONTACT ADD CONSTRAINT FK_CONTACT_PERSON
+      FOREIGN KEY (PERSON_ID) REFERENCES PERSON (ID) ON DELETE CASCADE
+    ;
+The complete DDL can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/hsqldb.ddl]].
+
+The SQLEP automatically recognise these column check constraints. For every such constraint it generates one Enum definition in `pojo.qry`. The name of this enumeration is composed of the table name and the column name. For this DDL the enumeration are generated as it can be seen in the previous paragraph. The POJOs have the enumeration based attributes
+
+    pojo Contact serializable 1 operators {
+      id : java.lang.Long primaryKey index 1
+      type :: ContactType required
+      ...
+    }
+
+    pojo Person serializable 1 operators {
+      id : java.lang.Long primaryKey index 1
+      gender :: PersonGender required
+      ...
+    }
+
 
 TODO
