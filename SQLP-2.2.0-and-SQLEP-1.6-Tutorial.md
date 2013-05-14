@@ -63,6 +63,28 @@ After POJOs generation we can see in `pojo.qry` that new modifier `operators` is
 
 In the generated JAVA source file we can see, that for every attribute `id`, `firstName` (,...) there are also STRING attributes `idOp`, `firstNameOp`, and so on. The usage in the runtime is rather straihtforward
 
- 
+    Contact contact = new Contact();
+    contact.setPhoneNumber("444-555-6666");
+    contact.setPhoneNumberOp("<>");
+
+In this case the WHERE fragment
+
+    {& %c.PHONE_NUMBER ::= :phoneNumber }
+
+is evaluated in the runtime
+
+    AND c.PHONE_NUMBER <> ?
+
+In the case the attribute `phoneNumberOp` is null, the SQL fragment in the runtime is
+
+    AND c.PHONE_NUMBER <> ?
+
+We can assign one special value to the operator
+
+    contact.setPhoneNumberOp("is null");
+     
+In this case the value of the attribute `phoneNumber` is ignored and the SQL fragment in the runtime is
+
+    AND c.PHONE_NUMBER is null
 
 TODO
