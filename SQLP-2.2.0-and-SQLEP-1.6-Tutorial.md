@@ -139,5 +139,31 @@ In this case the value of the attribute `phoneNumber` is ignored and the SQL fra
 For more usage please see the sample [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java]].
 
 ###Enumerations
+The Xtext grammar has been extended to enable enumerations modelling. The enums definition is simple
+
+    enum PersonGender serializable 1  {
+      value : java.lang.String
+      MALE ::: "M"
+      FEMALE ::: "F"
+      UNKNOWN ::: "0"
+    }
+
+So inside the package there are enums' definitions
+
+      enum PersonGender {
+        ...
+      }
+
+Enum can be accompanied with the modifiers
+
+* prefix `final` - the Enum definition won't be overwritten in the case the pojos are generated from DB model
+* postfix `extends AnotherPojo` - the result Java class extends AnotherPojo class
+* postfix `serializable someNumber` - the result Java class is serializable with the specific value of serialVersionUID
+
+Inside the Enum there are attribute and values definitions. The attribute can be of type `String` or `Integer`
+
+    value : java.lang.String
+
+
 
 TODO
