@@ -35,11 +35,15 @@ Every SQL operator is evaluated in the context of the related dynamic/static inp
 
       {& %c.ID ::= :id }
 
-the dynamic SQL operator is related to the dynamic input attribute `:id`. In the SQL fragment
+the dynamic SQL operator is related to the dynamic input attribute `:id`. In the case there's a dynamic input attribute `idOp`, which is not null, it's value is used for this operator. In the SQL fragment
 
       {& %c.TYPE $$= :type }
 
-the static SQL operator is related to the dynamic input attribute `:type`.
+the static SQL operator is related to the dynamic input attribute `:type`. In the case there's a static input attribute `typeOp`, which is not null, it's value is used for this operator. The advanced SQL operator notation can be
+
+      {& %c.ID ::Op1 :id }
+ 
+The `Op1` can be in fact any identifier. In this case the related input attribute is `idOp1`.
 
 
 
