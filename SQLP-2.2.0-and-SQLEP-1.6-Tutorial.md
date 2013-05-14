@@ -49,7 +49,7 @@ We can force the SQLEP to generate SQL operators in `SELECT` queries using next 
 
     metagen-generate-operators;
 
-At the same time we can force the SQLEP to generate seecial attributes in POJOS for SQL operators using next control directive
+At the same time we can force the SQLEP to generate special attributes in POJOs for SQL operators using next control directive
 
     pojogen-generate-operators Op;
 
