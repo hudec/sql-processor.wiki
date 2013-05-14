@@ -206,5 +206,18 @@ The SQLEP automatically recognise these column check constraints. For every such
       ...
     }
 
+This feature is available for the next databases
 
+* DB2
+* HSQLDB
+* Informix
+* MySQL
+* Oracle
+* PostgreSQL
+
+In the case of any problem this behaviour can be disabled using the control directive
+
+    pojogen-skip-check-constraints;
+
+###Annotations
 TODO
