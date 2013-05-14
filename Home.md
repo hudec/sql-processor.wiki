@@ -33,6 +33,10 @@ The SQL Processor Javadoc is available at
 
 ## News
 
+### May 14th, 2013
+
+The new tutorial [[SQLP 2.2.0 and SQLEP 1.6 Tutorial]] is ready.
+
 ### May 10th, 2013 - Version 2.2.0
 
 The SQLP version 2.2.0 is ready and released. The main goals are
