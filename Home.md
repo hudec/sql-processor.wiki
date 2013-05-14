@@ -37,7 +37,7 @@ The SQL Processor Javadoc is available at
 
 The SQLP version 2.2.0 is ready and released. The main goals are
 
-* a dynamic SQL operator `:==`. For more info please see [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/test/java/org/sqlproc/engine/impl/TestOperators.java]].
+* new SQL operators `::=` and `$$=`. For more info please see [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/test/java/org/sqlproc/engine/impl/TestOperators.java]].
 * updated simple samples for dynamic SQL operator usage
 * updated simple samples for enumerations usage (generated based on check column constraints using SQLEP 1.6.0)
 
