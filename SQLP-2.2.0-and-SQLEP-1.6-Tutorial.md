@@ -13,7 +13,7 @@ The new features of the SQL Processor (SQLP) version 2.2.0 and the SQL Processor
 * updated simple samples for dynamic SQL operator usage
 * updated simple samples for enumerations usage
 
-###Dynamic SQL operator
+###Dynamic/Static SQL operators
 The WHERE part of the META SQL query can be written in the next fashion
 
     {= where
