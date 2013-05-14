@@ -71,7 +71,7 @@ In this case the WHERE fragment
 
     {& %c.PHONE_NUMBER ::= :phoneNumber }
 
-is evaluated in the runtime
+is evaluated in the runtime to
 
     AND c.PHONE_NUMBER <> ?
 
