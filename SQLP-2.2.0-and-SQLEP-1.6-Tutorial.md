@@ -55,13 +55,13 @@ At the same time we can force the SQLEP to generate special attributes in POJOs 
 
 After POJOs generation we can see in `pojo.qry` that new modifier `operators` is used with the value `Op`
 
-    pojo Person serializable 1 operators Op {
+    pojo Contact serializable 1 operators Op {
       id : java.lang.Long primaryKey index 1
-      firstName : java.lang.String required
-      lastName : java.lang.String required index 2
+      person :: Person required index 2
+      phoneNumber : java.lang.String
     ...
 
-In the generated JAVA source file we can see, that for every attribute `id`, `firstName` (,...) there are also STRING attributes `idOp`, `firstNameOp`, and so on. The usage in the runtime is rather straihtforward
+In the generated JAVA source file we can see, that for every attribute `id`, `firstName` (,...) there are also STRING attributes `idOp`, `firstNameOp`, and so on. The usage in the runtime is rather straightforward
 
     Contact contact = new Contact();
     contact.setPhoneNumber("444-555-6666");
@@ -77,7 +77,7 @@ is evaluated in the runtime to
 
 In the case the attribute `phoneNumberOp` is null, the SQL fragment in the runtime is
 
-    AND c.PHONE_NUMBER <> ?
+    AND c.PHONE_NUMBER = ?
 
 We can assign one special value to the operator
 
@@ -86,5 +86,58 @@ We can assign one special value to the operator
 In this case the value of the attribute `phoneNumber` is ignored and the SQL fragment in the runtime is
 
     AND c.PHONE_NUMBER is null
+
+###SQL operators and Maps
+To prevent bloating POJOs with lot of attributes, special Map based attribute can be utilized. For this case we can use the next control directive
+
+    pojogen-generate-operators;
+
+After POJOs generation we can see in `pojo.qry` that new modifier `operators` is used 
+
+    pojo Contact serializable 1 operators {
+      id : java.lang.Long primaryKey index 1
+      person :: Person required index 2
+      phoneNumber : java.lang.String
+    ...
+
+In the generated JAVA source file we can see the new enumeration `OpAttribute`, which defines values for every attribute
+
+    public enum OpAttribute {
+      id, person, type, address, phoneNumber
+    }
+
+and finally the map with a couple of methods
+
+    private Map<String, String> operators;
+
+In the case in the runtime the SQLP doesn't find the attributes `xxxOp`, it tries this map to get values for the SQL operators. The usage is again rather straightforward
+
+    Contact contact = new Contact();
+    contact.setPhoneNumber("444-555-6666");
+    contact.setOp("<>", Contact.OpAttribute.phoneNumber);
+
+In this case the WHERE fragment
+
+    {& %c.PHONE_NUMBER ::= :phoneNumber }
+
+is evaluated in the runtime to
+
+    AND c.PHONE_NUMBER <> ?
+
+In the case there is no value for `Contact.OpAttribute.phoneNumber`, the SQL fragment in the runtime is
+
+    AND c.PHONE_NUMBER = ?
+
+We can assign one special value to the operator
+
+    contact.setNullOp(Contact.OpAttribute.phoneNumber);
+     
+In this case the value of the attribute `phoneNumber` is ignored and the SQL fragment in the runtime is
+
+    AND c.PHONE_NUMBER is null
+
+For more usage please see the sample [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java]].
+
+###Enumerations
 
 TODO
