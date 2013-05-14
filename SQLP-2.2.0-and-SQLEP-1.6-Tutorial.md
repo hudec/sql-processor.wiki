@@ -176,6 +176,6 @@ The values follow one of the next patterns
       SYMBOLIC_NAME ::: "String value"
       SYMBOLIC_NAME ::: IntegerValue
 
-The SQLP automatically recognise in the runtime the enumerations. More info can be found at [[Enumerations]].
+For every modelled Enum the SQLEP generates one Java source file. The SQLP automatically recognise in the runtime the enumerations. More info can be found at [[Enumerations]].
 
 TODO
