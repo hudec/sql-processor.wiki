@@ -45,11 +45,11 @@ the static SQL operator is related to the dynamic input attribute `:type`. In th
  
 The `Op1` can be in fact any identifier. In this case the value of the input attribute `idOp1` is taken.
 
-We can force the SQLEP to generate SQL operators in `SELECT` queries using next control directive 
+We can force the SQLEP to generate SQL operators in `SELECT` queries using the next control directive 
 
     metagen-generate-operators;
 
-At the same time we can force the SQLEP to generate special attributes in POJOs for SQL operators using next control directive
+At the same time we can force the SQLEP to generate special attributes in POJOs for SQL operators using the next control directive
 
     pojogen-generate-operators Op;
 
