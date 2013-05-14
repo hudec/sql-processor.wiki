@@ -1,4 +1,4 @@
-###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+###Notice - The tutorial is updated for SQLP 2.2 and SQLEP 1.6 / Back to [[Tutorials]]
 
 ###Basic usage
 
