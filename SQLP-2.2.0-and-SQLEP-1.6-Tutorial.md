@@ -220,4 +220,22 @@ In the case of any problem this behaviour can be disabled using the control dire
     pojogen-skip-check-constraints;
 
 ###Annotations
-TODO
+To enable modelling POJOs, which can be used for example for JPA based framework, the Xtext grammar has been extended. This is rather experimental feature. The best approach is to see an example
+
+    package org.sqlproc.sample.catalog.model {
+
+      import javax.persistence.Entity
+      import javax.persistence.Table
+      ...
+
+      @Entity
+      @Table ::: name "ITEM"
+      @SequenceGenerator ::: name "seq_item", sequenceName "ITEM_SEQ", initialValue 100
+      pojo Item serializable 1 {
+        @Id
+        @GeneratedValue ::: strategy :GenerationType AUTO, generator "seq_item"
+        @Column ::: name "ITEMID"
+        itemid : java.lang.Long primaryKey index 1
+        ...
+
+The full sample can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/catalog-jpa/business/src/main/resources/pojo.qry]].
