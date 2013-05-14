@@ -49,10 +49,20 @@ We can force the SQLEP to generate SQL operators in `SELECT` queries using next 
 
     metagen-generate-operators;
 
-At the same time we can force the SQLEP to generate special attributes in POJOS for SQL operators using next control directive
+At the same time we can force the SQLEP to generate seecial attributes in POJOS for SQL operators using next control directive
 
-    pojogen-generate-operators;
+    pojogen-generate-operators Op;
 
+After POJOs generation we can see in `pojo.qry` that new modifier `operators` is used with the value `Op`
 
+    pojo Person serializable 1 operators Op {
+      id : java.lang.Long primaryKey index 1
+      firstName : java.lang.String required
+      lastName : java.lang.String required index 2
+    ...
+
+In the generated JAVA source file we can see, that for every attribute `id`, `firstName` (,...) there are also STRING attributes `idOp`, `firstNameOp`, and so on. The usage in the runtime is rather straihtforward
+
+ 
 
 TODO
