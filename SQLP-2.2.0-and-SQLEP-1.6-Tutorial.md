@@ -139,7 +139,14 @@ In this case the value of the attribute `phoneNumber` is ignored and the SQL fra
 For more usage please see the sample [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java]].
 
 ###Enumerations
-The Xtext grammar has been extended to enable enumerations modelling. The enums definition is simple
+The Xtext grammar has been extended to enable enumerations modelling. The Enum definition is simple
+
+    enum ContactType serializable 1  {
+      value : java.lang.Integer
+      HOME ::: 0
+      BUSSINESS ::: 1
+      ABROAD ::: 2
+    }
 
     enum PersonGender serializable 1  {
       value : java.lang.String
@@ -164,6 +171,11 @@ Inside the Enum there are attribute and values definitions. The attribute can be
 
     value : java.lang.String
 
+The values follow one of the next patterns
 
+      SYMBOLIC_NAME ::: "String value"
+      SYMBOLIC_NAME ::: IntegerValue
+
+The SQLP automatically recognise in the runtime the enumerations. More info can be found at [[Enumerations]].
 
 TODO
