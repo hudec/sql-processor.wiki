@@ -192,7 +192,14 @@ Let say we have the next (HSQLDB) DDL
     ;
 The complete DDL can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/hsqldb.ddl]].
 
-The SQLEP automatically recognise these column check constraints. For every such constraint it generates one Enum definition in `pojo.qry`. The name of this enumeration is composed of the table name and the column name. For this DDL the enumeration are generated as it can be seen in the previous paragraph. The POJOs have the enumeration based attributes
+The SQLEP automatically recognise these column check constraints. For every such constraint it generates one Enum definition in `pojo.qry`. The name of this enumeration is composed of the table name and the column name. We have only to assign the symbolic name for every enumeration value. This can be done in the following way
+
+    pojogen-rename-columns CONTACT_TYPE I0->HOME I1->BUSSINESS I2->ABROAD; 
+    pojogen-rename-columns PERSON_GENDER M->MALE F->FEMALE I0->UNKNOWN; 
+
+We can utilize of course the content assist using the Ctrl-SPACE.
+
+For the presented DDL the enumeration are generated as it can be seen in the previous paragraph. The POJOs have the enumeration based attributes
 
     pojo Contact serializable 1 operators {
       id : java.lang.Long primaryKey index 1
