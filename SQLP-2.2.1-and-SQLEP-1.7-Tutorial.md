@@ -10,3 +10,4 @@ TODO
 * first approach to establish complex web application
     * simple-backend based on Spring, SQLP and extdirectspring
     * simple-gui based on Ext JS
+* new control directive preserve-foreign-keys
