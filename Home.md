@@ -22,9 +22,9 @@ The SQL Processor is available from the next Maven repos:
 
 The SQL Processor Javadoc is available at
 
-* [[http://sql-processor.org/javadoc/2.2.0/core/index.html]]
-* [[http://sql-processor.org/javadoc/2.2.0/hibernate/index.html]]
-* [[http://sql-processor.org/javadoc/2.2.0/spring/index.html]]
+* [[http://sql-processor.org/javadoc/2.2.1/core/index.html]]
+* [[http://sql-processor.org/javadoc/2.2.1/hibernate/index.html]]
+* [[http://sql-processor.org/javadoc/2.2.1/spring/index.html]]
 
 ###More resources
 * The primary SQL Processor site can be found at [[http://sql-processor.org/]]
@@ -33,10 +33,9 @@ The SQL Processor Javadoc is available at
 
 ## News
 
-### May 26th, 2013 - new SQLP snapshot (Updated)
+### May 31th, 2013 - Version 2.2.1
 
-The SQLP 2.2.1 snapshot is ready. More details can be found in the upcoming [[SQLP 2.2.1 and SQLEP 1.7 Tutorial]].
-
+The SQLP version 2.2.1 is ready and released. More details can be found in the upcoming [[SQLP 2.2.1 and SQLEP 1.7 Tutorial]].
 
 ### May 15th, 2013 (Updated)
 
