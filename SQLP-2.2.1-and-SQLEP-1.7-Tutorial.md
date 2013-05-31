@@ -5,8 +5,6 @@ TODO
     * annotations for generated POJO metods
     * annotations for generated POJO static fields attributes
     * in annotations also reference to POJOs
-* pojogen for Ext JS
-* new sample based on Ext JS
 * improved SQLP exception logging
 * input values modifiers prefix !
 * new modifier !empty
