@@ -27,6 +27,14 @@ The complete set of annotation is
 * @@ - an attribute getter annotation
 * @@@ - an attribute setter annotation
 
+In the annotations the references to another entities can be used, as in the following snippet
+
+    @ModelAssociation ::: value :ModelAssociationType BELONGS_TO, model ::Person class
+
 The complex sample can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-backend/src/main/resources/pojo.qry]]. 
+
+### Improved SQLP exception logging
+In the case of any SQLP exception in the runtime the `SqlProcessorException` can contain the failed ANSI SQL command. It can be controlled using the option feature `LOG_SQL_COMMAND_FOR_EXCEPTION`. For the case of
+* false (a default value), the exception is seeded with the 
 
 TODO
