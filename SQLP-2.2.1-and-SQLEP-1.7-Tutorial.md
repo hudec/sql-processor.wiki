@@ -39,7 +39,7 @@ In the case of any SQLP exception in the runtime the `SqlProcessorException` can
 * true, the failed command is only logged 
 
 ###Improved modifiers
-The basic tutorials regarding the input value modifiers can be seen at [Input Values].  Now for all modifiers the prefix `!` can be used. It's meaning is the negation of the original modifier. At the same time a new modifier `!empty` was established. The typical usage is the next one
+The basic tutorials regarding the input value modifiers can be seen at [[Input Values]].  Now for all modifiers the prefix `!` can be used. It's meaning is the negation of the original modifier. At the same time a new modifier `!empty` was established. The typical usage is the next one
 
     DELETE_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
       delete from %%CONTACT
@@ -50,7 +50,7 @@ The basic tutorials regarding the input value modifiers can be seen at [Input Va
     ;
 
 ###The modifier anyset
-The modifier `anyset` was introduced in [SQLP-2.1.1-and-SQLEP-1.5-Tutoria]. Now also the modifier `any` can be used for the same purpose.
+The modifier `anyset` was introduced in [[SQLP-2.1.1-and-SQLEP-1.5-Tutoria]]. Now also the modifier `any` can be used for the same purpose.
 
 ###The foreign key in POJO
 For the association **many-to-one** in the POJO the attribute is of related class type. In some cases we want to establish also the attribute, which is in fact the foreign key. For example in the `definitions.qry` we have
