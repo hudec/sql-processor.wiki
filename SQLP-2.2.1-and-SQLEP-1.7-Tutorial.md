@@ -50,7 +50,7 @@ The basic tutorials regarding the input value modifiers can be seen at [[Input V
     ;
 
 ###The modifier anyset
-The modifier `anyset` was introduced in [[SQLP-2.1.1-and-SQLEP-1.5-Tutoria]]. Now also the modifier `any` can be used for the same purpose.
+The modifier `anyset` was introduced in [[SQLP-2.1.1-and-SQLEP-1.5-Tutorial]]. Now also the modifier `any` can be used for the same purpose.
 
 ###The foreign key in POJO
 For the association **many-to-one** in the POJO the attribute is of related class type. In some cases we want to establish also the attribute, which is in fact the foreign key. For example in the `definitions.qry` we have
