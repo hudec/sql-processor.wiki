@@ -18,5 +18,15 @@ The new features of the SQL Processor (SQLP) version 2.2.1 and the SQL Processor
 * new control directive preserve-foreign-keys
 
 ###Improved annotations
+The complete set of annotation is
+* @ - a POJO class annotation
+* @@ - a POJO constructor annotation
+* @@@ - a POJO static attributes annotation
+* @@@@ - a POJO overloaded methods annotation
+* @ - an attribute annotation
+* @@ - an attribute getter annotation
+* @@@ - an attribute setter annotation
+
+The complex sample can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-backend/src/main/resources/pojo.qry]]. 
 
 TODO
