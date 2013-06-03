@@ -46,4 +46,5 @@ Before any SQLP/SQLEP usage, the IDE should be prepared  as is described in [[ID
 * [[SQLP 2.1 and SQLEP 1.4 Tutorial]] - improved DatabaseMetaData based directives
 * [[SQLP 2.1.1 and SQLEP 1.5 Tutorial]] - the artifacts generated based on DB procedures and functions
 * [[SQLP 2.2.0 and SQLEP 1.6 Tutorial]] - the SQL operators, enumerations and annotations
+* [[SQLP 2.2.1 and SQLEP 1.7 Tutorial]] - improved annotations, modifiers and directives
 
