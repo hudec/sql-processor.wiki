@@ -49,4 +49,60 @@ The basic tutorials regarding the input value modifiers can be seen at [Input Va
       }
     ;
 
+###The modifier anyset
+The modifier `anyset` was introduced in [SQLP-2.1.1-and-SQLEP-1.5-Tutoria]. Now also the modifier `any` can be used for the same purpose.
+
+###The foreign key in POJO
+For the association **many-to-one** in the POJO the attribute is of related class type. In some cases we want to establish also the attribute, which is in fact the foreign key. For example in the `definitions.qry` we have
+
+    pojogen-preserve-foreign-keys CONTACT;
+
+In the generated `pojo.qry` we have 
+
+    person :: Person updateCol id->personId
+    personId : java.lang.Long createCol person->id  
+
+And in the generated Java class we have the following code
+
+    private Person person;
+  
+    public Person getPerson() {
+      return person;
+    }
+  
+    public void setPerson(Person person) {
+      this.person = person;
+      if (this.person != null)
+        this.personId = this.person.getId();
+    }
+  
+    public Contact _setPerson(Person person) {
+      this.person = person;
+      if (this.person != null)
+        this.personId = this.person.getId();
+      return this;
+    }
+
+    private Long personId;
+  
+    public Long getPersonId() {
+      return personId;
+    }
+  
+    public void setPersonId(Long personId) {
+      this.personId = personId;
+      if (this.person == null)
+          this.person = new Person();
+      this.person.setId(personId);
+    }
+  
+    public Contact _setPersonId(Long personId) {
+      this.personId = personId;
+      if (this.person == null)
+          this.person = new Person();
+      this.person.setId(personId);
+      return this;
+    }
+
+
 TODO
