@@ -105,6 +105,6 @@ And in the generated Java class we have the following code
     }
 
 ###The new web application sample
-This sample is still in the process of development. The case can be seen at
+This sample is still in the process of development. The sample can be seen at
 * [[https://github.com/hudec/sql-processor/tree/master/simple-samples/simple-backend]]
 * [[https://github.com/hudec/sql-processor/tree/master/simple-samples/simple-gui]]
