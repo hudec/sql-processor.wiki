@@ -35,6 +35,18 @@ The complex sample can be seen at [[https://github.com/hudec/sql-processor/blob/
 
 ### Improved SQLP exception logging
 In the case of any SQLP exception in the runtime the `SqlProcessorException` can contain the failed ANSI SQL command. It can be controlled using the option feature `LOG_SQL_COMMAND_FOR_EXCEPTION`. For the case of
-* false (a default value), the exception is seeded with the 
+* false (a default value), the exception is seeded with the failed command
+* true, the failed command is only logged 
+
+###Improved modifiers
+The basic tutorials regarding the input value modifiers can be seen at [Input Values].  Now for all modifiers the prefix `!` can be used. It's meaning is the negation of the original modifier. At the same time a new modifier `!empty` was established. The typical usage is the next one
+
+    DELETE_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
+      delete from %%CONTACT
+      {= where
+        {& %ID = :id(!empty) }
+        {& %VERSION = :version(!empty) }
+      }
+    ;
 
 TODO
