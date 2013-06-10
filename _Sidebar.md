@@ -1,7 +1,7 @@
 ##Table of Contents
 
 - [SQL Processor Home](https://github.com/hudec/sql-processor/wiki)
-- [SQL Processor News](https://github.com/hudec/sql-processor/wiki/SQLP-News)
+- [SQL Processor News](https://github.com/hudec/sql-processor/wiki/SQL-Processor-News)
 - [SQL Processor Eclipse Plugin Home](https://github.com/hudec/sql-processor-eclipse/wiki)
 - [SQL Processor Eclipse Plugin News](https://github.com/hudec/sql-processor-eclipse/wiki/SQLEP-News)
 - [SQLP and SQLEP Tutorials](https://github.com/hudec/sql-processor/wiki/Tutorials)
