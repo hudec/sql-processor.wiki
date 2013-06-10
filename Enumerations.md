@@ -1,4 +1,4 @@
-###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+###The tutorial is updated for SQLP 2 and SQLEP 1.3
 
 ###Enumeration based input values
 In the case an input value is enumeration based, the relation between a database value and an input value needn't be straightforward. For the usage of such input values two special modifiers (META enumeration types) have been introduced
