@@ -1,4 +1,4 @@
-###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+###The tutorial is updated for SQLP 2 and SQLEP 1.3
 
 An output value can be accompanied with  a list of **modifiers** enclosed in parenthesis. The schema of an output value in implicit mapping rule (=column) with a list of modifiers is shown here: 
 
