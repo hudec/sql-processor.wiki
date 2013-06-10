@@ -1,4 +1,4 @@
-###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+###The tutorial is updated for SQLP 2 and SQLEP 1.3
 
 The **optional feature**s can alter the behaviour of the SQL Processor engine runtime.
 
