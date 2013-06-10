@@ -1,4 +1,4 @@
-###Notice - The tutorial is updated for SQLP 2.2.0+ and SQLEP 1.6+ / Back to [[Tutorials]]
+###The tutorial is updated for SQLP 2.2.0+ and SQLEP 1.6+
 
 ###Introduction
 The new features of the SQL Processor (SQLP) version 2.2.0 and the SQL Processor Eclipse Plugin (SQLEP) version 1.6.0 are
