@@ -1,4 +1,4 @@
-###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+###The tutorial is updated for SQLP 2 and SQLEP 1.3
 
 This is a light modification of the simple web application introduced in [[Catalog (Spring) Sample]]. The next features are presented:
 
