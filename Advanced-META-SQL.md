@@ -1,4 +1,4 @@
-###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+###The tutorial is updated for SQLP 2 and SQLEP 1.3
 
 All conditional SQL fragments can be embedded. The basic rule is that there must be at least one space between the consecutive left curly braces, which delimit the beginning of the related conditional SQL fragments.
 In the following paragraph is one example for it.
