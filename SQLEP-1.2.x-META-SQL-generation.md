@@ -1,4 +1,4 @@
-###Notice - The tutorial is updated for SQLP 2 and SQLEP 1.3 / Back to [[Tutorials]]
+###The tutorial is updated for SQLP 2 and SQLEP 1.3
 
 ###Samples
 All new features are presented in the samples [[Advances Samples]].
