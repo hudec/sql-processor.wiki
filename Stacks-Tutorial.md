@@ -1,4 +1,4 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+###The tutorial is updated for SQLP 2.2.1
 
 ## Introduction
 
@@ -139,7 +139,7 @@ To call any method of the SQL Processor engine the instance of the `SqlSession` 
     SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
     SqlSession session = sessionFactory.getSqlSession();
 
-`SqlSession` can be implemented by `JdbcSession` or `JdbcSimpleSession`.  Both of them built on top of JDBC Connection.
+`SqlSession` can be implemented by `JdbcSession` or `JdbcSimpleSession`.  Both of them are built on top of JDBC Connection.
 
 ###Hibernate stack
 
@@ -163,13 +163,12 @@ with the following snippet in the `hibernate.cfg.xml`:
         <property name="hibernate.connection.autocommit">true</property>
     </hibernate-configuration>
 
-`SqlSession` can be implemented by `HibernateSession` or `HibernateSimpleSession`. Both of them built on top of Hibernate Session.
+`SqlSession` can be implemented by `HibernateSession` or `HibernateSimpleSession`. Both of them are built on top of Hibernate Session.
 
 ###Spring DAO stack
 
 To call any method of the SQL Processor engine the instance of the `SqlSession` has to be establish. There are several ways, like the next one:
 
-    JdbcTemplate jdbcTemplate = context.getBean("jdbcTemplate", JdbcTemplate.class);
     SqlSessionFactory = context.getBean("sessionFactory", SqlSessionFactory.class);
     SqlSession session = sessionFactory.getSqlSession();
 
@@ -192,3 +191,5 @@ with the following snippet in the `applicationContext.xml`:
     </bean>
 
 `SqlSession` can be implemented by `SpringSimpleSession`. The `SpringSimpleSession` is a simple wrapper around the Spring `JdbcTemplate`. 
+
+The next SQLP usage can be seen at [[Using the API]].
