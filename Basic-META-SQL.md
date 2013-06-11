@@ -118,7 +118,7 @@ The **mapping rules** are a prescription how to fill the instances of the result
 ###META SQL statements
 A META SQL statement is a text between curly brackets, which is treated in a special way. There are several types of META SQL statements. The schema is the next one: 
 
-[[metaSql.jpg]]
+[[metaSql2.png]]
 
 Special characters and tokens are the next ones:
 
@@ -130,7 +130,7 @@ Special characters and tokens are the next ones:
     * _VALUES_
     * _SET_
 * _HASH DIGIT_ is a hash sign `#` followed by a number - identifies an ordering SQL fragment with the ordering id, which is equal to this number
-* all other ASCII characters except the characters defined above – in this case it's one of several possible conditional SQL fragments of type **OPT** (optional query). These alternative fragments are separated with a _BOR_ (a vertical bar).
+* all other ASCII characters except the characters defined above – in this case it's one of several possible conditional SQL fragments of type **OPT** (optional query). These alternative fragments can be separated with a _BOR_ (a vertical bar).
 
 <a name="conditional-sql-fragment-if"/>
 ###Conditional SQL fragment IF
