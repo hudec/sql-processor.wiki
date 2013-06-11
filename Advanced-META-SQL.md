@@ -1,8 +1,12 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents  
+[Embedded conditional SQL fragment IF](#embedded-conditional-sql-fragment-if)<br>
+[Escaped control characters](#escaped-control-characters)<br>
+[Collections of input values](#collections-of-input-values)<br>
 
 All conditional SQL fragments can be embedded. The basic rule is that there must be at least one space between the consecutive left curly braces, which delimit the beginning of the related conditional SQL fragments.
 In the following paragraph is one example for it.
 
+<a name="embedded-conditional-sql-fragment-if"/>
 ###Embedded conditional SQL fragment IF
 Logical expressions can be embedded. It means the alternative SQL fragments can be itself META SQL statements.
 
@@ -38,6 +42,7 @@ Let's have a query
 * in the case where only the input value `:media` is true, the less complicated join of several tables (`LIBRARY, PHYSICALMEDIA, MEDIA_PHYSICALMEDIA, MEDIA, ENGAGEMENT`) is used to obtain personal roles and media titles (`m.TITLE, e.ROLE`)
 * in the case where both the input values `:media` and `:fname` are false, only the basic join of several tables (`LIBRARY, PHYSICALMEDIA`) is used to obtain basic information (`l.ID, l.NAME, pm.LOCATION`)
 
+<a name="escaped-control-characters"/>
 ###Escaped control characters
 To prevent special control characters treatment, they can be escaped. In this case they have their literal value. The next characters can be escaped: 
 
@@ -51,7 +56,7 @@ To prevent special control characters treatment, they can be escaped. In this ca
 * _AT_ `@` 
 * _PERCENT_ `%` 
 
-
+<a name="collections-of-input-values"/>
 ###Collections of input values
 Dynamic or static input values can also be an instances of any collection.
 
