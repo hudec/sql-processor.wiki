@@ -18,11 +18,11 @@ The schema of an output value in expliicit mapping rule (=mappingItem) with a li
 [[mappingItem4.png]]
 
 * _IDENT_ or _IDENT_DOT_ is a Java identifier. There can be also a _NUMBER_, which can be used in stored procedures handling.
-* _LPAREN_ is a character `(` - it is used to separate an input value definition from modifiers definition
+* _LPAREN_ is a character `(` - it is used to separate an output value definition from modifiers definition
 * _IDENT_ after the _LPAREN_ is a modifier (for example a META type) 
 * _NUMBER_ after the _LPAREN_ is a value modifier 
 * _COMMA_ is a character `,` - it is used to separate multiple modifiers in parenthesis
-* _RPAREN_ is a character `)` - it is used to separate an input value definition from modifiers definition
+* _RPAREN_ is a character `)` - it is used to separate an output value definition from modifiers definition
 
 Modifiers can be attached also to a partial output value. In this case it's a partial modifier. The example of standard modifier is a META type `(type=date)`
 
@@ -55,7 +55,7 @@ The SQL Processor has defined a list of already provided JDBC META types. These 
 
 Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the JDBC type. These types are inside the package `org.sqlproc.engine.jdbc.type` and they have to implement the contracts `SqlProviderType` and `JdbcSqlType`. The repository of all JDBC META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/type/JdbcTypeFactory.java]], where you can see the actual list of these types.
 
-These types can be explicitly declared in the META SQL statements. **In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
+These types can be explicitly declared in the META SQL statements. **In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of output values.**
 
 The example with a mapping rule based on the explicitly defined META types 
 
@@ -90,7 +90,7 @@ The SQL Processor has defined a list of already provided Hibernate META types. T
 
 Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the Hibernate type. These types are inside the package `org.sqlproc.engine.hibernate.type` and they have to implement the contract `SqlProviderType`. The repository of all Hibernate META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor-hibernate/src/main/java/org/sqlproc/engine/hibernate/type/HibernateTypeFactory.java]], where you can see the actual list of these types.
 
-These types can be explicitly declared in the META SQL statements. **In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of input values.**
+These types can be explicitly declared in the META SQL statements. **In the case the META types aren't defined explicitly in the META SQL statement, they are implicitly derived from the Java type of output values.**
 
 Moreover, there's a special Hibernate type with the prefix `h_` in its _IDENT_ (name). This type is implemented in the class `HibernateType` and is in fact the direct extension of the Hibernate type (in package `org.hibernate.type`). The full name consists of the prefix `h_` and the upper case name of the required Hibernate type.
 
