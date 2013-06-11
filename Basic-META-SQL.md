@@ -1,11 +1,11 @@
 ###The tutorial is updated for SQLP 2 and SQLEP 1.3
 
 ### Table of Contents  
-[META SQL](#meta-sql)
-[Dynamic input values](#dynamic-input-values)
-[Static input values](#static-input-values)
-[Embedded mapping rules](#embedded-mapping-rules)
-[META SQL statements](#meta-sql-statements)
+[META SQL](#meta-sql)<br>
+[Dynamic input values](#dynamic-input-values)<br>
+[Static input values](#static-input-values)<br>
+[Embedded mapping rules](#embedded-mapping-rules)<br>
+[META SQL statements](#meta-sql-statements)<br>
 
 <a name="meta-sql"/>
 ###META SQL
