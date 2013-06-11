@@ -55,6 +55,8 @@ To prevent special control characters treatment, they can be escaped. In this ca
 * _HASH_ `#` 
 * _AT_ `@` 
 * _PERCENT_ `%` 
+* _DOT_ `.` 
+* _SLASH_ `/` 
 
 <a name="collections-of-input-values"/>
 ###Collections of input values
