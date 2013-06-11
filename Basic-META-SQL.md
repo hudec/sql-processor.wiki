@@ -22,7 +22,7 @@ Special characters and tokens are the next ones:
 * _RBRACE_ is a right curly bracket `}` - identifies the end of a **META SQL statement** (=metaSql)
 * _AND...WS_ are all ASCII characters except the characters defined above. In fact they form a fragment of the final SQL statement.
 
-So the **SQL Processor statement** is an extended ANSI SQL statement. This enhancement consists of input values (dynamic or static ones), output mapping rules and META SQL statements. For example the query
+So the **SQL Processor statement** is an extended ANSI SQL statement. This enhancement consists of input values (dynamic or static ones), dynamic operators (dynamic or static ones), output mapping rules and META SQL statements. For example the query
 
     QUERY(QRY)=
       select p.ID @id, $-name.first @firstName, :+name.last @lastName { , :ssn @ssnum} from PERSON p
@@ -30,11 +30,11 @@ So the **SQL Processor statement** is an extended ANSI SQL statement. This enhan
 
 * `select p.ID id,` is a query fragment, the at sign is deleted from this fragment
 * `$-name.first` is a static input value
-* ` firstName, ` is a query fragment (and a mapping rule), the at sign is deleted from this fragment
+* `@firstName, ` is a query fragment (and a mapping rule), the at sign is deleted from this fragment
 * `:+name.last` is a dynamic input value
-* ` last lastName` is a query fragment (and a mapping rule), the at sign is deleted from this fragment
+* `@lastName` is a query fragment (and a mapping rule), the at sign is deleted from this fragment
 * `{ , :ssn @ssnum}` is a META SQL statement (of type OPT)
-* ` from PERSON p` is a query fragment
+* `from PERSON p` is a query fragment
 
 ###Dynamic input values
 A **dynamic input value** is simply a value of an attribute from a search form. This value is  bounded to a JDBC prepared statement, which is created from the final SQL statement. The input value can have an influence, how the final SQL statement is generated. 
