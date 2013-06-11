@@ -195,7 +195,7 @@ This prevents the deletion of all records in database in the case the input attr
 
 Another set of input modifiers are
 
-* **call=isDef** - to invoke POJO method `isDef`. For the usage please see the tutorial [https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#pojo-methods-enumdef-and-isdef]].
+* **call=isDef** - to invoke POJO method `isDef`. For the usage please see the tutorial [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#pojo-methods-enumdef-and-isdef]].
 * **call=toInit** - to invoke POJO method `toInit`. For the usage please see the tutorial [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#pojo-methods-enuminit-and-toinit]].
 
 <a name="custom-types"/>
