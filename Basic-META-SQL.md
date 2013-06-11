@@ -8,6 +8,10 @@
 [Advanced conditional SQL fragment IF](#advanced-conditional-sql-fragment-if)<br>
 [Conditional SQL fragment AND](#conditional-sql-fragment-and)<br>
 [Advanced conditional SQL fragment AND](#advanced-conditional-sql-fragment-and)<br>
+[Conditional SQL fragment OR](#conditional-sql-fragment-or)<br>
+[Advanced conditional SQL fragment OR](#advanced-conditional-sql-fragment-or)<br>
+[Conditional SQL fragment OPT](#conditional-sql-fragment-opt)<br>
+[Advanced conditional fragment OPT](#advanced-conditional-fragment-opt)<br>
 
 <a name="meta-sql"/>
 ###META SQL
@@ -207,6 +211,7 @@ Let's have a query
 * in the case the input value `:lname` is not empty, the condition `AND UPPER(p.NAME_LAST) = :+lname` will become a part of the final _WHERE_
 * otherwise in the case the input value `:fname` is not empty, the condition `AND UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
+<a name="conditional-sql-fragment-or"/>
 ###Conditional SQL fragment OR
 An SQL fragment disjunction is an ANSI SQL query fragment with embedded input values (static or dynamic ones). It's treated based on the emptiness of these input values. This fragment is divided into segments. Each segment is finished with one input value. If this input value is non-empty, the related segment will become a part of the final SQL statement. The conditional fragment itself is embedded into the final SQL statement with the prefix _OR_. So this fragment can only be embedded into the _WHERE_ part of the final SQL statement.
 
@@ -225,6 +230,7 @@ Let's have a query
 * in the case the input value `:lname` is not empty, the condition `OR UPPER(p.NAME_LAST) = :+lname` will become a part of the final _WHERE_
 * in the case the input value `:fname` is not empty, the condition `OR UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
+<a name="advanced-conditional-sql-fragment-or"/>
 ###Advanced conditional SQL fragment OR
 A SQL fragment disjunction can consists from several alternative fragments separated with a _BOR_ (a vertical bar). In this case, the first fragment, which has at least one input value _non-empty_, will be embedded in the final SQL statement.
 
@@ -242,6 +248,7 @@ Let's have a query
 * in the case the input value `:lname` is not empty, the condition `OR UPPER(p.NAME_LAST) = :+lname` will become a part of the final _WHERE_
 * otherwise in the case the input value `:fname` is not empty, the condition `OR UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
+<a name="conditional-sql-fragment-opt"/>
 ###Conditional SQL fragment OPT
 An optional SQL fragment is an ANSI SQL fragment with embedded input values (static or dynamic ones). It's treated based on the emptiness of these input values. This fragment is divided into segments. Each segment is finished with one input value. If this input value is _non-empty_, the related segment will become a part of the final SQL statement. This fragment can be embedded into the _SELECT_, _WHERE_ or any other part of the final SQL statement.
 
@@ -256,6 +263,7 @@ Let's have a query
 
 * in the case the input value `:lname` is not empty, the _WHERE_ part of the final query will become `UPPER(p.NAME_LAST) = :+lname`
 
+<a name="advanced-conditional-fragment-opt"/>
 ###Advanced conditional fragment OPT
 An optional SQL fragment can consists from several alternative fragments separated with a _BOR_ (a vertical bar). In this case, the first fragment, which has at least one input value _non-empty_, will be embedded in the final SQL statement.
 
