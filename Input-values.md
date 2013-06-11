@@ -193,6 +193,11 @@ There's also a modifier, which can be used only with negation prefix - `!empty`.
 
 This prevents the deletion of all records in database in the case the input attribute `id` is empty (null, or the String with length = 0).
 
+Another set of input modifiers are
+
+    call=isDef - to invoke POJO method `isDef`. For the usage please see the tutorial [https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#pojo-methods-enumdef-and-isdef]].
+    call=toInit - to invoke POJO method `toInit`. For the usage please see the tutorial [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#pojo-methods-enuminit-and-toinit]].
+
 <a name="custom-types"/>
 ###Custom types
 Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For this case it's possible to register custom META types.
