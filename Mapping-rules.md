@@ -7,10 +7,16 @@ The mapping rules can be defined explicitly or implicitly. The implicit mapping 
 
 <a name="explicit-mapping-rules"/>
 ###Explicit mapping rules
-Let's look at an explicit mapping rule
+Let's have a select
+
+    QRY(QRY)=
+      select %p.ID, %p.NAME_FIRST as first, %p.NAME_LAST as last, %p.SSN_NUMBER ssn
+    ;
+
+and the related explicit mapping rule
 
     QUERY(OUT)=
-      id$id firstname.first last$name.last ssn$ssn.number
+      id$id first$name.first last$name.last ssn$ssn.number
     ;
 
 * the _SELECT_ result contains the columns (or aliases)  `id, first, last, ssn`
