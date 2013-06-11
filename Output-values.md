@@ -142,7 +142,6 @@ Another set of input-output modifiers are
 * **seq** - to identify the database sequence used in the INSERT statement. For the usage please see the tutorial [[CRUD Tutorial]].
 * **idsel** - to identify the database auto-generated identity used in the INSERT statement. For the usage please see the tutorial [[CRUD Tutorial]].
 
-* **
 <a name="custom-types"/>
 ###Custom types
 Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For this case it's possible to register custom META types.
