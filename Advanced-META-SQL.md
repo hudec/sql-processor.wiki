@@ -2,6 +2,7 @@
 [Embedded conditional SQL fragment IF](#embedded-conditional-sql-fragment-if)<br>
 [Escaped control characters](#escaped-control-characters)<br>
 [Collections of input values](#collections-of-input-values)<br>
+[Dynamic/Static SQL operators](#dynamicstatic-sql-operators)<br>
 
 All conditional SQL fragments can be embedded. The basic rule is that there must be at least one space between the consecutive left curly braces, which delimit the beginning of the related conditional SQL fragments.
 In the following paragraph is one example for it.
@@ -78,6 +79,7 @@ In this example `:nameSet` and `$idSet` are collections. The next fragments `p.I
 
 This behaviour can be changed using the modifiers `any` and `anyset`. For their description please see the tutorial [[Input values]].
 
+<a name="dynamicstatic-sql-operators"/>
 ###Dynamic/Static SQL operators
 The WHERE part of the META SQL query can be written in the next fashion
 
