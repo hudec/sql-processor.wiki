@@ -10,7 +10,6 @@ In the version 1.4 the SQL Processor can cooperate with several persistence rela
 
 ##Maven dependencies
 ###JDBC stack
-
 In the SQL Processor core package the JDBC API is used to provide all database related operations. To run the SQL Processor on top of the JDBC stack, the following configuration snippet should be used in the Maven pom.xml
 
         <dependency>
@@ -20,7 +19,6 @@ In the SQL Processor core package the JDBC API is used to provide all database r
         </dependency>
 
 ###Hibernate stack
-
 Another possibility is to use the SQL Processor alongside the Hibernate ORM. There are several ways, how to split the job between them:
 
 * all CRUD operations can be done using the Hibernate JPA and all the queries can be done using the SQL Processor
@@ -40,7 +38,6 @@ To run the SQL Processor on top of the Hibernate stack, the following configurat
         </dependency>
 
 ###Spring DAO stack
-
 The last possibility is to use the SQL Processor alongside the Spring DAO. This offers a couple of benefits, mainly in the case of the web applications.
 To run the SQL Processor on top of the Spring DAO stack, the following configuration snippet should be used in the Maven pom.xml
 
@@ -74,7 +71,6 @@ Using the setters a lot of factory attributes can be set before the initializati
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc/]].
 
 ###Hibernate stack
-
 The basic factory is the `HibernateEngineFactory`. In the process of the factory initialization the next is done:
 
 * the META type factory `HibernateTypeFactory` is instantiated
@@ -91,7 +87,6 @@ Using the setters a lot of factory attributes can be set before the initializati
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-hibernate/]].
 
 ###Spring DAO stack
-
 The basic factory is the `JdbcEngineFactory`. In the process of the factory initialization the next is done:
 
 * the META type factory `JdbcTypeFactory` is instantiated
@@ -131,7 +126,6 @@ For this case the sample Simple is available in GIT [[https://github.com/hudec/s
 
 ##Runtime API
 ###JDBC stack
-
 To call any method of the SQL Processor engine the instance of the `SqlSession` has to be establish. There are several ways, like the next one:
 
     DriverManager.registerDriver(new org.hsqldb.jdbcDriver());
@@ -142,7 +136,6 @@ To call any method of the SQL Processor engine the instance of the `SqlSession` 
 `SqlSession` can be implemented by `JdbcSession` or `JdbcSimpleSession`.  Both of them are built on top of JDBC Connection.
 
 ###Hibernate stack
-
 To call any method of the SQL Processor engine the instance of the `SqlSession` has to be establish. There are several ways, like the next one:
 
     Configuration configuration = new Configuration().configure("hibernate.cfg.xml");
@@ -166,7 +159,6 @@ with the following snippet in the `hibernate.cfg.xml`:
 `SqlSession` can be implemented by `HibernateSession` or `HibernateSimpleSession`. Both of them are built on top of Hibernate Session.
 
 ###Spring DAO stack
-
 To call any method of the SQL Processor engine the instance of the `SqlSession` has to be establish. There are several ways, like the next one:
 
     SqlSessionFactory = context.getBean("sessionFactory", SqlSessionFactory.class);
@@ -192,4 +184,5 @@ with the following snippet in the `applicationContext.xml`:
 
 `SqlSession` can be implemented by `SpringSimpleSession`. The `SpringSimpleSession` is a simple wrapper around the Spring `JdbcTemplate`. 
 
+##Next steps
 The next SQLP usage can be seen at [[Using the API]].
