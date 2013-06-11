@@ -1,24 +1,5 @@
 ###The tutorial is updated for SQLP 2 and SQLEP 1.3
 
-##### Table of Contents  
-[META SQL](#meta-sql)
-[Dynamic input values](#dynamic-input-values)
-[Static input values](#static-input-values)
-[Embedded mapping rules](#embedded-mapping-rules)
-[META SQL statements](#meta-sql-statements)
-[Conditional SQL fragment IF](#conditional-sql-fragment-if)
-[Advanced conditional SQL fragment IF](#advanced-conditional-sql-fragment-if)
-[Conditional SQL fragment AND](#conditional-sql-fragment-and)
-[Advanced conditional SQL fragment AND](#advanced-conditional-sql-fragment-and)
-[Conditional SQL fragment OR](#conditional-sql-fragment-or)
-[Advanced conditional SQL fragment OR](#advanced-conditional-sql-fragment-or)
-[Conditional SQL fragment OPT](#conditional-sql-fragment-opt)
-[Advanced conditional fragment OPT](#advanced-conditional-fragment-opt)
-[Special fragment WHERE](#special-fragment-where)
-[Special fragment VALUES](#special-fragment-values)
-[Special fragment SET](#special-fragment-set)
-[Ordering SQL fragment](#ordering-sql-fragment)
-
 ###META SQL
 **META SQL** is an **ANSI SQL** extension based on **ANTLR** defined **grammar**. Based on data provided by a user (or an application) the final SQL statement is generated. From the point of view of SQL Processor the SQL statement is a stream of text. In this text special patterns are identified and processed.
 A META SQL statement definition itself begins with a left curly bracket `{` and ends with a right curly bracket `}`. The input values are identified in a text stream with a colon character `:` or a dollar sign `$`. The output mapping rules are identified in a text stream with an at sign `@`. In the SQL Processor 1.6 there are two more control characters - `%` and `%%`. These are use by the SQL Processor Eclipse plugin. In the runtime they are ignored. In the SQL Processor 2.2 there are two more control characters - `::` and `$$`. These are used for SQL operators.
