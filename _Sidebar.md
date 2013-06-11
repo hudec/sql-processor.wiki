@@ -1,5 +1,5 @@
 ##Table of Contents
-ok
+
 - [SQL Processor Home](https://github.com/hudec/sql-processor/wiki)
 - [SQL Processor News](https://github.com/hudec/sql-processor/wiki/SQL-Processor-News)
 - [SQL Processor Eclipse Plugin Home](https://github.com/hudec/sql-processor-eclipse/wiki)
