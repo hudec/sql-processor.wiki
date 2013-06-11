@@ -1,11 +1,13 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
-
-### Table of Contents  
+#### Table of Contents  
 [META SQL](#meta-sql)<br>
 [Dynamic input values](#dynamic-input-values)<br>
 [Static input values](#static-input-values)<br>
 [Embedded mapping rules](#embedded-mapping-rules)<br>
 [META SQL statements](#meta-sql-statements)<br>
+[Conditional SQL fragment IF](#conditional-sql-fragment-if)<br>
+[Advanced conditional SQL fragment IF](#advanced-conditional-sql-fragment-if)<br>
+[Conditional SQL fragment AND](#conditional-sql-fragment-and)<br>
+[Advanced conditional SQL fragment AND](#advanced-conditional-sql-fragment-and)<br>
 
 <a name="meta-sql"/>
 ###META SQL
@@ -122,6 +124,7 @@ Special characters and tokens are the next ones:
 * _HASH DIGIT_ is a hash sign `#` followed by a number - identifies an ordering SQL fragment with the ordering id, which is equal to this number
 * all other ASCII characters except the characters defined above – in this case it's one of several possible conditional SQL fragments of type **OPT** (optional query). These alternative fragments are separated with a _BOR_ (a vertical bar).
 
+<a name="conditional-sql-fragment-if"/>
 ###Conditional SQL fragment IF
 A **logical expression** consists of a **boolean expression** and one or two **alternative SQL** fragments separated with a _BOR_ (a vertical bar). 
 
@@ -162,12 +165,14 @@ Let's have a query
 * in the case the input value `:lname` is true, the condition `AND UPPER(p.NAME_LAST) = :+lname` will become a part of the final _WHERE_
 * otherwise in the case the input value `:lname` is false, the condition `AND UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
+<a name="advanced-conditional-sql-fragment-if"/>
 ###Advanced conditional SQL fragment IF
 Every alternative SQL fragment is itself a META SQL conditional fragment (of type _OPT_). So it's treated based on input values in this META SQL fragment. In the previous example there was the next alternative SQL fragment `AND UPPER(p.NAME_FIRST) = :+fname`. It contains the input value identified by `+fname`. If the value is empty, this SQL fragment won't become a part of the final SQL query regardless the value of the related boolean expression. So the last _WHERE_ fragment in this example has these conditions
 
 * in the case the input value `:lname` is non empty text, the condition `AND UPPER(p.NAME_LAST) = :+lname` will become a part of the final _WHERE_
 * otherwise in the case the input value `:fname` is non empty text, the condition `AND UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
+<a name="conditional-sql-fragment-and"/>
 ###Conditional SQL fragment AND
 An SQL fragment conjunction is an ANSI SQL fragment with embedded input values (static or dynamic ones). It's treated based on the emptiness of these input values. This fragment is divided into segments. Each segment is finished with one input value. If this input value is _non-empty_, the related segment will become a part of the final SQL statement. The conditional fragment itself is embedded into the final SQL statement with the prefix _AND_. So this fragment can only be embedded into the _WHERE_ part of the final SQL statement.
 Let's have a query
@@ -185,6 +190,7 @@ Let's have a query
 * in the case the input value `:lname` is not empty, the condition `AND UPPER(p.NAME_LAST) = :+lname` will become a part of the final _WHERE_
 * in the case the input value `:fname` is not empty, the condition `AND UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
+<a name="advanced-conditional-sql-fragment-and"/>
 ###Advanced conditional SQL fragment AND
 An SQL fragment conjunction can consists from several alternative fragments separated with a _BOR_ (a vertical bar). In this case, the first fragment, which has at least one input value _non-empty_, will be embedded in the final SQL statement.
 Let's have a query
@@ -328,3 +334,5 @@ Let's have a query
 * in the case the ordering directive is (for example) `SqlOrder.getAscOrder(1)`, the ordering command `order by p.ID ASC` will become a part of the final SQL query
 * in the case the ordering directive is (for example) `SqlOrder.getDescOrder(2)`, the ordering command `order by p. NAME_LAST DESC` will become a part of the final SQL query
 * in the case the ordering directives are combined (for example) `SqlOrder.getDescOrder(2).addAscOrder(1)`, the ordering command `order by p. NAME_LAST DESC, p.ID ASC` will become a part of the final SQL query
+
+###The tutorial is updated for SQLP 2 and SQLEP 1.3
