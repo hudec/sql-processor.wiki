@@ -16,7 +16,7 @@ In the SQL Processor core package the JDBC API is used to provide all database r
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor</artifactId>
-            <version>2.0.0</version>
+            <version>2.2.1</version>
         </dependency>
 
 ###Hibernate stack
@@ -31,12 +31,12 @@ To run the SQL Processor on top of the Hibernate stack, the following configurat
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor</artifactId>
-            <version>2.0.0</version>
+            <version>2.2.1</version>
         </dependency>
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor-hibernate</artifactId>
-            <version>2.0.0</version>
+            <version>2.2.1</version>
         </dependency>
 
 ###Spring DAO stack
@@ -47,29 +47,29 @@ To run the SQL Processor on top of the Spring DAO stack, the following configura
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor</artifactId>
-            <version>2.0.0</version>
+            <version>2.2.1</version>
         </dependency>
         <dependency>
             <groupId>org.sqlproc</groupId>
             <artifactId>sql-processor-spring</artifactId>
-            <version>2.0.0</version>
+            <version>2.2.1</version>
         </dependency>
 
 ##Engine factories
 ###JDBC stack
 
-The basic factory is the `JdbcEngineFactory`. In the process of the factory initialization the next is done:
+The basic factory is the `JdbcEngineFactory`. In the process of the factory initialization the next job is done:
 
 * the META type factory `JdbcTypeFactory` is instantiated
 * the optional feature SET_JDBC is set to true
-* the meta statements file is read and all META statements are pre-compiled 
+* the meta statements file is read and all META SQL statements are pre-compiled 
 
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry"); // meta statements file
     sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
-    SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
+    SqlQueryEngine sqlEngine = sqlFactory.getCrudEngine("QUERY_NAME");
 
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc/]].
 
@@ -79,7 +79,7 @@ The basic factory is the `HibernateEngineFactory`. In the process of the factory
 
 * the META type factory `HibernateTypeFactory` is instantiated
 * the optional feature SET_JDBC is set to false
-* the meta statements file is read and all META statements are pre-compiled 
+* the meta statements file is read and all META SQL statements are pre-compiled 
 
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
 
@@ -96,7 +96,7 @@ The basic factory is the `JdbcEngineFactory`. In the process of the factory init
 
 * the META type factory `JdbcTypeFactory` is instantiated
 * the optional feature SET_JDBC is set to true
-* the meta statements file is read and all META statements are pre-compiled 
+* the meta statements file is read and all META SQL statements are pre-compiled 
 
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
 
@@ -118,7 +118,7 @@ with the following snippet in the applicationContext.xml:
                 <value>statements.qry</value>
             </list>
         </property>
-        <property name="filter" value="${db.type}" />
+        <property name="filter" value="HSQLDB" />
         <property name="customTypes">
             <list>
                 <bean class="org.sqlproc.sample.simple.type.PhoneNumberType"></bean>
