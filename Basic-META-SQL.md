@@ -84,7 +84,7 @@ Special characters and tokens are:
 
 <a name="static-input-values"/>
 ###Static input values
-A **static input value** is simply a value of an attribute from a search form. This value is embedded directly into the final SQL statement. All search methods for the SQL Processor Engine can have one search form for dynamic input values and one search form for static input values as parameters. Obviously a search form for static input values can't be filled by an end user (to protect a database against SQL query injection). So this form is used mainly by an application layer in a web application for example. 
+A **static input value** is simply a value of an attribute from a search form. This value is embedded directly into the final SQL statement. All the SQL Processor Engine main methods can have one search form for dynamic input values and one search form for static input values as parameters. Obviously a search form for static input values can't be filled by an end user (to protect a database against SQL query injection). So this form is used mainly by an application layer in a web application for example. 
 In the case its occurrence is outside of a META SQL statement (so outside of a text between curly brackets), it must be _non-empty_ and
 
 * it can be located in the _SELECT_ part of the SQL query. In this case the value is counted into the result of an SQL query _SELECT_ as a virtual column. For example in the previously quoted `QUERY` there's a virtual column `$-name.first` created from an input value.
@@ -112,11 +112,11 @@ Special characters and tokens are:
 
 <a name="embedded-mapping-rules"/>
 ###Embedded mapping rules
-The **mapping rules** are a prescription how to fill the instances of the result class with the output values from an SQL query execution. In fact, it's a list of database columns or aliases values of which are seeded into the instances of the result class. These rules can be defined explicitly or implicitly. In the second case they are identified in the META SQL query with the prefix `@` followed by the alias/attribute name. More on mapping rules is shown in the separate tutorial.
+The **mapping rules** are a prescription how to fill the instances of the result class with the output values from an SQL query execution. In fact, it's a list of database columns or aliases, values of which are seeded into the instances of the result class. These rules can be defined explicitly or implicitly. In the second case they are identified in the META SQL query with the prefix `@` followed by the alias/attribute name. More on mapping rules is shown in the separate tutorial.
 
 <a name="meta-sql-statements"/>
 ###META SQL statements
-A META SQL statement is a text between curly brackets, which is treated in a special way. There are several types of META SQL statements. The schema is: 
+A META SQL statement is a text between curly brackets, which is treated in a special way. There are several types of META SQL statements. The schema is the next one: 
 
 [[metaSql.jpg]]
 
