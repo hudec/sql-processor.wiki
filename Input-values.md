@@ -1,5 +1,11 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents  
+[Input values (attributes)]()<br>
+[JDBC META types]()<br>
+[Hibernate META types]()<br>
+[Input modifiers]()<br>
+[Custom types]()<br>
 
+###Input values (attributes)
 A dynamic or static input value can be accompanied with  a list of **modifiers** enclosed in parenthesis. The schema of a dynamic input value (=identifier) with a list of modifiers is shown here: 
 
 [[identifier4.jpg]]
@@ -33,6 +39,7 @@ So as it can be seen, one type of the modifier is an information about the type.
 * in the **second step** there's invoked a standard mapping mechanism based on the stack devoted type and/or a Java type. The stack devoted type can be for example a JDBC type or a Hibernate type.
 
 In most cases it's not necessary to define a META type. A Java type of an input value attribute (of a search form) is enough for this transformation. It's required only in special cases, like binary data.
+
 ###JDBC META types
 The SQL Processor has defined a list of already provided JDBC META types. These types are used in the case the SQL Processor works on top of the JDBC stack or the Spring DAO stack.
 
@@ -116,7 +123,7 @@ Here is another simple example with the explicitly defined Hibernate types of in
       }
     ;
 
-###More modifiers
+###Input modifiers
 More modifiers can be specified for the input values. The treatment of these modifiers depends on the context in which they are used.
 
 In this version of the SQL Processor mainly the next modifiers are supported
