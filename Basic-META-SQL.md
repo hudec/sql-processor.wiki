@@ -12,6 +12,10 @@
 [Advanced conditional SQL fragment OR](#advanced-conditional-sql-fragment-or)<br>
 [Conditional SQL fragment OPT](#conditional-sql-fragment-opt)<br>
 [Advanced conditional fragment OPT](#advanced-conditional-fragment-opt)<br>
+[Special fragment WHERE](#special-fragment-where)<br>
+[Special fragment VALUES](#special-fragment-values)<br>
+[Special fragment SET](#special-fragment-set)<br>
+[Ordering SQL fragment](#ordering-sql-fragment)<br>
 
 <a name="meta-sql"/>
 ###META SQL
@@ -280,6 +284,7 @@ Let's have a query
 * otherwise in the case the input value `:fname` is not empty, the _WHERE_ part of the final query will become `UPPER(p.NAME_FIRST) = :+fname`
 * otherwise there's no _WHERE_ fragment in the final query
 
+<a name="special-fragment-where"/>
 ###Special fragment WHERE
 Special fragment **WHERE** is used to delimit an SQL command _WHERE_ and switch a special handling of input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND/OR_ keywords will be stripped. This can help for example with the embedded conditional fragments of type **AND** and **OR**. 
 
@@ -298,6 +303,7 @@ Let's have a query
 * in the case the input value `:lname` is not empty, the condition `AND UPPER(p.NAME_LAST) = :+lname` will become a part of the final _WHERE_. Without embedding in `{= where … }`, the _AND_ follows immediately after the command _WHERE_. 
 * in the case the input value `:fname` is not empty, the condition `AND UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_. In the case  `:lname` is empty and without being embedding in `{= where … }`, the _AND_ follows immediately after the command _WHERE_. 
 
+<a name="special-fragment-values"/>
 ###Special fragment VALUES
 Special fragment **VALUES** is used to delimit an SQL command _VALUES_ for the _INSERT_ SQL command and switches a special handling of the input values in it. At the same time the keyword _VALUES_ will become a prefix of this fragment, and potential leading and trailing commas will be stripped. The special handling of the input values means the emptiness of the input values is suppressed. In this way also null input values can be bounded to the final SQL prepared statement.
 
@@ -311,6 +317,7 @@ Let's have a statement
 * the generated input value `:id` is inserted into column `id`. The sequence `SEQ1` is used to generate this value. This sequence has to be defined as an optional feature `SEQ1(OPT)=…`. 
 * the input value `:name` is inserted into column `name` regardless if it's empty or not. 
 
+<a name="special-fragment-set"/>
 ###Special fragment SET
 Special fragment **SET** is used to delimit an SQL command _SET_ for the _UPDATE_ SQL command and switches a special handling of the input values in it. At the same time the keyword _SET_ will become a prefix of this fragment, and potential leading and trailing commas will be stripped. The special handling of the input values means the emptiness of the input values is suppressed. In this way also null input values can be bounded to the final SQL prepared statement.
 
@@ -324,6 +331,7 @@ Let's have a statement
 
 * the input value `:name` is updated the column `name`' regardless if it's empty or not. 
 
+<a name="ordering-sql-fragment"/>
 ###Ordering SQL fragment
 An ordering query fragment is identified with the number, which is at the begin of it. If this number is used in ordering directives (as a parameter to the SQL Processor Engine), the related ordering fragment will become a part of the final SQL query.  The ordering directives can be
 
