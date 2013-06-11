@@ -4,6 +4,7 @@
 [Hibernate META types](#hibernate-meta-types)<br>
 [Input modifiers](#input-modifiers)<br>
 [Custom types](#custom-types)<br>
+[Collections](#collections)<br>
 
 <a name="input-values-attributes"/>
 ###Input values (attributes)
@@ -197,5 +198,35 @@ This prevents the deletion of all records in database in the case the input attr
 Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For this case it's possible to register custom META types.
 
 For the explanation and the usage example please see the tutorial [[Custom Types Tutorial]].
+
+<a name="collections"/>
+###Collections
+The new modifier `anyset` (in the new SQLP also `any`) is used with the collections input values. Let's say we have the next META SQL statement for database rows deletion
+
+    DELETE_CONTACT(CRUD)=
+      delete from CONTACT
+      {= where
+        {& %ID in :ids }
+      }
+    ;
+
+The standard SQLP behaviour is 
+* in the case the attribute ids (of any collection type) is null, the condition won't become a part of the final SQL statement. As a consequence, all rows are in this case deleted.
+* in the case the attribute ids (of any collection type) is empty, the condition won't become a part of the final SQL statement. As a consequence, all rows are in this case deleted.
+
+To prevent this accidental deletion, the next modifiers can be used
+
+    DELETE_CONTACT(CRUD)=
+      delete from CONTACT
+      {= where
+        {& %ID in :ids(anyset,notnull) }
+      }
+    ;
+
+The standard SQLP behaviour in this case is 
+* in the case the attribute ids (of any collection type) is null, the Exception is raised due to `notnull` modifier usage
+* in the case the attribute ids (of any collection type) is empty, the condition `ID in (null)` will become a part of the final SQL statement. As a consequence, no rows are in this case deleted. 
+
+The only exception is DB2, for which `(null)` isn't a valid SQL condition.
 
 ###The tutorial is updated for SQLP 2.2
