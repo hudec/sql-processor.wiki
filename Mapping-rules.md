@@ -7,7 +7,7 @@ The mapping rules can be defined explicitly or implicitly. The implicit mapping 
 
 <a name="explicit-mapping-rules"/>
 ###Explicit mapping rules
-Let's have a select
+Let's have a query
 
     QRY(QRY)=
       select %p.ID, %p.NAME_FIRST as first, %p.NAME_LAST as last, %p.SSN_NUMBER ssn
