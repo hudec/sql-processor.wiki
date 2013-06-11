@@ -20,7 +20,6 @@
     - [Catalog (Spring) Sample](https://github.com/hudec/sql-processor/wiki/Catalog-%28Spring%29-Sample)
     - [Advanced catalog (Spring) Sample](https://github.com/hudec/sql-processor/wiki/Advanced-catalog-%28spring%29-sample)
 - The Reference Guide
-    - [Stacks Tutorial](https://github.com/hudec/sql-processor/wiki/Stacks-Tutorial)
     - [Basic META SQL](https://github.com/hudec/sql-processor/wiki/Basic-META-SQL)
     - [Advanced META SQL](https://github.com/hudec/sql-processor/wiki/Advanced-META-SQL)
     - [Input values](https://github.com/hudec/sql-processor/wiki/Input-values)
@@ -30,6 +29,7 @@
     - [Optional features](https://github.com/hudec/sql-processor/wiki/Optional-features)
     - [Plugin mechanism](https://github.com/hudec/sql-processor/wiki/Plugin-mechanism)
     - [Meta SQL Statements](https://github.com/hudec/sql-processor/wiki/Meta-SQL-Statements)
+    - [Stacks Tutorial](https://github.com/hudec/sql-processor/wiki/Stacks-Tutorial)
     - [Using the API](https://github.com/hudec/sql-processor/wiki/Using-the-API)
     - [Perform a new release](https://github.com/hudec/sql-processor/wiki/Perform-a-new-release)
     - [SQLP 1.9.x Changes Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-1.9.x-Changes-Tutorial)
