@@ -62,7 +62,7 @@ In the case its occurrence is outside of a META SQL statement (so outside of a t
 * it can be located in the _SELECT_ part of the SQL query. In this case the value is counted into the result of an SQL query _SELECT_ as a virtual column. For example in the previously quoted `QUERY` there's a virtual column `:+name.last` created from an input value.
 * it can be located in the _WHERE_, _SET_ or _UPDATE_ part of the SQL statement. In this case the value is bounded to a JDBC prepared statement in a standard way.
 
-The emptiness of a dynamic input value depends on the Java type of the related attribute
+The non-emptiness of a dynamic input value depends on the Java type of the related attribute
 
 * for a String it must be not null and the length must be >0
 * for a Collection it must be not null and the size must be >0
@@ -90,7 +90,7 @@ In the case its occurrence is outside of a META SQL statement (so outside of a t
 * it can be located in the _SELECT_ part of the SQL query. In this case the value is counted into the result of an SQL query _SELECT_ as a virtual column. For example in the previously quoted `QUERY` there's a virtual column `$-name.first` created from an input value.
 * it can be located in the _WHERE_, _SET_ or _UPDATE_ part of the SQL statement. In this case the value is embedded into the final SQL statement.
 
-The emptiness of a static input value depends on the Java type of the related attribute
+The non-emptiness of a static input value depends on the Java type of the related attribute
 
 * for a String it must be not null and the length must be >0
 * for a Collection it must be not null and the size must be >0
