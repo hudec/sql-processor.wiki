@@ -351,4 +351,4 @@ Let's have a query
 * in the case the ordering directive is (for example) `SqlOrder.getDescOrder(2)`, the ordering command `order by p. NAME_LAST DESC` will become a part of the final SQL query
 * in the case the ordering directives are combined (for example) `SqlOrder.getDescOrder(2).addAscOrder(1)`, the ordering command `order by p. NAME_LAST DESC, p.ID ASC` will become a part of the final SQL query
 
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+###The tutorial is updated for SQLP 2.2
