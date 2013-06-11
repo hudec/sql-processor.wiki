@@ -1,8 +1,11 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents  
+[Explicit mapping rules](#explicit-mapping-rules)<br>
+[Implicit mapping rules](#implicit-mapping-rules)<br>
 
 The **mapping rules** are a prescription how to fill the instances of the result class with the output values from an SQL query execution. In fact, it's a list of database columns or aliases, values of which are seeded into the instances of the result class. The names of the result class attributes and the database columns/aliases don't have to be the same. The mapping rule can describe a mapping between them. 
 The mapping rules can be defined explicitly or implicitly. The implicit mapping rules are embedded in the META SQL queries. The explicit mapping rules are defined separately using the SQL Processor artifact type `OUT`. 
 
+<a name="explicit-mapping-rules"/>
 ###Explicit mapping rules
 Let's look at an explicit mapping rule
 
@@ -55,6 +58,7 @@ So the query also must have all output columns regardless of the value of `condX
 
 The solution to this problem is to use the implicit mapping rules.
 
+<a name="implicit-mapping-rules"/>
 ###Implicit mapping rules
 Let's look at a query with embedded mapping rules
 
