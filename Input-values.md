@@ -1,10 +1,11 @@
 #### Table of Contents  
-[Input values (attributes)]()<br>
-[JDBC META types]()<br>
-[Hibernate META types]()<br>
-[Input modifiers]()<br>
-[Custom types]()<br>
+[Input values (attributes)](#input-values-attributes)<br>
+[JDBC META types](#jdbc-meta-types)<br>
+[Hibernate META types](#hibernate-meta-types)<br>
+[Input modifiers](#input-modifiers)<br>
+[Custom types](#custom-types)<br>
 
+<a name="input-values-attributes"/>
 ###Input values (attributes)
 A dynamic or static input value can be accompanied with  a list of **modifiers** enclosed in parenthesis. The schema of a dynamic input value (=identifier) with a list of modifiers is shown here: 
 
@@ -40,6 +41,7 @@ So as it can be seen, one type of the modifier is an information about the type.
 
 In most cases it's not necessary to define a META type. A Java type of an input value attribute (of a search form) is enough for this transformation. It's required only in special cases, like binary data.
 
+<a name="jdbc-meta-types"/>
 ###JDBC META types
 The SQL Processor has defined a list of already provided JDBC META types. These types are used in the case the SQL Processor works on top of the JDBC stack or the Spring DAO stack.
 
@@ -80,6 +82,7 @@ Here is a simple example with the explicitly defined types of input values:
       }
     ;
 
+<a name="hibernate-meta-types"/>
 ###Hibernate META types
 The SQL Processor has defined a list of already provided Hibernate META types. These types are used in the case the SQL Processor works on top of the Hibernate stack.
 
@@ -123,6 +126,7 @@ Here is another simple example with the explicitly defined Hibernate types of in
       }
     ;
 
+<a name="input-modifiers"/>
 ###Input modifiers
 More modifiers can be specified for the input values. The treatment of these modifiers depends on the context in which they are used.
 
@@ -188,7 +192,10 @@ There's also a modifier, which can be used only with negation prefix - `!empty`.
 
 This prevents the deletion of all records in database in the case the input attribute `id` is empty (null, or the String with length = 0).
 
+<a name="custom-types"/>
 ###Custom types
 Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For this case it's possible to register custom META types.
 
 For the explanation and the usage example please see the tutorial [[Custom Types Tutorial]].
+
+###The tutorial is updated for SQLP 2.2
