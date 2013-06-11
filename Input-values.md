@@ -119,14 +119,15 @@ Here is another simple example with the explicitly defined Hibernate types of in
 ###More modifiers
 More modifiers can be specified for the input values. The treatment of these modifiers depends on the context in which they are used.
 
-In this version of the SQL Processor mainly the next modifiers are supported (for the complete list please see [[
-SQLP 2.0 and SQLEP 1.3 Tutorial]])
+In this version of the SQL Processor mainly the next modifiers are supported
 
 * **any** – to detect the _empty_ value and _true_ value
 * **null** – to detect the _empty_ value and _true_ value
 * **notnull** – to detect the _empty_ value and _true_ value
 * **type** is the type of the attribute in a search form.
 * any other String or number can be taken as a value modifier (literal)
+
+Any modifier can have the prefix `!`. It's meaning is the negation of the original modifier.
 
 The standard usage of the these modifiers is in `isNotEmpty()` method to detect the “emptiness” of an input value:
 
@@ -167,6 +168,18 @@ Let's have a query
 * in the case the input value `:version` is `1`, the condition `AND (p.VERSION = 1 OR p.VERSION is null)` will become a part of the final _WHERE_
 
 Mainly the modifier **null** can help with databases, for which null value can't be bounded to the final SQL query prepared statement.
+
+There's also a modifier, which can be used only with negation prefix - `!empty`.  The typical usage is the next one
+
+    DELETE_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
+      delete from %%CONTACT
+      {= where
+        {& %ID = :id(!empty) }
+        {& %VERSION = :version(!empty) }
+      }
+    ;
+
+This prevents the deletion of all records in database in the case the input attribute `id` is empty (null, or the String with length = 0).
 
 ###Custom types
 Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For this case it's possible to register custom META types.
