@@ -1,5 +1,12 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents  
+[Output values (attributes)](#output-values-attributes)<br>
+[JDBC META types](#jdbc-meta-types)<br>
+[Hibernate META types](#hibernate-meta-types)<br>
+[Output modifiers](#output-modifiers)<br>
+[Custom types](#custom-types)<br>
 
+<a name="output-values-attributes"/>
+###Output values (attributes)
 An output value can be accompanied with  a list of **modifiers** enclosed in parenthesis. The schema of an output value in implicit mapping rule (=column) with a list of modifiers is shown here: 
 
 [[column3.png]]
@@ -42,6 +49,7 @@ The transformation from an JDBC datatype is done in two steps
 
 In most cases it's not necessary to define a META type. A Java type of an output value attribute (of a result class) is enough for this transformation. It's required only in special cases, like binary data, enumeration based output values and so on.
 
+<a name="jdbc-meta-types"/>
 ###JDBC META types
 The SQL Processor has defined a list of already provided JDBC META types. These types are used in the case the SQL Processor works on top of the JDBC stack or the Spring DAO stack.
 
@@ -76,6 +84,7 @@ The example with a mapping rule based on the explicitly defined META types
       an_byte$an_byte(type=bytes) at_byte$at_byte(type=bytes)
     ;
 
+<a name="hibernate-meta-types"/>
 ###Hibernate META types
 The SQL Processor has defined a list of already provided Hibernate META types. These types are used in the case the SQL Processor works on top of the Hibernate stack.
 
@@ -118,7 +127,8 @@ The example with a mapping rule based mainly on explicitly defined Hibernate typ
 
 For more detailed definitions of the related db table structure and the related result class definition for this example please see Junit tests for the SQL Processor.
 
-###More modifiers
+<a name="output-modifiers"/>
+###Output modifiers
 More modifiers can be specified for the output values. The treatment of these modifiers depends on the context in which they are used.
 
 In this version of the SQL Processor mainly the next modifiers are supported (for the complete list please see [[
@@ -129,6 +139,7 @@ SQLP 2.0 and SQLEP 1.3 Tutorial]])
 * **gtype** is the generic type of the embedded attribute in a result class. It's used mainly in the case the embedded attribute is a collection of abstract type. For the usage please see the tutorial [[Inheritance Tutorial]].
 * **dtype** is the dynamic type of the embedded attribute in a result class. It's used mainly in the case the embedded attribute is of collection type. For the usage please see the tutorial [[Associations Tutorial]].
 
+<a name="custom-types"/>
 ###Custom types
 Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For this case it's possible to register custom META types.
 
