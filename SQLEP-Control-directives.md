@@ -8,7 +8,7 @@
 
 ###Database directives
 * database-active-schema SCHEMA_NAME;
-    * Database avtive schema
+    * Database active schema
     * [[https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#the-catalog-filter]]
 * database-ddl-create DDL_SCRIPT_NAME;
     * DDL for on the fly database
