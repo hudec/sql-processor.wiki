@@ -163,58 +163,58 @@
 
 ###META SQL generation directives
 * metagen-column-meta-type TABLE_NAME [COLUMN_NAME->META_TYPE_NAME[->EXTENSION_VALUE]]+;
-    * 
-    * 
+    * Meta types
+    * [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#meta-types]]
 * metagen-debug-level [OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE];
     * SQLEP can produce debug info on the console
 * metagen-function-result-set FUNCTION_NAME TABLE_NAME;
-    * 
-    * 
+    * Procedures and functions handling
+    * [[https://github.com/hudec/sql-processor/wiki/SQLP-2.1.1-and-SQLEP-1.5-Tutorial#procedures-and-functions]]
 * metagen-function-result FUNCTION_NAME TYPE_NAME;
-    * 
-    * 
+    * Procedures and functions handling
+    * [[https://github.com/hudec/sql-processor/wiki/SQLP-2.1.1-and-SQLEP-1.5-Tutorial#procedures-and-functions]]
 * metagen-generate-identities;
-    * 
-    * 
+    * Improved identities statements generation
+    * [[https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#improved-sequences-and-identities-statements-generation]]
 * metagen-generate-operators;
-    * 
-    * 
+    * Dynamic/Static SQL operators
+    * [[https://github.com/hudec/sql-processor/wiki/SQLP-2.2.0-and-SQLEP-1.6-Tutorial#dynamicstatic-sql-operators]]
 * metagen-generate-sequences;
-    * 
-    * 
+    * Improved sequences statements generation
+    * [[https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#improved-sequences-and-identities-statements-generation]]
 * metagen-global-identity IDENTITY_NAME [TYPE_NAME]?;
-    * 
-    * 
+    * Identities
+    * [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#identities]]
 * metagen-global-sequence SEQUENCE_NAME [TYPE_NAME]?;
-    * 
-    * 
+    * Sequences
+    * [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#sequences]]
 * metagen-like-columns TABLE_NAME [COLUMN_NAME]+;
-    * 
-    * 
+    * SELECT like handling
+    * [[https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#improved-meta-sql-generation]]
 * metagen-make-it-final;
     * Do not overwritte in generation
-    * 
+    * [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#final-statements]]
 * metagen-not-like-columns TABLE_NAME [COLUMN_NAME]+;
-    * 
-    * 
+    * SELECT like handling
+    * [[https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#improved-meta-sql-generation]]
 * metagen-optimize-insert [TABLE_NAME]*;
-    * 
-    * 
+    * Not yet implemented
+    * [[https://github.com/hudec/sql-processor/wiki/SQLP-2.2.2-and-SQLEP-1.7.1-Tutorial]]
 * metagen-optional-features STATEMENT_NAME [OPTIONAL_FEATURE]+;
-    * 
-    * 
+    * Put optional features into generated META SQL
+    * [[https://github.com/hudec/sql-processor/wiki/SQLP-2.2.2-and-SQLEP-1.7.1-Tutorial]]
 * metagen-procedure-result-set PROCEDURE_NAME TABLE_NAME;
-    * 
-    * 
+    * Procedures and functions
+    * [[https://github.com/hudec/sql-processor/wiki/SQLP-2.1.1-and-SQLEP-1.5-Tutorial#procedures-and-functions]]
 * metagen-statement-meta-type STATEMENT_NAME [COLUMN_NAME->META_TYPE_NAME[->EXTENSION_VALUE]]+;
-    * 
-    * 
+    * META types
+    * [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#meta-types]]
 * metagen-table-identity TABLE_NAME IDENTITY_NAME [TYPE_NAME]?;
-    * 
-    * 
+    * Table identities
+    * [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#identities]]
 * metagen-table-sequence TABLE_NAME SEQUENCE_NAME [TYPE_NAME]?;
-    * 
-    * 
+    * Table sequences
+    * [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#sequences]]
 
 ###DAO generation directives
 * daogen-debug-level [OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE];
