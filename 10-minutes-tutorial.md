@@ -1,7 +1,6 @@
 #### Table of Contents  
 [IDE Setup](#ide-setup)<br>
-[Project creation](#dynamic-input-values)<br>
-[More samples](#more-samples)<br>
+[Project creation](#project-creation)<br>
 [IDE usage](#ide-usage)<br>
 [Change database type](#change-database-type)<br>
 [More samples](#more-samples)<br>
@@ -12,7 +11,7 @@ The SQL Processor (SQLP) is the runtime engine processing the META SQL statement
 ###1. IDE Setup
 How to setup the IDE can be found at [[IDE Setup and Coding Standards]].
 
-<a name="ide-setup"/>
+<a name="project-creation"/>
 ###2. Project creation
 There are two Maven archetypes, we can use to establish the basic application infrastructure - one for JDBC stack and one for Spring stack (for more info please see [[Stacks Tutorial]]). Next we are going to create the simple JDBC application:
 
