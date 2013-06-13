@@ -205,4 +205,4 @@ At [[https://github.com/hudec/sql-processor/tree/master/simple-samples]] you can
 * Oracle
 * PostgreSQL
 
-###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1
+###The tutorial is updated for SQLP 2.2 and SQLEP 1.7
