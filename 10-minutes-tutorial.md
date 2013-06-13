@@ -1,10 +1,18 @@
-###The tutorial is updated for SQLP 2.1.1 and SQLEP 1.5
+#### Table of Contents  
+[IDE Setup](#ide-setup)<br>
+[Project creation](#dynamic-input-values)<br>
+[More samples](#more-samples)<br>
+[IDE usage](#ide-usage)<br>
+[Change database type](#change-database-type)<br>
+[More samples](#more-samples)<br>
 
 The SQL Processor (SQLP) is the runtime engine processing the META SQL statements. The SQL Processor Eclipse Plugin (SQLEP) enables smart edition of the SQLP artifacts including the META SQL statements. Next you can find a tutorial, how to setup a simple JDBC application using SQLP and SQLEP in a couple of minutes. 
 
+<a name="ide-setup"/>
 ###1. IDE Setup
 How to setup the IDE can be found at [[IDE Setup and Coding Standards]].
 
+<a name="ide-setup"/>
 ###2. Project creation
 There are two Maven archetypes, we can use to establish the basic application infrastructure - one for JDBC stack and one for Spring stack (for more info please see [[Stacks Tutorial]]). Next we are going to create the simple JDBC application:
 
@@ -12,6 +20,7 @@ There are two Maven archetypes, we can use to establish the basic application in
 
 Of course, the supplied values can be changed based on the target application. For more info regarding the Maven archetypes, please see [[http://maven.apache.org/archetype/maven-archetype-plugin/]].
 
+<a name="ide-usage"/>
 ###3. IDE usage
 Next we should import the created **simple** application as a Maven Project into IDE (STS). The basic layout is the next one
 
@@ -30,6 +39,7 @@ The rest artifacts are generated from this DB model
 
 So the only manually written code is Java class `Main`. All artifacts are described in the Wiki Tutorials located at [[Tutorials]].
 
+<a name="change-database-type"/>
 ###4. Change database type
 We'd like to use the same simple DB layout, but this time in Oracle. The DDL script `oracle.ddl` should be located in the same directory, as `definitions.qry`:
 
@@ -185,6 +195,7 @@ with
 
     list = main.getFunctionsDao().newPersonRetRs(newPersonRetRs);
 
+<a name="more-samples"/>
 ###More samples
 At [[https://github.com/hudec/sql-processor/tree/master/simple-samples]] you can find the same simple samples for the next databases
 
@@ -194,3 +205,5 @@ At [[https://github.com/hudec/sql-processor/tree/master/simple-samples]] you can
 * MySQL
 * Oracle
 * PostgreSQL
+
+###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1
