@@ -205,6 +205,7 @@ with the following snippet in the `applicationContext.xml`:
 
 `SqlSession` can be implemented by `SpringSimpleSession`. The `SpringSimpleSession` is a simple wrapper around the Spring `JdbcTemplate`. 
 
+###Summary
 To summarize there are several implementations od the SQL Session factory [SqlSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSessionFactory.java)
 
 * JDBC - [JdbcSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/JdbcSessionFactory.java)
