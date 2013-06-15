@@ -1,15 +1,21 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents  
+[Search based on text fragments](#search-based-on-text-fragments)<br>
+[Scope](#scope)<br>
+[Enumerations and database columns](#enumerations-and-database-columns)<br>
+[More optional features](#more-optional-features)<br>
+[](#)<br>
 
 The **optional feature**s can alter the behaviour of the SQL Processor engine runtime.
 
+<a name="search-based-on-text-fragments"/>
 ###Search based on text fragments
 Right now there are 5 supported optional features, which are used for the special searching feature based on text fragments
 
-* `SURROUND_QUERY_LIKE_FULL(BOPT)=true` – this activates this feature (a full scan of the DB table), so every new instance of `SqlQueryEngine` supports this behaviour. The SQL Processor artifact type `BOPT` means this is an optional feature with a boolean value.
-* `SURROUND_QUERY_LIKE_PARTIAL(BOPT)=true` – this activates this feature (a search based on the index), so every new instance of `SqlQueryEngine` supports this behaviour. The SQL Processor artifact type `BOPT` means this is an optional feature with a boolean value.
-* `LIKE_STRING(OPT)=like` – in every SQL query with the keyword `like` the input values are treated in a special way. The SQL Processor artifact type `OPT` means this is an optional feature with a String value.
-* `SURROUND_QUERY_MIN_LEN(IOPT)=2` – the minimal length of the input values to participate in this special treatment. The SQL Processor artifact type `IOPT` means this is an optional feature with an integer value.
-* `WILDCARD_CHARACTER(OPT)=%` - the SQL query wild-card character. This character is added to the related input values as a prefix and/or suffix for all queries with the like command. The SQL Processor artifact type `OPT` means this is an optional feature with a boolean value.
+* `SURROUND_QUERY_LIKE_FULL(BOPT)=true` – this activates this feature (a full scan of the DB table), so every new instance of `SqlQueryEngine` supports this behaviour. The SQL Processor artifact of type `BOPT` means this is an optional feature with a boolean value.
+* `SURROUND_QUERY_LIKE_PARTIAL(BOPT)=true` – this activates this feature (a search based on the index), so every new instance of `SqlQueryEngine` supports this behaviour. The SQL Processor artifact of type `BOPT` means this is an optional feature with a boolean value.
+* `LIKE_STRING(OPT)=like` – in every SQL query with the keyword `like` the input values are treated in a special way. The SQL Processor artifact of type `OPT` means this is an optional feature with a String value.
+* `SURROUND_QUERY_MIN_LEN(IOPT)=2` – the minimal length of the input values to participate in this special treatment. The SQL Processor artifact if type `IOPT` means this is an optional feature with an integer value.
+* `WILDCARD_CHARACTER(OPT)=%` - the SQL query wild-card character. This character is added to the related input values as a prefix and/or suffix for all queries with the like command. The SQL Processor artifact of type `OPT` means this is an optional feature with a boolean value.
 
 For example, lets have a table `PERSON` with two columns - `ID` and `NAME`. 
 In `statements.qry` there are the following definitions: 
@@ -17,6 +23,7 @@ In `statements.qry` there are the following definitions:
     LIKE_STRING(OPT)=like;
     WILDCARD_CHARACTER(OPT)=%;
     SURROUND_QUERY_LIKE_FULL(BOPT)=true;
+//  or it can be SURROUND_QUERY_LIKE_PARTIAL(BOPT)=true;
     SURROUND_QUERY_MIN_LEN(IOPT)=2;
  
     QUERY(QRY)=
@@ -50,9 +57,11 @@ produces the following SQL execution
 
 In the result list there are all table rows with column `name`, which contains the text fragment `jan` (case insensitive) for the case of `SURROUND_QUERY_LIKE_FULL`. Or in the result list there are all table rows with column `name`, which begins with the text fragment `jan` (case insensitive) for the case of `SURROUND_QUERY_LIKE_PARTIAL`.
  
+<a name="scope"/>
 ###Scope
 Optional features can be defined in the global scope or in the statement scope. Fore more details please see [[SQLP 1.9.x Changes Tutorial]].
 
+<a name="enumerations-and-database-columns"/>
 ###Enumerations and database columns
 In the case an input value is enumeration based, the relation between a database value and an input value needn't be straightforward, as was explained in the previous chapter. The list of methods used in the conversion of enumeration based input values to database columns values can be configured using the optional feature `METHODS_ENUM_IN`. The standard value is `getCode`, `getValue`, `getName`, `name`.
 
@@ -60,5 +69,6 @@ In the case an output value is enumeration based, the relation between a databas
 
 For more information regarding enumeration handling please see [[Enumerations]].
 
+<a name="more-optional-features"/>
 ###More optional features
 All optional features are defined in [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlFeature.java]], where you can find their description.
