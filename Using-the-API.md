@@ -7,7 +7,7 @@
 
 <a name="sql-queries"/>
 ###SQL queries
-The primary SQL Processor class for the META SQL query execution is `SqlQueryEngine`. The instance of this class holds one META SQL query, one optional explicit mapping rule and possibly a set of optional features. This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader`). 
+The primary SQL Processor class for the META SQL query execution is [SqlQueryEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlQueryEngine.java). The instance of this class holds one META SQL query, one optional explicit mapping rule and possibly a set of optional features. This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader`). 
 The class `SqlQueryEngine` has a couple of overridden methods for
 
 * a query execution to obtain a list of result classes based on input values
@@ -30,8 +30,8 @@ The primary and the most complex SQL Processor engine execution method is the ne
         final int maxTimeout, 
         final int maxResults,
         final int firstResult,
-        final Map<String, Class<?>> moreResultClasses) 
-      throws SqlProcessorException, SqlRuntimeException;
+        final Map<String, Class<?>> moreResultClasses
+    ) throws SqlProcessorException, SqlRuntimeException;
 
 Here are the next parameters
 
@@ -73,7 +73,7 @@ There are also the ordering directives as convenient constants
 
 <a name="crud-statements"/>
 ###CRUD statements
-The primary SQL Processor class for the META SQL CRUD statement execution is `SqlCrudEngine`. The instance of this class holds one META SQL statement and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader`).
+The primary SQL Processor class for the META SQL CRUD statement execution is [SqlCrudEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlCrudEngine.java). The instance of this class holds one META SQL statement and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader`).
 The class `SqlCrudEngine` has a couple of overridden methods for
 
 * an insert statement
@@ -100,8 +100,8 @@ The primary and the most complex SQL Processor engine execution methods are show
         final SqlSession session, 
         final Object dynamicInputValues, 
         final Object staticInputValues,
-        final int maxTimeout) 
-      throws SqlProcessorException, SqlRuntimeException;
+        final int maxTimeout
+    ) throws SqlProcessorException, SqlRuntimeException;
 
     public <E> E get(
         final SqlSession session, 
@@ -109,28 +109,28 @@ The primary and the most complex SQL Processor engine execution methods are show
         final Object dynamicInputValues,
         final Object staticInputValues, 
         final int maxTimeout,
-        final Map<String, Class<?>> moreResultClasses) 
-      throws SqlProcessorException, SqlRuntimeException;
+        final Map<String, Class<?>> moreResultClasses
+    ) throws SqlProcessorException, SqlRuntimeException;
 
     public int update(
         final SqlSession session, 
         final Object dynamicInputValues, 
         final Object staticInputValues,
-        final int maxTimeout) 
-      throws SqlProcessorException, SqlRuntimeException;
+        final int maxTimeout
+    ) throws SqlProcessorException, SqlRuntimeException;
 
     public int delete(
         final SqlSession session, 
         final Object dynamicInputValues, 
         final Object staticInputValues,
-        final int maxTimeout) 
-      throws SqlProcessorException, SqlRuntimeException;
+        final int maxTimeout
+    ) throws SqlProcessorException, SqlRuntimeException;
 
 The insert/update/delete methods return the number of affected rows in the target database. In the case of any problem the exception `SqlProcessorException` or `SqlRuntimeException` can be thrown. The method execution is thread safe. The execution context is inside an instance of `SqlContext` and in an SQL Engine session.
 
 <a name="stored-procedures"/>
 ###Stored procedures
-The primary SQL Processor class for the stored procedures execution is `SqlProcedureEngine`. The instance of this class holds one META SQL statement, one optional explicit mapping rule and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader`).
+The primary SQL Processor class for the stored procedures execution is [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java). The instance of this class holds one META SQL statement, one optional explicit mapping rule and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader`).
 The class `SqlProcedureEngine` has a couple of overridden methods for
 
 * to call the function, which returns a simple value
@@ -151,22 +151,23 @@ The primary and the most complex SQL Processor engine execution methods are show
         final SqlSession session,
         final Object dynamicInputValues,
         final Object staticInputValues, 
-        final int maxTimeout) 
-      throws SqlProcessorException, SqlRuntimeException;
+        final int maxTimeout
+    ) throws SqlProcessorException, SqlRuntimeException;
 
     public int callUpdate(
         final SqlSession session, 
         final Object dynamicInputValues, 
         final Object staticInputValues,
-        final int maxTimeout) 
-      throws SqlProcessorException, SqlRuntimeException;
+        final int maxTimeout
+    ) throws SqlProcessorException, SqlRuntimeException;
 
     public <E> List<E> callQuery(
         final SqlSession session, 
         final Class<E> resultClass, 
         final Object dynamicInputValues,
         final Object staticInputValues, 
-        final int maxTimeout) throws SqlProcessorException, SqlRuntimeExceptionn;
+        final int maxTimeout
+    ) throws SqlProcessorException, SqlRuntimeExceptionn;
 
 In the case of any problem the exception `SqlProcessorException` or `SqlRuntimeException` can be thrown. The method execution is thread safe. The execution context is inside an instance of `SqlContext` and in an SQL Engine session.
 
@@ -186,6 +187,14 @@ This is used primarily in generated DAO classes ([[SQLEP 1.2.x DAO modelling]]).
 
 * `dynamicInputValues` has to be passed to the methods separately
 * `features` (runtime optional features) has no alternative in the most complex parameters
+
+For example the primary  SQL Processor engine query execution method is the next one
+
+    public int queryCount(
+        final SqlSession session, 
+        final Object dynamicInputValues, 
+        final SqlControl sqlControl
+    ) throws SqlProcessorException, SqlRuntimeException;
 
 <a name="simple-batches"/>
 ###Simple batches
