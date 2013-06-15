@@ -54,16 +54,16 @@ Similarly to count the rows the primary and the most complex SQL Processor execu
         final Object dynamicInputValues, 
         final Object staticInputValues,
         final SqlOrder order, 
-        final int maxTimeout) 
-      throws SqlProcessorException, SqlRuntimeException;
+        final int maxTimeout
+    ) throws SqlProcessorException, SqlRuntimeException;
 
 The last principal method to obtain the final ANSI SQL query (for example to log it) is shown here
 
     public String getSql(
         final Object dynamicInputValues, 
         final Object staticInputValues, 
-        final SqlOrder order)
-      throws SqlProcessorException, SqlRuntimeException;
+        final SqlOrder order
+    ) throws SqlProcessorException, SqlRuntimeException;
 
 There are also the ordering directives as convenient constants
 
