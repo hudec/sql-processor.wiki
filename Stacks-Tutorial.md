@@ -145,7 +145,7 @@ These methods return `null` value in the case there's no META SQL statement with
 throw an `SqlEngineException` in the case there's no META SQL statement with the required name. The primary goal is to make the generated DAO layer more robust.
 
 <a name="session-factories"/>
-###Session factories
+##Session factories
 ###JDBC stack
 To call any method of the SQL Processor engine the instance of the `SqlSession` has to be establish. There are several ways, like the next one:
 
