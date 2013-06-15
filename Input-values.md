@@ -5,6 +5,7 @@
 [Input modifiers](#input-modifiers)<br>
 [Custom types](#custom-types)<br>
 [Collections](#collections)<br>
+[Null values handling](#null-values-handling)<br>
 
 <a name="input-values-attributes"/>
 ###Input values (attributes)
@@ -233,5 +234,53 @@ The standard SQLP behaviour in this case is
 * in the case the attribute ids (of any collection type) is empty, the condition `ID in (null)` will become a part of the final SQL statement. As a consequence, no rows are in this case deleted. 
 
 The only exception is DB2, for which `(null)` isn't a valid SQL condition.
+
+<a name="null-values-handling"/>
+###Extended null values handling in the update statements
+The standard behaviour of the next META SQL statement
+
+    UPDATE_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
+      update %%PERSON
+      {= set
+        { ,%FIRST_NAME = :firstName }
+      }
+      {= where
+        {& %ID = :id(notnull) }
+      }
+    ;
+
+is to update the column `FIRST_NAME` regardless of the `firstName` attribute value. So also in the case the value of the attribute is `null`, the DB column is updated with `NULL` value.
+
+Much more sophisticated way is to control, when the `null` value can be updated. There are several ways, how to reach this functionality. The most advanced way is described in the Tutorial [[SQLEP 1.2.x Changes Tutorial]]. The META SQL statement is in this case
+
+    UPDATE_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
+      update %%PERSON
+      {= set
+        { ,%FIRST_NAME = :firstName(call=isDef) }
+      }
+      {= where
+        {& %ID = :id(notnull) }
+      }
+    ;
+
+and the detection of the empty value of the attribute `firstName` is delegated to the method `idDef` of the class `Person`. 
+
+The next way is to specify the optional feature `EMPTY_USE_METHOD_IS_NULL` for the META SQL statement
+
+    UPDATE_PERSON(CRUD,BOPT=EMPTY_USE_METHOD_IS_NULL=true,final=,inx=Person,outx=Person,tab=person)=
+      update %%PERSON
+      {= set
+        { ,%FIRST_NAME = :firstName }
+      }
+      {= where
+        {& %ID = :id(notnull) }
+      }
+    ;
+
+which has the same effect, as the supplement value `isDef` in the statement.
+
+The last possibility is to specify, that the all `null` values are treated as empty, for example in the global scope
+
+    EMPTY_FOR_NULL(BOPT)=true;
 
 ###The tutorial is updated for SQLP 2.2
