@@ -55,7 +55,9 @@ produces the following SQL execution
 
     select p.ID id, p.NAME name from PERSON p where UPPER(name) like ? order by NAME DESC
 
-In the result list there are all table rows with column `name`, which contains the text fragment `jan` (case insensitive) for the case of `SURROUND_QUERY_LIKE_FULL`. Or in the result list there are all table rows with column `name`, which begins with the text fragment `jan` (case insensitive) for the case of `SURROUND_QUERY_LIKE_PARTIAL`.
+In the result list there are all table rows with column `name`, which contains the text fragment `jan` (case insensitive) for the case of `SURROUND_QUERY_LIKE_FULL`. Behind is the full scan of the DB table (`SELECT ... WHERE :name LIKE '%PER%'`).
+
+Or in the result list there are all table rows with column `name`, which begins with the text fragment `jan` (case insensitive) for the case of `SURROUND_QUERY_LIKE_PARTIAL`. Behind is the search based on the index (`SELECT ... WHERE :name LIKE 'PER%'`).
  
 <a name="scope"/>
 ###Scope
