@@ -1,9 +1,9 @@
 #### Table of Contents  
 [Maven dependencies](#maven-dependencies)<br>
 [Engine factories](#engine-factories)<br>
-[Session factories](#session-factories)<br>
 [Extended Engine factories](#extended-engine-factories)<br>
 [Runtime API](#runtime-api)<br>
+[Session factories](#session-factories)<br>
 
 The SQL Processor can cooperate with several persistence related technology:
 
@@ -129,21 +129,6 @@ with the following snippet in the applicationContext.xml:
 In the previous configuration also the custom META type `PhoneNumberType` was injected into the engine factory.
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-spring/]].
 
-<a name="session-factories"/>
-###Session factories
-Alongside the SQL Engine factory , there are new implementations of SQL Session factory [SqlSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSessionFactory.java)
-
-* JDBC - `JdbcSessionFactory`
-* Spring - `SpringSessionFactory`
-* Hibernate - `HibernateSessionFactory`
-
-The primary goal is to simplify the API, main for generated DAO layer. Every DAO instance in fact requires two principal attributes
-
-* SQL Engine Factory
-* SQL Session Factory
-
-The usage can be seen in the sample [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/java/org/sqlproc/sample/simple/Main.java]].
-
 <a name="extended-engine-factories"/>
 ##Extended Engine factories
 The basic methods to create an instance of the META SQL statement are
@@ -220,6 +205,21 @@ with the following snippet in the `applicationContext.xml`:
     </bean>
 
 `SqlSession` can be implemented by `SpringSimpleSession`. The `SpringSimpleSession` is a simple wrapper around the Spring `JdbcTemplate`. 
+
+<a name="session-factories"/>
+###Session factories
+Alongside the SQL Engine factory , there are new implementations of the SQL Session factory [SqlSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSessionFactory.java)
+
+* JDBC - [JdbcSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/JdbcSessionFactory.java)
+* Spring - [SpringSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor-spring/src/main/java/org/sqlproc/engine/spring/SpringSessionFactory.java)
+* Hibernate - ]HibernateSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor-hibernate/src/main/java/org/sqlproc/engine/hibernate/HibernateSessionFactory.java)
+
+The primary goal is to simplify the API, main for generated DAO layer. Every DAO instance in fact requires two principal attributes
+
+* SQL Engine Factory
+* SQL Session Factory
+
+The usage can be seen in the sample [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/java/org/sqlproc/sample/simple/Main.java]].
 
 ##Next steps
 The next SQLP usage can be seen at [[Using the API]].
