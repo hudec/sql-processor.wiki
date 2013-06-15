@@ -1,6 +1,6 @@
 #### Table of Contents  
 [Search based on text fragments](#search-based-on-text-fragments)<br>
-[Scope](#scope)<br>
+[Optional features scope](#optional-features-scope)<br>
 [Enumerations and database columns](#enumerations-and-database-columns)<br>
 [More optional features](#more-optional-features)<br>
 [](#)<br>
@@ -59,8 +59,8 @@ In the result list there are all table rows with column `name`, which contains t
 
 Or in the result list there are all table rows with column `name`, which begins with the text fragment `jan` (case insensitive) for the case of `SURROUND_QUERY_LIKE_PARTIAL`. Behind is the search based on the index (`SELECT ... WHERE :name LIKE 'PER%'`).
  
-<a name="scope"/>
-###Scope
+<a name="optional-features-scope"/>
+###Optional features scope
 Optional features can be defined in the global scope or in the statement scope. In the previous sample the optional features have been defined in the global scope (so they are valid for all META SQL statements). To define them in the statement scope, we can 
 
 #####use the API, for example
@@ -73,6 +73,14 @@ Optional features can be defined in the global scope or in the statement scope. 
     SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,inx=Person,outx=Person,...
       select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
 
+Another possibility is to define the optional feature in the statement's execution (=runtime) scope, as in the following sample (new in prepared SQLP 2.2.2)
+
+    SqlStandardControl sqlControl = new SqlStandardControl();
+    sqlControl.setFeature(SqlFeature.SURROUND_QUERY_LIKE_FULL, Boolean.TRUE);
+    PersonForm pf = new PersonForm();
+    pf.setXXX...
+    List<Person> list = sqlEngine.query(session, Person.class, pf, sqlControl);
+ 
 <a name="enumerations-and-database-columns"/>
 ###Enumerations and database columns
 In the case an input value is enumeration based, the relation between a database value and an input value needn't be straightforward, as was explained in the previous chapter. The list of methods used in the conversion of enumeration based input values to database columns values can be configured using the optional feature `METHODS_ENUM_IN`. The standard value is `getCode`, `getValue`, `getName`, `name`.
