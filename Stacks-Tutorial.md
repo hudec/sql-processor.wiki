@@ -1,6 +1,7 @@
 #### Table of Contents  
 [Maven dependencies](#maven-dependencies)<br>
 [Engine factories](#engine-factories)<br>
+[Extended Engine factories](#extended-engine-factories)<br>
 [Runtime API](#runtime-api)<br>
 
 The SQL Processor can cooperate with several persistence related technology:
@@ -126,6 +127,22 @@ with the following snippet in the applicationContext.xml:
 
 In the previous configuration also the custom META type `PhoneNumberType` was injected into the engine factory.
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-spring/]].
+
+<a name="extended-engine-factories"/>
+###Extended Engine factories
+The basic methods to create an instance of the META SQL statement are
+
+    SqlQueryEngine getQueryEngine(String name);
+    SqlCrudEngine getCrudEngine(String name);
+    SqlProcedureEngine getProcedureEngine(String name);
+
+These methods return `null` value in the case there's no META SQL statement with the required name. The new methods
+
+    SqlQueryEngine getCheckedQueryEngine(String name);
+    SqlCrudEngine getCheckedCrudEngine(String name);
+    SqlProcedureEngine getCheckedProcedureEngine(String name);
+
+throw an `SqlEngineException` in the case there's no META SQL statement with the required name. The primary goal is to make the generated DAO layer more robust.
 
 <a name="runtime-api"/>
 ##Runtime API
