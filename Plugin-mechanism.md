@@ -15,7 +15,7 @@ The next plugins' contracts are defined:
 * **SqlIdentityPlugin** for the identity SELECT SQL construction. It is based on the database specific transformation using the SQL Processor optional features. The interface definition is [SqlIdentityPlugin](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/SqlIdentityPlugin.java).
 * **SqlSequencePlugin** for the sequence SELECT SQL construction. It is based on the database specific transformation using the SQL Processor optional features. The interface definition is [SqlSequencePlugin](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/SqlSequencePlugin.java).
 
-The standard implementation of the SQL Processor plugins is [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/DefaultSqlPlugins.java]]. This implementation can be overridden partially for any plugin using the factory mechanism.
+The standard implementation of the SQL Processor plugins is [DefaultSqlPlugins](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/DefaultSqlPlugins.java). This implementation can be overridden partially for any plugin using the factory mechanism.
 
 <a name="simple-usage"/>
 ###Simple usage
