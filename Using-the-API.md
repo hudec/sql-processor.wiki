@@ -1,11 +1,11 @@
 #### Table of Contents  
-[Queries](#queries)<br>
+[SQL queries](#sql-queries)<br>
 [CRUD statements](#crud-statements)<br>
 [Stored procedures](#stored-procedures)<br>
 [Compound parameters](#compound-parameters)<br>
 
-<a name="queries"/>
-###Queries
+<a name="sql-queries"/>
+###SQL queries
 The primary SQL Processor class for the META SQL query execution is `SqlQueryEngine`. The instance of this class holds one META SQL query, one optional explicit mapping rule and possibly a set of optional features. This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader`). 
 The class `SqlQueryEngine` has a couple of overridden methods for
 
@@ -171,7 +171,7 @@ In the case of any problem the exception `SqlProcessorException` or `SqlRuntimeE
 
 <a name="compound-parameters"/>
 ###Compound parameters
-All principal methods have an alternative with compound parameters in `SqlControl` ([[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java]]). This interface includes the following getters 
+All principal methods have an alternative with compound parameters in [SqlControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java). This interface includes the following getters 
 
 * `staticInputValues`
 * `maxTimeout`
@@ -180,5 +180,9 @@ All principal methods have an alternative with compound parameters in `SqlContro
 * `order`
 * `moreResultClasses`
 
-This is used primarily in generated DAO classes ([[SQLEP 1.2.x DAO modelling]]). The implementation class for the interface `SqlControl` is `SqlStandardControl`.
+This is used primarily in generated DAO classes ([[SQLEP 1.2.x DAO modelling]]). The implementation class for the interface `SqlControl` is `SqlStandardControl`. Compared to the most complex parameters in the principal methods
+
+* `dynamicInputValues` has to be passed to the methods separately
+* `features` (runtime optional features) has no alternative in the most complex parameters
+
 
