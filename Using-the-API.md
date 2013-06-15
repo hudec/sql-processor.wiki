@@ -3,6 +3,7 @@
 [CRUD statements](#crud-statements)<br>
 [Stored procedures](#stored-procedures)<br>
 [Compound parameters](#compound-parameters)<br>
+[DDL loader](#ddl-loader)<br>
 [Simple batches](#simple-batches)<br>
 
 <a name="sql-queries"/>
@@ -195,6 +196,14 @@ For example the primary  SQL Processor engine query execution method is the next
         final Object dynamicInputValues, 
         final SqlControl sqlControl
     ) throws SqlProcessorException, SqlRuntimeException;
+
+<a name="ddl-loader"/>
+###How to load DDL statements
+There's a new helper class `DDLLoader`, which can help to load DDL statements (the supported grammar for the DDL file is simplified). The usage is simple
+
+    List<String> ddls = DDLLoader.getDDLs(this.getClass(), "hsqldb.ddl");
+
+In the next version of the SQLP the will be new feature - batches support. So it will be easy to execute the loaded DDL statements in the runtime.
 
 <a name="simple-batches"/>
 ###Simple batches
