@@ -59,7 +59,17 @@ In the result list there are all table rows with column `name`, which contains t
  
 <a name="scope"/>
 ###Scope
-Optional features can be defined in the global scope or in the statement scope. Fore more details please see [[SQLP 1.9.x Changes Tutorial]].
+Optional features can be defined in the global scope or in the statement scope. In the previous sample the optional features have been defined in the global scope (so they are valid for all META SQL statements). To define them in the statement scope, we can 
+
+#####use the API, for example
+
+    SqlQueryEngine sqlEnginePerson = sqlEngineFactory.getCheckedQueryEngine("SELECT_PERSON");
+    sqlEnginePerson.setFeature("SURROUND_QUERY_LIKE_PARTIAL", Boolean.TRUE);
+
+#####declarem in the header of the META SQL statement, for example
+
+    SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,inx=Person,outx=Person,...
+      select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
 
 <a name="enumerations-and-database-columns"/>
 ###Enumerations and database columns
