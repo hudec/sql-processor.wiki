@@ -129,7 +129,7 @@ In the previous configuration also the custom META type `PhoneNumberType` was in
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-spring/]].
 
 <a name="extended-engine-factories"/>
-###Extended Engine factories
+##Extended Engine factories
 The basic methods to create an instance of the META SQL statement are
 
     SqlQueryEngine getQueryEngine(String name);
