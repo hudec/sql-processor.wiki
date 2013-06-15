@@ -179,6 +179,7 @@ All principal methods have an alternative with compound parameters in [SqlContro
 * `firstResult`
 * `order`
 * `moreResultClasses`
+* `features`
 
 This is used primarily in generated DAO classes ([[SQLEP 1.2.x DAO modelling]]). The implementation class for the interface `SqlControl` is `SqlStandardControl`. Compared to the most complex parameters in the principal methods
 
