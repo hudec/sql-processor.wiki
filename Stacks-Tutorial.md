@@ -1,6 +1,7 @@
 #### Table of Contents  
 [Maven dependencies](#maven-dependencies)<br>
 [Engine factories](#engine-factories)<br>
+[Session factory](#session-factory)<br>
 [Extended Engine factories](#extended-engine-factories)<br>
 [Runtime API](#runtime-api)<br>
 
@@ -127,6 +128,21 @@ with the following snippet in the applicationContext.xml:
 
 In the previous configuration also the custom META type `PhoneNumberType` was injected into the engine factory.
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-spring/]].
+
+<a name="session-factory"/>
+###Session factory
+Alongside the SQL Engine factory , there's a new SQL Session factory [SqlSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSessionFactory.java). For every stack there's a special implementation
+
+* JDBC - `JdbcSessionFactory`
+* Spring - `SpringSessionFactory`
+* Hibernate - `HibernateSessionFactory`
+
+The primary goal is to simplify the API, main for generated DAO layer. Every DAO instance in fact requires two principal attributes
+
+* SQL Engine Factory
+* SQL Session Factory
+
+The usage can be seen in the sample [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/java/org/sqlproc/sample/simple/Main.java]].
 
 <a name="extended-engine-factories"/>
 ##Extended Engine factories
