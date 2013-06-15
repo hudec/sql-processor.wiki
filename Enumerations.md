@@ -1,5 +1,9 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents  
+[Enumeration based input values](#enumeration-based-input-values)<br>
+[Conditional query IF](#conditional-query-if)<br>
+[Enumeration based output values](#enumeration-based-output-values)<br>
 
+<a name="enumeration-based-input-values"/>
 ###Enumeration based input values
 In the case an input value is enumeration based, the relation between a database value and an input value needn't be straightforward. For the usage of such input values two special modifiers (META enumeration types) have been introduced
 
@@ -81,8 +85,9 @@ Input values can also be collections of enumerations. In this case the usage is
       {#1 order by id}
     ;
 
-The explicit declaration of `estring` and `eint` isn't required. The SQL Processor can derive these META enumerations types (modifiers) based on the type of input value related attribute.
+**The explicit declaration** of `estring` and `eint` isn't required. The SQL Processor can derive these META enumerations types (modifiers) based on the type of input value related attribute.
 
+<a name="conditional-query-if"/>
 ###Conditional query IF
 An enumeration based input value in a boolean expression can be evaluated in the following way
 
@@ -105,6 +110,7 @@ Let's look at a query
 * in the case the input value `$ssn.country` is an enumeration instance `US` , the condition `AND p.SSN_COUNTRY = ”US”` will become a part of the final _WHERE_
 * in the case the input value `$clothesSize` is an enumeration instance `MIDDLE` , the condition `AND p.CLOTHES_SIZE = 1` will become a part of the final _WHERE_
 
+<a name="enumeration-based-output-values"/>
 ###Enumeration based output values
 In the case an output value is enumeration based, the relation between a database value and an output value needn't be straightforward. For the usage of such an output value two special modifiers (META enumeration types) have been introduced
 
@@ -171,3 +177,5 @@ So in this example the following definition of the enumeration class `Gender` is
     }
 
 In this class the method `fromValue` is used to relate database column values to output values.
+
+###The tutorial is updated for SQLP 2.2
