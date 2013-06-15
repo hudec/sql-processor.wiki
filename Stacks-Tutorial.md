@@ -1,7 +1,7 @@
 #### Table of Contents  
 [Maven dependencies](#maven-dependencies)<br>
 [Engine factories](#engine-factories)<br>
-[Session factory](#session-factory)<br>
+[Session factories](#session-factories)<br>
 [Extended Engine factories](#extended-engine-factories)<br>
 [Runtime API](#runtime-api)<br>
 
@@ -60,7 +60,7 @@ To run the SQL Processor on top of the Spring DAO stack, the following configura
 ##Engine factories
 ###JDBC stack
 
-The basic factory is the `JdbcEngineFactory`. In the process of the factory initialization the next job is done:
+The basic factory is the [JdbcEngineFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/JdbcEngineFactory.java). In the process of the factory initialization the next job is done:
 
 * the META type factory `JdbcTypeFactory` is instantiated
 * the optional feature SET_JDBC is set to true
@@ -76,7 +76,7 @@ Using the setters a lot of factory attributes can be set before the initializati
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc/]].
 
 ###Hibernate stack
-The basic factory is the `HibernateEngineFactory`. In the process of the factory initialization the next is done:
+The basic factory is the [HibernateEngineFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor-hibernate/src/main/java/org/sqlproc/engine/hibernate/HibernateEngineFactory.java). In the process of the factory initialization the next is done:
 
 * the META type factory `HibernateTypeFactory` is instantiated
 * the optional feature SET_JDBC is set to false
@@ -92,15 +92,15 @@ Using the setters a lot of factory attributes can be set before the initializati
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-hibernate/]].
 
 ###Spring DAO stack
-The basic factory is the `JdbcEngineFactory`. In the process of the factory initialization the next is done:
+The basic factory is the [SpringEngineFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor-spring/src/main/java/org/sqlproc/engine/spring/SpringEngineFactory.java). In the process of the factory initialization the next is done:
 
-* the META type factory `JdbcTypeFactory` is instantiated
+* the META type factory `SpringTypeFactory` is instantiated
 * the optional feature SET_JDBC is set to true
 * the meta statements file is read and all META SQL statements are pre-compiled 
 
 Using the setters a lot of factory attributes can be set before the initialization is done. The typical usage is very simple:
 
-    JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
+    SpringEngineFactory sqlFactory = new SpringEngineFactory();
     sqlFactory.setMetaFilesNames("statements.qry"); // meta statements file
     sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("QUERY_NAME");
@@ -112,7 +112,7 @@ Another possibility is to use the Spring DI:
 
 with the following snippet in the applicationContext.xml:
 
-    <bean id="sqlFactory" class="org.sqlproc.engine.jdbc.JdbcEngineFactory" init-method="init">
+    <bean id="sqlFactory" class="org.sqlproc.engine.spring.SpringEngineFactory" init-method="init">
         <property name="metaFilesNames">
             <list>
                 <value>statements.qry</value>
@@ -129,9 +129,9 @@ with the following snippet in the applicationContext.xml:
 In the previous configuration also the custom META type `PhoneNumberType` was injected into the engine factory.
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-spring/]].
 
-<a name="session-factory"/>
-###Session factory
-Alongside the SQL Engine factory , there's a new SQL Session factory [SqlSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSessionFactory.java). For every stack there's a special implementation
+<a name="session-factories"/>
+###Session factories
+Alongside the SQL Engine factory , there are new implementations of SQL Session factory [SqlSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSessionFactory.java)
 
 * JDBC - `JdbcSessionFactory`
 * Spring - `SpringSessionFactory`
