@@ -206,11 +206,11 @@ with the following snippet in the `applicationContext.xml`:
 `SqlSession` can be implemented by `SpringSimpleSession`. The `SpringSimpleSession` is a simple wrapper around the Spring `JdbcTemplate`. 
 
 ###Summary
-To summarize there are several implementations od the SQL Session factory [SqlSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSessionFactory.java)
+To summarize there are several implementations of the SQL Session factory [SqlSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSessionFactory.java)
 
 * JDBC - [JdbcSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/JdbcSessionFactory.java)
 * Spring - [SpringSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor-spring/src/main/java/org/sqlproc/engine/spring/SpringSessionFactory.java)
-* Hibernate - ]HibernateSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor-hibernate/src/main/java/org/sqlproc/engine/hibernate/HibernateSessionFactory.java)
+* Hibernate - [HibernateSessionFactory](https://github.com/hudec/sql-processor/blob/master/sql-processor-hibernate/src/main/java/org/sqlproc/engine/hibernate/HibernateSessionFactory.java)
 
 The primary goal is to simplify the API, main for generated DAO layer. Every DAO instance in fact requires two principal attributes
 
