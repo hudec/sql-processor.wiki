@@ -3,6 +3,7 @@
 [CRUD statements](#crud-statements)<br>
 [Stored procedures](#stored-procedures)<br>
 [Compound parameters](#compound-parameters)<br>
+[Simple batches](#simple-batches)<br>
 
 <a name="sql-queries"/>
 ###SQL queries
@@ -186,4 +187,15 @@ This is used primarily in generated DAO classes ([[SQLEP 1.2.x DAO modelling]]).
 * `dynamicInputValues` has to be passed to the methods separately
 * `features` (runtime optional features) has no alternative in the most complex parameters
 
+<a name="simple-batches"/>
+###Simple batches
+The usage is straightforward. Let's say we have a DDL HSQLDB script `hsqldb.ddl`. To load these DDL statements and execute them, we can use the next code (for the JDBC stack)
 
+    List<String> ddls = DDLLoader.getDDLs(this.getClass(), "hsqldb.ddl");
+    Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
+    SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
+
+    SqlSession sqlSession = sessionFactory.getSqlSession();
+    sqlSession.executeBatch(ddls.toArray(new String[0]));
+
+###The tutorial is updated for SQLP 2.2
