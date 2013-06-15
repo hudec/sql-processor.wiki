@@ -1,20 +1,24 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents  
+[Plugin mechanism](#plugin-mechanism)<br>
+[Simple usage](#simple-usage)<br>
 
+<a name="plugin-mechanism"/>
+###Plugin mechanism
 The **plugins** are used to alter the behaviour of the SQL Processor. They are defined for the most volatile behaviour of the SQL Processor runtime. Every database has a specific features and sometimes it's not possible to find a unique common solution for all of them. The plugins can be taken as an extension of the SQL Processor optional features. 
 
 The next plugins' contracts are defined:
 
-* **IsEmptyPlugin** to alter the behaviour of the **isNotEmpty** function. This function is described in [[Basic META SQL]]. The interface definition can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/IsEmptyPlugin.java]].
-* **IsTruePlugin** to alter the behavior of the **isTrue** function. This function is described in [[Basic META SQL]]. The interface definition can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/IsTruePlugin.java]].
-* **SqlCountPlugin** for the COUNT SQL construction. It is based on the transformation from the SELECT command. The interface definition can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/SqlCountPlugin.java]].
-* **SqlFromToPlugin** for the FROM-TO SQL construction. It is based on the database specific transformation using the SQL Processor optional features. The interface definition can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/SqlFromToPlugin.java]].
-* **SqlIdentityPlugin** for the identity SELECT SQL construction. It is based on the database specific transformation using the SQL Processor optional features. The interface definition can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/SqlIdentityPlugin.java]].
-* **SqlSequencePlugin** for the sequence SELECT SQL construction. It is based on the database specific transformation using the SQL Processor optional features. The interface definition can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/SqlSequencePlugin.java]].
+* **IsEmptyPlugin** to alter the behaviour of the **isNotEmpty** function. This function is described in [[Basic META SQL]]. The interface definition is [IsEmptyPlugin](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/IsEmptyPlugin.java).
+* **IsTruePlugin** to alter the behaviour of the **isTrue** function. This function is described in [[Basic META SQL]]. The interface definition is [IsTruePlugin](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/IsTruePlugin.java).
+* **SqlCountPlugin** for the COUNT SQL construction. It is based on the transformation from the SELECT command. The interface definition is [SqlCountPlugin](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/SqlCountPlugin.java).
+* **SqlFromToPlugin** for the FROM-TO SQL construction. It is based on the database specific transformation using the SQL Processor optional features. The interface definition is [SqlFromToPlugin](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/SqlFromToPlugin.java).
+* **SqlIdentityPlugin** for the identity SELECT SQL construction. It is based on the database specific transformation using the SQL Processor optional features. The interface definition is [SqlIdentityPlugin](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/SqlIdentityPlugin.java).
+* **SqlSequencePlugin** for the sequence SELECT SQL construction. It is based on the database specific transformation using the SQL Processor optional features. The interface definition is [SqlSequencePlugin](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/SqlSequencePlugin.java).
 
 The standard implementation of the SQL Processor plugins is [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/DefaultSqlPlugins.java]]. This implementation can be overridden partially for any plugin using the factory mechanism.
 
+<a name="simple-usage"/>
 ###Simple usage
-
 Let's have a table `PERSON` and a POJO `Person` as in the [[Simple Tutorial]]. We'd like to have a list of all people in this table, which were created by some end user. We want to ignore all records, which we created by `SYSTEM`. The META SQL query can be for example:
 
     ALL_PEOPLE_CREATED_BY(QRY)=
@@ -94,3 +98,4 @@ The rest is simple:
     Person person = new Person();
     person.setCreatedBy("Jan");
     List<Person> list = sqlEngine.query(session, Person.class, person, SqlQueryEngine.ASC_ORDER);
+
