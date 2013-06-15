@@ -23,7 +23,7 @@ In `statements.qry` there are the following definitions:
     LIKE_STRING(OPT)=like;
     WILDCARD_CHARACTER(OPT)=%;
     SURROUND_QUERY_LIKE_FULL(BOPT)=true;
-//  or it can be SURROUND_QUERY_LIKE_PARTIAL(BOPT)=true;
+    //  or it can be SURROUND_QUERY_LIKE_PARTIAL(BOPT)=true;
     SURROUND_QUERY_MIN_LEN(IOPT)=2;
  
     QUERY(QRY)=
