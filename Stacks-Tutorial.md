@@ -1,13 +1,15 @@
-###The tutorial is updated for SQLP 2.2.1
+#### Table of Contents  
+[Maven dependencies](#maven-dependencies)<br>
+[Engine factories](#engine-factories)<br>
+[Runtime API](#runtime-api)<br>
 
-## Introduction
-
-In the version 1.4 the SQL Processor can cooperate with several persistence related technology:
+The SQL Processor can cooperate with several persistence related technology:
 
 * the JDBC stack
 * the Hibernate stack
 * the Spring DAO stack 
 
+<a name="maven-dependencies"/>
 ##Maven dependencies
 ###JDBC stack
 In the SQL Processor core package the JDBC API is used to provide all database related operations. To run the SQL Processor on top of the JDBC stack, the following configuration snippet should be used in the Maven pom.xml
@@ -52,6 +54,7 @@ To run the SQL Processor on top of the Spring DAO stack, the following configura
             <version>2.2.1</version>
         </dependency>
 
+<a name="engine-factories"/>
 ##Engine factories
 ###JDBC stack
 
@@ -124,6 +127,7 @@ with the following snippet in the applicationContext.xml:
 In the previous configuration also the custom META type `PhoneNumberType` was injected into the engine factory.
 For this case the sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-spring/]].
 
+<a name="runtime-api"/>
 ##Runtime API
 ###JDBC stack
 To call any method of the SQL Processor engine the instance of the `SqlSession` has to be establish. There are several ways, like the next one:
@@ -186,3 +190,5 @@ with the following snippet in the `applicationContext.xml`:
 
 ##Next steps
 The next SQLP usage can be seen at [[Using the API]].
+
+###The tutorial is updated for SQLP 2.2
