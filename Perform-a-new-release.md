@@ -200,3 +200,4 @@ git st<br>
         </servers>
     </settings>
 
+###The tutorial is updated for SQLP 2.2
