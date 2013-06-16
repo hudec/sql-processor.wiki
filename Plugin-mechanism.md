@@ -32,7 +32,7 @@ Let's have a table `PERSON` and a POJO `Person` as in the [[Simple Tutorial]]. W
 
 There's a new META SQL statement modifier **!zero**. The goal is to change the **isNotEmpty** function implementation for the case the input value is accompanied with this modifier. For the case the input value is `String` and has a value other than `0`, it's true and the SQL fragment `AND p.CREATED_BY = :createdBy` will become a part of the final ANSI SQL statement. The implementation can be a slight modification of the standard implementation:
 
-    public class CustomizedSqlPlugins extends DefaultSqlPlugins {
+    public class CustomizedSqlPlugin extends DefaultSqlPlugins {
       private static final String MODIFIER_ZERO = "zero";
       private static final String MODIFIER_NOTZERO = "notzero";
 
@@ -69,10 +69,10 @@ To activate this plugin, the `SimpleSqlPluginFactory` can be utilized:
 
     <beans ...>
        ...
-       <bean id="customizedIsTruePlugin" class="mypackage.CustomizedIsTruePlugin" />
+       <bean id="customizedIsEmptyPlugin" class="mypackage.CustomizedSqlPlugin" />
  
        <bean id="pluginFactory" class="org.sqlproc.engine.plugin.SimpleSqlPluginFactory" factory-method="getInstance" >
-         <property name="isTruePlugin" ref="customizedIsTruePlugin" />
+         <property name="isEmptyPlugin" ref="customizedIsEmptyPlugin" />
        </bean>
  
        <bean id="sqlFactory" class="org.sqlproc.engine.jdbc.JdbcEngineFactory" init-method="init">
@@ -90,7 +90,7 @@ Without the Spring DI it can be:
     JdbcEngineFactory factory = new JdbcEngineFactory();
     factory.setMetaFilesNames("statements.qry");
     SimpleSqlPluginFactory pluginFactory = SimpleSqlPluginFactory.getInstance();
-    pluginFactory.setIsTruePlugin(new CustomizedIsTruePlugin());
+    pluginFactory.setIsEmptyPlugin(new CustomizedSqlPlugin());
     factory.setPluginFactory(pluginFactory);
     SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("ALL_PEOPLE_CREATED_BY");
 
