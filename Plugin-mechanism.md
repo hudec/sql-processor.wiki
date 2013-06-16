@@ -25,8 +25,8 @@ Let's have a table `PERSON` and a POJO `Person` as in the [[Simple Tutorial]]. W
       select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last
       from PERSON p
       {= where
-  	p.id = :id(type=long,any)
-  	{& p.CREATED_BY = :createdBy(type=string,!zero)}
+        p.id = :id(type=long,any)
+        {& p.CREATED_BY = :createdBy(type=string,!zero)}
       }
     ;
 
