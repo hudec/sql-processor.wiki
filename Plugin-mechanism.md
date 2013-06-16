@@ -102,3 +102,4 @@ The rest is simple:
     person.setCreatedBy("Jan");
     List<Person> list = sqlEngine.query(session, Person.class, person, SqlQueryEngine.ASC_ORDER);
 
+###The tutorial is updated for SQLP 2.2
