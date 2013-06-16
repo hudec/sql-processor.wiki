@@ -1,7 +1,10 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents  
+[Introduction](#introduction)<br>
+[The meta statements definition](#the-meta-statements-definition)<br>
+[Filters to support multiple databases](#filters-to-support-multiple-databases)<br>
 
+<a name="introduction"/>
 ##Introduction
-
 The SQL Processor works with a set of artifacts:
 
 * the Meta SQL statements
@@ -20,8 +23,8 @@ There is a loader. which can read and process (= pre-compile) these artifacts:
 
 * `SqlProcessorLoader` is a new loader. It supports the new style of the SQL Processor artifacts definition.
 
+<a name="the-meta-statements-definition"/>
 ##The meta statements definition
-
 All the SQL Processor artifacts are defined in one file with the suffix `qry ` by default.
 
 Every artifact is described in one of the the following way:
@@ -75,8 +78,8 @@ The optional feature describing the ORACLE sequence with the name `SEQ1`:
 
     SEQ1(OPT)=select HIBERNATE_SEQUENCE.nextval from dual;
 
+<a name="filters-to-support-multiple-databases"/>
 ###Filters to support multiple databases
-
 The SQL Processor artifacts in the meta statements file can be filtered based on the value in the header of the statement. This can help to have one meta statements file for several databases at the same time. In the runtime, based on the filter value, the correct subset of statements is selected.
 
 This is presented in the following example using the meta statements file `statements.qry`:
@@ -114,3 +117,5 @@ the next artifacts are loaded
 * the artifacts which have filter value HSQLDB in the header of the statement
 
 So, we can pick up for example the correct sequence definition using the correct filter based on the database in the runtime. This can also help to have HSQLDB for the Junit tests and Oracle for the runtime, for example.
+
+###The tutorial is updated for SQLP 2.2
