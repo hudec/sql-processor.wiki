@@ -50,4 +50,4 @@
     - [SQLP 2.2.0 and SQLEP 1.6 Tut.](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.0-and-SQLEP-1.6-Tutorial)
     - [SQLP 2.2.1 and SQLEP 1.7 Tut.](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.1-and-SQLEP-1.7-Tutorial)
     - [SQLP 2.2.2 and SQLEP 1.7.1 Tut.](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.2-and-SQLEP-1.7.1-Tutorial)
-
+- [Tutorials archive](https://github.com/hudec/sql-processor/wiki/Tutorials-archive)
