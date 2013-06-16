@@ -22,44 +22,49 @@ The standard implementation of the SQL Processor plugins is [DefaultSqlPlugins](
 Let's have a table `PERSON` and a POJO `Person` as in the [[Simple Tutorial]]. We'd like to have a list of all people in this table, which were created by some end user. We want to ignore all records, which we created by `SYSTEM`. The META SQL query can be for example:
 
     ALL_PEOPLE_CREATED_BY(QRY)=
-      select ID @id, NAME @name
-      from PERSON
+      select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last
+      from PERSON p
       {= where
-       {? :createdBy^string^creator | AND p.CREATED_BY = :createdBy}
+  	p.id = :id(type=long,any)
+  	{& p.CREATED_BY = :createdBy(type=string,!zero)}
       }
-      {#1 order by ID}
-      {#2 order by NAME}
     ;
 
-There's a new META SQL statement modifier **creator**. The goal is to change the **isTrue** function implementation for the case the input value is accompanied with this modifier. For the case the input value is `String` and has a value other than `SYSTEM`, it's true and the SQL fragment `AND p.CREATED_BY = :createdBy` will become a part of the final ANSI SQL statement. The implementation can be a slight modification of the standard implementation:
+There's a new META SQL statement modifier **!zero**. The goal is to change the **isNotEmpty** function implementation for the case the input value is accompanied with this modifier. For the case the input value is `String` and has a value other than `0`, it's true and the SQL fragment `AND p.CREATED_BY = :createdBy` will become a part of the final ANSI SQL statement. The implementation can be a slight modification of the standard implementation:
 
-    public class CustomizedIsTruePlugin extends DefaultSqlPlugins {
+    public class CustomizedSqlPlugins extends DefaultSqlPlugins {
+      private static final String MODIFIER_ZERO = "zero";
+      private static final String MODIFIER_NOTZERO = "notzero";
 
-        /**
-         * The modifier used to detect the record creator.
-         */
-        private static final String MODIFIER_CREATOR = "creator";
+      @Override
+      public boolean isNotEmpty(String attributeName, Object obj, Object parentObj, SqlMetaType sqlMetaType,
+        String inOutModifier, boolean inSqlSetOrInsert, Map<String, String> values, Map<String, Object> features)
+        throws IllegalArgumentException {
 
-        /**
-         * {@inheritDoc}
-         */
-        @Override
-        public boolean isTrue(String attributeName, Object obj, Object parentObj, SqlMetaType sqlMetaType,
-            String inOutModifier, Map<String, String> values, Map<String, Object> features) {
-            if (MODIFIER_CREATOR.equalsIgnoreCase(inOutModifier)) {
-                if (obj != null) {
-                    if (obj instanceof String) {
-                        final String str = ((String) obj).trim();
-                        return (str.length() > 0 && !str.equalsIgnoreCase("SYSTEM"));
-                    }
-                } else {
-                    throw new IllegalArgumentException("obj with inOutModifier '" + MODIFIER_CREATOR
-                            + "' should not be null");
+        String value = (inOutModifier != null) ? inOutModifier.toLowerCase() : null;
+
+        if (MODIFIER_ZERO.equalsIgnoreCase(value)) {
+            if (obj != null) {
+                if (obj instanceof String) {
+                    final String str = ((String) obj).trim();
+                    return ("0".equals(str));
                 }
+            } else {
+                throw new IllegalArgumentException("obj with sqlMetaTypeExt '" + MODIFIER_ZERO + "' should not be null");
             }
-            // the rest can be delegated to the standard implementation
-            return super.isTrue(attributeName, obj, parentObj, sqlMetaType, sqlModifier, values, features);
         }
+        if (MODIFIER_NOTZERO.equalsIgnoreCase(value)) {
+            if (obj != null) {
+                if (obj instanceof String) {
+                    final String str = ((String) obj).trim();
+                    return (!"0".equals(str));
+                }
+            } else {
+                throw new IllegalArgumentException("obj with sqlMetaTypeExt '" + MODIFIER_ZERO + "' should not be null");
+            }
+        }
+
+        return super.isNotEmpty(attributeName, obj, parentObj, sqlMetaType, inOutModifier, inSqlSetOrInsert, values, features);
     }
 
 To activate this plugin, the `SimpleSqlPluginFactory` can be utilized:
