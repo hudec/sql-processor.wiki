@@ -1,14 +1,26 @@
-###The tutorial is updated for SQLP 2+ and SQLEP 1.5+
+#### Table of Contents  
+[Check your GPG public key is uploaded](#1)<br>
+[Prepare the new release - archetypes and samples](#2)<br>
+[Do the new release and prepare the next release - SQLP](#3)<br>
+[Do Sonatype release](#4)<br>
+[Check the central Maven repos](#5)<br>
+[Prepare the next release - archetypes and samples](#6)<br>
+[Make javadoc public](#7)<br>
+[Announce it](#8)<br>
+[Do the new release and prepare the next release - SQLEP](#9)<br>
+[Make SQLEP public](#10)<br>
 
 **How to release for example the version 1.9.1 and prepare 1.9.2-SNAPSHOT**
 
-### Check your GPG public key is uploaded
+<a name="1"/>
+###Check your GPG public key is uploaded
 gpg --gen-key<br>
 gpg --send-keys xxx<br>
 gpg --output mykey.asc --export -a xxx<br>
 make it public at http://pgp.mit.edu:11371/<br>
 
-### Prepare the new release - archetypes and samples
+<a name="2"/>
+###Prepare the new release - archetypes and samples
 gedit ~/git/sql-processor/scripts/change-version-partial.xml<br>
 1.9.1-SNAPSHOT to 1.9.1<br>
 cd ~/git/sql-processor/scripts/<br>
@@ -18,13 +30,15 @@ git add .<br>
 git ci -m "[maven-release-plugin] prepare release"<br>
 git push<br>
 
-### Do the new release and prepare the next release - SQLP
+<a name="3"/>
+###Do the new release and prepare the next release - SQLP
 cd ~/git/sql-processor<br>
 mvn release:clean<br>
 mvn release:prepare<br>
 mvn release:perform<br>
 
-### Do Sonatype release
+<a name="4"/>
+###Do Sonatype release
 go to https://oss.sonatype.org/index.html#welcome<br>
 user xxx<br>
 go to the staging directories<br>
@@ -32,12 +46,15 @@ check the required artifact and control it<br>
 close it<br>
 release it<br>
 
-### Check it at
+<a name="5"/>
+###Check the central Maven repos
+at<br>
 https://oss.sonatype.org/content/groups/public/org/sqlproc/<br>
-### After cca 8 hours check it at
+after cca 8 hours check it at<br>
 http://repo2.maven.org/maven2/org/sqlproc/<br>
 
-### Prepare the next release - archetypes and samples
+<a name="6"/>
+###Prepare the next release - archetypes and samples
 gedit ~/git/sql-processor/scripts/change-version-partial.xml<br>
 1.9.1 to 1.9.2-SNAPSHOT<br>
 cd ~/git/sql-processor/scripts/<br>
@@ -52,7 +69,8 @@ git ci -m "[maven-release-plugin] prepare for next development iteration"<br>
 git push<br>
 mvn deploy<br>
 
-### Make javadoc public<br>
+<a name="7"/>
+###Make javadoc public
 cd ~/git/sql-processor<br>
 git co sql-processor-parent-1.9.1<br>
 mvn javadoc:javadoc<br>
@@ -71,12 +89,14 @@ cd ~/git/sql-processor<br>
 git co master<br>
 git st<br>
 
-### Announce it
+<a name="8"/>
+###Announce it
 edit https://github.com/hudec/sql-processor/wiki - update News<br>
 cd ~/git/sql-processor.wiki/<br>
 git pull<br>
 
-### Do the new release and prepare the next release - SQLEP
+<a name="9"/>
+###Do the new release and prepare the next release - SQLEP
 cd ~/git/sql-processor-eclipse<br>
 mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.2<br>
 sed -i  's/.qualifier//g' org.sqlproc.dsl.updatesite/category.xml<br>
@@ -95,7 +115,8 @@ git add .<br>
 git ci -m "[maven-release-plugin] prepare for next development iteration"<br>
 git push<br>
 
-### Make SQLEP public<br>
+<a name="10"/>
+###Make SQLEP public
 cd ~/git/sql-processor-eclipse/<br>
 git co sql-processor-plugin-1.2.2<br>
 mvn clean install<br>
@@ -113,6 +134,7 @@ cd ~/git/sql-processor-eclipse<br>
 git co master<br>
 git st<br>
 
+<a name="11"/>
 ### settings.xml content - no more required for SQLP 2+
     <?xml version="1.0" encoding="UTF-8"?>
     <settings>
