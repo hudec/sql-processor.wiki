@@ -41,9 +41,7 @@ There's a new META SQL statement modifier **!zero**. The goal is to change the *
         String inOutModifier, boolean inSqlSetOrInsert, Map<String, String> values, Map<String, Object> features)
         throws IllegalArgumentException {
 
-        String value = (inOutModifier != null) ? inOutModifier.toLowerCase() : null;
-
-        if (MODIFIER_ZERO.equalsIgnoreCase(value)) {
+        if (MODIFIER_ZERO.equalsIgnoreCase(inOutModifier)) {
             if (obj != null) {
                 if (obj instanceof String) {
                     final String str = ((String) obj).trim();
@@ -53,7 +51,7 @@ There's a new META SQL statement modifier **!zero**. The goal is to change the *
                 throw new IllegalArgumentException("obj with sqlMetaTypeExt '" + MODIFIER_ZERO + "' should not be null");
             }
         }
-        if (MODIFIER_NOTZERO.equalsIgnoreCase(value)) {
+        if (MODIFIER_NOTZERO.equalsIgnoreCase(inOutModifier)) {
             if (obj != null) {
                 if (obj instanceof String) {
                     final String str = ((String) obj).trim();
