@@ -1,5 +1,10 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents
+[Eclipse / STS](#eclipse/sts)<br>
+[Details of Eclipse settings](#eclipse-settings)<br>
+[Build the SQL Processor (SQLP)](#sqlp)<br>
+[Build the Eclipse Plugin (SQLEP)](#sqlep)<br>
 
+<a name="eclipse/sts"/>
 ##Eclipse / STS
 
 ###STS for the SQLP 2.1.1+ and SQLEP 1.5.0+
@@ -63,6 +68,7 @@ and the plugins:
 * Xpand SDK	1.1.1
 * Xtext SDK	2.0.1
 
+<a name="eclipse-settings"/>
 ##Details of Eclipse settings
 
 * General/Workspace
@@ -92,6 +98,7 @@ and the plugins:
              * ${tags}
              */
 
+<a name="sqlp"/>
 ##Build the SQL Processor (SQLP)
 All the SQL Processor projects are based on the Maven
 
@@ -105,6 +112,7 @@ The import of type "Maven/Existing Maven Projects" into the STS/Eclipse has to b
     cd sql-samples
     mvn clean install
 
+<a name="sqlep"/>
 ##Build the Eclipse Plugin (SQLEP)
 To edit/modify the Eclipse Plugin, the import of type "General/Existing Projects into Worskpace" into the STS/Eclipse has to be used. Of course, also the standard command line build can be used. In this case the Maven 3 is required. For example the commands can be used
 
@@ -122,3 +130,5 @@ or
     cp org.sqlproc.dsl.ui/target/org.sqlproc.dsl.ui-1.0.0.jar ~/springsource/sts-2.8.1.RELEASE/dropins/
 
 The previously used target STS/Eclipse directory should be modified to reflect your actual STS/Eclipse installation. After that, it's necessary to restart the IDE.
+
+###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
