@@ -133,11 +133,11 @@ More modifiers can be specified for the output values. The treatment of these mo
 
 In this version of the SQL Processor mainly the next modifiers are supported
 
-* **id** – to identify the identity column. For the usage please see the tutorial [[Associations Tutorial]] or [[Inheritance Tutorial]].
+* **id** – to identify the primary key column. For the usage please see the tutorial [[Associations Tutorial]] or [[Inheritance Tutorial]].
 * **type** is the type of the attribute in a result class.
 * **gtype** is the generic type of the embedded attribute in a result class. It's used mainly in the case the embedded attribute is a collection of abstract type. For the usage please see the tutorial [[Inheritance Tutorial]].
 * **dtype** is the dynamic type of the embedded attribute in a result class. It's used mainly in the case the embedded attribute is of collection type. For the usage please see the tutorial [[Associations Tutorial]].
-* **discr** is a discriminator column/attribute. For the usage please see the tutorial [[More inheritance tutorial]].
+* **discr** is a discriminator column/attribute. It's used mainly in the inheritance handling. For the usage please see the tutorial [[More inheritance tutorial]].
 
 Another set of input-output modifiers are
 * **seq** - to identify the database sequence used in the INSERT statement. For the usage please see the tutorial [[CRUD Tutorial]].
