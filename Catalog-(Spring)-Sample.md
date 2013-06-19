@@ -1,4 +1,7 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents
+[To run this sample on HSQLDB](#hsqldb-sample)<br>
+[To run this sample on Oracle](#oracle-sample)<br>
+[The SQL Processor usage](#sqlp-usage)<br>
 
 This simple web application is used to present the very basic features of the SQL Processor.
 
@@ -6,6 +9,7 @@ Catalog itself is based on _Wicket+Spring+Maven+Jetty_. In this version there's 
 
 So this version of the Catalog sample presents the ability of the SQL Processor to **provide all database related operations on top of Spring DAO**. The Hibernate ORM isn't used at all.
 
+<a name="hsqldb-sample"/> 
 ###To run this sample on HSQLDB
 
 1. checkout the code
@@ -27,6 +31,7 @@ So this version of the Catalog sample presents the ability of the SQL Processor 
 
 4. access the web application on the URL [[http://localhost:8080/catalog]]
 
+<a name="oracle-sample"/> 
 ###To run this sample on Oracle
 
 1. checkout the code
@@ -64,6 +69,7 @@ you can use the SQL Developer from [[http://www.oracle.com/technetwork/developer
 
 9. access web application on the URL [[http://localhost:8080/catalog]]
 
+<a name="sqlp-usage"/> 
 ###The SQL Processor usage
 
 The Meta SQL statements are defined in the meta statements file `statements.qry`:
@@ -260,3 +266,4 @@ For the creation of a new item the next statement is generated
         VALUES
             (?, ?, ?, ?, ?, ?, ?, ?, ?)
 
+###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
