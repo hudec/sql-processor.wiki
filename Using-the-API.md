@@ -203,7 +203,7 @@ There's a new helper class `DDLLoader`, which can help to load DDL statements (t
 
     List<String> ddls = DDLLoader.getDDLs(this.getClass(), "hsqldb.ddl");
 
-In the next version of the SQLP the will be new feature - batches support. So it will be easy to execute the loaded DDL statements in the runtime.
+To execute the loaded DDL statements, a batch API can be utilized.
 
 <a name="simple-batches"/>
 ###Simple batches
