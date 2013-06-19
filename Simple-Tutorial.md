@@ -1,5 +1,11 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents
+[Introduction](#introduction)<br>
+[A simple usage](#simple-usage)<br>
+[META SQL](#meta-sql)<br>
+[Mapping rules](#mapping-rules)<br>
+[Optional features](#optional-features)<br>
 
+<a name="introduction"/>
 ## Introduction
 
 The **SQL Processor** (SQLP) is an engine producing the ANSI SQL statements and providing their execution without the necessity to write Java plumbing code related to the ORM or JDBC API. The result is less code, reduced time for development and increased productivity.
@@ -28,6 +34,7 @@ Based on the inputs the final SQL query/statement is generated. The parameters a
 
 * a list of **result class** instances (or data transfer objects or the **output values**). Each result class instance is created using the Reflection API, again without any Java plumbing code. 
 
+<a name="simple-usage"/>
 ## A simple usage
 
 Here is a simple example – we have a database table `PERSON` with the next (HSQLDB) layout
@@ -180,6 +187,7 @@ In the runtime the next ANSI SQL query is generated and executed:
 
     select p.ID id, p.NAME name from PERSON p where UPPER(name) like ? order by NAME ASC
 
+<a name="meta-sql"/>
 ## META SQL
 
 **META SQL** is an extension of ANSI SQL. Extended query elements begin with a curly bracket `{`. The input values from a search form begin with a character `:` or `$`. The mapping rules for the output values (implicitly defined) begin with a character `@`. In the previously used META SQL query `ALL_PEOPLE(QRY)`:
@@ -191,6 +199,7 @@ In the runtime the next ANSI SQL query is generated and executed:
 * `{#1 order by ID}` is an ordering SQL fragment with the ordering `id = 1`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getAscOrder(1)`, the final SQL query will contain a fragment `order by ID ASC`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDescOrder(1)`, the final SQL query will contain a fragment `order by ID DESC`.
 * `{#2 order by NAME}` is an ordering SQL fragment with the ordering `id = 2`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getAscOrder(2)`, the final SQL query will contain a fragment `order by NAME ASC`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDescOrder(2)`, the final SQL query will contain a fragment `order by NAME DESC`. The ordering directives can be combined, like the next one: `SqlOrder.getDescOrder(1).addAscOrder(2)`. 
 
+<a name="mapping-rules"/>
 ## Mapping rules
 
 The **mapping rule** is a prescription, how to fill the instances of a result class with the output values from an SQL query execution. In fact it's a list of database columns or aliases, values of which are seeded into the instances of the result class. The names of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe a mapping between them. The types of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe also a translation between them. In the previously used mapping rule `ALL_PEOPLE(OUT)`:
@@ -200,6 +209,7 @@ The **mapping rule** is a prescription, how to fill the instances of a result cl
 
 In the case of embedded mapping rule, there's no `ALL_PEOPLE(OUT)`, but in the META SQL query `ALL_PEOPLE(QRY)` all aliases with prefix `@` have the same role.
 
+<a name="optional-features"/>
 ## Optional features
 
 The **optional features** can alter the behaviour of the SQL Processor Engine. They can be defined in the meta statements file. For example the SQL Processor supports the special searching feature based on text fragments. This feature is used in the previously presented META SQL query `LIKE_PEOPLE(QRY)`:
@@ -213,3 +223,5 @@ The **optional features** can alter the behaviour of the SQL Processor Engine. T
 ***
 
 The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]]. 
+
+###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
