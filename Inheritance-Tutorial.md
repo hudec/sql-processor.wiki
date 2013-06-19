@@ -1,10 +1,14 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents
+[Introduction](#introduction)<br>
+[Inheritance](#inheritance)<br>
 
+<a name="introduction"/> 
 ##Introduction
 
 In the version 1.3 the SQL Processor engine can also handle the inheritance strategy.
 This example is based on the [[Associations Tutorial]] with the model established in that sample.
 
+<a name="inheritance"/> 
 ##Inheritance
 
 The inheritance can be achieved in a couple of ways. Right now the SQL Processor engine supports only one possibility – table per subclass. It represents **is a** (=inheritance) relationship as **has a** (=foreign key) relationship.
@@ -211,3 +215,5 @@ The map `moreResultClasses` provides the relationship between the generic type n
 ***
 
 The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]].
+
+###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
