@@ -1,10 +1,14 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents
+[Introduction](#introduction)<br>
+[Custom META types](#custom-META-types)<br>
 
+<a name="introduction"/>
 ##Introduction
 
 In the version 1.3 the SQL Processor engine can also handle custom META types.
 For the basic Simple Sample Tutorial, please see the [[Simple Tutorial]]. For the basic Simple CRUD Tutorial, please see the [[CRUD Tutorial]]. Next only the custom META types are described.
 
+<a name="custom-META-types"/>
 ##Custom META types
 
 Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For example we can have a special Java class to hold phone numbers, like the next one:
@@ -283,3 +287,5 @@ We can see there's again a new META type usage utilizing the modifier `(type=pho
 ***
 
 The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]].
+
+###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
