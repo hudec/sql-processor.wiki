@@ -1,4 +1,6 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+#### Table of Contents
+[Second level cache](#second-level-cache)<br>
+[SQL Processor execution statistics](#sqlp-execution-statistics)<br>
 
 This is a light modification of the simple web application introduced in [[Catalog (Spring) Sample]]. The next features are presented:
 
@@ -6,6 +8,7 @@ This is a light modification of the simple web application introduced in [[Catal
 
 * the SQL Processor execution statistics
 
+<a name="second-level-cache"/> 
 ###Second level cache
 
 We can utilize the Spring cache abstraction as is described at [[http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/html/cache.html]]. The modified DAO is the next one:
@@ -56,6 +59,7 @@ We can use for example the OSS **Ehcache**. To integrate it, the `applicationCon
 
 The complete application context can be found at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/catalog-spring/business/src/main/resources/applicationContext-business.xml]]. Of course the `pom.xml` must include the `Ehcache` dependency.
 
+<a name="sqlp-execution-statistics"/> 
 ####SQL Processor execution statistics
 
 In the production the monitoring of the SQL statements execution is a must. The SQL Processor has the interface `SqlMonitor`, which is devoted to these purposes. In the process of all the META SQL statements execution the simple implementation of this interface `SqlEmptyMonitor` is called by default. We can supply an enhanced implementation of this interface `SimonSqlMonitor`:
@@ -286,3 +290,5 @@ In this case the next statistics is presented for the `INSERT_ITEM` META SQL sta
       standardDeviation  : 1.1204351858031606E7
       variance           : 1.3002098272138262E14
       varianceN          : 1.2553750055857633E14
+
+###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
