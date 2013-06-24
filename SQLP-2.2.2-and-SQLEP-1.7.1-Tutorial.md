@@ -7,3 +7,5 @@ TODO
 * optional features in the statement's execution scope
     * extended SqlControl
 * fixed bug in pojogen-ignore-one-to-many
+* improved count() SQL
+* input parameters checking
