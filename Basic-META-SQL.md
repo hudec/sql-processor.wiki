@@ -14,6 +14,7 @@
 [Advanced conditional fragment OPT](#advanced-conditional-fragment-opt)<br>
 [Special fragment WHERE](#special-fragment-where)<br>
 [Special fragment VALUES](#special-fragment-values)<br>
+[Special fragment COLUMNS](#special-fragment-columns)<br>
 [Special fragment SET](#special-fragment-set)<br>
 [Ordering SQL fragment](#ordering-sql-fragment)<br>
 
@@ -316,6 +317,24 @@ Let's have a statement
 
 * the generated input value `:id` is inserted into column `id`. The sequence `SEQ1` is used to generate this value. This sequence has to be defined as an optional feature `SEQ1(OPT)=…`. 
 * the input value `:name` is inserted into column `name` regardless if it's empty or not. 
+
+<a name="special-fragment-columns"/>
+###Special fragment COLUMNS
+Special fragment **COLUMNS** is used for the _INSERT_ SQL command and switches a special handling of the input values in it. A typical usage is the next one
+
+    INSERT_PERSON(CRUD)=
+      insert into %%PERSON {= columns (
+      , %ID
+      {? :name | ,%NAME}
+      ) }
+      {= values (
+      ,:id(seq=SIMPLE_SEQUENCE)
+      {? :name | ,:name}
+      ) }
+      ;
+
+* the generated input value `:id` is inserted into column `id`. The sequence `SEQ1` is used to generate this value. This sequence has to be defined as an optional feature `SEQ1(OPT)=…`. 
+* the input value `:name` is inserted into column `name` only **in the case it's not null**. 
 
 <a name="special-fragment-set"/>
 ###Special fragment SET
