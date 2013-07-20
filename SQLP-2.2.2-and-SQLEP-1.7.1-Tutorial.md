@@ -5,16 +5,35 @@ The new features of the SQL Processor (SQLP) version 2.2.2 and the SQL Processor
 
 * new control directive metagen-optional-features
 * optional features in the statement's execution scope
-* improve generated INSERT statement for not required cloumns
+* improved INSERT statements generation for not required cloumns
     * new control directive metagen-optimize-insert
     * new SQLP {= columns (...) } for INSERT
-    * extended SqlControl
-* improved count() SQL
 
 ###Control directive metagen-optional-features
 Using this control directive, for example
 
     metagen-optional-features SELECT_COUNTRY IOPT=SURROUND_QUERY_MIN_LEN=1;
+
+    INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
+      insert into %%CONTACT {= columns (
+      , %ID
+      , %PERSON_ID
+      , %CTYPE
+      , %ADDRESS
+      {? :phoneNumber | ,%PHONE_NUMBER}
+      , %VERSION
+      , %COUNTRY_CODE
+    ) }
+    {= values (
+      ,:id(seq=SIMPLE_SEQUENCE)
+      ,:personId
+      ,:ctype
+      ,:address
+      {? :phoneNumber | ,:phoneNumber}
+      ,:version
+      ,:country.code
+    ) }
+    ;
 
 we can inject into generated META SQL statement this optional feature
 
@@ -23,5 +42,16 @@ we can inject into generated META SQL statement this optional feature
 
 ###Optional features in the runtime
 The optional feature can be defined in the statement's execution (=runtime) scope. For more info please see [Optional features scope](https://github.com/hudec/sql-processor/wiki/Optional-features#optional-features-scope).
+
+###Improved INSERT statements generation
+The standard generated META SQL statement is the next one
+
+    INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
+      insert into %%CONTACT (%ID, %PERSON_ID, %CTYPE, %ADDRESS, %PHONE_NUMBER, %VERSION, %COUNTRY_CODE)
+      {= values (:id(seq=SIMPLE_SEQUENCE), :personId, :ctype, :address, :phoneNumber, :version, :country.code) }
+    ;
+
+Using the control directive
+
 
 TODO
