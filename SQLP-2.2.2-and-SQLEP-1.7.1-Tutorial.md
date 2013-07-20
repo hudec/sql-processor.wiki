@@ -58,5 +58,3 @@ the generated META SQL statement will become
     ;
 
 For all optional (not required) DB columns (for this case only `phoneNumber`) special code is generated. The result effect is, if the related attribute value is null, this value won't be seeded into DB column (so the default value can be applied for example).
-
-TODO
