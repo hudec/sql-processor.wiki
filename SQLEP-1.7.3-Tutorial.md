@@ -34,5 +34,25 @@ or
 In this case we are responsible the reused POJO have all required attributes (related to the input/output parameters).
   
 ###General string substitutions
+SQLEP is able to generate several kinds of artifacts (POJO, DAO, META SQL) based on DB model. This generation follows basic ORM approach. Of course, sometimes it's rather difficult to utilize this transformation for all cases. This is the reason, why general string substitution can help.
+
+Suppose the procedure `NEW_PERSON` in in the runtime located on (Oracle) package `PKGS`. In standard fashion the next META SQL statement is generated for this procedure 
+
+    PROC_NEW_PERSON(CALL,inx=NewPerson)=
+      call NEW_PERSON(:<newid, :dateOfBirth, :ssn, :firstName, :lastName, :gender)
+    ;
+
+We want to call this procedure inside the package `PKGS`
+
+    PROC_NEW_PERSON_RET_RS(CALL,inx=NewPersonRetRs)=
+      call PKGS.NEW_PERSON_RET_RS(:dateOfBirth, :ssn, :firstName, :lastName, :gender)
+    ;
+
+the next control directives usage can help
+
+    replace-all-regex REP1 call NEW_PERSON;
+    replace-all-replacement REP1 call PKGS.NEW_PERSON;
+
+The `REP1` is simply the identifier, which is used to relate both control directives. `call NEW_PERSON` is the string, which has to be replaced. `call PKGS.NEW_PERSON` is the substitution string.
 
 TODO
