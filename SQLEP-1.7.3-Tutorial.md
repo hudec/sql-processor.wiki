@@ -48,11 +48,10 @@ We want to call this procedure inside the package `PKGS`
       call PKGS.NEW_PERSON_RET_RS(:dateOfBirth, :ssn, :firstName, :lastName, :gender)
     ;
 
-the next control directives usage can help
+The next control directives usage can help
 
     replace-all-regex REP1 call NEW_PERSON;
     replace-all-replacement REP1 call PKGS.NEW_PERSON;
 
 The `REP1` is simply the identifier, which is used to relate both control directives. `call NEW_PERSON` is the string, which has to be replaced. `call PKGS.NEW_PERSON` is the substitution string.
 
-TODO
