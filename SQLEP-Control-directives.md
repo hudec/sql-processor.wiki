@@ -91,6 +91,8 @@
     * [Requirements modification](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#requirements-modification)
 * pojogen-only-tables [TABLE_NAME]+;
     * [Tables positive selection](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#tables-selection)
+* pojogen-pojos-for-procedures [PROCEDURE_NAME POJO_NAME]+
+* pojogen-pojos-for-functions [FUNCTION_NAME POJO_NAME]+
 * pojogen-preserve-foreign-keys [TABLE_NAME]*;
     * [The foreign keys in POJO](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.1-and-SQLEP-1.7-Tutorial#the-foreign-key-in-pojo)
 * pojogen-rename-columns TABLE_NAME [COLUMN_NAME->NEW_COLUMN_NAME]+;
@@ -107,6 +109,8 @@
     * [Columns global type modification](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#types-modification)
 * pojogen-types-in-table TABLE_NAME [TYPE[(SIZE)]?->JAVA_TYPE]+;
     * [Columns type modification in table](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#types-modification)
+* pojogen-types-for-procedure [PROCEDURE_NAME PARAMETER_NAME->TYPE]+
+* pojogen-types-for-function [FUNCTION_NAME PARAMETER_NAME->TYPE]+
 * pojogen-types-sqltypes [TYPE_NAME[(SIZE)]?->JAVA_TYPE]+;
     * [Types modification](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#types-modification)
 * pojogen-version-column VERSION_COLUMN_NAME [TABLE_NAME]*;
