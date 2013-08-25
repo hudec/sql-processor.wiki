@@ -10,6 +10,10 @@ The new advanced sample presenting web application based on **Ext JS** is ready
     * [the gui code is located here](https://github.com/hudec/sql-processor/tree/master/simple-samples/extjs/simple-gui)
     * the running backend can be see at [[http://simple-gui.cfapps.io/]]
     * [the Sencha Architect based code is located here](https://github.com/hudec/sql-processor/tree/master/simple-samples/extjs/simplereg)
+* another web application based on Ext JS
+    * [the gui code is located here](https://github.com/hudec/sql-processor/tree/master/simple-samples/extjs/simple-auth)
+    * the running backend can be see at [[http://simple-auth.cfapps.io/]]
+    * [the Sencha Architect based code is located here](https://github.com/hudec/sql-processor/tree/master/simple-samples/extjs/simpleauth)
 
 ### August 4th, 2013 - Version 2.2.3
 
