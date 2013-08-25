@@ -3,11 +3,9 @@
 ###Introduction
 The new features of the the SQL Processor Eclipse Plugin (SQLEP) version 1.7.3 are
 
-* xxx
+* type conversions for procedures and functions
+* POJO assignment to procedures and functions
+* new control directives for general string substitutions
+
 
 TODO
-General string substitutions
-Package for procedures and functions
-Type conversions for procedures and functions
-Multi join based POJOs can be returned from procedures
-POJOs for procedures/functions can be reused from standard tables
