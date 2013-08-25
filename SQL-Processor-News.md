@@ -1,3 +1,12 @@
+### August 25th, 2013
+
+The new advanced sample presenting web application based on **Ext JS** is ready
+
+* the stateless backend based on SQLP
+*    * the [backed code is located here](https://github.com/hudec/sql-processor/tree/master/simple-samples/extjs/simple-backend)
+*    * the running backend can be see at [[http://simple-backend.cfapps.io/]]
+*    * the backend API can be see at [[http://simple-backend.cfapps.io/api-debug.js?fullRouterUrl=true]]
+
 ### August 4th, 2013 - Version 2.2.3
 
 The SQLP version 2.2.3 is ready and released. In this release just a couple of minor fixes is provided. For more info please see issues related to this release.
