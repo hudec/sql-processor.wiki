@@ -171,3 +171,7 @@
     * [Do not overwritte in generation](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-generation#final-daos)
 * daogen-only-tables [TABLE_NAME]*;
     * [Tables/POJOs positive selection](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-generation#tablespojos-selection)
+
+###General directives
+* replace-all-regex ID_REL SUBSTITUTED_STRING;
+* eplace-all-replacement ID_REL SUBSTITUTION_STRING;
