@@ -14,7 +14,7 @@ As is true for POJOs types modification presented in [POJOs types modification](
 
 We can also ask for the SQL type in procedures and functions using the directives `pojogen-show-type-for-procedure` and `pojogen-show-type-for-function`. For example in
 
-   pojogen-show-type-for-function AN_HOUR_BEFORE T->
+    pojogen-show-type-for-function AN_HOUR_BEFORE T->
 
 put the cursor after the control sequence `->` and press a Ctrl-Space.
 
