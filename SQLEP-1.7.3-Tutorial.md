@@ -36,7 +36,7 @@ In this case we are responsible the reused POJO have all required attributes (re
 ###General string substitutions
 SQLEP is able to generate several kinds of artifacts (POJO, DAO, META SQL) based on DB model. This generation follows basic ORM approach. Of course, sometimes it's rather difficult to utilize this transformation for all cases. This is the reason, why general string substitution can help.
 
-Suppose the procedure `NEW_PERSON` in in the runtime located on (Oracle) package `PKGS`. In standard fashion the next META SQL statement is generated for this procedure 
+Suppose the procedure `NEW_PERSON` is in the runtime located in (Oracle) package `PKGS`. In standard fashion the next META SQL statement is generated for this procedure invocation
 
     PROC_NEW_PERSON(CALL,inx=NewPerson)=
       call NEW_PERSON(:<newid, :dateOfBirth, :ssn, :firstName, :lastName, :gender)
