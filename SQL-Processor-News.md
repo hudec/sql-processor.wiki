@@ -15,6 +15,10 @@ The new advanced sample presenting web application based on **Ext JS** is ready
     * the running backend can be seen at [[http://simple-auth.cfapps.io/]]
     * [the Sencha Architect based code is located here](https://github.com/hudec/sql-processor/tree/master/simple-samples/extjs/simpleauth)
 
+### October 17th, 2013 - Version 2.2.4-SNAP
+
+The SQLP version 2.2.4 Snapshot is available.  In this release just a couple of minor fixes is provided. For more info please see issues related to this release.
+
 ### August 4th, 2013 - Version 2.2.3
 
 The SQLP version 2.2.3 is ready and released. In this release just a couple of minor fixes is provided. For more info please see issues related to this release.
