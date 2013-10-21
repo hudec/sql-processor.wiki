@@ -1,3 +1,7 @@
+### October 21th, 2013 - Version 2.2.4
+
+The SQLP version 2.2.4 is available.  In this release just a couple of minor fixes is provided. For more info please see issues related to this release.
+
 ### August 25th, 2013
 
 The new advanced sample presenting web application based on **Ext JS** is ready
@@ -14,10 +18,6 @@ The new advanced sample presenting web application based on **Ext JS** is ready
     * [the gui code is located here](https://github.com/hudec/sql-processor/tree/master/simple-samples/extjs/simple-auth)
     * the running backend can be seen at [[http://simple-auth.cfapps.io/]]
     * [the Sencha Architect based code is located here](https://github.com/hudec/sql-processor/tree/master/simple-samples/extjs/simpleauth)
-
-### October 17th, 2013 - Version 2.2.4-SNAP
-
-The SQLP version 2.2.4 Snapshot is available.  In this release just a couple of minor fixes is provided. For more info please see issues related to this release.
 
 ### August 4th, 2013 - Version 2.2.3
 
