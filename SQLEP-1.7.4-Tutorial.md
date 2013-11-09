@@ -25,6 +25,26 @@ For the NOT NULL database columns (=required attributes) the annotation `javax.v
 
 The generated annotations can help in the process of dynamic input form validations - the new SQLP 2.2.5 experimental feature.
 
+### Extended POJO grammar
 
+Using for example in `pojo.qry` the next directive
+
+    implements java.io.Closeable
+
+we can force all generated POJO classes have to implement this interface. Now we can restrict the feature only for selected POJOs using
+
+    implements java.io.Closeable onlyPojos Pojo1 Pojo2
+
+or we can use a negative selection
+
+    implements java.io.Closeable exceptPojos Pojo1 Pojo2
+
+The same is true for the directive `extends`
+
+    extends java.lang.Object onlyPojos Pojo1 Pojo2
+
+or
+
+    extends java.lang.Object exceptPojos Pojo1 Pojo2
 
 
