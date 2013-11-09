@@ -47,4 +47,28 @@ or
 
     extends java.lang.Object exceptPojos Pojo1 Pojo2
 
+### Extended DAO grammar
+
+Using for example in `dao.qry` the next directive
+
+    implements java.io.Closeable
+
+we can force all generated DAO classes have to implement this interface. Now we can restrict the feature only for selected DAOs using
+
+    implements java.io.Closeable onlyDaos Dao1 Dao2
+
+or we can use a negative selection
+
+    implements java.io.Closeable exceptDaos Dao1 Dao2
+
+The same is true for the directive `extends`
+
+    extends mypackage.BaseDao onlyDaos Dao1 Dao2
+
+or
+
+    extends mypackage.BaseDao exceptDaos Dao1 Dao2
+
+
+
 
