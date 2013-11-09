@@ -9,4 +9,6 @@ Tables positive and negative list for
 
 Rewritten POJO toStr.
 
+Improved POJO duck style.
+
 TODO
