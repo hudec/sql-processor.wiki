@@ -1,3 +1,7 @@
+### November 10th, 2013 - Version 2.2.5 Snapshot
+
+The SQLP version 2.2.5 Snapshot is ready. This release is devoted to the input values validation. The specific validator can be injected into SQLP. More details can be found in the upcoming [[SQLP 2.2.5 Tutorial]].
+
 ### October 21th, 2013 - Version 2.2.4
 
 The SQLP version 2.2.4 is available.  In this release just a couple of minor fixes is provided. For more info please see issues related to this release.
