@@ -22,9 +22,9 @@ The SQL Processor is available from the next Maven repos:
 
 The SQL Processor Javadoc is available at
 
-* [[http://sql-processor.org/javadoc/2.2.4/core/index.html]]
-* [[http://sql-processor.org/javadoc/2.2.4/hibernate/index.html]]
-* [[http://sql-processor.org/javadoc/2.2.4/spring/index.html]]
+* [[http://sql-processor.org/javadoc/2.2.5/core/index.html]]
+* [[http://sql-processor.org/javadoc/2.2.5/hibernate/index.html]]
+* [[http://sql-processor.org/javadoc/2.2.5/spring/index.html]]
 
 ###More resources
 * The primary SQL Processor site can be found at [[http://sql-processor.org/]]
