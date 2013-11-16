@@ -2,7 +2,7 @@
 
 The SQLP version 2.2.5 is ready and released. 
 
-The new features of the SQL Processor (SQLP) is the API for the input form validation, devoted for the CRUD statements (INSERT ant UPDATE). More info can be found in the Tutorial [[Validation API]]..
+The new features of the SQL Processor (SQLP) is the API for the input form validation, devoted for the CRUD statements (INSERT ant UPDATE). More info can be found in the Tutorial [[Validation API]].
 
 ### October 21th, 2013 - Version 2.2.4
 
