@@ -18,7 +18,7 @@ The validation API is
 * [SqlValidationResult](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/validation/SqlValidationResult.java) - just a container for the internal validator result
 * [SqlValidationException](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/validation/SqlValidationException.java) - this exception is raised in INSERT/UPDATE statements in the case of any incorrect input data
 
-The complete Javadoc is [http://sql-processor.org/javadoc/2.2.5/core/org/sqlproc/engine/validation/package-summary.html]
+The complete [Javadoc](http://sql-processor.org/javadoc/2.2.5/core/org/sqlproc/engine/validation/package-summary.html)
 
 <a name="sample-validator"/> 
 ###Sample validator
