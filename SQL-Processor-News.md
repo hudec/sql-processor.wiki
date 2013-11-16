@@ -1,6 +1,8 @@
 ### November 12th, 2013 - Version 2.2.5
 
-The SQLP version 2.2.5 is ready and released. This release is devoted to the input values validation. The specific validator can be injected into SQLP. More details can be found in the upcoming [[SQLP 2.2.5 Tutorial]].
+The SQLP version 2.2.5 is ready and released. 
+
+The new features of the SQL Processor (SQLP) is the API for the input form validation, devoted for the CRUD statements (INSERT ant UPDATE). More info can be found in the Tutorial [[Validation API]]..
 
 ### October 21th, 2013 - Version 2.2.4
 
