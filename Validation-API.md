@@ -18,6 +18,19 @@ The validation API is
 * [SqlValidationResult](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/validation/SqlValidationResult.java) - just a container for the internal validator result
 * [SqlValidationException](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/validation/SqlValidationException.java) - this exception is raised in INSERT/UPDATE statements in the case of any incorrect input data
 
+The complete Javadoc is [http://sql-processor.org/javadoc/2.2.5/core/org/sqlproc/engine/validation/package-summary.html]
+
 <a name="sample-validator"/> 
 ###Sample validator
-The sample presented this feature is the [Simple HSQLDB](https://github.com/hudec/sql-processor/tree/master/simple-samples/simple-hsqldb).
+The sample presented this feature is the [Simple HSQLDB](https://github.com/hudec/sql-processor/tree/master/simple-samples/simple-hsqldb). We are going to use the library `hibernate-validator`, so the next fragment should be located in [pom.xml](https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/pom.xml):
+
+            <dependency>
+                <groupId>javax.validation</groupId>
+                <artifactId>validation-api</artifactId>
+                <version>1.1.0.Final</version>
+            </dependency>
+            <dependency>
+                <groupId>org.hibernate</groupId>
+                <artifactId>hibernate-validator</artifactId>
+                <version>4.3.1.Final</version>
+            </dependency>
