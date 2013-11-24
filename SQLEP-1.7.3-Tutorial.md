@@ -1,7 +1,7 @@
 ###The tutorial is updated for SQLP 2.2.3+ and SQLEP 1.7.3+
 
 ###Introduction
-The new features of the the SQL Processor Eclipse Plugin (SQLEP) version 1.7.3 are
+The new features of the SQL Processor Eclipse Plugin (SQLEP) version 1.7.3 are
 
 * types conversions for procedures and functions
 * POJO assignment for procedures and functions
