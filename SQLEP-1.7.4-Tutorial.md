@@ -1,7 +1,7 @@
 ###The tutorial is updated for SQLEP 1.7.4+
 
 ###Introduction
-The new features of the the SQL Processor Eclipse Plugin (SQLEP) version 1.7.4 are
+The new features of the SQL Processor Eclipse Plugin (SQLEP) version 1.7.4 are
 
 * new control directive database-take-comments
 * default DAO constructor
