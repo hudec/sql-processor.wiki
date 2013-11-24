@@ -1,7 +1,7 @@
 ##The tutorial is updated for SQLEP 1.7.6+
 
 ###Introduction
-The new features of the the SQL Processor Eclipse Plugin (SQLEP) version 1.7.5 is the possibility to speed the initial `definitions.qry` provision using one of the next templates (they are offered after crtl-SPACE)
+The new feature of the SQL Processor Eclipse Plugin (SQLEP) version 1.7.5 is the possibility to speed the initial `definitions.qry` provision using one of the next templates (they are offered after crtl-SPACE)
 * db2
 * hsqldb
 * informix
