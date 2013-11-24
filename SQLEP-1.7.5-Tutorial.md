@@ -1,7 +1,7 @@
 ##The tutorial is updated for SQLEP 1.7.5+
 
 ###Introduction
-The new features of the the SQL Processor Eclipse Plugin (SQLEP) version 1.7.5 is the possibility to restrict the tables list for the next control directives
+The new feature of the SQL Processor Eclipse Plugin (SQLEP) version 1.7.5 is the possibility to restrict the tables list for the next control directives
 * pojogen-implements-interfaces
 * pojogen-extends-class
 * pojogen-version-column
