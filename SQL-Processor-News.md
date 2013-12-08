@@ -1,3 +1,9 @@
+### December 8th, 2013 - Version 2.2.6
+
+The SQLP version 2.2.6 is ready and released. 
+
+The new features of the SQL Processor (SQLP) is the ability to specify Map based option feature and use the reference to another optional feature. More info can be found in the upcoming [[SQLP 2.2.6 and SQLEP 1.7.8 Tutorial]].
+
 ### November 12th, 2013 - Version 2.2.5
 
 The SQLP version 2.2.5 is ready and released. 
