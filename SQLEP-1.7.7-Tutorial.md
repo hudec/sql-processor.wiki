@@ -25,3 +25,12 @@ The valid keywords for this control directives are
 * only-select
 * only-call
  
+At the same time add the filter value to generated META SQL statements, we can use
+
+    metagen-active-filter "only-insert add-filter HSQLDB"
+
+In this case the INSERT statements are accompanied with the filter value `HSQLDB`, as it can be seen in the next code snippet
+
+    INSERT_ROLE(CRUD,final=,inx=Role,outx=Role,tab=role,HSQLDB)=
+    ...
+    ;
