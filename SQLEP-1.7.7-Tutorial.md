@@ -35,4 +35,9 @@ In this case the INSERT statements are accompanied with the filter value `HSQLDB
     ...
     ;
 
-Another 
+Another possibility is to restrict the generated POJOs and/or DAOs to only one or more tables, for example
+
+    pojogen-active-filter "only-tables ROLE PERSON"
+    daogen-active-filter "only-table ROLE"
+
+The common usage scenario is we know, that only one database table was changed - so we want to regenerate only POJO, META SQL and DAO for this table.  
