@@ -1,3 +1,9 @@
+### December 10th, 2013 - Version 2.2.7
+
+The SQLP version 2.2.7 is ready and released. 
+
+The new features of the SQL Processor (SQLP) is the extended interface [SqlSession](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSession.java).
+
 ### December 8th, 2013 - Version 2.2.6
 
 The SQLP version 2.2.6 is ready and released. 
