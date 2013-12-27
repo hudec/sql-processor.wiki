@@ -19,7 +19,7 @@ All new features are presented on one sample. We want to search people utilizing
       }
     ;
 
-So, for the names we can use the wildcards characters `%` and `_`. But users of our web application prefere to use another wildcards characters `*` and `?` instead of previous ones.
+So, for the names we can use the wildcards characters `%` and `_`. But users of our web application prefere to use another wildcards characters `*` and `?` instead of the previous ones.
 
 For this purpose we can utilize the next MAP based optional feature
 
@@ -37,7 +37,7 @@ The `MOPT` is the indicator that this optional feature is in fact a Map. The sup
       }
     ;
 
-We have hare a new optional feature `REPLACE_LIKE_CHARS`, which is an indicator, that all values in input attributes (`name.first` and `name.last`) are transformed
+We have here a new optional feature `REPLACE_LIKE_CHARS`, which is an indicator, that all values in input attributes (`name.first` and `name.last`), which are used for `like` SQL command, are transformed
 
 * the character `*` is replaced with `%`
 * the character `?` is replaced with `_`
