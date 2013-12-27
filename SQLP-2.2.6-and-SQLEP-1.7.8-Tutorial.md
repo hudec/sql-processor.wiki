@@ -7,6 +7,7 @@ The new features of the SQL Processor (SQLP) version 2.2.6 and the SQL Processor
 * MAP based optional feature
 * new REPLACE_LIKE_CHARS optional feature
 
+###Sample
 All new features are presented on one sample. We want to search people utilizing the next SQL statement
 
     SELECT_PEOPLE(QRY)=
