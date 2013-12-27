@@ -9,7 +9,7 @@ The new features of the SQL Processor (SQLP) version 2.2.6 and the SQL Processor
 
 All new features are presented on one sample. We want to search people utilizing the next SQL statement
 
-    LIKE_BASIC_REPLACE_CHARS(QRY)=
+    SELECT_PEOPLE(QRY)=
       select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last
       from PERSON p
       {= where
@@ -19,4 +19,28 @@ All new features are presented on one sample. We want to search people utilizing
       }
     ;
 
-So, for the names we can use the meta-characters `%` and `_`
+So, for the names we can use the wildcards characters `%` and `_`. But users of our web application prefere to use another wildcards characters `*` and `?` instead of previous ones.
+
+For this purpose we can utilize the next MAP based optional feature
+
+    REPLACE1(MOPT)=['*':'%', '?':'_'];
+
+The `MOPT` is the indicator that this optional feature is in fact a Map. The supplied value is in Groovy syntax. Now we'll change the SELECT statement in the next way
+
+    SELECT_PEOPLE(QRY,OPT=REPLACE_LIKE_CHARS=REF=REPLACE1)=
+      select p.ID @id, p.NAME_FIRST @name.first, p.NAME_LAST @name.last
+      from PERSON p
+      {= where
+        {& p.id = :id}
+        {& UPPER(p.NAME_FIRST) like :+name.first}
+        {& UPPER(p.NAME_LAST) like :+name.last}
+      }
+    ;
+
+We have hare a new optional feature `REPLACE_LIKE_CHARS`, which is an indicator, that all values in input attributes (`name.first` and `name.last`) are transformed
+
+* the character `*` is replaced with `%`
+* the character `?` is replaced with `_`
+
+The optional feature value is `REF=REPLACE1`, which denotes, the `REPLACE_LIKE_CHARS` have in fact a value `['*':'%', '?':'_']`.
+
