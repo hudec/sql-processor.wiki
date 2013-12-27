@@ -43,6 +43,7 @@ Every artifact is described in one of the the following way:
     * _IOPT_ for the Optional feature based on Integer
     * _SOPT_ for the Optional feature based on Short
     * _BOPT_ for the Optional feature based on Boolean
+    * _MOPT_ for the Optional feature based on Map
 * _COMMA IDENT_ is the optional sequence of filters
 * _RPAREN_ is the right parenthesis
 * meta / mapping / option is the artifact content itself
@@ -118,4 +119,4 @@ the next artifacts are loaded
 
 So, we can pick up for example the correct sequence definition using the correct filter based on the database in the runtime. This can also help to have HSQLDB for the Junit tests and Oracle for the runtime, for example.
 
-###The tutorial is updated for SQLP 2.2
+###The tutorial is updated for SQLP 2.2.6
