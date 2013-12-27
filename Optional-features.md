@@ -90,5 +90,6 @@ In the case an output value is enumeration based, the relation between a databas
 <a name="more-optional-features"/>
 ###More optional features
 All optional features are defined in [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlFeature.java]], where you can find their description. More detail description can be found throughout all tutorials.
+Some advanced optional features are described at [[SQLP 2.2.6 and SQLEP 1.7.8 Tutorial]]. 
 
-###The tutorial is updated for SQLP 2.2 
+###The tutorial is updated for SQLP 2.2.6 
