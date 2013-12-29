@@ -1,5 +1,9 @@
 ## News
 
+### December 29th, 2013 - Version 2.2.8
+
+The SQLP version 2.2.8 is ready and released. More info can be found in the [[SQLP 2.2.6 and SQLEP 1.7.8 Tutorial]]. 
+
 ### December 27th, 2013
 The tutorial [[SQLP 2.2.6 and SQLEP 1.7.8 Tutorial]] is ready.
 
