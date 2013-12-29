@@ -1,15 +1,15 @@
 ###The tutorial is updated for SQLP 2.2.8+ and SQLEP 1.7.8+
 
 ###Introduction
-The new features of the SQL Processor (SQLP) version 2.2.6 and the SQL Processor Eclipse Plugin (SQLEP) version 1.7.8 are
+The new features of the SQL Processor (SQLP) version **2.2.6** and the SQL Processor Eclipse Plugin (SQLEP) version 1.7.8 are
 
 * references (REF) to another optional feature
 * MAP based optional feature
 * new REPLACE_LIKE_CHARS optional feature
 
-The new features of the SQL Processor (SQLP) version 2.2.7 is the extended interface [SqlSession](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSession.java).
+The new features of the SQL Processor (SQLP) version **2.2.7** is the extended interface [SqlSession](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSession.java).
 
-The new features of the SQL Processor (SQLP) version 2.2.8 is the new REPLACE_LIKE_STRING optional feature.
+The new features of the SQL Processor (SQLP) version **2.2.8** is the new REPLACE_LIKE_STRING optional feature.
 
 ###Sample
 All new features are presented on one sample. We want to search people utilizing the next SQL statement
@@ -24,7 +24,7 @@ All new features are presented on one sample. We want to search people utilizing
       }
     ;
 
-So, for the names we can use the wildcards characters `%` and `_`. But users of our web application prefere to use another wildcards characters `*` and `?` instead of the previous ones.
+So, for the names we can use the wildcards characters `%` and `_`. But users of our web application prefer to use another wildcards characters `*` and `?` instead of the previous ones.
 
 For this purpose we can utilize the next MAP based optional feature
 
@@ -48,4 +48,13 @@ We have here a new optional feature `REPLACE_LIKE_CHARS`, which is an indicator,
 * the character `?` is replaced with `_`
 
 The optional feature value is `REF=REPLACE1`, which denotes, the `REPLACE_LIKE_CHARS` have in fact a value `['*':'%', '?':'_']`.
+
+###Informix
+Informix has a special SQL command `matches`, which is similar to `like`. To support it, SQLP has a possibility to define an optional feature
+
+    LIKE_STRING(OPT)=matches;
+
+A standard value is of course `like`. Also SQLP can translate all `matches` to `like` in the runtime using the next optional feature
+
+    REAPLACE_LIKE_STRING(OPT)=like;
 
