@@ -1,4 +1,4 @@
-###The tutorial is updated for SQLP 2.2.6+ and SQLEP 1.7.8+
+###The tutorial is updated for SQLP 2.2.8+ and SQLEP 1.7.8+
 
 ###Introduction
 The new features of the SQL Processor (SQLP) version 2.2.6 and the SQL Processor Eclipse Plugin (SQLEP) version 1.7.8 are
@@ -6,6 +6,10 @@ The new features of the SQL Processor (SQLP) version 2.2.6 and the SQL Processor
 * references (REF) to another optional feature
 * MAP based optional feature
 * new REPLACE_LIKE_CHARS optional feature
+
+The new features of the SQL Processor (SQLP) version 2.2.7 is the extended interface [SqlSession](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlSession.java).
+
+The new features of the SQL Processor (SQLP) version 2.2.8 is the new REPLACE_LIKE_STRING optional feature.
 
 ###Sample
 All new features are presented on one sample. We want to search people utilizing the next SQL statement
