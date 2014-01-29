@@ -53,4 +53,4 @@ Before any SQLP/SQLEP usage, the IDE should be prepared  as is described in [[ID
 * [[SQLEP 1.7.5 Tutorial]] - a possibility to restrict the processed tables list
 * [[SQLEP 1.7.6 Tutorial]] - new templates for definitions.qry
 * [[SQLEP 1.7.7 Tutorial]] - database artefacts upper/lowercase conversion
-* [[SQLP 2.2.6 and SQLEP 1.7.8 Tutorial]] - 
+* [[SQLP 2.2.6 and SQLEP 1.7.8 Tutorial]] - references (REF) to another optional features, MAP based optional features
