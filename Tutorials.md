@@ -47,5 +47,10 @@ Before any SQLP/SQLEP usage, the IDE should be prepared  as is described in [[ID
 * [[SQLP 2.1.1 and SQLEP 1.5 Tutorial]] - the artifacts generated based on DB procedures and functions
 * [[SQLP 2.2.0 and SQLEP 1.6 Tutorial]] - the SQL operators, enumerations and annotations
 * [[SQLP 2.2.1 and SQLEP 1.7 Tutorial]] - improved annotations, modifiers and directives
-* [[SQLP 2.2.2 and SQLEP 1.7.1 Tutorial]] - TODO
-
+* [[SQLP 2.2.2 and SQLEP 1.7.1 Tutorial]] - optional features in the statement's execution scope, new SQLEP directives
+* [[SQLEP 1.7.3 Tutorial]] - new SQLEP directives
+* [[SQLEP 1.7.4 Tutorial]] - extended POJO and DAO grammar, new SQLEP directives
+* [[SQLEP 1.7.5 Tutorial]] - a possibility to restrict the processed tables list
+* [[SQLEP 1.7.6 Tutorial]] - new templates for definitions.qry
+* [[SQLEP 1.7.7 Tutorial]] - database artefacts upper/lowercase conversion
+* [[SQLP 2.2.6 and SQLEP 1.7.8 Tutorial]] - 
