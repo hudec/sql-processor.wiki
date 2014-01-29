@@ -29,6 +29,7 @@ Before any SQLP/SQLEP usage, the IDE should be prepared  as is described in [[ID
 * [[Plugin mechanism]] - the plugins to alter the implementation
 * [[Meta SQL Statements]] - the artifacts definition in the meta statements file
 * [[Using the API]] - the primary SQL Processor contracts
+* [[Validation API]] - the API for the input form validation
 * [[Perform a new release]] - HOWTO perform a new SQL Processor release
 * [[SQLP 1.9.x Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
 * [[SQLP Archetypes]] - Maven archetypes to speed up development
