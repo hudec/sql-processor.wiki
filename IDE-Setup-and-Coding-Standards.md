@@ -7,8 +7,23 @@
 <a name="eclipse/sts"/>
 ##Eclipse / STS
 
+###STS for the SQLP 2.2.9+ and SQLEP 1.8.0+
+The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.5.0.RELEASE**
+
+* http://dist.springsource.com/release/STS/3.5.0/dist/e4.3/spring-tool-suite-3.5.0.RELEASE-e4.3.2-linux-gtk-installer.sh
+* http://dist.springsource.com/release/STS/3.5.0/dist/e4.3/spring-tool-suite-3.5.0.RELEASE-e4.3.2-win32-installer.exe
+* http://dist.springsource.com/release/STS/3.5.0/dist/e4.3/spring-tool-suite-3.5.0.RELEASE-e4.3.2-macosx-cocoa-installer.dmg
+
+ For the SQL Processor Eclipse plugin (SQLEP) usage or development (as it is based on **Xtext 2.4**), the next installation is also required: 
+
+* Xtext SDK 2.4.3
+* Xpand SDK 1.4.0
+* MWE 2 language SDK 2.4.1
+* MWE 2 runtime SDK 2.4.1
+* EMF Eclipse Modeling Framework SDK 2.9.2
+
 ###STS for the SQLP 2.1.1+ and SQLEP 1.5.0+
-The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.2.0.RELEASE**.  For the SQL Processor Eclipse plugin (SQLEP) usage or development (as it is based on **Xtext 2.3**), the next installation is also required: 
+The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.2.0.RELEASE**. For the SQL Processor Eclipse plugin (SQLEP) usage or development (as it is based on **Xtext 2.3**), the next installation is also required: 
 
 * Ecore Tools SDK	1.1.0
 * EMF - Eclipse Modeling Framework SDK	2.8.3
