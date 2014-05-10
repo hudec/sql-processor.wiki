@@ -5,6 +5,7 @@
 The SQLP version 2.3.0 is ready and released. The main goals are
 
 * database MSSQL is fully supported
+* a new simple sample based on MSSQL can be found at [simple-mssql](https://github.com/hudec/sql-processor/tree/master/simple-samples/simple-mssql)
 * to unify sequences and identities handling, the new concept - ID generator has been introduced
 
 More info can be found in the upcoming [[SQLP 2.3.0 and SQLEP 1.8.0 Tutorial]].  
