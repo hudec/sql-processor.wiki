@@ -1,5 +1,14 @@
 ## News
 
+### May 10th, 2014 - Version 2.3.0
+
+The SQLP version 2.3.0 is ready and released. The main goals are
+
+* database MSSQL is fully supported
+* to unify sequences and identities handling, the new concept - ID generator has been introduced
+
+More info can be found in the upcoming [[SQLP 2.3.0 and SQLEP 1.8.0 Tutorial]].  
+
 ### May 3rd, 2014 - Version 2.2.9
 
 The SQLP version 2.2.9 is ready and released. Only the minor bugs were fixed in this release. 
