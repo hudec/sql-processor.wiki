@@ -56,4 +56,5 @@
     - [SQLEP 1.7.6 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLEP-1.7.6-Tutorial)
     - [SQLEP 1.7.7 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLEP-1.7.7-Tutorial)
     - [SQLP 2.2.6 and SQLEP 1.7.8 Tut.](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.6-and-SQLEP-1.7.8-Tutorial)
+    - [SQLP 2.3.0 and SQLEP 1.8.0 Tut.](https://github.com/hudec/sql-processor/wiki/SQLP-2.3.0-and-SQLEP-1.8.0-Tutorial)
 - [Tutorials archive](https://github.com/hudec/sql-processor/wiki/Tutorials-archive)
