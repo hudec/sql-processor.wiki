@@ -8,5 +8,6 @@ The new features of the SQL Processor (SQLP) version **2.3.0** and the SQL Proce
 * rewritten all simple samples to reflect new features
 
 ###ID generator
+The usage of sequences and identities in INSERT statement is described [here](https://github.com/hudec/sql-processor/wiki/CRUD-Tutorial#insert-statement).
 
 TODO
