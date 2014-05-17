@@ -43,10 +43,26 @@ Instead of an identity (presented on HSQLDB sample)
 
 we can use an identity generator
 
-    IDSEL_IDSEL(OPT)=call identity();
+    IDSEL_COMMON(OPT)=call identity();
     INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
       insert into %%CONTACT (%ID, %PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
-      {= values (:id(idgen=IDSEL,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
+      {= values (:id(idgen=COMMON,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
+    ;
+
+The identity doesn't need to be exactly defined (it can be a default identity based on [SqlFeature](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlFeature.java). In this case we can use an identity generator in this way
+
+    IDSEL_COMMON(OPT)=idsel;
+    INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
+      insert into %%CONTACT (%ID, %PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
+      {= values (:id(idgen=COMMON,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
+    ;
+
+The advantage is in the case of an identity generator all INSERT statements are the same. So for example we can use the same statements for different databases
+
+    SEQ_COMMON(OPT,HSQLDB)=seq=SIMPLE_SEQUENCE;
+    INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
+      insert into %%CONTACT (%ID, %PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
+      {= values (:id(idgen=COMMON,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
     ;
 
 TODO
