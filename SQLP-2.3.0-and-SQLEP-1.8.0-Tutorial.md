@@ -25,5 +25,14 @@ we can use an identity generator
       {= values (:id(idgen=COMMON,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
     ;
 
+The sequence SIMPLE_SEQUENCE doesn't need to be exactly defined (it can be a default sequence based on [SqlFeature](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlFeature.java). In this case we can use an identity generator in this way
+
+    SEQ_COMMON(OPT)=seq=SIMPLE_SEQUENCE;
+    INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
+      insert into %%CONTACT (%ID, %PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
+      {= values (:id(idgen=COMMON,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
+    ;
+
+
 
 TODO
