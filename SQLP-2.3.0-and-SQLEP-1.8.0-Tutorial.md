@@ -25,7 +25,7 @@ we can use an identity generator
       {= values (:id(idgen=COMMON,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
     ;
 
-The sequence SIMPLE_SEQUENCE doesn't need to be exactly defined (it can be a default sequence based on [SqlFeature](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlFeature.java). In this case we can use an identity generator in this way
+The sequence SIMPLE_SEQUENCE doesn't need to be exactly defined (it can be a default sequence based on [SqlFeature](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlFeature.java)). In this case we can use an identity generator in this way
 
     IDGEN_COMMON(OPT)=seq=SIMPLE_SEQUENCE;
     INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
@@ -49,7 +49,7 @@ we can use an identity generator
       {= values (:id(idgen=COMMON,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
     ;
 
-The identity doesn't need to be exactly defined (it can be a default identity based on [SqlFeature](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlFeature.java). In this case we can use an identity generator in this way
+The identity doesn't need to be exactly defined (it can be a default identity based on [SqlFeature](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlFeature.java)). In this case we can use an identity generator in this way
 
     IDGEN_COMMON(OPT)=idsel;
     INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
