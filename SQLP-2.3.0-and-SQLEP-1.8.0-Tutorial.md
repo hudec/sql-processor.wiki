@@ -61,6 +61,7 @@ The identity doesn't need to be exactly defined (it can be a default identity ba
 
     SEQ_COMMON(OPT,HSQLDB)=seq=SIMPLE_SEQUENCE;
     IDSEL_COMMON(OPT,MYSQL)=select last_insert_id();
+
     INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
       insert into %%CONTACT (%ID, %PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
       {= values (:id(idgen=COMMON,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
