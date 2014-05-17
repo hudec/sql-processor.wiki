@@ -9,7 +9,7 @@ The new features of the SQL Processor (SQLP) version **2.3.0** and the SQL Proce
 
 ###ID generator
 The usage of sequences and identities in INSERT statement is described [here](https://github.com/hudec/sql-processor/wiki/CRUD-Tutorial#insert-statement).
-Now, instead of a basic sequence
+Now, instead of a basic sequence (presented on HSQLDB sample)
 
     SIMPLE_SEQUENCE(OPT)=call next value for SIMPLE_SEQUENCE;
     INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
@@ -33,6 +33,20 @@ The sequence SIMPLE_SEQUENCE doesn't need to be exactly defined (it can be a def
       {= values (:id(idgen=COMMON,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
     ;
 
+Instead of an identity (presented on HSQLDB sample)
 
+    IDSEL(OPT)=call identity();
+    INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
+      insert into %%CONTACT (%PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
+      {= values (:id(idsel=IDSEL), :person.id, :type, :address, :phoneNumber, :xNote) }
+    ;
+
+we can use an identity generator
+
+    IDSEL_IDSEL(OPT)=call identity();
+    INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
+      insert into %%CONTACT (%ID, %PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
+      {= values (:id(idgen=IDSEL,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
+    ;
 
 TODO
