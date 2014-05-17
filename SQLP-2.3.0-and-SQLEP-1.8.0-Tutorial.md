@@ -1,7 +1,7 @@
 ###The tutorial is updated for SQLP 2.3.0+ and SQLEP 1.8.0+
 
 ###Introduction
-The new features of the SQL Processor (SQLP) version **2.3.0** and the SQL Processor Eclipse Plugin (SQLEP) version 1.8.0 are
+The new features of the SQL Processor (SQLP) version **2.3.0** and the SQL Processor Eclipse Plugin (SQLEP) version **1.8.0** are
 
 * ID generator is a new concept for uniform handling of sequences and identities. As a consequence the INSERT statement is written in the same way regardless which technology is used to establish the ID value of a database record. 
 * MSSQL is the next database fully supported in the runtime (SQLP) and design process (SQLEP). The simple sample for the MSSQL DB can be seen at   
