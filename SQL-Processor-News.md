@@ -1,5 +1,8 @@
 ## News
 
+### May 18th, 2014
+The tutorial [[SQLP 2.3.0 and SQLEP 1.8.0 Tutorial]] is ready.
+
 ### May 10th, 2014 - Version 2.3.0
 
 The SQLP version 2.3.0 is ready and released. The main goals are
