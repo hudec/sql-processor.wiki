@@ -4,6 +4,7 @@
 The new features of the SQL Processor (SQLP) version **2.3.0** and the SQL Processor Eclipse Plugin (SQLEP) version **1.8.0** are
 
 * ID generator is a new concept for uniform handling of sequences and identities. As a consequence the INSERT statement is written in the same way regardless which technology is used to establish the ID value of a database record. 
+* SQLEP is now able to generate META SQL using ID generators
 * MSSQL is the next database fully supported in the runtime (SQLP) and design process (SQLEP). The simple sample for the MSSQL DB can be seen at   
 * rewritten all simple samples to reflect new features
 
@@ -66,5 +67,8 @@ The identity doesn't need to be exactly defined (it can be a default identity ba
       insert into %%CONTACT (%ID, %PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
       {= values (:id(idgen=COMMON,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
     ;
+
+###SQLEP and ID generators
+In the following snippets the [simple sample](https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/definitions.qry) based on HSQLDB is used. The advantage is this database supports both sequences and identities. So we are going to establish general identity **COMMON** and for table PERSON the sequence **SIMPLE_SEQUENCE**:
 
 TODO
