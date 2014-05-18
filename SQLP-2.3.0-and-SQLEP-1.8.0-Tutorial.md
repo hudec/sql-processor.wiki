@@ -112,5 +112,22 @@ Generated META SQL in `statements.qry`:
       {= values (:id(idgen=COMMON,id=ID), :firstName, :lastName, :dateOfBirth, :gender, :ssn) }
     ;
 
+###Using the explicitly defined default (indirect) generators
+Control directives in `definitions.qry`:
 
-TODO
+    metagen-global-identity COMMON;
+    metagen-table-sequence CONTACT SIMPLE_SEQUENCE;
+    metagen-generate-indirect-idgenerators;
+
+Generated META SQL in `statements.qry`:
+
+    IDGEN_SIMPLE_SEQUENCE(OPT)=seq=SIMPLE_SEQUENCE;
+    IDGEN_COMMON(OPT)=idsel;
+    INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
+      insert into %%CONTACT (%ID, %PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
+      {= values (:id(idgen=SIMPLE_SEQUENCE,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
+    ;
+    INSERT_PERSON(CRUD,inx=Person,outx=Person,tab=person)=
+      insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %GENDER, %SSN)
+      {= values (:id(idgen=COMMON,id=ID), :firstName, :lastName, :dateOfBirth, :gender, :ssn) }
+    ;
