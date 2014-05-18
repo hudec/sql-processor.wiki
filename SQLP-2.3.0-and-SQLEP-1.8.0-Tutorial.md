@@ -71,4 +71,26 @@ The identity doesn't need to be exactly defined (it can be a default identity ba
 ###SQLEP and ID generators
 In the following snippets the [simple sample](https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/definitions.qry) based on HSQLDB is used. The advantage is this database supports both sequences and identities. So we are going to establish general identity **COMMON** and for table PERSON the sequence **SIMPLE_SEQUENCE**:
 
+**Using the explicitly defined generator and identity**
+Control directives in `definitions.qry`:
+
+    metagen-global-identity COMMON;
+    metagen-table-sequence CONTACT SIMPLE_SEQUENCE;
+    metagen-generate-identities;
+    metagen-generate-sequences;
+
+Generated META SQL in `statements.qry`:
+
+    SIMPLE_SEQUENCE(OPT)=call next value for SIMPLE_SEQUENCE;
+    COMMON(OPT)=call identity();
+    INSERT_CONTACT(CRUD,inx=Contact,outx=Contact,tab=contact)=
+      insert into %%CONTACT (%ID, %PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
+      {= values (:id(seq=SIMPLE_SEQUENCE), :person.id, :type, :address, :phoneNumber, :xNote) }
+    ;
+    INSERT_PERSON(CRUD,inx=Person,outx=Person,tab=person)=
+      insert into %%PERSON (%FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %GENDER, %SSN)
+      {= values (:id(idsel=COMMON), :firstName, :lastName, :dateOfBirth, :gender, :ssn) }
+    ;
+
+
 TODO
