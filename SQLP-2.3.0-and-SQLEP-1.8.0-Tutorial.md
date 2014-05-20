@@ -112,12 +112,12 @@ Generated META SQL in `statements.qry`:
       {= values (:id(idgen=COMMON,id=ID), :firstName, :lastName, :dateOfBirth, :gender, :ssn) }
     ;
 
-###Using the explicitly defined default (indirect) ID generators
+###Using the explicitly defined default ID generators
 Control directives in `definitions.qry`:
 
     metagen-global-identity COMMON;
     metagen-table-sequence CONTACT SIMPLE_SEQUENCE;
-    metagen-generate-indirect-idgenerators;
+    metagen-generate-default-idgenerators;
 
 Generated META SQL in `statements.qry`:
 
