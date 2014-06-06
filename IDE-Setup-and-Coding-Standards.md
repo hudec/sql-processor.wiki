@@ -17,7 +17,6 @@ The best IDE for the new version of the SQL Processor development is **STS**, th
  For the SQL Processor Eclipse plugin (SQLEP) usage or development (as it is based on **Xtext 2.4**), the next installation is also required: 
 
 * Xtext SDK 2.4.3
-* Xpand SDK 1.4.0
 * MWE 2 language SDK 2.4.1
 * MWE 2 runtime SDK 2.4.1
 * EMF Eclipse Modeling Framework SDK 2.9.2
