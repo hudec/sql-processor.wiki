@@ -8,7 +8,7 @@
 ##Eclipse / STS
 
 ###STS for the SQLP 2.2.9+ and SQLEP 1.8.0+
-The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.5.0.RELEASE**
+The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.5.1.RELEASE**
 
 * http://dist.springsource.com/release/STS/3.5.1/dist/e4.3/spring-tool-suite-3.5.1.RELEASE-e4.3.2-linux-gtk-installer.sh
 * http://dist.springsource.com/release/STS/3.5.1/dist/e4.3/spring-tool-suite-3.5.1.RELEASE-e4.3.2-win32-installer.exe
