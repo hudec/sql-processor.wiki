@@ -1,5 +1,11 @@
 ## News
 
+### July 27th, 2014 - Version 2.3.1
+
+The SQLP version 2.3.1 is ready and released. The main goals are
+
+* the new [SQL execution plugin](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/SqlExecutionPlugin.java) and it's [Simple SQL execution plugin implementation](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/DefaultSqlPlugins.java).
+
 ### May 18th, 2014
 The tutorial [[SQLP 2.3.0 and SQLEP 1.8.0 Tutorial]] is ready.
 
