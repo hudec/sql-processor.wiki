@@ -1,5 +1,11 @@
 ## News
 
+### July 31th, 2014 - Version 2.3.2
+
+The SQLP version 2.3.2 is ready and released. The only new feature is a lazy initialization of SQLP.
+
+More info - TODO
+
 ### July 27th, 2014 - Version 2.3.1
 
 The SQLP version 2.3.1 is ready and released. The main goals are
