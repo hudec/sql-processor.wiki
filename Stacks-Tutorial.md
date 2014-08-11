@@ -2,6 +2,7 @@
 [Maven dependencies](#maven-dependencies)<br>
 [Engine factories](#engine-factories)<br>
 [Extended engine factories](#extended-engine-factories)<br>
+[SQLP lazy initilization](#sqlp-lazy-initialization)<br>
 [Session factories](#session-factories)<br>
 
 The SQL Processor can cooperate with several persistence related technology:
@@ -143,6 +144,24 @@ These methods return `null` value in the case there's no META SQL statement with
     SqlProcedureEngine getCheckedProcedureEngine(String name);
 
 throw an `SqlEngineException` in the case there's no META SQL statement with the required name. The primary goal is to make the generated DAO layer more robust.
+
+<a name="sqlp-lazy-initializatio"/>
+##SQLP lazy initialization
+A standard behaviour of the Engine Factories is to pre-compile all instances of META SQL statements, when the first instance is established. It can take some time, mainly in the case META SQL statements are generated using SQLEP (so there are lot of statements, regardless the are used or not in the runtime).  
+
+To speed up the SQLP start-up, a lazy mode of the Engine Factories can be configured. For example for the Spring stack the configuration can be the next one
+
+    <bean id="sqlFactory" class="org.sqlproc.engine.spring.SpringEngineFactory" init-method="init">
+        <property name="metaFilesNames">
+            <list>
+                <value>statements.qry</value>
+            </list>
+        </property>
+        <property name="filter" value="HSQLDB" />
+        <property name="lazyInit" value="true" />
+    </bean>
+
+It can be used mainly in the development phase or for the JUnit based tests.
 
 <a name="session-factories"/>
 ##Session factories
