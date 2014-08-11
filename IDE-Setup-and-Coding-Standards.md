@@ -22,6 +22,8 @@ The best IDE for the new version of the SQL Processor development is **STS**, th
 * EMF Eclipse Modeling Framework SDK 2.10.0
 * **and finally Java 7**
 
+[[sqlep191sts.png]]
+
 ###STS for the SQLP 2.2.9+ and SQLEP 1.8.0+
 The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.5.1.RELEASE**
 
