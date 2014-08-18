@@ -18,7 +18,7 @@ For example:
 
     java -jar sqlep.jar -control definitions.qry -pojo pojo.qry -dao dao.qry -sql statements.qry
 
-Arguments:
+**Arguments**:
 * -models filename[.filename] - comma separated list of model files names (eg. pojo.qry,dao.qry)
 * -target dirname - a target directory (eg. src-gen)
 * -source dirname - a source directory (eg. src/main/resources)
@@ -30,3 +30,7 @@ Arguments:
 * -nomerge - do not merge generated artefacts with existing ones
 * -verify - do not generate Java source files, only verify models files
   
+
+### Extended command line usage
+For the most cases the JDBC driver or Validator should be on the CLASSPATH. In this case the better approach is to use the next command line invocation (the net snippet is for sample [Simple HSQLDB](https://github.com/hudec/sql-processor/tree/master/simple-samples/simple-hsqldb)):
+ 
