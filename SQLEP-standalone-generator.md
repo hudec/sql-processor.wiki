@@ -19,7 +19,7 @@ For example:
     java -jar sqlep.jar -control definitions.qry -pojo pojo.qry -dao dao.qry -sql statements.qry
 
 **Arguments**:
-* -models filename[.filename] - comma separated list of model files names (eg. pojo.qry,dao.qry)
+* `-models filename[.filename]` - comma separated list of model files names (eg. pojo.qry,dao.qry)
 * -target dirname - a target directory (eg. src-gen)
 * -source dirname - a source directory (eg. src/main/resources)
 * -control filename - a control directives file name
