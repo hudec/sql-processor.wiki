@@ -46,7 +46,7 @@ The usage is presented for the same sample. First we should download and install
     curl -O http://sql-processor.org/sqlep.jar
     mvn install:install-file -Dfile=sqlep.jar -DgroupId=org.sqlproc.dsl -DartifactId=sqlep -Dversion=1.9.2 -Dpackaging=jar
 
-Next we should modify pom.xml - we'll add two profiles
+Next we can modify pom.xml - we'll add two profiles
 
     <profiles>
         <profile>
