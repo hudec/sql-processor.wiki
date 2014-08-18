@@ -137,3 +137,14 @@ Next we should modify pom.xml - we'll add two profiles
             </build>
         </profile>
     </profiles>
+
+The profile `db2mo` can be used to generate artefacts `pojo.qry`, `dao.qry` and `statements.qry` from DB layout (created using `hsqldb.ddl`) using the control directives in `definitions.qry'
+
+    mvn -P db2mo exec:exe
+
+The parameter `-nomerge` is used to overwrite existing artefacts files.
+
+The profile `mo2ja` can be used to generate Java source files from the models `pojo.qry` and `dao.qry`
+ 
+    mvn -P mo2ja exec:exec
+
