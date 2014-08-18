@@ -20,15 +20,15 @@ For example:
 
 **Arguments**:
 * `-models filename[.filename]` - comma separated list of model files names (eg. pojo.qry,dao.qry)
-* -target dirname - a target directory (eg. src-gen)
-* -source dirname - a source directory (eg. src/main/resources)
-* -control filename - a control directives file name
-* -pojo filename - a POJO models file name
-* -dao filename - a DAO models file name
-* -sql filename - a META SQLs file name
-* -ddl filename - a DDLs file name
-* -nomerge - do not merge generated artefacts with existing ones
-* -verify - do not generate Java source files, only verify models files
+* `-target dirname` - a target directory (eg. src-gen)
+* `-source dirname` - a source directory (eg. src/main/resources)
+* `-control filename` - a control directives file name
+* `-pojo filename` - a POJO models file name
+* `-dao filename` - a DAO models file name
+* `-sql filename` - a META SQLs file name
+* `-ddl filename` - a DDLs file name
+* `-nomerge` - do not merge generated artefacts with existing ones
+* `-verify` - do not generate Java source files, only verify models files
   
 
 ### Extended command line usage
