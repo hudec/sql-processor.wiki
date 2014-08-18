@@ -1,6 +1,6 @@
 SQLEP standalone is a clone of SQL Processor Eclipse Plugin, which can be used outside of the IDE. 
 
-### Command line usage
+### Basic command line usage
 Two modes are supported.
 **Mode 1**: POJO & DAO Java source files generation using model files:
 
@@ -39,3 +39,7 @@ For the most cases the JDBC driver or Validator should be on the CLASSPATH. In t
 and
 
     java -cp sqlep.jar:hsqldb-2.3.2.jar:validation-api-1.1.0.Final.jar org.eclipse.jdt.internal.jarinjarloader.JarRsrcLoader -models pojo.qry,dao.qry -source src/main/resources -target src-gen
+
+### Maven usage
+
+TODO
