@@ -41,5 +41,99 @@ and
     java -cp sqlep.jar:hsqldb-2.3.2.jar:validation-api-1.1.0.Final.jar org.eclipse.jdt.internal.jarinjarloader.JarRsrcLoader -models pojo.qry,dao.qry -source src/main/resources -target src-gen
 
 ### Maven usage
+The usage is presented for the same sample. First we should download and install SQLEP standalone into Maven repository
 
-TODO
+    curl -O http://sql-processor.org/sqlep.jar
+    mvn install:install-file -Dfile=sqlep.jar -DgroupId=org.sqlproc.dsl -DartifactId=sqlep -Dversion=1.9.2 -Dpackaging=jar
+
+Next we should modify pom.xml - we'll add two profiles
+
+    <profiles>
+        <profile>
+            <id>db2mo</id>
+            <dependencies>
+                <dependency>
+                    <groupId>org.sqlproc.dsl</groupId>
+                    <artifactId>sqlep</artifactId>
+                    <version>1.9.2</version>
+                    <scope>runtime</scope>
+                </dependency>
+            </dependencies>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>1.2.1</version>
+                        <configuration>
+                            <executable>java</executable>
+                            <classpathScope>runtime</classpathScope>
+                            <arguments>
+                                <argument>-classpath</argument>
+                                <classpath>
+                                    <dependency>org.sqlproc.dsl:sqlep</dependency>
+                                    <dependency>org.hsqldb:hsqldb</dependency>
+                                    <dependency>javax.validation:validation-api</dependency>
+                                </classpath>
+                                <argument>org.eclipse.jdt.internal.jarinjarloader.JarRsrcLoader</argument>
+                                <argument>-control</argument>
+                                <argument>definitions.qry</argument>
+                                <argument>-pojo</argument>
+                                <argument>pojo.qry</argument>
+                                <argument>-dao</argument>
+                                <argument>dao.qry</argument>
+                                <argument>-sql</argument>
+                                <argument>statements.qry</argument>
+                                <argument>-ddl</argument>
+                                <argument>hsqldb.ddl</argument>
+                                <argument>-source</argument>
+                                <argument>src/main/resources</argument>
+                                <argument>-target</argument>
+                                <argument>src/main/resources</argument>
+                                <argument>-nomerge</argument>
+                            </arguments>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>mo2ja</id>
+            <dependencies>
+                <dependency>
+                    <groupId>org.sqlproc.dsl</groupId>
+                    <artifactId>sqlep</artifactId>
+                    <version>1.9.2</version>
+                    <scope>runtime</scope>
+                </dependency>
+            </dependencies>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>1.2.1</version>
+                        <configuration>
+                            <executable>java</executable>
+                            <classpathScope>runtime</classpathScope>
+                            <arguments>
+                                <argument>-classpath</argument>
+                                <classpath>
+                                    <dependency>org.sqlproc.dsl:sqlep</dependency>
+                                    <dependency>org.hsqldb:hsqldb</dependency>
+                                    <dependency>javax.validation:validation-api</dependency>
+                                </classpath>
+                                <argument>org.eclipse.jdt.internal.jarinjarloader.JarRsrcLoader</argument>
+                                <argument>-models</argument>
+                                <argument>pojo.qry,dao.qry</argument>
+                                <argument>-source</argument>
+                                <argument>src/main/resources</argument>
+                                <argument>-target</argument>
+                                <argument>src-gen</argument>
+                            </arguments>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
