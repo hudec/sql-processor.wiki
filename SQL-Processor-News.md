@@ -1,5 +1,14 @@
 ## News
 
+### July 25th, 2014 - Version 2.3.3
+
+The SQLP version 2.3.3 is ready and released. There are two new principal features
+
+* dynamic META SQL statements (redefinition of static ones in the runtime)
+* simple JMX interface for new dynamic behaviour in the runtime
+
+More info can be found in the upcoming tutorial.
+
 ### July 31th, 2014 - Version 2.3.2
 
 The SQLP version 2.3.2 is ready and released. The only new feature is [a lazy initialization of SQLP](https://github.com/hudec/sql-processor/wiki/Stacks-Tutorial#sqlp-lazy-initialization).
