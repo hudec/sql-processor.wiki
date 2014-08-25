@@ -1,6 +1,6 @@
 ## News
 
-### July 25th, 2014 - Version 2.3.3
+### August 25th, 2014 - Version 2.3.3
 
 The SQLP version 2.3.3 is ready and released. There are two new principal features
 
