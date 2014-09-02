@@ -32,7 +32,9 @@ To revert this change, the new API can be used
 
 It can be seen in the [Simple Sample based on HSQLDB](https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java).
 
-Here the method `public void modifyPersonUpdate(boolean dynamic)` is used to redefine a META SQL statement `SQL_UPDATE_PERSON`. In this redefined statement the birth day is set to NULL.
+Here the method 
+    public void modifyPersonUpdate(boolean dynamic)
+is used to redefine the META SQL statement `SQL_UPDATE_PERSON`. In this redefined statement the birth day is set to NULL.
 
 <a name="simple-jmx-api"/> 
 ###Simple JMX interface
