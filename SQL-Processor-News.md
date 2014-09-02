@@ -1,5 +1,14 @@
 ## News
 
+### September 2nd, 2014 - Version 2.3.4
+
+The SQLP version 2.3.4 is ready and released. There are two new principal features
+
+* a more precise SQL Monitor (to distinguish the SQLP and DB processing time)
+* a sophisticated and rather complicated common processing cache to speed up the runtime 
+
+More info can be found in the upcoming tutorial.
+
 ### August 25th, 2014 - Version 2.3.3
 
 The SQLP version 2.3.3 is ready and released. There are two new principal features
