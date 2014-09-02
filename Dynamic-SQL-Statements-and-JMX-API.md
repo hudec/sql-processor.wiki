@@ -19,6 +19,19 @@ To enable a more dynamic behaviour of the SQLP in the runtime, the new API has b
     SqlCrudEngine getDynamicCrudEngine(String name, String sqlStatement)
     SqlProcedureEngine getDynamicProcedureEngine(String name, String sqlStatement)
 
+The first parameter is the name of the META SQL statement and the second parameter is the new redefined META SQL statement itself. Only the existing statements can be redefined in this way. After the method invocation 
+
+* the original related static META statement is suppressed
+* a new META SQL statement is parsed and a new instance of the [SQL Engines](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlEngine.java) is established
+
+To revert this change, the API can be used
+
+    SqlQueryEngine getStaticQueryEngine(String name)
+    SqlCrudEngine getStaticCrudEngine(String name)
+    SqlProcedureEngine getStaticProcedureEngine(String name)
+
+
+
 <a name="simple-jmx-api"/> 
 ###Simple JMX interface
 TODO
