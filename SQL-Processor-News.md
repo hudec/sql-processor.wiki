@@ -7,7 +7,7 @@ The SQLP version 2.3.3 is ready and released. There are two new principal featur
 * dynamic META SQL statements (redefinition of static ones in the runtime)
 * simple JMX interface for new dynamic behaviour in the runtime
 
-More info can be found in the upcoming tutorial.
+More info can be found in the tutorial [Dynamic SQL Statements and JMX API](https://github.com/hudec/sql-processor/wiki/Dynamic-SQL-Statements-and-JMX-API).
 
 ### July 31th, 2014 - Version 2.3.2
 
