@@ -54,8 +54,19 @@ To revert these changes the next API can be used
     public String resetCrudEngines(String names)
     public String resetProcedureEngines(String names)
 
-The last API can be used to init static statements in the case of the lazy initialization of the SQLP
+The last API can be used to init static statements in the case of the lazy SQLP initialization
 
     public String initQueryEngines(String names)
     public String initCrudEngines(String names)
     public String initProcedureEngines(String names)
+
+Two classes are provided this interface, on for standard Java applications [SqlSimpleFactoryMXBean](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jmx/SqlSimpleFactoryMXBean.java) and one for Spring applications [SpringEngineFactoryJmx](https://github.com/hudec/sql-processor/blob/master/sql-processor-spring/src/main/java/org/sqlproc/engine/spring/jmx/SpringEngineFactoryJmx.java)
+
+It can be seen in the [Catalog application based on HSQLDB](https://github.com/hudec/sql-processor/tree/master/sql-samples/catalog-spring). The Spring configuration is the next one [applicationContext-business.xml](https://github.com/hudec/sql-processor/blob/master/sql-samples/catalog-spring/business/src/main/resources/applicationContext-business.xml). Mainly the next lines are relevant
+
+    <context:mbean-export/>
+    <bean id="jmxFactory" class="org.sqlproc.engine.spring.jmx.SpringEngineFactoryJmx">
+        <property name="sqlEngineFactory" ref="sqlFactory"/>
+    </bean>
+   
+How to connect to JMX is specific to the target application server. 
