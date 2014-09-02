@@ -40,4 +40,22 @@ is used to redefine the META SQL statement `SQL_UPDATE_PERSON`. In this redefine
 
 <a name="simple-jmx-api"/> 
 ###Simple JMX interface
-TODO
+To use this advanced feature in the runtime, the best approach is to use the JMX API. In this way we can change the running web application using the application server provided JMX interface.
+
+For this purposed a new interface [SqlSimpleFactoryMXBean](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jmx/SqlSimpleFactoryMXBean.java) is providing the next API
+
+    public String newQueryEngine(String name, String sqlStatement)
+    public String newCrudEngine(String name, String sqlStatement)
+    public String newProcedureEngine(String name, String sqlStatement)
+
+To revert these changes the next API can be used
+
+    public String resetQueryEngines(String names)
+    public String resetCrudEngines(String names)
+    public String resetProcedureEngines(String names)
+
+The last API can be used to init static statements in the case of the lazy initialization of the SQLP
+
+    public String initQueryEngines(String names)
+    public String initCrudEngines(String names)
+    public String initProcedureEngines(String names)
