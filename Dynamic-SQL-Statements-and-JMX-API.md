@@ -7,7 +7,9 @@ The new features of the SQL Processor (SQLP) version **2.3.3** are
 
 <a name="dynamic-meta-sql"/> 
 ###Dynamic META SQL statements
-TODO
+All META SQL statements in `statements.qry` or other META statements files are loaded into SQLP during the application start-up. These statements are static ones. In the runtime they can't be changed. The part of their initialization is the parsing process (using the ANTLR grammar) and instances of the [SQL Engines](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlEngine.java) establishment. The responsible class for this is the [SQL Engine Factory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlEngineFactory.java).
+
+To enable a more dynamic behaviour of the SQLP in the runtime, the new API has been introduced  
 
 <a name="simple-jmx-api"/> 
 ###Simple JMX interface
