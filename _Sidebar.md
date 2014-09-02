@@ -34,6 +34,7 @@
     - [Using the API](https://github.com/hudec/sql-processor/wiki/Using-the-API)
     - [Validation API](https://github.com/hudec/sql-processor/wiki/Validation-API)
     - [Dynamic SQL Statements and JMX API](https://github.com/hudec/sql-processor/wiki/Dynamic-SQL-Statements-and-JMX-API)
+    - [Common processing cache](https://github.com/hudec/sql-processor/wiki/Common-Processing-Cache)
     - [Perform a new release](https://github.com/hudec/sql-processor/wiki/Perform-a-new-release)
     - [SQLP archetypes](https://github.com/hudec/sql-processor/wiki/SQLP-archetypes)
 - The Eclipse Plugin (SQLEP) Tutorials
