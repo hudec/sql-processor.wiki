@@ -24,13 +24,15 @@ The first parameter is the name of the META SQL statement and the second paramet
 * the original related static META statement is suppressed
 * a new META SQL statement is parsed and a new instance of the [SQL Engines](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlEngine.java) is established
 
-To revert this change, the API can be used
+To revert this change, the new API can be used
 
     SqlQueryEngine getStaticQueryEngine(String name)
     SqlCrudEngine getStaticCrudEngine(String name)
     SqlProcedureEngine getStaticProcedureEngine(String name)
 
+It can be seen in the [Simple Sample based on HSQLDB](https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java).
 
+Here the method `public void modifyPersonUpdate(boolean dynamic)` is used to redefine a META SQL statement `SQL_UPDATE_PERSON`. In this redefined statement the birth day is set to NULL.
 
 <a name="simple-jmx-api"/> 
 ###Simple JMX interface
