@@ -4,10 +4,10 @@
 
 The SQLP version 2.3.4 is ready and released. There are two new principal features
 
-* a more precise SQL Monitor (to distinguish the SQLP and DB processing time)
+* a more precise [SQL Monitor](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlExtendedMonitor.java) (to distinguish the SQLP and DB processing time). The basic usage is presented in [Advanced Catalog Sample](https://github.com/hudec/sql-processor/wiki/Advanced-catalog-%28spring%29-sample#sqlp-execution-statistics)
 * a sophisticated and rather complicated common processing cache to speed up the runtime 
 
-More info can be found in the upcoming tutorial.
+More info can be found in the upcoming tutorial  [Common processing cache](https://github.com/hudec/sql-processor/wiki/Common-Processing-Cache).
 
 ### August 25th, 2014 - Version 2.3.3
 
