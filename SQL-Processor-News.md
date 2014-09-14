@@ -1,5 +1,13 @@
 ## News
 
+### September 14th, 2014 - Version 2.4.0-SNAPSHOT
+
+The SQLP version 2.4.0 is available. Due to support the new experimental feature [Common processing cache](https://github.com/hudec/sql-processor/wiki/Common-Processing-Cache) rather a big runtime refactoring has been done. There's a new public [SqlRuntimeContext](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlRuntimeContext.java) interface on top of enhanced [SqlProcessContext](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/impl/SqlProcessContext.java) and some minor public API has been changed (like the plugins API). The main change is done in the background - all thread local context variables have been move into [SqlProcessContext](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/impl/SqlProcessContext.java).
+
+### September 14th, 2014 - Version 2.3.5
+
+The SQLP version 2.3.5 is available. In this release just a couple of minor fixes is provided. For more info please see issues related to this release. 
+
 ### September 2nd, 2014 - Version 2.3.4
 
 The SQLP version 2.3.4 is ready and released. There are two new principal features
