@@ -98,18 +98,18 @@ git pull<br>
 <a name="9"/>
 ###Do the new release and prepare the next release - SQLEP
 cd ~/git/sql-processor-eclipse<br>
-mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.2<br>
-sed -i  's/.qualifier//g' org.sqlproc.dsl.updatesite/category.xml<br>
+mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.9.4<br>
+sed -i  's/.qualifier//g' org.sqlproc.dsl.site/feature.xml<br>
 mvn clean install<br>
 git add .<br>
-git ci -m "[maven-release-plugin] prepare release sql-processor-eclipse-1.2.2"<br>
-git tag -a -m "[maven-release-plugin] prepare release sql-processor-eclipse-1.2.2" sql-processor-plugin-1.2.2<br>
+git ci -m "[maven-release-plugin] prepare release sql-processor-eclipse-1.9.4"<br>
+git tag -a -m "[maven-release-plugin] prepare release sql-processor-eclipse-1.9.4" sql-processor-plugin-1.9.4<br>
 git push<br>
 git push --tags<br>
 <br>
 cd ~/git/sql-processor-eclipse<br>
-mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.3-SNAPSHOT<br>
-sed -i 's/1.2.2/1.2.3\.qualifier/g' org.sqlproc.dsl.updatesite/category.xml<br>
+mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.9.5-SNAPSHOT<br>
+sed -i 's/1.9.4/1.9.5\.qualifier/g' org.sqlproc.dsl.site/feature.xml<br>
 mvn clean install<br>
 git add .<br>
 git ci -m "[maven-release-plugin] prepare for next development iteration"<br>
@@ -118,16 +118,16 @@ git push<br>
 <a name="10"/>
 ###Make SQLEP public
 cd ~/git/sql-processor-eclipse/<br>
-git co sql-processor-plugin-1.2.2<br>
+git co sql-processor-plugin-1.9.4<br>
 mvn clean install<br>
-cp ./org.sqlproc.dsl/target/org.sqlproc.dsl-1.2.2.jar ~/git/hudec.github.com/plugins<br>
-cp ./org.sqlproc.dsl.ui/target/org.sqlproc.dsl.ui-1.2.2.jar ~/git/hudec.github.com/plugins<br>
+cp ./org.sqlproc.dsl/target/org.sqlproc.dsl-1.9.4.jar ~/git/hudec.github.com/plugins<br>
+cp ./org.sqlproc.dsl.ui/target/org.sqlproc.dsl.ui-1.9.4.jar ~/git/hudec.github.com/plugins<br>
 cd ~/git/hudec.github.com/plugins/releases/<br>
 find . -name "*.jar" -exec git rm {} \;<br>
-unzip ~/git/sql-processor-eclipse/org.sqlproc.dsl.updatesite/target/org.sqlproc.dsl.updatesite-1.2.2.zip<br>
+unzip ~/git/sql-processor-eclipse/org.sqlproc.dsl.updatesite/target/org.sqlproc.dsl.updatesite-1.9.4.zip<br>
 cd ~/git/hudec.github.com<br>
 git add .<br>
-git ci -m "SQLEP 1.2.2"<br>
+git ci -m "SQLEP 1.9.4"<br>
 git push<br>
 edit https://github.com/hudec/sql-processor-eclipse/wiki - update SQLEP reference<br>
 cd ~/git/sql-processor-eclipse<br>
