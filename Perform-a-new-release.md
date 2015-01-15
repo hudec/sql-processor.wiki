@@ -124,7 +124,7 @@ cp ./org.sqlproc.dsl/target/org.sqlproc.dsl-1.9.4.jar ~/git/hudec.github.com/plu
 cp ./org.sqlproc.dsl.ui/target/org.sqlproc.dsl.ui-1.9.4.jar ~/git/hudec.github.com/plugins<br>
 cd ~/git/hudec.github.com/plugins/releases/<br>
 find . -name "*.jar" -exec git rm {} \;<br>
-unzip ~/git/sql-processor-eclipse/org.sqlproc.dsl.updatesite/target/org.sqlproc.dsl.updatesite-1.9.4.zip<br>
+unzip ~/git/sql-processor-eclipse/org.sqlproc.dsl.updatesite/target/org.sqlproc.dsl.site-1.9.4.zip<br>
 cd ~/git/hudec.github.com<br>
 git add .<br>
 git ci -m "SQLEP 1.9.4"<br>
