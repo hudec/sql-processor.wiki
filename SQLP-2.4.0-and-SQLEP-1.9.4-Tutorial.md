@@ -30,4 +30,4 @@ The standard SQLEP output is to have 2 generated enumerations `PersonGender` and
 
     pojogen-enum-for-check-constraints Gender PERSON_GENDER CONTACT_GENDER2;
   
-The first parameter `Gender` is the name of final enumeration. Next there's a list of all DB column constraints, which have the same effective definitions. `Ctrl-SPACE` invoked content assist can help to find the correct DB column constraint.  
+The first parameter `Gender` is the name of the final enumeration. Next there's a list of all DB column constraints, which have the same effective definitions. `Ctrl-SPACE` invoked content assist can help to find the correct DB column constraint.  
