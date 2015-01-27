@@ -6,7 +6,8 @@
 To move grammar closer to Java syntax, we have a new set of Meta Control Directives instead of special syntax used in previous SQLEP versions. The Meta Control Directive start with a character `#`, similar to Java annotations approach (`@`). Every Meta Control Directive is used in context of some modeling element. So, based on target context, we have
 
 ###Package directives
-* `#Suffix` TODO
+* `#Suffix` - the behavior is described at [SQLEP 1.1.x POJO modelling](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-modelling) and [SQLEP 1.2.x DAO modelling](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-modelling). The new syntax is the next one
+    
 * `#Implementation` TODO
 
 ###Annotation directives
