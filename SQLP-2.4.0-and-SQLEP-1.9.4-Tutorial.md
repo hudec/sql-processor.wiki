@@ -25,3 +25,9 @@ It can be, the DB column constraints are the same with the exception they are de
     ALTER TABLE CONTACT ADD CONSTRAINT CHECK_CONTACT_GENDER2
         CHECK (GENDER2 IN ('M', 'F', '0'))
     ;
+
+The standard SQLEP output is to have 2 generated enumeration `PersonGender` and `ContactGender2`. The reduce the number of enumerations to one and name it `Gender`, we can use
+
+    pojogen-enum-for-check-constraints Gender PERSON_GENDER CONTACT_GENDER2;
+  
+The first parameter `Gender` is the name of final enumeration. Next there's a list of all DB column constraints, which have the same effective definitions. `Ctrl-SPACE` invoked content assist can help to find the correct DB column constraint.  
