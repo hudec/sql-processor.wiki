@@ -10,13 +10,13 @@ To move grammar closer to Java syntax, we have a new set of Meta Control Directi
 * `#Implementation`
 
 ###Annotation directives
-* '#Conflict'
-* `#Static'
-* `#Constructor'
-* `#Standard'
-* `#Setter'
-* `#Getter'
-* `#Attribute'
+* `#Conflict`
+* `#Static`
+* `#Constructor`
+* `#Standard`
+* `#Setter`
+* `#Getter`
+* `#Attribute`
 
 The sample code can be seen at
 * [https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/pojo.qry](https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/pojo.qry)
