@@ -26,7 +26,7 @@ It can be, the DB column constraints are the same with the exception they are de
         CHECK (GENDER2 IN ('M', 'F', '0'))
     ;
 
-The standard SQLEP output is to have 2 generated enumeration `PersonGender` and `ContactGender2`. The reduce the number of enumerations to one and name it `Gender`, we can use
+The standard SQLEP output is to have 2 generated enumerations `PersonGender` and `ContactGender2`. To reduce the number of enumerations to one and name it `Gender`, we can use
 
     pojogen-enum-for-check-constraints Gender PERSON_GENDER CONTACT_GENDER2;
   
