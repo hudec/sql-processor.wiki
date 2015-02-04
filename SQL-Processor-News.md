@@ -1,5 +1,9 @@
 ## News
 
+### February 4th, 2015 - Version 2.5.0
+
+The SQLP version 2.5.0 is available. This version is aligned with SQLEP 2.0.0. All samples have been updated for new SQLEP Grammar. For more info please see [SQLEP 2.0.0 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLEP-2.0.0-Tutorial).
+
 ### December 15th, 2014 - Version 2.4.1
 
 The SQLP version 2.4.1 is available. The [SqlControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java) has been extended - there's a new attribute `fetchSize`.
