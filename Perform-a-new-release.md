@@ -63,6 +63,8 @@ cd ~/git/sql-processor<br>
 mvn clean install<br>
 cd ~/git/sql-processor/sql-samples/<br>
 mvn clean install<br>
+cd ~/git/sql-processor/simple-samples/<br>
+mvn clean install<br>
 cd ~/git/sql-processor<br>
 git add .<br>
 git ci -m "[maven-release-plugin] prepare for next development iteration"<br>
