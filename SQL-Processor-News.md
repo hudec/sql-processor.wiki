@@ -2,8 +2,6 @@
 
 ### March 31th, 2015 - Version 2.5.3 SNAP
 
-The new SQLEP plugins - SQLMEP and SQLMOP 2.1.0 Snaphost are ready near production quality. More info can be found in the upcoming [SQLEP 2.1.0 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLEP-2.1.0-Tutorial).  
-
 The new SQLP 2.5.3 Snapshot is ready and aligned with new SQLMEP and SQLMOP 2.1.0 plugins.**
 
 (In the SQLP 2.5.1 and 2.5.2 only minor bug fixes we provided)  
