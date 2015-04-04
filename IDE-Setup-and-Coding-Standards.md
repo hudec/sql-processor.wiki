@@ -8,8 +8,8 @@
 ##Eclipse / STS
 
 ###STS for the SQLMOP/SQLMEP 2.1.0+
-**There's a bug in Xtext SDK 2.8.1, standalone version doesn't work correctly.**
-The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.6.4.RELEASE**
+**There's a bug in Xtext SDK 2.8.1, standalone version doesn't work correctly.**<br>
+The best IDE for the new version of the SQL Processor development should be **STS**, this time in version **3.6.4.RELEASE**
 
 * http://dist.springsource.com/release/STS/3.6.4.RELEASE/dist/e4.4/spring-tool-suite-3.6.4.RELEASE-e4.4.2-win32-x86_64.zip
 * http://dist.springsource.com/release/STS/3.6.4.RELEASE/dist/e4.4/spring-tool-suite-3.6.4.RELEASE-e4.4.2-macosx-cocoa-x86_64.tar.gz
