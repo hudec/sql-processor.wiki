@@ -1,0 +1,100 @@
+#### Table of Contents  
+[Explicit mapping rules](#explicit-mapping-rules)<br>
+[Implicit mapping rules](#implicit-mapping-rules)<br>
+
+The **mapping rules** are a prescription how to fill the instances of the result class with the output values from an SQL query execution. In fact, it's a list of database columns or aliases, values of which are seeded into the instances of the result class. The names of the result class attributes and the database columns/aliases don't have to be the same. The mapping rule can describe a mapping between them. 
+The mapping rules can be defined explicitly or implicitly. The implicit mapping rules are embedded in the META SQL queries. The explicit mapping rules are defined separately using the SQL Processor artifact type `OUT`. 
+
+<a name="explicit-mapping-rules"/>
+###Explicit mapping rules
+Let's have a query
+
+    QRY(QRY)=
+      select %p.ID, %p.NAME_FIRST as first, %p.NAME_LAST as last, %p.SSN_NUMBER ssn
+    ;
+
+and the related explicit mapping rule
+
+    QUERY(OUT)=
+      id$id first$name.first last$name.last ssn$ssn.number
+    ;
+
+* the _SELECT_ result contains the columns (or aliases)  `id, first, last, ssn`
+* the output value from the column `id` is seeded into the attribute `id`
+* the output value from the column `first` is seeded into the embedded attribute `name.first`
+* the output value from the column `last` is seeded into the embedded attribute `name.last`
+* the output value from the column `ssn` is seeded into the embedded attribute `ssn.number`
+
+The schema of an explicit mapping rule with a META type is shown here: 
+
+[[mappingRule2.png]]
+
+Every partial mapping rule (for one output value) has the following schema:
+
+[[mappingItem2.png]]
+ 
+* _IDENT_ is a name of a database column or alias
+* _STRING_ is a dollar sign `$` - it's used as a separator
+* _IDENT_ or _IDENT_DOT_ is a Java identifier. There can be also a _NUMBER_, which can be used in stored procedures handling. In fact it's the name of the embedded attribute in a result class.  
+
+Remark on mapping rules:
+**The explicit mapping rules must describe exactly all output values from the final SQL query execution. There can't be missing output value mappings or more output value mappings in the explicit mapping rules.**
+
+The next query can't be used
+
+    QUERY(QRY)=
+      select p.ID {? :cond1 | , p.NAME_FIRST first}
+      {? :cond2 | , p.NAME_LAST last} { ,:ssn}
+      from PERSON p
+    ;
+
+The related mapping rule must describe exactly all output values
+
+    QUERY(OUT)=
+      id$id first$name.first last$name.last ssn$ssn.number
+    ;
+
+So the query also must have all output columns regardless of the value of `condX` attributes
+
+    QUERY(QRY)=
+      select p.ID {? :cond1 | , p.NAME_FIRST first | , '' first}
+      {? :cond2 | , p.NAME_LAST last| , '' last} {? :ssn | ,:ssn | ,'' ssn}
+      from PERSON p
+    ;
+
+The solution to this problem is to use the implicit mapping rules.
+
+<a name="implicit-mapping-rules"/>
+###Implicit mapping rules
+Let's look at a query with embedded mapping rules
+
+    QUERY(QRY)=
+      select p.ID @id {? :cond1 | , p.NAME_FIRST @name.first}
+      {? :cond2 | , p.NAME_LAST @name.last} { ,:ssn @ssn.number}
+      from PERSON p
+    ;
+
+* the _SELECT_ result contains the columns (or aliases)  `id, first, last, ssn`
+* the output value from the column `id` is seeded into the attribute `id`
+* the output value from the column `first` is seeded into the embedded attribute `name.first`
+* the output value from the column `last` is seeded into the embedded attribute `name.last`
+* the output value from the column `ssn` is seeded into the embedded attribute `ssn.number`
+
+All Java identifiers in implicit mapping rules have a prefix `@`. In the case of these implicit mapping rules the list of all output values is dynamically generated based on the META SQL query. There's no restriction as for the explicit mapping rules.
+
+The implicit and explicit mapping rules can be combined. In this case the list of all output values are dynamically generated based on the META SQL query. The META type definition is on the other side taken from the explicit mapping rules. The _IDENT_ of the implicit mapping rule must point to the explicit mapping rule, as in the next example
+
+    QUERY(QRY)=
+      select p.ID @id, p.NAME_FIRST @first, p.NAME_LAST @last, p.SSN_NUMBER @ssn,
+      p.SSN_COUNTRY @country, p.BIRTHDATE @birthDate, p.SEX @sex,
+      p.CREATEDDATE @createdDate, p.CREATEDBY @createdBy,
+      p.LASTUPDATED @lastUpdated, p.LASTUPDATEDBY @lastUpdatedBy,
+      p.VERSION @version
+      from PERSON p
+      order by id
+    ;
+    QUERY(OUT)=
+      first$name.first last$name.last ssn$ssn.number country$ssn.country
+    ;
+
+###The tutorial is updated for SQLP 2.2
