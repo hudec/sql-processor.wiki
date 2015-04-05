@@ -6,7 +6,7 @@ The SQLEP has been split into 2 specialized plugins
     SQLMOP - SQL Processor Model Plugin, devoted to POJO, DAO and APP
     SQLMEP - SQL Processor META Plugin, devoted to META SQL
 
-**In these plugins the SQLEP grammar syntax have been completely rewritten. The POJO and DAO modeling syntax is not compatible with the previous versions. The primary goal of this change is to model APP layer. This grammar redefinition is one of more steps toward this goal.** 
+**In these plugins the SQLEP grammar syntax has been completely rewritten. The POJO and DAO modeling syntax is not compatible with the previous versions. The primary goal of this change is to model APP layer. This grammar redefinition is one of more steps toward this goal.** 
 
 To move grammar closer to Java syntax, we have a new set of 
 
