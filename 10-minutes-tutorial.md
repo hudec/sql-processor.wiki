@@ -5,7 +5,7 @@
 [Change database type](#change-database-type)<br>
 [More samples](#more-samples)<br>
 
-The SQL Processor (SQLP) is the runtime engine processing the META SQL statements. The SQL Processor Eclipse Plugin (SQLEP) enables smart edition of the SQLP artifacts including the META SQL statements. Next you can find a tutorial, how to setup a simple JDBC application using SQLP and SQLEP in a couple of minutes. 
+The SQL Processor (SQLP) is the runtime engine processing the META SQL statements. The SQL Processor Meta Plugin (SQLMEP) enables smart edition of the SQLP primary artifacts, the META SQL statements. The SQL Processor Model Plugin (SQLMOP) enables smart edition of the POJO and DAO models and the Java code generation. Next you can find a tutorial, how to setup a simple JDBC application using SQLP, SQLMEP and SQLMOP in a couple of minutes. 
 
 <a name="ide-setup"/>
 ###1. IDE Setup
@@ -15,7 +15,7 @@ How to setup the IDE can be found at [[IDE Setup and Coding Standards]].
 ###2. Project creation
 There are two Maven archetypes, we can use to establish the basic application infrastructure - one for JDBC stack and one for Spring stack (for more info please see [[Stacks Tutorial]]). Next we are going to create the simple JDBC application:
 
-    mvn archetype:generate -DarchetypeGroupId=org.sqlproc -DarchetypeArtifactId=sqlproc-archetype-simple-jdbc -DgroupId=org.sample -DartifactId=simple -Dversion=1.0-SNAPSHOT -Dpackage=org.sample -DarchetypeVersion=2.2.1 
+    mvn archetype:generate -DarchetypeGroupId=org.sqlproc -DarchetypeArtifactId=sqlproc-archetype-simple-jdbc -DgroupId=org.sample -DartifactId=simple -Dversion=1.0-SNAPSHOT -Dpackage=org.sample -DarchetypeVersion=2.5.3 
 
 Of course, the supplied values can be changed based on the target application. For more info regarding the Maven archetypes, please see [[http://maven.apache.org/archetype/maven-archetype-plugin/]].
 
@@ -27,20 +27,21 @@ Next we should import the created **simple** application as a Maven Project into
 
 The key resources are
 
-* `definitions.qry` - control directives
+* `definitions.meta` - control directives for SQLMEP
+* `definitions.model` - control directives for SQLMOP (in most cases both files are identical)
 * `hsqldb.ddl` - the DDL script used to establish the DB layout 
 
 The rest artifacts are generated from this DB model
 
-* `pojo.qry` - POJO model and the related Java classes in src-gen: `Contact`, `Person`, `AnHourBefore`, `NewPerson`, `NewPersonRetRs`
-* `dao.qry` - DAO model and the related Java classes in src-gen: `ContactDao`, `PersonDao`, `FunctionsDao`, `ProceduresDao`
-* `statements.qry` - META SQL statements - CRUD and SELECT commands
+* `pojo.model` - POJO model and the related Java classes in src-gen: `Contact`, `Person`, `AnHourBefore`, `NewPerson`, `NewPersonRetRs`
+* `dao.model` - DAO model and the related Java classes in src-gen: `ContactDao`, `PersonDao`, `FunctionsDao`, `ProceduresDao`
+* `statements.meta` - META SQL statements - CRUD and SELECT commands
 
 So the only manually written code is Java class `Main`. All artifacts are described in the Wiki Tutorials located at [[Tutorials]].
 
 <a name="change-database-type"/>
 ###4. Change database type
-We'd like to use the same simple DB layout, but this time in Oracle. The DDL script `oracle.ddl` should be located in the same directory, as `definitions.qry`:
+We'd like to use the same simple DB layout, but this time in Oracle. The DDL script `oracle.ddl` should be located in the same directory, as `definitions.model`:
 
     DROP SEQUENCE SIMPLE_SEQUENCE
 
@@ -129,20 +130,20 @@ Next we have to add Oracle JDCB driver to the sample `pom.xml`:
         ...
     </dependencies>
 
-and we have to modify the `definitions.qry` to create a link from SQLEP to Oracle instance:
+and we have to modify the both `definitions.model` and `definitions.meta` (or the second file can be a link to the first one) to create a link from SQLEP to Oracle instance:
 
     resolve-pojo-on;
     database-is-online;
     database-jdbc-driver oracle.jdbc.OracleDriver;
-    database-has-url jdbc:oracle:thin:@127.0.0.1:1521:xe;
-    database-login-username simple;
-    database-login-password simple;
+    database-has-url "jdbc:oracle:thin:@127.0.0.1:1521:xe";
+    database-login-username "simple";
+    database-login-password "simple";
     database-active-schema SIMPLE;
-    database-ddl-create oracle.ddl; // should be located in the same directory as definitions.qry
+    database-ddl-create oracle.ddl; // should be located in the same directory as definitions.model
 
 The username/password/schema can be modified to reflect the real values in your Oracle instance. Also, in the case the DB layout is created manually, we can comment the control directive `database-ddl-create`.
 
-Also, as we are going to use the sequence instead of the identity, we have to add the next snippet to `definitions.qry`
+Also, as we are going to use the sequence instead of the identity, we have to add the next snippet to `definitions.model`
 
     metagen-global-sequence SIMPLE_SEQUENCE;
 
@@ -150,14 +151,14 @@ After all these changes the best approach is to restart the IDE. The basic layou
 
 [[10min-2c.png]]
 
-Just to verify the DB layout is established, delete the next two rows from `definitions.qry`
+Just to verify the DB layout is established, delete the next two rows from `definitions.model`
 
     table contact CONTACT;
     table person PERSON;
 
 and press CRTL-SPACE and use the template **tables** to recreate both lines. 
 
-Due to another procedures and functions treatment, the next control directives should replace the original ones in `definitions.qry`
+Due to another procedures and functions treatment, the next control directives should replace the original ones in `definitions.model`
 
     procedure anHourBefore AN_HOUR_BEFORE;
     procedure newPerson NEW_PERSON;
@@ -168,11 +169,11 @@ Due to another procedures and functions treatment, the next control directives s
     metagen-function-result AN_HOUR_BEFORE stamp;
     metagen-function-result-set NEW_PERSON_RET_RS PERSON;
 
-Next delete in `pojo.qry` everything between `package org.sample.model {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **pojogen** to recreate POJOs. All related Java classes in `src-gen` are recreated.
+Next delete in `pojo.model` everything between `package org.sample.model {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **pojogen** to recreate POJOs. All related Java classes in `src-gen` are recreated.
 
-Similarly delete in `dao.qry` everything between `package org.sample.dao {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **daogen** to recreate POJOs.  All related Java classes in `src-gen` are recreated.
+Similarly delete in `dao.model` everything between `package org.sample.dao {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **daogen** to recreate POJOs.  All related Java classes in `src-gen` are recreated.
 
-Finally delete in `statements.qry` all the content, press CRTL-SPACE and use the template **metagen** to recreate META SQL statements. 
+Finally delete in `statements.model` all the content, press CRTL-SPACE and use the template **metagen** to recreate META SQL statements. 
 
 The next step is to replace in `Main` Java class the constant values with the next ones
 
@@ -205,4 +206,4 @@ At [[https://github.com/hudec/sql-processor/tree/master/simple-samples]] you can
 * Oracle
 * PostgreSQL
 
-###The tutorial is updated for SQLP 2.2 and SQLEP 1.7
+###The tutorial is updated for SQLP 2.5.3, SQLMEP 2.1.1 and SQLMOP 2.1.1
