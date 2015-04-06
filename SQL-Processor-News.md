@@ -1,8 +1,8 @@
 ## News
 
-### March 31th, 2015 - Version 2.5.3 SNAP
+### April 6th, 2015 - Version 2.5.3
 
-The new SQLP 2.5.3 Snapshot is ready and aligned with the new SQLMEP and SQLMOP 2.1.0 plugins.
+The new SQLP 2.5.3 is ready and aligned with the new SQLMEP and SQLMOP 2.1.0 plugins.
 
 (In the SQLP 2.5.1 and 2.5.2 only minor bug fixes we provided)  
 
