@@ -7,8 +7,7 @@
 <a name="eclipse/sts"/>
 ##Eclipse / STS
 
-###STS for the SQLMOP/SQLMEP 2.1.0+
-**There's a bug in Xtext SDK 2.8.1, standalone version doesn't work correctly.**<br>
+###STS for the SQLMOP/SQLMEP 2.2.1+
 The best IDE for the new version of the SQL Processor development should be **STS**, this time in version **3.6.4.RELEASE**
 
 * http://dist.springsource.com/release/STS/3.6.4.RELEASE/dist/e4.4/spring-tool-suite-3.6.4.RELEASE-e4.4.2-win32-x86_64.zip
@@ -17,13 +16,13 @@ The best IDE for the new version of the SQL Processor development should be **ST
 
  For the SQL Processor Eclipse plugins (SQLMEP and SQLMOP) usage or development (as it is based on **Xtext 2.8**), the next installation is also required: 
 
-* Xtext SDK 2.8.1
+* Xtext SDK 2.8.2
 * MWE 2 language SDK 2.7.1
 * MWE 2 runtime SDK 2.7.1
 * EMF Eclipse Modeling Framework SDK 2.10.2
 * **and finally Java 7**
 
-###STS for the SQLEP 2.0.0+ and SQLMOP/SQLMEP 2.1.0+
+###STS for the SQLEP 2.0.0+ and SQLMOP/SQLMEP 2.1.0 up to 2.2.0
 The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.6.3.RELEASE**
 
 * http://download.springsource.com/release/STS/3.6.3.SR1/dist/e4.4/spring-tool-suite-3.6.3.SR1-e4.4.1-macosx-cocoa-x86_64.tar.gz
