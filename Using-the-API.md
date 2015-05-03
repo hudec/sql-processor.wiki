@@ -184,6 +184,8 @@ All principal methods have an alternative with compound parameters in [SqlContro
 * `order`
 * `moreResultClasses`
 * `features`
+* `processingId`
+* `fetchSize`
 
 This is used primarily in generated DAO classes ([[SQLEP 1.2.x DAO modelling]]). The implementation class for the interface `SqlControl` is `SqlStandardControl`. Compared to the most complex parameters in the principal methods
 
@@ -192,11 +194,12 @@ This is used primarily in generated DAO classes ([[SQLEP 1.2.x DAO modelling]]).
 
 For example the primary  SQL Processor engine query execution method is the next one
 
-    public int queryCount(
+    public <E> List<E> query(
         final SqlSession session, 
-        final Object dynamicInputValues, 
-        final SqlControl sqlControl
-    ) throws SqlProcessorException, SqlRuntimeException;
+        final Class<E> resultClass, 
+        final Object dynamicInputValues,
+        final SqlControl sqlControl) 
+    throws SqlProcessorException, SqlRuntimeException
 
 <a name="ddl-loader"/>
 ###How to load DDL statements
@@ -221,13 +224,25 @@ The usage is straightforward. Let's say we have a DDL HSQLDB script `hsqldb.ddl`
 ###Database row processing
 Unlike the query method 
 
-    public <E> List<E> query(final SqlSession session, final Class<E> resultClass, final Object dynamicInputValues,
-            final SqlControl sqlControl);
+    public <E> List<E> query(
+        final SqlSession session, 
+        final Class<E> resultClass, 
+        final Object dynamicInputValues,
+        final SqlControl sqlControl) 
+    throws SqlProcessorException, SqlRuntimeException
 
 which returns the complete list of database rows, there's another possibility to process database rows in sequence
 
-    public <E> Integer query(final SqlSession session, final Class<E> resultClass, final Object dynamicInputValues,
-            final SqlControl sqlControl, final SqlRowProcessor<E> sqlRowProcessor);
+    public <E> Integer query(
+        final SqlSession session, 
+        final Class<E> resultClass, 
+        final Object dynamicInputValues,
+        final SqlControl sqlControl, 
+        final SqlRowProcessor<E> sqlRowProcessor) 
+    throws SqlProcessorException, SqlRuntimeException
+
+There's a new parameter sqlRowProcessor, which is in fact the callback instance to process the actual database row
+
 
 
 ###The tutorial is updated for SQLP 2.6
