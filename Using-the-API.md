@@ -241,7 +241,7 @@ which returns the complete list of database rows, there's another possibility to
         final SqlRowProcessor<E> sqlRowProcessor) 
     throws SqlProcessorException, SqlRuntimeException
 
-There's a new parameter sqlRowProcessor, which is in fact the callback instance to process the actual database row
+There's a new parameter sqlRowProcessor, which is in fact the instance of callback [SqlRowProcessor](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlRowProcessor.java) to process the actual database row
 
 
 
