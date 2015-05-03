@@ -2,7 +2,7 @@
 
 ### May 3rd, 2015 - Version 2.6.0
 
-The new 2.6.0 is ready and aligned with the new SQLMEP and SQLMOP 2.2.2 plugins.
+The new 2.6.0 is ready and aligned with the new SQLMEP and SQLMOP 2.2.0 plugins.
 
 In this release there's a new API devoted to process database rows in sequence. For more info please see [Database row processing](https://github.com/hudec/sql-processor/wiki/Using-the-API#database-row-processing).
 
