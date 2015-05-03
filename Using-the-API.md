@@ -5,6 +5,7 @@
 [Compound parameters](#compound-parameters)<br>
 [DDL loader](#ddl-loader)<br>
 [Simple batches](#simple-batches)<br>
+[Database row processing](#sql-row-processor)<br>
 
 <a name="sql-queries"/>
 ###SQL queries
@@ -216,4 +217,17 @@ The usage is straightforward. Let's say we have a DDL HSQLDB script `hsqldb.ddl`
     SqlSession sqlSession = sessionFactory.getSqlSession();
     sqlSession.executeBatch(ddls.toArray(new String[0]));
 
-###The tutorial is updated for SQLP 2.2
+<a name="sql-row-processor"/>
+###Database row processing
+Unlike the query method 
+
+    public <E> List<E> query(final SqlSession session, final Class<E> resultClass, final Object dynamicInputValues,
+            final SqlControl sqlControl);
+
+which returns the complete list of database rows, there's another possibility to process database rows in sequence
+
+    public <E> Integer query(final SqlSession session, final Class<E> resultClass, final Object dynamicInputValues,
+            final SqlControl sqlControl, final SqlRowProcessor<E> sqlRowProcessor);
+
+
+###The tutorial is updated for SQLP 2.6
