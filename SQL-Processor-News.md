@@ -1,5 +1,12 @@
 ## News
 
+### May 21th, 2015 - Version 2.6.2
+
+The new 2.6.2 is ready and aligned with the new SQLMEP and SQLMOP 2.3.0 plugins.
+
+In this release there's a small arguable change in [SqlControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java) - all native attributes have been replaced with their native wrappers.
+
+
 ### May 3rd, 2015 - Version 2.6.0
 
 The new 2.6.0 is ready and aligned with the new SQLMEP and SQLMOP 2.2.0 plugins.
