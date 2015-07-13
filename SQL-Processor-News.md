@@ -4,7 +4,7 @@
 
 The SQLP version 2.8.0 is available.
 
-In this release there is a new BeanUtils library independent from Apache Commons BeanUtils including new façade [BeanUtils API](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/BeanUtilsPlugin.java). BeanUtils, which is dependent on Apache Commons BeanUtils has been moved to sql-processor-beans. For more info please see [SQLP 2.8.0 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-2.8.0-Tutorial).
+In this release there is a new BeanUtils library independent from Apache Commons BeanUtils including new façade [BeanUtils API](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/BeanUtilsPlugin.java). BeanUtils, which is dependent on Apache Commons BeanUtils, has been moved to sql-processor-beans. For more info please see [SQLP 2.8.0 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-2.8.0-Tutorial).
 
 ### June 28th, 2015 - Version 2.7.0
 
