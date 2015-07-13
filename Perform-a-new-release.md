@@ -82,6 +82,8 @@ mkdir -p ~/git/hudec.github.com/javadoc/1.9.1/hibernate<br>
 cp -r sql-processor-hibernate/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.9.1/hibernate<br>
 mkdir -p ~/git/hudec.github.com/javadoc/1.9.1/spring<br>
 cp -r sql-processor-spring/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.9.1/spring<br>
+mkdir -p ~/git/hudec.github.com/javadoc/1.9.1/beans<br>
+cp -r sql-processor-beans/target/site/apidocs/* ~/git/hudec.github.com/javadoc/1.9.1/beans<br>
 cd ~/git/hudec.github.com<br>
 git add .<br>
 git ci -m "Javadoc 1.9.1"<br>
