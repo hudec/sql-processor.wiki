@@ -1,5 +1,13 @@
 ## News
 
+### July 22th, 2015 - Version 2.9.0
+
+The SQLP version 2.9.0 is available.
+
+In this release the optional features have been completely refactored. There's new enumeration class [SqlFeature](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlFeature.java). Default features can be found in [SqlDefaultFeatures](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/impl/SqlDefaultFeatures.java).
+
+**This is the last release based on Java 6. The upcoming release 3.0.0 will be based on Java7.**
+
 ### July 13th, 2015 - Version 2.8.0
 
 The SQLP version 2.8.0 is available.
