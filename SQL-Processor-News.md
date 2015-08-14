@@ -1,5 +1,11 @@
 ## News
 
+### August 14th, 2015 - Version 3.0.0
+
+The SQLP version 2.8.0 is available.
+
+This is the first release based on Java7. In this release the asynchronous initialization of the SQLP has been introduced. For more info please see [SQLP 3.0.0 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-3.0.0-Tutorial). This is the second step in overall SQLP improvement (after the lazy initialization feature). 
+
 ### July 22th, 2015 - Version 2.9.0
 
 The SQLP version 2.9.0 is available.
