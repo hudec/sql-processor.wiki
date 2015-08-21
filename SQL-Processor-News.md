@@ -1,8 +1,16 @@
 ## News
 
+### August 21th, 2015 - Version 3.1.0
+
+The SQLP version 3.1.0 is available.
+
+In this release the [SqlStandardControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/impl/SqlStandardControl.java) has q new attribute dynamicUpdateValues. This attribute can hold input values for the SET fragment of the SQL Update statement (in this case the dynamicInputValues hold the input values for the WHERE fragment of the SQL Update statement). Next new feature is the {#ID order by ...} META SQL fragment can use identifier instead of number. 
+
+This realease is aligned with the SQLMEP/SQLMOP 2.4.0. For more info please see [SQLP 3.1.0 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-3.1.0-Tutorial).
+
 ### August 14th, 2015 - Version 3.0.0
 
-The SQLP version 2.8.0 is available.
+The SQLP version 3.0.0 is available.
 
 This is the first release based on Java7. In this release the asynchronous initialization of the SQLP has been introduced. For more info please see [SQLP 3.0.0 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-3.0.0-Tutorial). This is the second step in overall SQLP improvement (after the lazy initialization feature). 
 
