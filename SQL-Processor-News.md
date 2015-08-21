@@ -4,7 +4,7 @@
 
 The SQLP version 3.1.0 is available.
 
-In this release the [SqlStandardControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/impl/SqlStandardControl.java) has q new attribute dynamicUpdateValues. This attribute can hold input values for the SET fragment of the SQL Update statement (in this case the dynamicInputValues hold the input values for the WHERE fragment of the SQL Update statement). Next new feature is the {#ID order by ...} META SQL fragment can use identifier instead of number. 
+In this release the [SqlStandardControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/impl/SqlStandardControl.java) has a new attribute dynamicUpdateValues. This attribute can hold input values for the SET fragment of the SQL Update statement (in this case the dynamicInputValues hold the input values for the WHERE fragment of the SQL Update statement). Next new feature is the {#ID order by ...} META SQL fragment can use identifier instead of number. 
 
 This realease is aligned with the SQLMEP/SQLMOP 2.4.0. For more info please see [SQLP 3.1.0 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-3.1.0-Tutorial).
 
