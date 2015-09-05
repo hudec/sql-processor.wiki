@@ -1,5 +1,9 @@
 ## News
 
+### September 5th, 2015
+
+There's a new high level document [SQL Processor Architecture](https://github.com/hudec/sql-processor/wiki/SQL Processor Architecture).
+
 ### August 21th, 2015 - Version 3.1.0
 
 The SQLP version 3.1.0 is available.
