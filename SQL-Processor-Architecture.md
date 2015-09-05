@@ -25,23 +25,22 @@ SQLMOP and SQLMEP enable a smart edition of all these artifacts (in Eclipse plug
  * handles the JDBC API (the statements, the prepared statements, the connections and so on)
  * in the case there are output values from the ANSI SQL execution, it creates the POJO instances, which hold these output values
 
-More features:
+## More features:
 The SQLMEP and SQLMOP are provided as Eclipse plugins. There are also standalone version, which can be effectively used in the development process based on Maven.
 
 The SQLP can cooperate with several persistence related technology
-JDBP API
-Spring DB templates
-Hibernate
+* JDBP API
+* Spring DB templates
+* Hibernate
 
 The SQLP transparently handles database specific features, as identities, sequences, paging support and so on. These add-on values are provided for the following databases
-Oracle
-MySQL
-PostgreSQL
-DB2
-Informix
-MSSQL
-HSQLDB
-
+* Oracle
+* MySQL
+* PostgreSQL
+* DB2
+* Informix
+* MSSQL
+* HSQLDB
 
 As the SQLP primary goal is to have fast and reliable production, the monitoring and SQL execution statistics are supported.
 
