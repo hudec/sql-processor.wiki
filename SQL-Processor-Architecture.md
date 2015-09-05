@@ -4,6 +4,8 @@ On the other side, SQLMEP (**SQL Processor META Plugin**) and SQLMOP (**SQL Proc
 
 Every part of the overall solution (SQLP, SQLMEP a SQLMOP) works with a couple of artifacts based on following schema:
 
+[[sqlp-pic1.jpg]]
+
 ## The design oriented processes:
 
 1. **SQLMOP** and **SQLMEP** analyse a database (it means the all database objects: tables, views, procedures, functions, indexes, column constraints, associations) for selected database schema. The control directives (in **definitions.model** or **definitions.meta**) control this process. So this is in fact a reverse engineering process. The primary goal is to speed up the implementation phase. Beside the ability to work with a database, they can analyse and include into the final model the external POJO entities (Java beans with the @Pojo annotation).
