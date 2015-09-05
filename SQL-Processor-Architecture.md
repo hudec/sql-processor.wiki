@@ -4,7 +4,7 @@ On the other side, SQLMEP (**SQL Processor META Plugin**) and SQLMOP (**SQL Proc
 
 Every part of the overall solution (SQLP, SQLMEP a SQLMOP) works with a couple of artifacts based on following schema:
 
-[[sqlp-pic1.jpg]]
+[[sqlp-pic1.gif]]
 
 ## The design oriented processes:
 ### 1.
