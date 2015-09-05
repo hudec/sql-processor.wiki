@@ -20,10 +20,10 @@ SQLMOP and SQLMEP enable a smart edition of all these artifacts (in Eclipse plug
 
 4. In initialization phase a Java class loader reads all the Java classes (POJO, DAO a external Java beans). As a next step the SQLP loader parses all the META SQL statements and constructs the SQL Engine runtime instances (for every statement there's a one SQL Engine instance). This process is based on fast and effective ANTLR grammar. The primary goal is to speed up the following step – a production itself.
 5. The final process is the production itself. In this phase the SQLP
-* takes the input values (dynamic or static ones). They hold the application or user data in POJO instances.
-* based on input data and pre-compiled META SQL statement the final ANSI SQL statement is produced 
-* handles the JDBC API (the statements, the prepared statements, the connections and so on)
-* in the case there are output values from the ANSI SQL execution, it creates the POJO instances, which hold these output values
+** takes the input values (dynamic or static ones). They hold the application or user data in POJO instances.
+** based on input data and pre-compiled META SQL statement the final ANSI SQL statement is produced 
+** handles the JDBC API (the statements, the prepared statements, the connections and so on)
+** in the case there are output values from the ANSI SQL execution, it creates the POJO instances, which hold these output values
 
 More features:
 The SQLMEP and SQLMOP are provided as Eclipse plugins. There are also standalone version, which can be effectively used in the development process based on Maven.
