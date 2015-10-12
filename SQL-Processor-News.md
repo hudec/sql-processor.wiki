@@ -1,5 +1,11 @@
 ## News
 
+### October 12th, 2015 - Version 3.1.1
+
+The SQLP version 3.1.1 is available.
+
+In this release there are new ordering types - ASC_NULLS_LAST and DESC_NULLS_FIRST.
+
 ### September 5th, 2015
 
 There's a new high level document [SQL Processor Architecture](https://github.com/hudec/sql-processor/wiki/SQL Processor Architecture).
