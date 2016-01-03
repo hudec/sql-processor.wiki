@@ -7,7 +7,7 @@
 <a name="eclipse/sts"/>
 ##Eclipse / STS
 
-###STS for the SQLMOP/SQLMEP 2.5.0+
+###STS for the SQLMOP/SQLMEP 2.4.3+
 The best IDE for the new version of the SQL Processor development should be **STS**, this time in version **3.7.2.RELEASE**
 
 * http://dist.springsource.com/release/STS/3.7.2.RELEASE/dist/e4.5/spring-tool-suite-3.7.2.RELEASE-e4.5.1-linux-gtk-x86_64.tar.gz
