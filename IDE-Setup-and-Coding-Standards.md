@@ -7,6 +7,23 @@
 <a name="eclipse/sts"/>
 ##Eclipse / STS
 
+###STS for the SQLMOP/SQLMEP 2.5.0+
+The best IDE for the new version of the SQL Processor development should be **STS**, this time in version **3.7.2.RELEASE**
+
+* http://dist.springsource.com/release/STS/3.7.2.RELEASE/dist/e4.5/spring-tool-suite-3.7.2.RELEASE-e4.5.1-linux-gtk-x86_64.tar.gz
+* http://dist.springsource.com/release/STS/3.7.2.RELEASE/dist/e4.5/spring-tool-suite-3.7.2.RELEASE-e4.5.1-win32-x86_64.zip
+* http://dist.springsource.com/release/STS/3.7.2.RELEASE/dist/e4.5/spring-tool-suite-3.7.2.RELEASE-e4.5.1-macosx-cocoa-x86_64.tar.gz
+
+ For the SQL Processor Eclipse plugins (SQLMEP and SQLMOP) usage or development (as it is based on **Xtext 2.8**), the next installation is also required: 
+
+* Xtext SDK 2.8.4
+* MWE 2 language SDK 2.8.1
+* MWE 2 runtime SDK 2.8.1
+* EMF Eclipse Modeling Framework SDK 2.11.1
+* **and finally Java 7**
+
+For the release management the Buckminster is the best choice. The P2 repository is at	http://download.eclipse.org/tools/buckminster/updates-4.5 
+
 ###STS for the SQLMOP/SQLMEP 2.2.1+
 The best IDE for the new version of the SQL Processor development should be **STS**, this time in version **3.6.4.RELEASE**
 
