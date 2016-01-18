@@ -1,5 +1,9 @@
 ## News
 
+### January 18th, 2016 - Version 3.1.3
+
+The new SQLP 3.1.3 is ready. In this release only minor bug fixes were provided.  
+
 ### January 3rd, 2016 - Version 3.1.2
 
 The new SQLP 3.1.2 is ready. In this release only minor bug fixes were provided.  
