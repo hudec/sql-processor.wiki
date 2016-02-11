@@ -1,5 +1,11 @@
 ## News
 
+### February 11th, 2016 - Version 3.1.5
+
+The new SQLP 3.1.5 is ready. In this release the cache processing id has been improved. For this purposes there's a new plugin [SqlProcessingIdPlugin](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/SqlProcessingIdPlugin.java).
+
+This realease is aligned with the upcoming SQLMEP/SQLMOP 2.5.0. For more info please see [SQLP 3.1.5 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-3.1.5-Tutorial).
+
 ### January 18th, 2016 - Version 3.1.3
 
 The new SQLP 3.1.3 is ready. In this release only minor bug fixes were provided.  
