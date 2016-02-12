@@ -34,7 +34,7 @@ The key resources are
 The rest artifacts are generated from this DB model
 
 * `pojo.model` - POJO model and the related Java classes in src-gen: `Contact`, `Person`, `AnHourBefore`, `NewPerson`, `NewPersonRetRs`
-* `dao.model` - DAO model and the related Java classes in src-gen: `ContactDao`, `PersonDao`, `FunctionsDao`, `ProceduresDao`
+* `dao.model` - DAO model and the related Java classes in src-gen: `ContactDao`, `PersonDao`, `AnHourBeforeDao`, `NewPersonDao`, `NewPersonRetRsDao`
 * `statements.meta` - META SQL statements - CRUD and SELECT commands
 
 So the only manually written code is Java class `Main`. All artifacts are described in the Wiki Tutorials located at [[Tutorials]].
