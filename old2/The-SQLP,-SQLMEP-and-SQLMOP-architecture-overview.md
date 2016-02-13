@@ -1,0 +1,1 @@
+[[sqlp-architektura.pdf]]
