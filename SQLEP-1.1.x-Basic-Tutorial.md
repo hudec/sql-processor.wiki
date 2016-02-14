@@ -34,7 +34,7 @@ The POJO beans (input forms or result classes) used in the runtime artifacts can
 * the explicit output values validation
 * the explicit output values content assist
 
-To enable these features, the following directive should be declared in `statements.meta
+To enable these features, the following directive should be declared in `statements.meta`
 
     resolve-pojo-on;
 
@@ -60,15 +60,6 @@ Similarly the content assist is activated. When you press a Ctrl-Space after a `
 
 [[plugin-ident-assist.png]]
 
-**Important - the next is no more true**. For the new way please see [[SQLP 2.0 and SQLEP 1.3 Tutorial]]. 
-
-_To enable the static input values (=constants) processing, the keyword `const` instead of `ident` should be used. To enable the explicit output values (=output mapping rules) processing, the keyword `out` instead of `ident` should be used. Similarly to enable the output values (=columns) processing, the keyword `col` instead of `ident` should be used, like in the following snippet: _
-
-    _col ALL_PEOPLE person;_
-    _col LIKE_PEOPLE person;_
-    _col GET_PERSON person;_
-    _..._
-
 The following picture presents the output value validation in progress - the `id2` isn't an attribute in the POJO `org.sqlproc.sample.simple.model.Person`:
 
 [[plugin-col-validation.png]]
@@ -87,11 +78,11 @@ The database columns and tables used in the runtime artifacts can be processed i
 * the database columns validation
 * the database columns content assist
 
-To enable these features, the following directive should be declared
+To enable these features, the following directive should be declared in `statements.meta`
 
     database-is-online;
 
-Moreover, the connection to the database should be established, like in the following snippet: 
+Moreover, the connection to the database should be established, like in the following snippet (in `statements.meta`): 
 
     database-jdbc-driver oracle.jdbc.OracleDriver;
     database-has-url jdbc:oracle:thin:@127.0.0.1:1521:xe;
@@ -139,29 +130,7 @@ In the runtime, the control character sequence `%%` is ignored. It is only recog
 
 [[plugin-table-validation-2.png]]
 
-To enable these features, the usage of the database table in this META SQL statement has to be defined, like in the following snippet:
-
-**Important - the next is no more true**. For the new way please see [[SQLP 2.0 and SQLEP 1.3 Tutorial]]. 
-
-_    dbcol ALL_PEOPLE person;_
-    _dbcol LIKE_PEOPLE person;_
-    _dbcol INSERT_PERSON person;_
-    _..._
-    _dbcol ALL_PEOPLE_AND_CONTACTS person prefix p;_
-    _dbcol ALL_PEOPLE_AND_CONTACTS contact prefix c;_
-    _dbcol ALL_PEOPLE_AND_CONTACTS2 person prefix p;_
-    _dbcol ALL_PEOPLE_AND_CONTACTS2 contact prefix c;_
-    _..._
-
-_These definitions contain 3 or 5 columns_
-
-_* `dbcol` is a keyword_
-_* the META SQL statement name_
-_* the symbolic name of the table (defined previously)_
-_* `prefix` is a keyword_
-_* the prefix value used in the META SQL statement_
-
-The result effect is that all the database columns usages are validated and the content assist can be utilized. In the META SQL statements all database columns names can be declared with the prefix `%`. For example in the statement `ALL_ALL_PEOPLE_AND_CONTACTS` there's a usage `%c.ID`:
+Also all the database columns usages are validated and the content assist can be utilized. In the META SQL statements all database columns names can be declared with the prefix `%`. For example in the statement `ALL_ALL_PEOPLE_AND_CONTACTS` there's a usage `%c.ID`:
 
     ALL_PEOPLE_AND_CONTACTS(QRY,tab=person)=
       select %p.ID @id(id), %p.NAME @name, %c.ID @contacts.id(id), %p.ID @contacts.personId, %c.ADDRESS @contacts.address
