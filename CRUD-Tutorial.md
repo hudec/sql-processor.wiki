@@ -1,3 +1,5 @@
+####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
+
 #### Table of Contents
 [Introduction](#introduction)<br>
 [INSERT statement](#insert-statement)<br>
@@ -198,5 +200,3 @@ The first parameter into the `delete()` method is an SQL Processor session. The 
 ***
 
 The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]].
-
-###The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
