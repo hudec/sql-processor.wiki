@@ -187,14 +187,6 @@ The next step is to replace in `Main` Java class the constant values with the ne
 
 The username/password/schema can be modified to reflect the real values in your Oracle instance.
 
-The last change is due to the fact the `NEW_PERSON_RET_RS` is now function, so in `Main` replace
-
-    list = main.getProceduresDao().newPersonRetRs(newPersonRetRs);
-
-with 
-
-    list = main.getFunctionsDao().newPersonRetRs(newPersonRetRs);
-
 <a name="more-samples"/>
 ###More samples
 At [[https://github.com/hudec/sql-processor/tree/master/simple-samples]] you can find the same simple samples for the next databases
