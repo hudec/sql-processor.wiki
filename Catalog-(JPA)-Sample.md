@@ -81,8 +81,8 @@ The Meta SQL query is defined in the meta statements file `statements.meta`:
        {& it.price >= :priceFrom}
        {& it.price <= :priceTo}
       }
-      {#1 order by name}
-      {#2 order by price}
+      {#NAME order by name}
+      {#PRICE order by price}
     ;
 
 The search form `ItemForm.java` is used to transport the search criteria into the SQL Processor. It's a simple Java bean with the next attributes and setters/getters:
