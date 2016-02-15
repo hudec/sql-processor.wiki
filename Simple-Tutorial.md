@@ -151,7 +151,7 @@ The class `Person` can be used as a search form at the same time. To obtain a li
 
     Person person = new Person();
     person.setName("Jan");
-    List<Person> list = sqlEngine.query(session, Person.class, person, SqlOrder.getDescOrder(2));
+    List<Person> list = sqlEngine.query(session, Person.class, person, SqlQueryEngine.DESC_ORDER("NAME"));
 
 The first parameter into the `query()` method is an SQL Processor session. The second parameter is a result class, so the SQL Processor knows, how to construct the instances of the output values. The third parameter is an instance of a search form, which contains the input values. The last parameter is an ordering directive. In the runtime the next ANSI SQL query is generated and executed:
 
