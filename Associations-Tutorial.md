@@ -194,7 +194,7 @@ The runtime usage is standard, like the next one (for the case the SQL Processor
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.meta");
     sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
-    SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS2");
+    SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("ALL_PEOPLE_AND_CONTACTS2");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
     SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
@@ -202,7 +202,9 @@ The runtime usage is standard, like the next one (for the case the SQL Processor
 
     Map<String, Class<?>> moreResultClasses = new HashMap<String, Class<?>>();
     moreResultClasses.put("linked", LinkedList.class);
-    List<Person> list = sqlEngine.query(session, Person.class, moreResultClasses);
+    SqlStandardControl sqlControl = new SqlStandardControl();
+    sqlControl.setMoreResultClasses(moreResultClasses);
+    List<Person> list = sqlEngine.query(session, Person.class, null, sqlControl);
 
 The map `moreResultClasses` provides **the relationship between the collections type names in the META SQL query and the real implementation of that collections**. In this case instead of `java.util.ArrayList` the `java.util.LinkedList` is instantiated.
 
