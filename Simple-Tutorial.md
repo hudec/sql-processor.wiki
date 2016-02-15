@@ -95,8 +95,8 @@ We'd like to have a list of all people in this table. The result class is again 
        {& ID = :id}
        {& UPPER(NAME) = :+name}
       }
-      {#ID order by ID}
-      {#NAME order by NAME}
+      {#ORD1 order by ID}
+      {#ORD2 order by NAME}
     ;
 
 Every META SQL query definition begins with it's name (`ALL_PEOPLE`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type (`QRY`) of the SQL Processor artifact. In this case it's a META SQL query. At the end of the definition there's a semicolon.
@@ -110,8 +110,8 @@ There's an alternative with the META SQL query without embedded mapping rules (`
        {& id=:id}
        {& UPPER(name)=:+name}
       }
-      {#ID order by ID}
-      {#NAME order by NAME}
+      {#ORD1 order by ID}
+      {#ORD2 order by NAME}
     ;
 
 and the explicit mapping rule
@@ -151,13 +151,13 @@ The class `Person` can be used as a search form at the same time. To obtain a li
 
     Person person = new Person();
     person.setName("Jan");
-    List<Person> list = sqlEngine.query(session, Person.class, person, SqlQueryEngine.DESC_ORDER("NAME"));
+    List<Person> list = sqlEngine.query(session, Person.class, person, SqlQueryEngine.DESC_ORDER("ORD2"));
 
 The first parameter into the `query()` method is an SQL Processor session. The second parameter is a result class, so the SQL Processor knows, how to construct the instances of the output values. The third parameter is an instance of a search form, which contains the input values. The last parameter is an ordering directive. In the runtime the next ANSI SQL query is generated and executed:
 
     select p.ID id, p.NAME name from PERSON p where UPPER(name)=? order by NAME DESC
 
-To obtain a list of people, which have in their name a text fragment `an` and have this list sorted by the name in descending order, we have the next META SQL query in the meta statements file `statements.meta`:
+To obtain a list of people, which have in their name a text fragment `an` and have this list sorted by the name in ascending order, we have the next META SQL query in the meta statements file `statements.meta`:
 
     SURROUND_QUERY_LIKE_FULL(BOPT)=true;
     LIKE_STRING(OPT)=like; // this is not required, it's a default feature
@@ -171,8 +171,8 @@ To obtain a list of people, which have in their name a text fragment `an` and ha
        {& id=:id}
        {& UPPER(name) like :+name}
       }
-      {#1 order by ID}
-      {#2 order by NAME}
+      {#ORD1 order by ID}
+      {#ORD2 order by NAME}
     ;
 
 To obtain this list:
@@ -181,7 +181,7 @@ To obtain this list:
 
     Person person = new Person();
     person.setName("an");
-    List<Person> list = sqlEngine.query(session, Person.class, person, SqlOrder.getAscOrder(2));
+    List<Person> list = sqlEngine.query(session, Person.class, person, SqlQueryEngine.ASC_ORDER("ORD2"));
 
 In the runtime the next ANSI SQL query is generated and executed:
 
