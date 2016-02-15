@@ -40,7 +40,7 @@ The rest artifacts are generated from this DB model
 So the only manually written code is Java class `Main`. All artifacts are described in the Wiki Tutorials located at [[Tutorials]].
 
 <a name="change-database-type"/>
-###4. Change database type
+###4. Change the database type
 We'd like to use the same simple DB layout, but this time in Oracle. The DDL script `oracle.ddl` should be located in the same directory, as `definitions.model`:
 
     DROP SEQUENCE SIMPLE_SEQUENCE
