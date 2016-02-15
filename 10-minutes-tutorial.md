@@ -111,7 +111,7 @@ We'd like to use the same simple DB layout, but this time in Oracle. The DDL scr
        RETURN t - INTERVAL '1' HOUR;
     END an_hour_before;
 
-We can use for example local Oracle XE (or any other Oracle instance), as it's described at [[Catalog (Spring) Sample]]. The same is true regarding Oracle JDBC driver, which should be installed in local Maven repository.
+We can use for example the local Oracle XE (or any other Oracle instance), as it's described at [[Catalog (Spring) Sample]]. The same is true regarding Oracle JDBC driver, which should be installed in local Maven repository.
 
 Next we have to add Oracle JDCB driver to the sample `pom.xml`:
 
@@ -141,7 +141,7 @@ and we have to modify the both `definitions.model` and `definitions.meta` (or th
     database-active-schema SIMPLE;
     database-ddl-create oracle.ddl; // should be located in the same directory as definitions.model
 
-The username/password/schema can be modified to reflect the real values in your Oracle instance. Also, in the case the DB layout is created manually, we can comment the control directive `database-ddl-create`.
+The username/password/schema can be modified to reflect the real values in your Oracle DB instance. Also, in the case the DB layout is created manually, we can comment the control directive `database-ddl-create` (in this case the `oracle.ddl` is not required).
 
 Also, as we are going to use the sequence instead of the identity, we have to add the next snippet to `definitions.model`
 
