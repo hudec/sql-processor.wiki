@@ -1,3 +1,5 @@
+####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
+
 #### Table of Contents
 [To run this sample on HSQLDB](#hsqldb-sample)<br>
 [To run this sample on Oracle](#oracle-sample)<br>
@@ -68,7 +70,7 @@ you can use the SQL Developer from [[http://www.oracle.com/technetwork/developer
 <a name="sqlp-usage"/> 
 ###The SQL Processor usage
 
-The Meta SQL query is defined in the meta statements file `statements.qry`:
+The Meta SQL query is defined in the meta statements file `statements.meta`:
 
     ITEMS(QRY)=
       select @itemid, @productid, @name, @description, @imageurl, @imagethumburl,
@@ -172,7 +174,7 @@ The `sqlFactory` is injected into this DAO using the Spring DI in `applicationCo
     <bean id="sqlFactory" class="org.sqlproc.engine.hibernate.HibernateEngineFactory">
         <property name="metaFilesNames">
             <list>
-                <value>statements.qry</value>
+                <value>statements.meta</value>
             </list>
         </property>
         <property name="filter" value="${db.type}" />
@@ -219,5 +221,3 @@ in the case you put `cat` into the attribute `name`. Or it can be
             name ASC
 
 in the case you put `cat` into the attribute `description` and `100` into the attribute `priceFrom`.
-
-###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
