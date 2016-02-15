@@ -1,3 +1,5 @@
+####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
+
 #### Table of Contents
 [Introduction](#introduction)<br>
 [Inheritance](#inheritance)<br>
@@ -249,7 +251,7 @@ The table `SUBSCRIBER` is represented by the class `Subscriber`:
 
 **Any subscriber of any library can have a lots of billing details. These billing details can be of type credit card or of type bank account.**
 
-Let's say we'd like to have a list of all subscribers with their billing details. The result class is the Java class `Subscriber`. The attribute for the billing details is a list `List<BillingDetails> billingDetail` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the billing detail, as it's an abstract class. The META SQL query with the name `ALL_SUBSCRIBERS_BILLING_DETAILS` is defined in the meta statements file `statements.qry`:
+Let's say we'd like to have a list of all subscribers with their billing details. The result class is the Java class `Subscriber`. The attribute for the billing details is a list `List<BillingDetails> billingDetail` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the billing detail, as it's an abstract class. The META SQL query with the name `ALL_SUBSCRIBERS_BILLING_DETAILS` is defined in the meta statements file `statements.meta`:
 
     ALL_SUBSCRIBERS_BILLING_DETAILS(QRY)=
       select s.ID @id(id), s.NAME @name, s.LIBRARY @library.id(id),
@@ -272,7 +274,7 @@ We can see the next output values modifiers:
 The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack):
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-    sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setMetaFilesNames("statements.meta");
     sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_SUBSCRIBERS_BILLING_DETAILS");
 
@@ -293,5 +295,3 @@ The map `moreResultClasses` provides the relationship between the generic type n
 ***
 
 The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]].
-
-###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
