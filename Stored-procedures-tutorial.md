@@ -56,10 +56,10 @@ For the HSQLDB it's another story, as this function returns in fact a result set
 
 For this case the META SQL statement with the name `SIMPLE_FUNCTION` is defined in the meta statements file `statements.meta`:
 
-    SIMPLE_FUNCTION(CALL)=
-      call an_hour_before(:time)
+    FUN_AN_HOUR_BEFORE(CALL,in=AnHourBefore)=
+      call AN_HOUR_BEFORE(:time)
     ;
-    SIMPLE_FUNCTION(OUT)=
+    FUN_AN_HOUR_BEFORE(OUT)=
       1$1(type=stamp)
     ;
 
