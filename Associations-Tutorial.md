@@ -143,7 +143,7 @@ We'd like to have a list of all people with their contacts cumulated in a list. 
        {& id=:id}
        {& UPPER(name) like :+name}
       }
-      {#1 order by p.NAME, c.ADDRESS}
+      {#NAME_ADDRESS order by p.NAME, c.ADDRESS}
     ;
 
 We can see the next output values modifiers:
