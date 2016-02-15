@@ -45,7 +45,7 @@ Another possibility is to use the sequence, like in the next example:
 
 The sequence `PERSON_SEQUENCE` can be created in the following way (for HSQLDB):
 
-    CREATE SEQUENCE MY_SEQUENCE AS BIGINT START WITH 100 INCREMENT BY 1;
+    CREATE SEQUENCE SIMPLE_SEQUENCE AS BIGINT START WITH 100 INCREMENT BY 1;
 
 In the previously used META SQL statement `INSERT_PERSON(CRUD)`:
 
