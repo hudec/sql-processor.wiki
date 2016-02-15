@@ -156,7 +156,7 @@ Just to verify the DB layout is established, delete the next two rows from `defi
     table contact CONTACT;
     table person PERSON;
 
-and press CRTL-SPACE and use the template **tables** to recreate both lines. 
+and press CRTL-SPACE and use the template **tables** to re-create both lines. 
 
 Due to another procedures and functions treatment, the next control directives should replace the original ones in `definitions.model`
 
@@ -169,11 +169,11 @@ Due to another procedures and functions treatment, the next control directives s
     metagen-function-result AN_HOUR_BEFORE stamp;
     metagen-function-result-set NEW_PERSON_RET_RS PERSON;
 
-Next delete in `pojo.model` everything between `package org.sample.model {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **pojogen** to recreate POJOs. All related Java classes in `src-gen` are recreated.
+Next delete in `pojo.model` everything between `package org.sample.model {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **pojogen** to re-create POJOs. All related Java classes in `src-gen` are re-created.
 
-Similarly delete in `dao.model` everything between `package org.sample.dao {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **daogen** to recreate POJOs.  All related Java classes in `src-gen` are recreated.
+Similarly delete in `dao.model` everything between `package org.sample.dao {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **daogen** to re-create DAOs.  All related Java classes in `src-gen` are re-created.
 
-Finally delete in `statements.model` all the content, press CRTL-SPACE and use the template **metagen** to recreate META SQL statements. 
+Finally delete in `statements.model` all the content, press CRTL-SPACE and use the template **metagen** to re-create META SQL statements. 
 
 The next step is to replace in `Main` Java class the constant values with the next ones
 
