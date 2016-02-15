@@ -124,8 +124,12 @@ The **UPDATE** part of CRUD is in fact an SQL **UPDATE** statement. The related 
 
     UPDATE_PERSON(CRUD)=
       update PERSON
-      {= set name = :name}
-      {= where {& id = :id(notnull)}}
+      {= set 
+        { ,name = :name }
+      }
+      {= where 
+        {& id = :id(notnull) }
+      }
     ;
 
 In the previously used META SQL statement `UPDATE_PERSON(CRUD)`:
