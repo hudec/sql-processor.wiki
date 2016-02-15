@@ -34,7 +34,7 @@ For the Oracle it can be
        RETURN t - INTERVAL '1' HOUR;
     END an_hour_before;
 
-The META SQL statement with the name `SIMPLE_FUNCTION` is defined in the meta statements file `statements.meta`. For the HSQLDB it can be
+The META SQL statement with the name `FUN_AN_HOUR_BEFORE` is defined in the meta statements file `statements.meta`. For the HSQLDB it can be
 
     FUN_AN_HOUR_BEFORE(CALL,in=AnHourBefore)=
       call AN_HOUR_BEFORE(:t)
