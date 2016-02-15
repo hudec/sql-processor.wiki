@@ -86,7 +86,7 @@ The related model is the Java class `Person`, which can be also used as a search
         }
     }
 
-We'd like to have a list of all people in this table. The result class is again the Java class `Person`. The META SQL query with the name `ALL_PEOPLE` and the embedded mapping rules is defined in the meta statements file `statements.qry`:
+We'd like to have a list of all people in this table. The result class is again the Java class `Person`. The META SQL query with the name `ALL_PEOPLE` and the embedded mapping rules is defined in the meta statements file `statements.meta`:
 
     ALL_PEOPLE(QRY)=
       select %ID @id, NAME @name
@@ -127,11 +127,11 @@ Except the META SQL queries/statements and explicitly defined mapping rules ther
 To create an instance of the SQL Processor engine (in the case it runs on top of the JDBC stack):
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-    sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setMetaFilesNames("statements.meta");
     sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlQueryEngine sqlEngine = sqlFactory.getQueryEngine("ALL_PEOPLE");
 
-The `JdbcEngineFactory` instance is settled with the name of the meta statements file (`statements.qry`). Before the first `SqlQueryEngine` instantiation the meta statements file is read and all the META SQL statements and mapping rules in this file are pre-compiled. The `SqlQueryEngine` is the SQL Processor engine itself. It contains the pre-compiled META SQL query, the mapping rule, the optional features and the optional ordering directives.
+The `JdbcEngineFactory` instance is settled with the name of the meta statements file (`statements.meta`). Before the first `SqlQueryEngine` instantiation the meta statements file is read and all the META SQL statements and mapping rules in this file are pre-compiled. The `SqlQueryEngine` is the SQL Processor engine itself. It contains the pre-compiled META SQL query, the mapping rule, the optional features and the optional ordering directives.
 
 Next we need an `SqlSession` instance. For the case of the JDBC stack it's just a wrapper around a database connection:
 
@@ -157,7 +157,7 @@ The first parameter into the `query()` method is an SQL Processor session. The s
 
     select p.ID id, p.NAME name from PERSON p where UPPER(name)=? order by NAME DESC
 
-To obtain a list of people, which have in their name a text fragment `an` and have this list sorted by the name in descending order, we have the next META SQL query in the meta statements file `statements.qry`:
+To obtain a list of people, which have in their name a text fragment `an` and have this list sorted by the name in descending order, we have the next META SQL query in the meta statements file `statements.meta`:
 
     SURROUND_QUERY_LIKE_FULL(BOPT)=true;
     LIKE_STRING(OPT)=like; // this is not required, it's a default feature
