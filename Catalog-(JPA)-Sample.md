@@ -24,8 +24,7 @@ So this version of the Catalog sample presents **the coexistence of the Hibernat
 
 3. run web application
 
-    `cd catalog-jpa/web`
-
+    `cd catalog-jpa/web`<br>
     `mvn jetty:run-war`
 
 4. access the web application on the URL [[http://localhost:8080/catalog]]
