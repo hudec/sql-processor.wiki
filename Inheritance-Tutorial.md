@@ -228,7 +228,7 @@ The runtime usage is the next one (for the case the SQL Processor runs on top of
     moreResultClasses.put("book", Book.class);
     SqlStandardControl sqlControl = new SqlStandardControl();
     sqlControl.setMoreResultClasses(moreResultClasses);
-    List<Person> list = sqlEngine.query(session, Person.class, null, moreResultClasses);
+    List<Person> list = sqlEngine.query(session, Person.class, null, sqlControl);
 
 The map `moreResultClasses` provides the relationship between the generic type names in the META SQL query and the real result sub-classes of the class `Media`.
 
