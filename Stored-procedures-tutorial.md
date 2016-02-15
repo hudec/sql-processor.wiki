@@ -40,7 +40,7 @@ The META SQL statement with the name `FUN_AN_HOUR_BEFORE` is defined in the meta
       :<1(type=stamp) = call AN_HOUR_BEFORE(:time)
     ;
 
-These META SQL statement definition begins with it's name (`FUN_AN_HOUR_BEFORE`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type `(CALL)` of the SQL Processor artifact. In this case it's a META SQL callable statement (which identifies that the `CallableStatement` is used in the process of the stored procedures execution). At the end of the definition there's a semicolon.
+This META SQL statement definition begins with it's name (`FUN_AN_HOUR_BEFORE`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type `(CALL)` of the SQL Processor artifact. In this case it's a META SQL callable statement (which identifies that the `CallableStatement` is used in the process of the stored procedures execution). At the end of the definition there's a semicolon.
 
 In this statement:
 
