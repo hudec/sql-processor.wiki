@@ -174,7 +174,23 @@ This example also presents a many-to-many relationship. The database is extended
 
 The table `PERSON_LIBRARY` provides the many-to-many relationship - every person can own a lot-of media, which are entities itself. It is presented by the attribute `List<Media> library` in the class `Person`.
 
-Let's say we'd like to have a list of all people with their books and movies in their library. The result class is the Java class `Person`. The attribute for the library is a list `List<Media> library` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the media, as it's an abstract class. The META SQL query with the name `ALL_PEOPLE_LIBRARY` is defined in the meta statements file `statements.meta`:
+Let's say we'd like to have a list of all people with their books and movies in their library. The result class is the Java class `Person`. The attribute for the library is a list `List<Media> library`:
+
+    public abstract class Person {
+      ...
+      private List<Media> library;
+      
+      public List<Media> getLibrary() {
+        return library;
+      }
+
+      public void setLibrary(List<Media> library) {
+        this.library = library;
+      }
+      ....
+    }
+
+The usage of generics in this list can't help the SQL Processor to identify the correct result class for the media, as it's an abstract class. The META SQL query with the name `ALL_PEOPLE_LIBRARY` is defined in the meta statements file `statements.meta`:
 
     ALL_PEOPLE_LIBRARY(QRY)=
       select p.ID @id(id), p.NAME @name, mo.MEDIA_ID @library(gtype=movie)id(id), bk.MEDIA_ID @library(gtype=book)id(id),
