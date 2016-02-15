@@ -18,12 +18,12 @@ with the model established in that sample.
 
 The first possibility is to call the function, which returns a simple value. It means, this result value isn't a result set. 
 
-Let's have a simple function, which subtracts one hour from the time passed on to this function as a parameter. For the HSQLDB it can be
+Let's have a simple function, which subtracts one hour from the time passed on to this function as a parameter. For the MySQL it can be
 
-    CREATE FUNCTION AN_HOUR_BEFORE(t TIMESTAMP)
-      RETURNS TIMESTAMP
-      RETURN t - 1 HOUR
-
+    CREATE FUNCTION AN_HOUR_BEFORE(t TIMESTAMP) RETURNS TIMESTAMP
+    BEGIN
+      RETURN SUBTIME(t, '1:00:00.000000');
+    END
 
 For the Oracle it can be
 
@@ -34,24 +34,13 @@ For the Oracle it can be
        RETURN t - INTERVAL '1' HOUR;
     END an_hour_before;
 
-The META SQL statement with the name `FUN_AN_HOUR_BEFORE` is defined in the meta statements file `statements.meta`. For the HSQLDB it can be
+The META SQL statement with the name `FUN_AN_HOUR_BEFORE` is defined in the meta statements file `statements.meta`:
 
     FUN_AN_HOUR_BEFORE(CALL,in=AnHourBefore)=
-      call AN_HOUR_BEFORE(:t)
-    ;
-    FUN_AN_HOUR_BEFORE(OUT)=
-      1$1(type=stamp)
+      :<1(type=stamp) = call AN_HOUR_BEFORE(:time)
     ;
 
-For the Oracle it can be
-
-    FUN_AN_HOUR_BEFORE(CALL,in=AnHourBefore)=
-      :<1(type=stamp) = call AN_HOUR_BEFORE(:t)
-    ;
-
-In fact, as the functions and procedures support in JDBC driver is not unified, for every database type it can be different. The SQLMEP/SQLMOP Eclipse plugins can help with this, as they are able to generate all the SQLP artifacts from the database schema (for more info please see the SQLMEP/SQLMOP tutorials).
-
-This META SQL statement definition begins with it's name (`SIMPLE_FUNCTION`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type `(CALL)` of the SQL Processor artifact. In this case it's a META SQL callable statement (which identifies that the `CallableStatement` is used in the process of the stored procedures execution). At the end of the definition there's a semicolon.
+These META SQL statement definition begins with it's name (`FUN_AN_HOUR_BEFORE`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type `(CALL)` of the SQL Processor artifact. In this case it's a META SQL callable statement (which identifies that the `CallableStatement` is used in the process of the stored procedures execution). At the end of the definition there's a semicolon.
 
 In this statement:
 
@@ -78,6 +67,8 @@ In this statement:
 
 * `:time` identify an input value, which is used as the stored procedure parameter of type `IN`. The other possibility is to use `:<time` to assign an input value, which is in fact the stored procedure parameter of type `OUT`. In this case the input form is used as the output result class. To combine both of approaches, we can have `:=time` as the stored procedure parameter of type `INOUT`.
 * `1$1(type=stamp)` identifies one output mapping item. The name of the (procedure) output column is `1`, which means that it's the first column in the result set (for the case of HSQLDB). The `stamp` is the standard META type, which means this is the timestamp.
+
+In fact, as the functions and procedures support in JDBC driver is not unified, for every database type it can be different. The SQLMEP/SQLMOP Eclipse plugins can help with this, as they are able to generate all the SQLP artifacts from the database schema (for more info please see the SQLMEP/SQLMOP tutorials).
 
 Let's have an input form
 
