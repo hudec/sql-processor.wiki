@@ -1,3 +1,5 @@
+####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
+
 #### Table of Contents
 [Introduction](#introduction)<br>
 [Inheritance](#inheritance)<br>
@@ -172,7 +174,7 @@ This example also presents a many-to-many relationship. The database is extended
 
 The table `PERSON_LIBRARY` provides the many-to-many relationship - every person can own a lot-of media, which are entities itself. It is presented by the attribute `List<Media> library` in the class `Person`.
 
-Let's say we'd like to have a list of all people with their books and movies in their library. The result class is the Java class `Person`. The attribute for the library is a list `List<Media> library` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the media, as it's an abstract class. The META SQL query with the name `ALL_PEOPLE_LIBRARY` is defined in the meta statements file `statements.qry`:
+Let's say we'd like to have a list of all people with their books and movies in their library. The result class is the Java class `Person`. The attribute for the library is a list `List<Media> library` - the usage of generics in this list can't help the SQL Processor to identify the correct result class for the media, as it's an abstract class. The META SQL query with the name `ALL_PEOPLE_LIBRARY` is defined in the meta statements file `statements.meta`:
 
     ALL_PEOPLE_LIBRARY(QRY)=
       select p.ID @id(id), p.NAME @name, mo.MEDIA_ID @library(gtype=movie)id(id), bk.MEDIA_ID @library(gtype=book)id(id),
@@ -197,7 +199,7 @@ We can see the next output values modifiers:
 The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack):
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-    sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setMetaFilesNames("statements.meta");
     sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_LIBRARY");
 
@@ -215,5 +217,3 @@ The map `moreResultClasses` provides the relationship between the generic type n
 ***
 
 The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]].
-
-###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
