@@ -89,14 +89,14 @@ The related model is the Java class `Person`, which can be also used as a search
 We'd like to have a list of all people in this table. The result class is again the Java class `Person`. The META SQL query with the name `ALL_PEOPLE` and the embedded mapping rules is defined in the meta statements file `statements.qry`:
 
     ALL_PEOPLE(QRY)=
-      select ID @id, NAME @name
-      from PERSON
+      select %ID @id, %NAME @name
+      from %%PERSON
       {= where
-       {& id=:id}
-       {& UPPER(name)=:+name}
+       {& %ID = :id}
+       {& UPPER(%NAME) = :+name}
       }
-      {#1 order by ID}
-      {#2 order by NAME}
+      {#ID order by %ID}
+      {#NAME order by %NAME}
     ;
 
 Every META SQL query definition begins with it's name (`ALL_PEOPLE`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type (`QRY`) of the SQL Processor artifact. In this case it's a META SQL query. At the end of the definition there's a semicolon.
