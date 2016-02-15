@@ -202,7 +202,7 @@ In the runtime the next ANSI SQL query is generated and executed:
 <a name="mapping-rules"/>
 ## Mapping rules
 
-The **mapping rule** is a prescription, how to fill the instances of a result class with the output values from an SQL query execution. In fact it's a list of database columns or aliases, values of which are seeded into the instances of the result class. The names of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe a mapping between them. The types of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe also a translation between them. In the previously used mapping rule `ALL_PEOPLE(OUT)`:
+The **mapping rule** is a prescription, how to fill the instances of the result class with the output values from an SQL query execution. In fact it's a list of database columns or aliases, values of which are seeded into the instances of the result class. The names of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe a mapping between them. The types of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe also a translation between them. In the previously used mapping rule `ALL_PEOPLE(OUT)`:
 
 * `id$id` is the name of a database column and at the same time the name of a result class attribute
 * `name$name` is the name of a database column and at the same time the name of a result class attribute 
