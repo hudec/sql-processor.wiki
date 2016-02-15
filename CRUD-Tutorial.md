@@ -56,11 +56,11 @@ In the previously used META SQL statement `INSERT_PERSON(CRUD)`:
 
 There's also an optional feature
 
-* `SEQ1(OPT)`, which defines the correct sequence code for the HSQLDB database. 
+* `SEQ=SIMPLE_SEQUENCE(OPT)=call next value for SIMPLE_SEQUENCE;`, which defines the correct sequence code for the HSQLDB database. 
 
 or
 
-* `SEL1(OPT)`, which defines the query select code for the HSQLDB database to obtain a value of the auto-generated identity. 
+* `IDSEL=SIMPLE_IDENTITY(OPT)=call identity()`, which defines the query select code for the HSQLDB database to obtain a value of the auto-generated identity. 
 
 To persist a new `Person` data into the database (in the case the SQL Processor runs on top of the JDBC stack):
 
