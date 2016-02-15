@@ -185,7 +185,7 @@ The next step is to replace in `Main` Java class the constant values with the ne
     private static final String DB_DDL = "oracle.ddl";
     private static final String[] DB_CLEAR = new String[] { "delete from contact", "delete from person" };
 
-The username/password/schema can be modified to reflect the real values in your Oracle instance.
+The username/password/schema should be modified to reflect the real values in your Oracle instance.
 
 <a name="more-samples"/>
 ###More samples
