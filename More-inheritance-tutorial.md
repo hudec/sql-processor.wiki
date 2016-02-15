@@ -255,8 +255,8 @@ Let's say we'd like to have a list of all subscribers with their billing details
 
     ALL_SUBSCRIBERS_BILLING_DETAILS(QRY)=
       select s.ID @id(id), s.NAME @name, s.LIBRARY @library.id(id),
-      bd.TYPE @billingDetails(discr)type, bd.ID @billingDetails.id(id),
-      bd.CC_NUMBER @billingDetails.number, bd.BA_ACCOUNT @billingDetails.account
+             bd.TYPE @billingDetails(discr)type, bd.ID @billingDetails.id(id),
+             bd.CC_NUMBER @billingDetails.number, bd.BA_ACCOUNT @billingDetails.account
       from SUBSCRIBER s left join BILLING_DETAILS bd on s.ID = bd.SUBSCRIBER
       {= where
        {& UPPER(s.name)=:+name}
