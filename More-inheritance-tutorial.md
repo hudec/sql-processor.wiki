@@ -261,7 +261,7 @@ Let's say we'd like to have a list of all subscribers with their billing details
       {= where
        {& UPPER(s.name)=:+name}
       }
-      {#1 order by s.ID, bd.ID}
+      {#ID order by s.ID, bd.ID}
     ;
 
 We can see the next output values modifiers:
