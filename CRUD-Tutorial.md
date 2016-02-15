@@ -16,30 +16,31 @@ In the version 1.2 the SQL Processor engine can also handle the ANSI SQL CRUD st
 The **CREATE** part of CRUD is in fact an SQL **INSERT** statement. The related META SQL statement is again defined in the meta statements file `statements.qry`, like the next one:
 
     INSERT_PERSON(CRUD)=
-      insert into PERSON (name)
-      {= values (:name) }
+      insert into PERSON (ID, NAME)
+      {= values (:id, :name) }
     ;
+
 
 This META SQL statement definition begins with it's name (`INSERT_PERSON`) followed by the left and right parenthesis. Next is the equals sign and the META statement definition itself. Inside the parenthesis there's a type (`CRUD`) of the SQL Processor artifact. In this case it's a META SQL CRUD statement. At the end of the definition there's a semicolon.
 
 Of course we have to take into account there's an auto-generated identity column `ID` in the table `PERSON`. We have to indicate this feature, like in the next example:
 
-    SEL1(OPT)=call identity();
+    IDSEL=SIMPLE_IDENTITY(OPT)=call identity();
 
     INSERT_PERSON(CRUD)=
-      insert into PERSON (name)
-      {= values (:id(idsel=SEL1), :name) }
+      insert into PERSON (ID, NAME)
+      {= values (:id(idgen=SIMPLE_IDENTITY,id=ID), :name) }
     ;
 
-In this case the SQL SELECT query `SEL1=call identity()` is used to obtain the value of the auto-generated identity. This query is executed immediately after the INSERT statement. This is done automatically, behind the surface.
+In this case the SQL SELECT query `call identity()` is used to obtain the value of the auto-generated identity. This query is executed immediately after the INSERT statement. This is done automatically, behind the surface.
 
 Another possibility is to use the sequence, like in the next example:
 
-    SEQ1(OPT)=call NEXT VALUE FOR MY_SEQUENCE;
+    SEQ=SIMPLE_SEQUENCE(OPT)=call next value for SIMPLE_SEQUENCE;
 
     INSERT_PERSON(CRUD)=
-      insert into PERSON (id, name)
-      {= values (:id(seq=SEQ1), :name) }
+      insert into PERSON (ID, NAME)
+      {= values (:id(idgen=SIMPLE_SEQUENCE,id=ID), :name) }
     ;
 
 The sequence `PERSON_SEQUENCE` can be created in the following way (for HSQLDB):
@@ -48,10 +49,10 @@ The sequence `PERSON_SEQUENCE` can be created in the following way (for HSQLDB):
 
 In the previously used META SQL statement `INSERT_PERSON(CRUD)`:
 
-* `insert into PERSON (id, name)` is a standard SQL fragment for the insert statement.
+* `insert into PERSON (ID, NAME)` is a standard SQL fragment for the insert statement.
 * `{= values` is a marker for _VALUES_ fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword _VALUES_ will become a prefix of this fragment.
-* `(:id(seq=SEQ1), :name)` is a list of the input values. The input values can be accompanied with modifiers in parenthesis, like `seq=SEQ1` for the input value `id`. This modifier indicates, that for `ID` column the sequence `SEQ1` will be used.
-* `(:id(seq=SEL1), :name)` is a list of the input values. The input values can be accompanied with modifiers in parenthesis, like `seq=SEL1` for the input value `id`. This modifier indicates, that for `ID` column the select `SEL1` will be used immediately after the insert statement. 
+* `(:id(idgen=SIMPLE_SEQUENCE,id=ID), :name)` is a list of the input values. The input values can be accompanied with modifiers in parenthesis, like `idgen=SIMPLE_SEQUENCE` or `id=ID` for the input value `id`. This modifier indicates, that for `ID` column the sequence `SIMPLE_SEQUENCE` will be used.
+* `(:id(idgen=SIMPLE_IDENTITY,id=ID), :name)` is a list of the input values. The input values can be accompanied with modifiers in parenthesis, like `idgen=SIMPLE_IDENTITY` or `id=ID` for the input value `id`. This modifier indicates, that for `ID` column the select `SIMPLE_IDENTITY` will be used immediately after the insert statement. 
 
 There's also an optional feature
 
