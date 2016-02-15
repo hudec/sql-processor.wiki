@@ -100,7 +100,7 @@ In the previously used META SQL query `GET_PERSON(CRUD)`:
 
 * `select @id, @name from PERSON` is a standard SQL fragment. From this fragment the character `@` is removed. It it used to correlate the aliases of the query results with the attributes in the result class.
 * `{= where` is a marker for the _WHERE_ fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND_/_OR_ keywords will be stripped.
-* `id=:id` is a conditional SQL fragment. The input value here is `:id`, and it should not be null, so the final SQL query will contain the next fragment `id=:id` and value of `id` attribute will be seeded into a prepared statement. 
+* `{& id=:id }` is a conditional SQL fragment. The input value here is `:id`, and it should not be null, so the final SQL query will contain the next fragment `id=:id` and value of `id` attribute will be seeded into a prepared statement. 
 
 To get a `Person` data from the database for a person with some id value (in the case the SQL Processor runs on top of the JDBC stack):
 
@@ -138,9 +138,9 @@ In the previously used META SQL statement `UPDATE_PERSON(CRUD)`:
 
 * `update PERSON` is a standard SQL fragment for an update statement.
 * `{= set` is a marker for the _SET_ fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword _SET_ will become a prefix of this fragment.
-* `name = :name}` next is a list of the input values, which have to be updated.
+* `{ ,name = :name }` next is a list of the input values, which have to be updated.
 * `{= where` is a marker for the _WHERE_ fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND_/_OR_ keywords will be stripped.
-* `{& id=:id(notnull)}` is a conditional SQL fragment of type _AND_. Everything between `{&` and `}` will become a part of the final SQL query only in the case all input values in this conditional fragment are non-empty. At the same time there's a modifier `notnull` defined. This `notnull` means the attribute `id` is checked for the null value. In the positive case an `IllegalArgumentExcpetion` is thrown. This prevents updating all rows in database at the same time. 
+* `{& id = :id(notnull) }` is a conditional SQL fragment of type _AND_. Everything between `{&` and `}` will become a part of the final SQL query only in the case all input values in this conditional fragment are non-empty. At the same time there's a modifier `notnull` defined. This `notnull` means the attribute `id` is checked for the null value. In the positive case an `IllegalArgumentExcpetion` is thrown. This prevents updating all rows in database at the same time. 
 
 To update a `Person` data to the database for a person with some id value (in the case the SQL Processor runs on top of the JDBC stack):
 
@@ -167,7 +167,9 @@ The **DELETE** part of CRUD is in fact an SQL **DELETE** statement. The related 
 
     DELETE_PERSON(CRUD)=
       delete from PERSON
-      {= where {& id = :id(notnull)}}
+      {= where 
+        {& id = :id(notnull) }
+      }
     ;
 
 In the previously used META SQL statement `DELETE_PERSON(CRUD)`:
@@ -197,4 +199,4 @@ The first parameter into the `delete()` method is an SQL Processor session. The 
 
 The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]].
 
-###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
+###The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
