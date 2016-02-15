@@ -50,7 +50,6 @@ This model enables a one-to-many association – one person can have multiple co
         private Long id;
         private String name;
         private List<Contact> contacts;
-        private List<Media> library;
 
         public Person() {
         }
@@ -83,17 +82,9 @@ This model enables a one-to-many association – one person can have multiple co
             this.contacts = contacts;
         }
 
-        public List<Media> getLibrary() {
-            return library;
-        }
-
-        public void setLibrary(List<Media> library) {
-            this.library = library;
-        }
-
         @Override
         public String toString() {
-            return "Person [id=" + id + ", name=" + name + ", contacts=" + contacts + ", library=" + library + "]";
+            return "Person [id=" + id + ", name=" + name + ", contacts=" + contacts + "]";
         }
     }
 
@@ -138,7 +129,7 @@ This model enables a one-to-many association – one person can have multiple co
 
         @Override
         public String toString() {
-            return "Contact [id=" + id + ", address=" + address + "]";
+            return "Contact [id=" + id + ", personId=" + personId + ", address=" + address + "]";
         }
 
     }
