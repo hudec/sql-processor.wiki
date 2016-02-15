@@ -96,7 +96,7 @@ The **RETRIEVE** part of CRUD is in fact an SQL **QUERY** statement, which produ
 
 In the previously used META SQL query `GET_PERSON(CRUD)`:
 
-* `select @id, @name from PERSON` is a standard SQL fragment. From this fragment the character `@` is removed. It it used to correlate the aliases of query results with the attributes in the result class.
+* `select @id, @name from PERSON` is a standard SQL fragment. From this fragment the character `@` is removed. It it used to correlate the aliases of the query results with the attributes in the result class.
 * `{= where` is a marker for the _WHERE_ fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND_/_OR_ keywords will be stripped.
 * `id=:id` is a conditional SQL fragment. The input value here is `:id`, and it should not be null, so the final SQL query will contain the next fragment `id=:id` and value of `id` attribute will be seeded into a prepared statement. 
 
@@ -115,7 +115,7 @@ To get a `Person` data from the database for a person with some id value (in the
     person.setId(1);
     Person p = sqlEngine.get(session, Person.class, person);
 
-The first parameter into the `get()` method is an SQL Processor session. The second parameter is a result class, so the SQL Processor knows, how to construct the instance of output values. The third parameter is a search form, which carries all dynamic input values (in this case only the `id`).
+The first parameter into the `get()` method is an SQL Processor session. The second parameter is a result class, so the SQL Processor knows, how to construct the instance of the output values. The third parameter is a search form, which carries all dynamic input values (in this case only the `id`).
 
 <a name="update-statement"/> 
 ##UPDATE statement
