@@ -60,8 +60,7 @@ you can use the SQL Developer from [[http://www.oracle.com/technetwork/developer
 
 8. run web application
 
-    `cd web`
-
+    `cd web`<br>
     `mvn jetty:run-war`
 
 9. access web application on the URL [[http://localhost:8080/catalog]]
