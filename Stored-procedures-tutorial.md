@@ -68,7 +68,7 @@ In this statement:
 * `:time` identify an input value, which is used as the stored procedure parameter of type `IN`. The other possibility is to use `:<time` to assign an input value, which is in fact the stored procedure parameter of type `OUT`. In this case the input form is used as the output result class. To combine both of approaches, we can have `:=time` as the stored procedure parameter of type `INOUT`.
 * `1$1(type=stamp)` identifies one output mapping item. The name of the (procedure) output column is `1`, which means that it's the first column in the result set (for the case of HSQLDB). The `stamp` is the standard META type, which means this is the timestamp.
 
-In fact, as the functions and procedures support in JDBC driver is not unified, for every database type it can be different. The SQLMEP/SQLMOP Eclipse plugins can help with this, as they are able to generate all the SQLP artifacts from the database schema (for more info please see the SQLMEP/SQLMOP tutorials).
+**In fact, as the functions and procedures support in JDBC driver is not unified, for every database type it can be different. The SQLMEP/SQLMOP Eclipse plugins can help with this, as they are able to generate all the SQLP artifacts from the database schema (for more info please see the SQLMEP/SQLMOP tutorials).**
 
 Let's have an input form
 
