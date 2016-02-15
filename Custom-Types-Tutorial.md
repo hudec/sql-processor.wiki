@@ -256,7 +256,7 @@ To insert a new contact with the home phone number, we can use the following MET
 
     INSERT_CONTACT_CUSTOM(CRUD)=
       insert into CONTACT (id, person_id, address, phone_number)
-      {= values (:id(seq=SEQ1), :personId, :address, :homePhone(type=phone)) }
+      {= values (:id(idgen=SIMPLE_IDENTITY,id=ID), :personId, :address, :homePhone(type=phone)) }
     ;
 
 We can see there's a new input/output value modifier `(type=phone)`. This is the name we used in `PhoneNumberType.getMetaTypes()`. In fact the modifier `(type=xxxx)` assigns the META type `xxxx` to the related input/output value. The following usage is straightforward:
@@ -274,8 +274,8 @@ We can see there's a new input/output value modifier `(type=phone)`. This is the
 The usage of the custom META types in the queries is a similar one:
 
     ALL_PEOPLE_AND_CONTACTS_CUSTOM(QRY)=
-      select p.ID @id(id), p.NAME @name, c.ID @contacts.id(id), p.ID @contacts.personId, c.ADDRESS @contacts.address,
-      c.PHONE_NUMBER @contacts.homePhone(type=phone)
+      select p.ID @id(id), p.NAME @name, c.ID @contacts.id(id), c.PERSON_ID @contacts.personId, c.ADDRESS @contacts.address,
+             c.PHONE_NUMBER @contacts.homePhone(type=phone)
       from PERSON p left join CONTACT c on p.ID = c.PERSON_ID
       {= where
        {& c.ID=:id}
@@ -284,7 +284,7 @@ The usage of the custom META types in the queries is a similar one:
       {#1 order by p.NAME, c.ADDRESS}
     ;
 
-We can see there's again a new META type usage utilizing the modifier `(type=phone)`.
+We can see there's again the META type usage utilizing the modifier `(type=phone)`.
 
 ***
 
