@@ -198,4 +198,4 @@ At [[https://github.com/hudec/sql-processor/tree/master/simple-samples]] you can
 * Oracle
 * PostgreSQL
 
-###The tutorial is updated for SQLP 2.5.3, SQLMEP 2.1.1 and SQLMOP 2.1.1
+###The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
