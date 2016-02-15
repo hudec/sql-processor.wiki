@@ -1,3 +1,5 @@
+####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
+
 #### Table of Contents
 [Introduction](#introduction)<br>
 [Custom META types](#custom-META-types)<br>
@@ -220,7 +222,7 @@ The example of the custom META type for the phone number is the next one:
 This custom META type has to be registered in the SQL Processor:
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-    sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setMetaFilesNames("statements.meta");
     sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     sqlFactory.addCustomType(new PhoneNumberType());
 
@@ -287,5 +289,3 @@ We can see there's again a new META type usage utilizing the modifier `(type=pho
 ***
 
 The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]].
-
-###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
