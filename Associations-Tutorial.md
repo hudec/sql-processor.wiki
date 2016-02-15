@@ -1,3 +1,5 @@
+####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
+
 #### Table of Contents
 [Introduction](#introduction)<br>
 [Associations](#associations)<br>
@@ -141,7 +143,7 @@ This model enables a one-to-many association – one person can have multiple co
 
     }
 
-We'd like to have a list of all people with their contacts cumulated in a list. The result class is the Java class `Person`. The attribute for the contacts is a list `List<Contact> contacts` - the usage of generics in this list can help the SQL Processor to identify the correct result class for the contacts. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS` is defined in the meta statements file `statements.qry`:
+We'd like to have a list of all people with their contacts cumulated in a list. The result class is the Java class `Person`. The attribute for the contacts is a list `List<Contact> contacts` - the usage of generics in this list can help the SQL Processor to identify the correct result class for the contacts. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS` is defined in the meta statements file `statements.meta`:
 
     ALL_PEOPLE_AND_CONTACTS(QRY)=
       select p.ID @id(id), p.NAME @name, c.ID @contacts.id(id), p.ID @contacts.personId, c.ADDRESS @contacts.address
@@ -161,7 +163,7 @@ We can see the next output values modifiers:
 The runtime usage is standard, like the next one (for the case the SQL Processor runs on top of the JDBC stack):
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-    sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setMetaFilesNames("statements.meta");
     sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS");
 
@@ -179,7 +181,7 @@ An association one-to-many is related to the attribute, which is in fact a colle
 * for the interface `java.util.List` the class `java.util.ArrayList` is instantiated
 * for the interface `java.util.Set` the class `java.util.HashSet` is instantiated
 
-We can overwrite, which class is instantiated for collection of any type, like in the next example. We'd like to have the same list of all people with their contact cumulated in a list. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS2` is defined in the meta statements file `statements.qry`:
+We can overwrite, which class is instantiated for collection of any type, like in the next example. We'd like to have the same list of all people with their contact cumulated in a list. The META SQL query with the name `ALL_PEOPLE_AND_CONTACTS2` is defined in the meta statements file `statements.meta`:
 
     ALL_PEOPLE_AND_CONTACTS2(QRY)=
       select p.ID @id(id), p.NAME @name, c.ID @contacts(dtype=linked)id(id), p.ID @contacts.personId, c.ADDRESS @contacts.address
@@ -199,7 +201,7 @@ We can see the next output values modifiers:
 The runtime usage is standard, like the next one (for the case the SQL Processor runs on top of the JDBC stack):
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-    sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setMetaFilesNames("statements.meta");
     sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlCrudEngine sqlEngine = sqlFactory.getCrudEngine("ALL_PEOPLE_AND_CONTACTS2");
 
@@ -216,5 +218,3 @@ The map `moreResultClasses` provides **the relationship between the collections 
 ***
 
 The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]].
-
-###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
