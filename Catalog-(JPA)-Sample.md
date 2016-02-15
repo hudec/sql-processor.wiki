@@ -19,7 +19,7 @@ So this version of the Catalog sample presents **the coexistence of the Hibernat
 
 2. compile the SQL Processor samples
 
-    `cd sql-processor/sql-samples`
+    `cd sql-processor/sql-samples`<br>
     `mvn clean install`
 
 3. run web application
