@@ -1,3 +1,5 @@
+####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
+
 #### Table of Contents
 [Introduction](#introduction)<br>
 [Stored functions](#stored-functions)<br>
@@ -32,7 +34,7 @@ For the Oracle it can be
        RETURN t - INTERVAL '1' HOUR;
     END an_hour_before;
 
-The META SQL statement with the name `SIMPLE_FUNCTION` is defined in the meta statements file `statements.qry`:
+The META SQL statement with the name `SIMPLE_FUNCTION` is defined in the meta statements file `statements.meta`:
 
     SIMPLE_FUNCTION(CALL)=
       :<1(type=stamp) = call an_hour_before(:time)
@@ -52,7 +54,7 @@ For the HSQLDB it's another story, as this function returns in fact a result set
       RETURNS TIMESTAMP
       RETURN t - 1 HOUR
 
-For this case the META SQL statement with the name `SIMPLE_FUNCTION` is defined in the meta statements file `statements.qry`:
+For this case the META SQL statement with the name `SIMPLE_FUNCTION` is defined in the meta statements file `statements.meta`:
 
     SIMPLE_FUNCTION(CALL)=
       call an_hour_before(:time)
@@ -77,7 +79,7 @@ Let's have an input form
 The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack): 
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-    sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setMetaFilesNames("statements.meta");
     sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlProcedureEngine sqlEngine = sqlFactory.getProcedureEngine("SIMPLE_FUNCTION");
 
@@ -138,7 +140,7 @@ And for HSQLDB it can be
         SET newid = IDENTITY();
       END
 
-The META SQL statement with the name `INSERT_PERSON` is defined in the meta statements file `statements.qry`:
+The META SQL statement with the name `INSERT_PERSON` is defined in the meta statements file `statements.meta`:
 
     INSERT_PERSON(CALL)=
       call new_person(:<id, :name)
@@ -152,7 +154,7 @@ As you can see, the META SQL statement has again the type `CALL`, which identifi
 The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack): 
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-    sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setMetaFilesNames("statements.meta");
     sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlProcedureEngine sqlEngine = sqlFactory.getProcedureEngine("INSERT_PERSON");
 
@@ -193,7 +195,7 @@ For the HSQLDB it can be
         OPEN result;
       END
 
-The META SQL statement with the name `INSERT_PERSON` is defined in the meta statements file `statements.qry`:
+The META SQL statement with the name `INSERT_PERSON` is defined in the meta statements file `statements.meta`:
 
     INSERT_PERSON(CALL)=
       call new_person_ret(:name)
@@ -226,7 +228,7 @@ For the Oracle it can be
        END;
     END new_person_ret;
 
-The META SQL statement with the name `INSERT_PERSON` is defined in the meta statements file `statements.qry`:
+The META SQL statement with the name `INSERT_PERSON` is defined in the meta statements file `statements.meta`:
 
     INSERT_PERSON(CALL)=
       :<1(type=oracle_cursor) = call new_person_ret(:name)
@@ -244,7 +246,7 @@ As you can see, the META SQL statement has again the type `CALL`, which identifi
 The runtime usage is the next one (for the case the SQL Processor runs on top of the JDBC stack): 
 
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
-    sqlFactory.setMetaFilesNames("statements.qry");
+    sqlFactory.setMetaFilesNames("statements.meta");
     sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
     SqlProcedureEngine sqlEngine = sqlFactory.getProcedureEngine("INSERT_PERSON");
 
@@ -283,5 +285,3 @@ and the appropriate META SQL statement is:
 ***
 
 The sample Simple is available in GIT [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc]].
-
-###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
