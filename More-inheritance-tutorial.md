@@ -285,7 +285,9 @@ The runtime usage is the next one (for the case the SQL Processor runs on top of
     Map<String, Class<?>> moreResultClasses = new HashMap<String, Class<?>>();
     moreResultClasses.put("BA", BankAccount.class);
     moreResultClasses.put("CC", CreditCard.class);
-    List<Person> list = sqlEngine.query(session, Subscriber.class, moreResultClasses);
+    SqlStandardControl sqlControl = new SqlStandardControl();
+    sqlControl.setMoreResultClasses(moreResultClasses);
+    List<Person> list = sqlEngine.query(session, Subscriber.class, null, sqlControl);
 
 The map `moreResultClasses` provides the relationship between the generic type names in the META SQL query and the real result sub-classes of the class `BillingDetails`:
 
