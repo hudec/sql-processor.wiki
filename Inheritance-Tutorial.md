@@ -193,17 +193,17 @@ Let's say we'd like to have a list of all people with their books and movies in 
 The usage of generics in this list can't help the SQL Processor to identify the correct result class for the media, as it's an abstract class. The META SQL query with the name `ALL_PEOPLE_LIBRARY` is defined in the meta statements file `statements.meta`:
 
     ALL_PEOPLE_LIBRARY(QRY)=
-      select p.ID @id(id), p.NAME @name, mo.MEDIA_ID @library(gtype=movie)id(id), bk.MEDIA_ID @library(gtype=book)id(id),
+      select p.ID @id(type=long,id), p.NAME @name, mo.MEDIA_ID @library(gtype=movie)id(type=long,id), bk.MEDIA_ID @library(gtype=book)id(type=long,id),
       m.TITLE @library.title, mo.URLIMDB @library.urlIMDB, mo.PLAYLENGTH @library.playLength, bk.ISBN @library.isbn
       from PERSON p left join PERSON_LIBRARY l on p.ID = l.PERSON_ID
       left join MEDIA m on m.ID = l.MEDIA_ID
       left join MOVIE mo on mo.MEDIA_ID = m.ID
       left join BOOK bk on bk.MEDIA_ID = m.ID
       {= where
-       {& id=:id}
-       {& UPPER(name) like :+name}
+       {& p.ID = :id}
+       {& UPPER(p.NAME) like :+name}
       }
-      {#1 order by p.NAME, m.TITLE}
+      {#NAME_TITLE order by p.NAME, m.TITLE}
     ;
 
 We can see the next output values modifiers:
