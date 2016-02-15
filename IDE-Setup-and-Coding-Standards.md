@@ -1,3 +1,5 @@
+####The tutorial is updated for SQLP 3, SQLMEP/SQLMOP 2.4
+
 #### Table of Contents
 [Eclipse / STS](#eclipse/sts)<br>
 [Details of Eclipse settings](#eclipse-settings)<br>
@@ -211,5 +213,3 @@ or
     cp org.sqlproc.dsl.ui/target/org.sqlproc.dsl.ui-1.0.0.jar ~/springsource/sts-2.8.1.RELEASE/dropins/
 
 The previously used target STS/Eclipse directory should be modified to reflect your actual STS/Eclipse installation. After that, it's necessary to restart the IDE.
-
-###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
