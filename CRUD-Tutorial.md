@@ -91,7 +91,9 @@ The **RETRIEVE** part of CRUD is in fact an SQL **QUERY** statement, which produ
     GET_PERSON(CRUD)=
       select @id, @name
       from PERSON
-      {= where id=:id}
+      {= where 
+        {& id=:id }
+      }
     ;
 
 In the previously used META SQL query `GET_PERSON(CRUD)`:
