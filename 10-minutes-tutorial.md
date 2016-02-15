@@ -1,3 +1,5 @@
+####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
+
 #### Table of Contents  
 [IDE Setup](#ide-setup)<br>
 [Project creation](#project-creation)<br>
@@ -197,5 +199,3 @@ At [[https://github.com/hudec/sql-processor/tree/master/simple-samples]] you can
 * MySQL
 * Oracle
 * PostgreSQL
-
-###The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
