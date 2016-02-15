@@ -83,7 +83,7 @@ The runtime usage is the next one (for the case the SQL Processor runs on top of
     JdbcEngineFactory sqlFactory = new JdbcEngineFactory();
     sqlFactory.setMetaFilesNames("statements.meta");
     sqlFactory.setFilter(SqlFeature.HSQLDB); // the optional database type to improve the SQLP behaviour
-    SqlProcedureEngine sqlEngine = sqlFactory.getProcedureEngine("SIMPLE_FUNCTION");
+    SqlProcedureEngine sqlEngine = sqlFactory.getProcedureEngine("FUN_AN_HOUR_BEFORE");
 
     Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:sqlproc", "sa", "");
     SqlSessionFactory sessionFactory = new JdbcSessionFactory(connection);
