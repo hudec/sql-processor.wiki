@@ -14,7 +14,7 @@ For the basic Simple Tutorial, please see [[Simple Tutorial]]. For the basic Sim
 <a name="associations"/> 
 ##Associations
 
-The associations deals with a **has-one** or a **has-many** type relationship. It can be provided by the SQL Processor engine right now only in one way – using **left joins** with the repeating subsets of joined results. To distinguish repeating subsets in the output values, the knowledge of **identifiers** is required. To enable identifications of identifiers, the output values modifiers can be utilized.
+The associations deal with a **has-one** or a **has-many** type relationship. It can be provided by the SQL Processor engine right now only in one way – using **left joins** with the repeating subsets of joined results. To distinguish repeating subsets in the output values, the knowledge of **identifiers** is required. To enable identifications of identifiers, the output values modifiers can be utilized.
 
 To present this feature, the simple model introduced in the [[Simple Tutorial]] is extended – we have the modified table `PERSON`, the new table `CONTACT` and the foreign key `FK_CONTACT_PERSON`:
 
