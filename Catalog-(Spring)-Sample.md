@@ -88,8 +88,8 @@ The Meta SQL statements are defined in the meta statements file `statements.qry`
        {& it.price >= :priceFrom}
        {& it.price <= :priceTo}
       }
-      {#1 order by name}
-      {#2 order by price}
+      {#NAME order by name}
+      {#PRICE order by price}
     ;
 
     GET_ITEM(CRUD)=
@@ -182,7 +182,7 @@ The persistence layer contains DAO class `ItemDao.java` with the next code:
 
       public List<ItemTO> find(SqlSession session, ItemForm criteria) {
         return sqlFactory.getCheckedQueryEngine("ITEMS").query(session, ItemTO.class, criteria, null,
-                SqlOrder.getOrder(criteria.getOrder()), 0, criteria.getCount(), criteria.getFirst());
+                OrderIds.getOrder(criteria.getOrder()), 0, criteria.getCount(), criteria.getFirst());
       }
 
       public int findCount(SqlSession session, ItemForm criteria) {
