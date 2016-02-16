@@ -126,9 +126,9 @@ There can be a couple of packages
 ###POJOs
 Inside the package there are POJOs' definitions
 
-      #Pojo Library {
-        ...
-      }
+    #Pojo Library {
+      ...
+    }
 
 All keywords that start with `#` are META annotations. The `#Pojo` is label for the POJO itself. POJO can be accompanied with the modifiers (another META annotations) or keywords 
 
