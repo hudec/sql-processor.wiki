@@ -39,7 +39,7 @@
     - [SQLP archetypes](https://github.com/hudec/sql-processor/wiki/SQLP-archetypes)
 - The Eclipse Plugin (SQLEP) Tutorials
     - [SQLMEP Basic Tutorial](https://github.com/hudec/sql-processor/wiki/SQLMEP-Basic-Tutorial)
-    - [SQLEP 1.1.x POJO modelling](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-modelling)
+    - [SQLMOP POJO modelling](https://github.com/hudec/sql-processor/wiki/SQLMOP-POJO-modelling)
     - [SQLEP 1.1.x POJO generation](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation)
     - [SQLEP 1.2.x Changes Tutorial](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial)
     - [SQLEP 1.2.x META SQL gener.](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation)
