@@ -1,27 +1,27 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+###The tutorial is updated for SQLP 3.1 and SQLMEP 2.5
 
 ##POJO model generation based on DB model
 
-The next new feature of the SQLEP is the ability to generate the POJOs model based on DB layout. It can significantly help to improve coding efficiency. 
+The advanced feature of the SQLMOP is the ability to generate the POJOs model based on DB layout. It can significantly help to improve coding efficiency. 
 
-The usage is rather simple. Let's have the following control directives in the `definitions.qry` to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]]):
+The usage is rather simple. Let's have the following control directives in the `definitions.meta` to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]]):
 
     database-is-online;
     database-jdbc-driver org.hsqldb.jdbcDriver;
     database-has-url jdbc:hsqldb:mem:sqlproc;
     database-login-username sa;
     database-login-password "";
-    database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.qry
+    database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.meta
 
-After the IDE restart (or writing `database-is-offline`, saving, `database-is-online` and again saving) the database is created on the fly in the memory (this is new feature of the SQLEP 1.2.0, for the SQLEP 1.1.x a connection to the real database should be established, as is described in [[SQLEP 1.1.x Basic Tutorial]]).
+After the IDE restart (or writing `database-is-offline`, saving, `database-is-online` and again saving) the database is created on the fly in the memory.
 
-Next in `pojo.qry` lets model package
+Next in `pojo.model` lets model package
 
     package org.sqlproc.sample.simple.model {
     
     }
 
-Put the cursor inside the curly brackets and press a Ctrl-Space. A content assist is activated and in the popup menu a couple of templates is offered. Select the new advanced template **pojogen - Pojo generator**. A block of model code is generated based on the DB layout. For every database table one POJO is created. For every database column one attribute is created. The type of the attribute is related to the SQL type of database column based on internal rules (built in the SQLEP). The database names are translated to Java names based on CamelCase.
+Put the cursor inside the curly brackets and press a Ctrl-Space. A content assist is activated and in the popup menu a couple of templates is offered. Select the advanced template **pojogen - Pojo generator**. A block of model code is generated based on the DB layout. For every database table one POJO is created. For every database column one attribute is created. The type of the attribute is related to the SQL type of database column based on internal rules (built in the SQLMOP). The database names are translated to Java names based on CamelCase.
 
 For example let's have the following Oracle tables:
 
@@ -40,20 +40,26 @@ For example let's have the following Oracle tables:
 For these tables the next POJOs are created:
 
     package org.sqlproc.sample.simple.model {
-      pojo Person {
-        id : java.lang.Long primaryKey
-        name : java.lang.String required
+      #Pojo Person {
+        #PrimaryKey #Index
+        #Attr Long id
+        #Required #Index
+        #Attr String name
+        #Attr java.util.List <Contact> contacts
       }
     
-      pojo Contact {
-        id : java.lang.Long primaryKey
-        personId : java.lang.Long
-        address : java.lang.String required
-        homePhone : java.lang.String
-      }
+      #Pojo Contact {
+        #PrimaryKey #Index
+        #Attr Long id
+        #Required #Index #IsPojo
+        #Attr Person person
+        #Required
+        #Attr String address
+        #Attr String phoneNumber
+    }
     }
 
-After saving this modified `pojo.qry`, also the related Java classes are generated, as is described in [[SQLEP 1.1.x POJO modelling]].
+After saving this modified `pojo.mode`, also the related Java classes are generated, as is described in [[SQLMOP POJO modelling]].
 
 Of course there's a gap between the relation model of DB and the object model of Java. The primary goal of the SLQEP is to make the translation process from DB to Java as simple as possible. Still there is a lot of directives (`pojogen-*`), which can have an influence on this translation process.
 
