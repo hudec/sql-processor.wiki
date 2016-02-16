@@ -1,3 +1,5 @@
+####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
+
 #### Table of Contents
 [To run this sample on HSQLDB](#hsqldb-sample)<br>
 [To run this sample on Oracle](#oracle-sample)<br>
@@ -216,7 +218,7 @@ The `sqlFactory` is injected into this DAO using the Spring DI in `applicationCo
     </bean>
     ...
 
-That's it. No plumbing code to build the SQL query, to put data into the SQL prepared statement or to get the data from the query result set. Based on data in a search form the query can be
+That's it. No plumbing code to build the SQL query, to put data into the SQL prepared statement or to get the data from the query result set. Based on data in a search form the executed query can be
 
     select
             it.itemid,
@@ -265,5 +267,3 @@ For the creation of a new item the next statement is generated
             (itemid, productid, name, description, imageurl, imagethumburl, image, imagethumb, price) 
         VALUES
             (?, ?, ?, ?, ?, ?, ?, ?, ?)
-
-###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
