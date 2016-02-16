@@ -1,3 +1,5 @@
+####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
+
 #### Table of Contents
 [To run this sample on HSQLDB](#hsqldb-sample)<br>
 [To run this sample on Oracle](#oracle-sample)<br>
@@ -84,8 +86,8 @@ The Meta SQL statements are defined in meta statements file `statements.qry`:
        {& it.price >= :priceFrom}
        {& it.price <= :priceTo}
       }
-      {#1 order by name}
-      {#2 order by price}
+      {#NAME order by name}
+      {#PRICE order by price}
     ;
 
     GET_ITEM(CRUD)=
@@ -259,5 +261,3 @@ For the creation of a new item the next statement is generated
             (itemid, productid, name, description, imageurl, imagethumburl, image, imagethumb, price) 
         VALUES
             (?, ?, ?, ?, ?, ?, ?, ?, ?)
-
-###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
