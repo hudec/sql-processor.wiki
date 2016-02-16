@@ -140,6 +140,8 @@ All keywords that start with `#` are META annotations. The `#Pojo` is label for 
 * `#HashCode(id)` - in the result class the `hashCode()` method is generated. In the parentheses there is a list of relevant attributes.
 * `#ToString(id,name)` - in the result class the `toString()` method is generated. In the parentheses there is a list of relevant attributes.
 
+There are much more META annotations, which can be used. They are described in more specific tutorials.
+
 All the generated Java classes can be forced to implement required interfaces. It can be done as in the following example
 
     package org.sqlproc.sample.simple.model {
