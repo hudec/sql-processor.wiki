@@ -124,19 +124,21 @@ There can be a couple of packages
     }
 
 ###POJOs
-Inside the package there are pojos' definitions
+Inside the package there are POJOs' definitions
 
       #Pojo Library {
         ...
       }
 
-All keywords that start with `#` are META annotations. The `#Pojo` is label for the POJO itself. POJO can be accompanied with the modifiers (the more META annotations)
+All keywords that start with `#` are META annotations. The `#Pojo` is label for the POJO itself. POJO can be accompanied with the modifiers (another META annotations) or keywords 
 
 * prefix `abstract` - the result Java class is abstract
-* prefix `final` - the POJO definition won't be overwritten in the case the pojos are generated from DB model
+* prefix `final` - the POJO definition won't be overwritten in the case the POJOs are generated from DB model
 * postfix `extends AnotherPojo` - the result Java class extends AnotherPojo class
-* postfix `discriminator someValue` - used in special cases of inheritance, please see [[More-inheritance-tutorial]]
-* postfix `serializable someNumber` - the result Java class is serializable with the specific value of serialVersionUID
+* `#Serializable(1)` - the result Java class is serializable with the specific value of serialVersionUID
+* `#Equals(id)` - in the result class the `equals()` method is generated. In the parentheses there is a list of relevant attributes. 
+* `#HashCode(id)` - in the result class the `hashCode()` method is generated. In the parentheses there is a list of relevant attributes.
+* `#ToString(id,name)` - in the result class the `toString()` method is generated. In the parentheses there is a list of relevant attributes.
 
 All the generated Java classes can be forced to implement required interfaces. It can be done as in the following example
 
