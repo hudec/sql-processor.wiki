@@ -12,6 +12,7 @@ The usage is rather simple. Let's have the following control directives in the `
     database-login-username sa;
     database-login-password "";
     database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.meta
+    pojogen-generate-wrappers; // DB types are not converted to the Java native types 
 
 After the IDE restart (or writing `database-is-offline`, saving, `database-is-online` and again saving) the database is created on the fly in the memory.
 
@@ -56,12 +57,12 @@ For these tables the next POJOs are created:
         #Required
         #Attr String address
         #Attr String phoneNumber
-    }
+      }
     }
 
 After saving this modified `pojo.mode`, also the related Java classes are generated, as is described in [[SQLMOP POJO modelling]].
 
-Of course there's a gap between the relation model of DB and the object model of Java. The primary goal of the SLQEP is to make the translation process from DB to Java as simple as possible. Still there is a lot of directives (`pojogen-*`), which can have an influence on this translation process.
+Of course there's a gap between the relation model of DB and the object model of Java. The primary goal of the SLQMOP is to make the translation process from DB to Java as simple as possible. Still there is a lot of directives (`pojogen-*`), which can have an influence on this translation process.
 
 In the case the connection to the target database is established, in all these directives again the content assist can be utilized. Everywhere the name of the database table is to be used, a list of all database tables can be presented in the popup window. Also everywhere the name of the database column is to be used, a list of all database columns can be presented in the popup window. 
 
@@ -81,7 +82,7 @@ We can model only selected columns in the target database. The selection can be 
 
     pojogen-ignore-columns SUBSCRIBER NAME CONTACT;
 
-We can inject new columns to the tables (and so POJOs). In the following example we added new attributes `homePhone` and `businessPhone` to the POJO `Subscriber` related to table `SUBSCRIBER` (don't forget to name translation based on CamelCase)
+We can inject new columns into the tables (and so into the POJOs). In the following example we added new attributes `homePhone` and `businessPhone` to the POJO `Subscriber` related to table `SUBSCRIBER` (don't forget to name translation based on CamelCase)
 
     pojogen-create-columns SUBSCRIBER HOME_PHONE->:java.lang.String BUSINESS_PHONE->:java.lang.String;
 
