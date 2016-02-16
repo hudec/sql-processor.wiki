@@ -8,7 +8,7 @@ The SQL Processor Eclipse META plugin (SQLMEP) enables smart edition of the SQL 
 It is based on the [Xtext](http://www.eclipse.org/Xtext/) and offers all its advanced features, like syntax colloring, code completion, outline, validation and so on. <br>
 The Xtext based grammar is more advanced compared to the ANTLR based grammar used in the SQLP runtime. To prevent the runtime errors due to this restriction, the rule of thumb is to put all advanced artifacts into a separate files. For example, you can use the next two files 
 
-* `statements.meta` contains the standard SQLP artifacts (**runtime artifacts**), as they are described in [[Meta SQL Statements]]. This file is used in the runtime, as it's described in [[Simple Tutorial]] for example.
+* `statements.meta` contains the standard SQLP artifacts (**runtime artifacts**), as they are described in [[Basic-META-SQL]]. This file is used in the runtime, as it's described in [[Simple Tutorial]] for example.
 * `definitions.meta` for SQLMEP contains only artifacts (**control artifacts**), which are used by the SQLMEP itself. In fact they are control directives, which help the Eclipse plugins to model the relationships between the runtime artifacts.
 
 ##Installation
