@@ -84,7 +84,7 @@ We can model only selected columns in the target database. The selection can be 
 
 We can inject new columns into the tables (and so into the POJOs). In the following example we added new attributes `homePhone` and `businessPhone` to the POJO `Subscriber` related to table `SUBSCRIBER` (don't forget to name translation based on CamelCase)
 
-    pojogen-create-columns SUBSCRIBER HOME_PHONE->:java.lang.String BUSINESS_PHONE->:java.lang.String;
+    pojogen-create-columns SUBSCRIBER HOME_PHONE->java.lang.String BUSINESS_PHONE->java.lang.String;
 
 ### Names modification
 Wen can change the name of the database tables (and so POJOs). In the following example we change the `SUBSCRIBER` to `LIBRARY_SUBSCRIBER` (and so the POJO `LibrarySubscriber`)
@@ -98,7 +98,7 @@ Wen can change the name of the database columns (and so attributes). In the foll
 ### Types modification
 Wen can change the attribute type. It can be done globally in the prescription, how to translate SQL type to Java type. In the following example every column with the type `VARCHAR(2)` is going to be an attribute of type java.lang.Character
 
-    pojogen-types-sqltypes VARCHAR2(1)->:java.lang.Character;
+    pojogen-types-sqltypes VARCHAR2(1)->java.lang.Character;
 
 This modification can be restricted to one table, like in the following example for the table `CONTACT` (and so POJO `Contact`)
 
