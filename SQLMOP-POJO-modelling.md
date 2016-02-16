@@ -112,27 +112,25 @@ The top level element in the POJO modelling is the package:
       ...
     }
 
-There can be a couple of packages and any package can have a suffix
+There can be a couple of packages 
 
 
     package org.sqlproc.sample.simple.model {
       ...
     }
 
-    package org.sqlproc.sample.model.impl suffix Impl {
+    package org.sqlproc.sample.model.impl {
       ...
     }
 
-In the previous example the package `org.sqlproc.sample.model.impl` has a suffix `Impl`. The result effect is that every generated Java class has a name suffix with the same value.
- 
 ###POJOs
 Inside the package there are pojos' definitions
 
-      pojo Library {
+      #Pojo Library {
         ...
       }
 
-POJO can be accompanied with the modifiers
+All keywords that start with `#` are META annotations. The `#Pojo` is label for the POJO itself. POJO can be accompanied with the modifiers (the more META annotations)
 
 * prefix `abstract` - the result Java class is abstract
 * prefix `final` - the POJO definition won't be overwritten in the case the pojos are generated from DB model
