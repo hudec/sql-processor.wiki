@@ -168,29 +168,29 @@ All the generated Java classes can be forced to extend one Java class. It can be
     }
 
 ###Attributes
-Inside the POJO there are attributes' definitions. The attribute can be native
+Inside the POJO there are attributes' definitions. The label for them is `#Attr`. The attribute can be native
 
-    id _int
+    #Attr int id
 
 or it can be another of Java class type
 
-    id : java.lang.Long
+    #Attr Long id
 
 or it can be a reference to another POJO
 
-    account :: BankAccount
+    #Attr Subscriber subscriber
 
-In all cases the content assist can help. For example when you press a Ctrl-Space after a `:` control character, a list of all Java classes on the classpath is offered.
+In all cases the content assist can help. For example when you press a Ctrl-Space after `#Attr `, a list of all Java classes on the classpath is offered.
 
 More, the attributes can be of generic type
 
-    library : java.util.List <:Media>
+    #Attr java.util.List <Media> library
 
 or array
 
-    contacts :: Contact[]
+    #Attr Subscriber[] subscribers
 
-Attributes can be accompanied with the postfix modifiers
+Attributes can be accompanied with the modifiers (another META annotations)
 
 * `required` - in the case the related column in DB table is NOT NULL. This attribute becomes a parameter in the Java class constructor.
 * `discriminator` - the related column in DB table is discriminator
