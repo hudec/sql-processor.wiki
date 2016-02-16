@@ -153,7 +153,7 @@ The class `Person` can be used as a search form at the same time. To obtain a li
 
     Person person = new Person();
     person.setName("Jan");
-    List<Person> list = sqlEngine.query(session, Person.class, person, SqlQueryEngine.DESC_ORDER("ORD2"));
+    List<Person> list = sqlEngine.query(session, Person.class, person, SqlOrder.getDescOrder("ORD2"));
 
 The first parameter into the `query()` method is an SQL Processor session. The second parameter is a result class, so the SQL Processor knows, how to construct the instances of the output values. The third parameter is an instance of a search form, which contains the input values. The last parameter is an ordering directive. In the runtime the next ANSI SQL query is generated and executed:
 
@@ -183,7 +183,7 @@ To obtain this list:
 
     Person person = new Person();
     person.setName("an");
-    List<Person> list = sqlEngine.query(session, Person.class, person, SqlQueryEngine.ASC_ORDER("ORD2"));
+    List<Person> list = sqlEngine.query(session, Person.class, person, SqlOrder.getAscOrder("ORD2"));
 
 In the runtime the next ANSI SQL query is generated and executed:
 
@@ -198,8 +198,8 @@ In the runtime the next ANSI SQL query is generated and executed:
 * `{= where` is a marker for the _WHERE_ fragment of an SQL query. It's used to delimit this fragment and switch a special handling of the input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND_/_OR_ keywords will be stripped.
 * `{& id=:id}` is a conditional SQL fragment of type _AND_. Everything between `{&` and `}` will become a part of the final SQL query only in the case that all the input values in this conditional fragment are non-empty. In this case the only input value here is `:id`, so if a search form attribute `id` is not null, the final SQL query will contain the next fragment `AND id=:id` and value of `id` attribute will be seeded into a prepared statement. In the case a search form attribute `id` is null, the final SQL query won't contain anything from this conditional SQL query fragment.
 * `{& UPPER(name)=:+name}` is a conditional SQL fragment of type _AND_. Everything between `{&` and `}` will become a part of the final SQL query only in the case that all the input values in this conditional fragment are non-empty. In this case the only input value here is `:+name`, so if a search form attribute `name` is not empty, the final SQL query will contain the next fragment `AND UPPER(name)=:name` and upper-case value of `name` attribute will be seeded into a prepared statement. The character `+` in `:+name` means upper-case conversion. In the case a search form attribute `name` is null or empty string, the final SQL query won't contain anything from this conditional SQL query fragment.
-* `{#ORD1 order by ID}` is an ordering SQL fragment with the ordering identifier `ORD1`. In the case the method `query()` has as a parameter ordering directive `SqlQueryEngine.ASC_ORDER("ORD1")` or `SqlOrder.getAscOrder("ORD1")`, the final SQL query will contain a fragment `order by ID ASC`. In the case the method `query()` has as a parameter ordering directive `SqlQueryEngine.DESC_ORDER("ORD1")` or `SqlOrder.getDescOrder("ORD1")`, the final SQL query will contain a fragment `order by ID DESC`.
-* `{#ORD2 order by NAME}` is an ordering SQL fragment with the ordering identifier `ORD2`. In the case the method `query()` has as a parameter ordering directive `SqlQueryEngine.DESC_ORDER("ORD2")` or `SqlOrder.getDescOrder("ORD2")`, the final SQL query will contain a fragment `order by NAME DESC`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDescOrder("ORD2").getAscOrder("ORD1")`, the final SQL query will contain a fragment `order by NAME DESC, ID ASC`.
+* `{#ORD1 order by ID}` is an ordering SQL fragment with the ordering identifier `ORD1`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getAscOrder("ORD1")`, the final SQL query will contain a fragment `order by ID ASC`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDescOrder("ORD1")`, the final SQL query will contain a fragment `order by ID DESC`.
+* `{#ORD2 order by NAME}` is an ordering SQL fragment with the ordering identifier `ORD2`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDescOrder("ORD2")`, the final SQL query will contain a fragment `order by NAME DESC`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDescOrder("ORD2").addAscOrder("ORD1")`, the final SQL query will contain a fragment `order by NAME DESC, ID ASC`.
 
 <a name="mapping-rules"/>
 ## Mapping rules
