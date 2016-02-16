@@ -1,3 +1,5 @@
+####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.5
+
 #### Table of Contents
 [Second level cache](#second-level-cache)<br>
 [SQL Processor execution statistics](#sqlp-execution-statistics)<br>
@@ -290,5 +292,3 @@ In this case the next statistics is presented for the `INSERT_ITEM` META SQL sta
       standardDeviation  : 1.1204351858031606E7
       variance           : 1.3002098272138262E14
       varianceN          : 1.2553750055857633E14
-
-###The tutorial is updated for SQLP 2.2 and SQLEP 1.7.1 
