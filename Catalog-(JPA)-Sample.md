@@ -147,7 +147,7 @@ The persistence layer contains DAO class `ItemDao.java` with the next code:
 
       public List<ItemTO> find(SqlSession sqlSession, ItemForm criteria) {
         return sqlFactory.getCheckedQueryEngine("ITEMS").query(sqlSession, ItemTO.class, criteria, null,
-                SqlOrder.getOrder(criteria.getOrder()), 0, criteria.getCount(), criteria.getFirst());
+                OrderIds.getOrder(criteria.getOrder()), 0, criteria.getCount(), criteria.getFirst());
       }
 
       public int findCount(SqlSession sqlSession, ItemForm criteria) {
@@ -179,7 +179,7 @@ The `sqlFactory` is injected into this DAO using the Spring DI in `applicationCo
     </bean>
     ...
 
-That's it. No plumbing code to build SQL query, to put data into the SQL prepared statement or to get the data from the query result set. Based on data in a search form the query can be
+That's it. No plumbing code to build SQL query, to put data into the SQL prepared statement or to get the data from the query result set. Based on data in a search form the executed query can be
 
     select
             it.itemid,
