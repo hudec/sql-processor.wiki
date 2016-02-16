@@ -102,16 +102,16 @@ Wen can change the attribute type. It can be done globally in the prescription, 
 
 This modification can be restricted to one table, like in the following example for the table `CONTACT` (and so POJO `Contact`)
 
-    pojogen-types-in-table CONTACT VARCHAR2(1)->:java.lang.Character;
+    pojogen-types-in-table CONTACT VARCHAR2(1)->java.lang.Character;
 
 The name modification can be prescribed to the selected columns in any table. Next the column `ID` (and so attribute `id`) in table `CONTACT` is going be of type `java.lang.Short` and the column `PERSON_ID` (and so attribute `personId`) is going to be a reference to the POJO `Person` 
 
-    pojogen-types-for-columns CONTACT ID->:java.lang.Short PERSON_ID->::Person;
+    pojogen-types-for-columns CONTACT ID->java.lang.Short PERSON_ID->org.sqlproc.sample.simple.model.Person;
 
 The effects can be combined, like the name and type modification
 
     pojogen-rename-columns CONTACT PERSON_ID->PERSON;
-    pojogen-types-for-columns CONTACT PERSON_ID->::Person;
+    pojogen-types-for-columns CONTACT PERSON_ID->org.sqlproc.sample.simple.model.Person;
 
 We can ask for the SQL type like in the following code
 
@@ -120,7 +120,7 @@ We can ask for the SQL type like in the following code
 Simply set the cursor after the control sequence `->` and press a Ctrl-Space.
 
 ### Requirements modification
-The attribute can have a modifier `required` in the case the related database column is `NOT NULL`. It can be suppressed
+The attribute can have a modifier `#Required` in the case the related database column is `NOT NULL`. It can be suppressed
 
     pojogen-not-required-columns CONTACT PERSON_ID PHONE_NUMBER;
 
@@ -131,15 +131,20 @@ or it can be forced
 ### Handling many-to-one
 Based on database foreign keys there can be a relationship between tables. Let's have two tables as is described in [[Associations Tutorial]]. Automatically the next POJOs are generated
 
-    pojo Person {
-      id : java.lang.Long primaryKey
-      name : java.lang.String required
-      contacts : java.util.List <:Contact>
+    #Pojo Person {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required #Index
+      #Attr String name
+      #Attr java.util.List <Contact> contacts
     }
-    pojo Contact {
-      id : java.lang.Long primaryKey
-      person :: Person
-      address : java.lang.String required
+    #Pojo Contact {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required #Index #IsPojo
+      #Attr Person person
+      #Required
+      #Attr String address
     }
  
 The attribute `person` represents this many-to-one association. It's type is a reference to POJO `Person`. You can see, that the name translation is also done `PERSON_ID` -> `person`. The suffix `_ID` is cut.
@@ -150,10 +155,13 @@ This association can be suppressed, like in the following example
 
 The result effect is that the next POJO is generated 
 
-    pojo Contact {
-      id : java.lang.Long primaryKey
-      personId : java.lang.Long
-      address : java.lang.String required
+    #Pojo Contact {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required #Index
+      #Attr Long personId
+      #Required
+      #Attr String address
     }
 
 On the other side this association can be injected
