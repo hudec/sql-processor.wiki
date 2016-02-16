@@ -38,7 +38,7 @@
     - [Perform a new release](https://github.com/hudec/sql-processor/wiki/Perform-a-new-release)
     - [SQLP archetypes](https://github.com/hudec/sql-processor/wiki/SQLP-archetypes)
 - The Eclipse Plugin (SQLEP) Tutorials
-    - [SQLEP 1.1.x Basic Tutorial](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-Basic-Tutorial)
+    - [SQLMEP-Basic-Tutorial](https://github.com/hudec/sql-processor/wiki/SQLMEP-Basic-Tutorial)
     - [SQLEP 1.1.x POJO modelling](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-modelling)
     - [SQLEP 1.1.x POJO generation](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation)
     - [SQLEP 1.2.x Changes Tutorial](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial)
@@ -46,7 +46,7 @@
     - [SQLEP 1.2.x DAO modelling](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-modelling)
     - [SQLEP 1.2.x DAO generation](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-generation)
     - [SQLP 2.0 and SQLEP 1.3 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-2.0-and-SQLEP-1.3-Tutorial)
-    - [SQLMEP-Basic-Tutorial](https://github.com/hudec/sql-processor/wiki/SQLMEP-Basic-Tutorial)
+    - [SQLEP 1.3.1 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLEP-1.3.1-Tutorial)
     - [SQLP 2.1 and SQLEP 1.4 Tut.](https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial)
     - [SQLP 2.1.1 and SQLEP 1.5 Tut.](https://github.com/hudec/sql-processor/wiki/SQLP-2.1.1-and-SQLEP-1.5-Tutorial)
     - [SQLP 2.2.0 and SQLEP 1.6 Tut.](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.0-and-SQLEP-1.6-Tutorial)
