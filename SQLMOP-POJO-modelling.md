@@ -150,7 +150,8 @@ All the generated Java classes can be forced to implement required interfaces. I
       implements java.io.Serializable
 
       pojo Library  {
-        id : java.lang.Long primaryKey
+        #PrimaryKey #Index
+        #Attr Long id
       ...
     }
 
@@ -161,7 +162,8 @@ All the generated Java classes can be forced to extend one Java class. It can be
       extends org.sqlproc.sample.simple.model.BasePojo
 
       pojo Library  {
-        id : java.lang.Long primaryKey
+        #PrimaryKey #Index
+        #Attr Long id
       ...
     }
 
