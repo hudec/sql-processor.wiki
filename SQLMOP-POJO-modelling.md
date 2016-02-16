@@ -44,25 +44,39 @@ The SQLMOP enables POJO definition using the Xtext grammar, like in the followin
 After saving the `pojo.model` - the POJO `Library.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/model`:
 
     package org.sqlproc.sample.simple.model;
-    import java.io.Serializable;
 
+    import ...
+
+    @Pojo
+    @SuppressWarnings("all")
     public class Library implements Serializable {
-      private static final long serialVersionUID = 1L;
-	
+      private final static long serialVersionUID = 1L;
+  
+      public final static String ORDER_BY_ID = "ID";
+  
       public Library() {
       }
-      public Library(String name) {
-        this.name = name;
+  
+      public Library(final String name) {
+        super();
+        setName(name);
       }
   
       private Long id;
+  
       public Long getId() {
-        return id;
+        return this.id;
       }
-      public void setId(Long id) {
+  
+      public void setId(final Long id) {
         this.id = id;
       }
-      // other getters and setters
+  
+      public Library _setId(final Long id) {
+        this.id = id;
+        return this;
+      }
+      ....
     }
 
 To force this feature in the IDE, the project has to be imported with the following snippet in the `pom.xml`:
