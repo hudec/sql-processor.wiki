@@ -38,7 +38,7 @@
     - [Perform a new release](https://github.com/hudec/sql-processor/wiki/Perform-a-new-release)
     - [SQLP archetypes](https://github.com/hudec/sql-processor/wiki/SQLP-archetypes)
 - The Eclipse Plugin (SQLEP) Tutorials
-    - [SQLMEP-Basic-Tutorial](https://github.com/hudec/sql-processor/wiki/SQLMEP-Basic-Tutorial)
+    - [SQLMEP Basic Tutorial](https://github.com/hudec/sql-processor/wiki/SQLMEP-Basic-Tutorial)
     - [SQLEP 1.1.x POJO modelling](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-modelling)
     - [SQLEP 1.1.x POJO generation](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation)
     - [SQLEP 1.2.x Changes Tutorial](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial)
