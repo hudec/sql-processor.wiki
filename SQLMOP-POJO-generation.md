@@ -166,29 +166,40 @@ The result effect is that the next POJO is generated
 
 On the other side this association can be injected
 
+    
+    pojogen-create-columns CONTACT ANOTHER_PERSON->Long;
     pojogen-create-many-to-one CONTACT ANOTHER_PERSON->PERSON;
 
 and the next POJO is generated
 
-    pojo Contact {
-      id : java.lang.Long primaryKey
-      person :: Person
-      anotherPerson :: Person
-      address : java.lang.String required
+    #Pojo Contact {
+        #PrimaryKey #Index
+        #Attr Long id
+        #Required #Index #IsPojo
+        #Attr Person person
+        #Required
+        #Attr String address
+        #IsPojo
+        #Attr Person anotherPerson
     }
 
 ### Handling one-to-many
 Based on database foreign keys there can be a relationship between tables. Let's have two tables as is described in [[Associations Tutorial]]. Automatically the next POJOs are generated
 
-    pojo Person {
-      id : java.lang.Long primaryKey
-      name : java.lang.String required
-      contacts : java.util.List <:Contact>
+    #Pojo Person {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required #Index
+      #Attr String name
+      #Attr java.util.List <Contact> contacts
     }
-    pojo Contact {
-      id : java.lang.Long primaryKey
-      person :: Person
-      address : java.lang.String required
+    #Pojo Contact {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required #Index #IsPojo
+      #Attr Person person
+      #Required
+      #Attr String address
     }
  
 The attribute `contacts` represents this one-to-many association. It's type is a list of references to POJO `Contact`. You can see, that the name is automatically provided based on table name `CONTACT` -> `contacts`.
@@ -199,9 +210,11 @@ This association can be suppressed, like in the following example
 
 The `ID` in this control directive is referenced primary key in the table `PERSON`. The result effect is that this attribute is ommited 
 
-    pojo Person {
-      id : java.lang.Long primaryKey
-      name : java.lang.String required
+    #Pojo Person {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required #Index
+      #Attr String name
     }
 
 On the other side this association can be injected
@@ -210,11 +223,13 @@ On the other side this association can be injected
 
 and the new attribute `medias` is generated (based on the related table name 'MEDIA`)
 
-    pojo Person {
-      id : java.lang.Long primaryKey
-      name : java.lang.String required
-      contacts : java.util.List <:Contact>
-      medias : java.util.List <:Media>
+    #Pojo Person {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required #Index
+      #Attr String name
+      #Attr java.util.List <Contact> contacts
+      #Attr java.util.List <Media> medias
     }
 
 We can set up also the name of this new attribute 
@@ -223,11 +238,13 @@ We can set up also the name of this new attribute
 
 ant the new attribute has the name `library`
 
-    pojo Person {
-      id : java.lang.Long primaryKey
-      name : java.lang.String required
-      library : java.util.List <:Media>
-      contacts : java.util.List <:Contact>
+    #Pojo Person {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required #Index
+      #Attr String name
+      #Attr java.util.List <Contact> contacts
+      #Attr java.util.List <Media> library
     }
 
 ### Handling many-to-many
