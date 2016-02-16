@@ -1,14 +1,28 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+###The tutorial is updated for SQLP 3.1 and SQLMOP 2.5
 
 ##Introduction
-The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.1.0 are
+The SQL Processor Eclipse Model plugin (SQLMOP) enables
 
-* POJO modelling and source code generation
 * POJO model generation based on DB model
+* POJO modelling and source code generation
 
-The best approach is to put all new control directives into a separate file `pojo.qry`. It has to be located alongside the `statements.qry` (contains the runtime SQLP artifacts) and `definitions.qry` (contains the control artifacts described in the tutorial [[SQLEP 1.1.x Basic Tutorial]]):
+It works in a very simple fashion. After the installation every file with the extension `model` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
 
 [[plugin11-pojo.png]]
+
+The best approach is to use the next files  
+
+* `definitions.model` for SQLMOP contains only artifacts (**control artifacts**), which are used by the SQLMOP itself. In fact they are control directives, which help the Eclipse plugins to generate the POJO model from DB.
+* `pojo.model` contains the POJO model itself. It is based on the [Xtext](http://www.eclipse.org/Xtext/) and offers all its advanced features, like syntax colloring, code completion, outline, validation and so on. Based on this file the Java classes are generated.
+
+##Installation
+The simplest way to install the SQL Processor plugin is to copy the following jars into dropins directory:
+
+* [[http://sql-processor.org/plugins/model-releases/plugins/org.sqlproc.model_2.5.0.jar]]
+* [[http://sql-processor.org/plugins/model-releases/plugins/org.sqlproc.model.ui_2.5.0.jar]]
+* [[http://sql-processor.org/plugins/model-releases/plugins/org.sqlproc.plugin.lib_2.5.0.jar]]
+
+The dropins directory is located in the STS/Eclipse main directory. For example is can be `~/sts-bundle/sts-3.7.2.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed, please see [[IDE Setup and Coding Standards]]).
 
 This tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]].
 
