@@ -22,25 +22,26 @@ The simplest way to install the SQL Processor plugin is to copy the following ja
 * [[http://sql-processor.org/plugins/model-releases/plugins/org.sqlproc.model.ui_2.5.0.jar]]
 * [[http://sql-processor.org/plugins/model-releases/plugins/org.sqlproc.plugin.lib_2.5.0.jar]]
 
-The dropins directory is located in the STS/Eclipse main directory. For example is can be `~/sts-bundle/sts-3.7.2.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed, please see [[IDE Setup and Coding Standards]]).
+The dropins directory is located in the STS/Eclipse main directory. For example it can be `~/sts-bundle/sts-3.7.2.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed, please see [[IDE Setup and Coding Standards]]).
 
 This tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]].
 
 ##POJO modelling and source code generation
-The SQLEP enables POJO definition using the Xtext grammar, like in the following snippet from the `pojo.qry`:
+The SQLMOP enables POJO definition using the Xtext grammar, like in the following snippet from the `pojo.model`:
 
     package org.sqlproc.sample.simple.model {
 
-      pojo Library serializable 1  {
-        id : java.lang.Long primaryKey
-        name : java.lang.String required
-        equals ::: id
-        hashCode ::: id
-        toString ::: id name
+      #Serializable(1) #Equals(id) #HashCode(id) #ToString(id,name)
+      #Pojo Library {
+        #PrimaryKey #Index
+        #Attr Long id
+        #Required
+        #Attr String name
+        #Attr java.util.List <Subscriber> subscribers
       }
     }
 
-After saving the `pojo.qry` - the POJO `Library.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/model`:
+After saving the `pojo.model` - the POJO `Library.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/model`:
 
     package org.sqlproc.sample.simple.model;
     import java.io.Serializable;
