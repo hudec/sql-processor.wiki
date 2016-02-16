@@ -1,15 +1,15 @@
 ###The tutorial is updated for SQLP 3.1 and SQLMEP 2.5
 
 ##Introduction
-The SQL Processor Eclipse plugin enables smart edition of the SQL Processor (SQLP) artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation every file with the extension `meta` or `model` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
+The SQL Processor Eclipse META plugin (SQLMEP) enables smart edition of the SQL Processor (SQLP) artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation every file with the extension `meta` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
 
 [[plugin11-overview.png]]
 
-In fact there are two plugins - SQLMEP, SQLMOP, each one devoted to other set of artifacts. They are based on the [Xtext](http://www.eclipse.org/Xtext/) and offers all its advanced features, like syntax colloring, code completion, outline, validation and so on. <br>
+It is based on the [Xtext](http://www.eclipse.org/Xtext/) and offers all its advanced features, like syntax colloring, code completion, outline, validation and so on. <br>
 The Xtext based grammar is more advanced compared to the ANTLR based grammar used in the SQLP runtime. To prevent the runtime errors due to this restriction, the rule of thumb is to put all advanced artifacts into a separate files. For example, you can use the next two files 
 
 * `statements.meta` contains the standard SQLP artifacts (**runtime artifacts**), as they are described in [[Meta SQL Statements]]. This file is used in the runtime, as it's described in [[Simple Tutorial]] for example.
-* `definitions.meta` for SQLMEP (or `definitions.model` for SQLMOP) contains only artifacts (**control artifacts**), which are used by the SQLMEP (or SQLMOP) itself. In fact they are control directives, which help the Eclipse plugins to model the relationships between the runtime artifacts.
+* `definitions.meta` for SQLMEP contains only artifacts (**control artifacts**), which are used by the SQLMEP itself. In fact they are control directives, which help the Eclipse plugins to model the relationships between the runtime artifacts.
 
 ##Installation
 The simplest way to install the SQL Processor plugin is to copy the following jars into dropins directory:
@@ -17,8 +17,6 @@ The simplest way to install the SQL Processor plugin is to copy the following ja
 * [[http://sql-processor.org/plugins/meta-releases/plugins/org.sqlproc.meta_2.5.0.jar]]
 * [[http://sql-processor.org/plugins/meta-releases/plugins/org.sqlproc.meta.ui_2.5.0.jar]]
 * [[http://sql-processor.org/plugins/meta-releases/plugins/org.sqlproc.plugin.lib_2.5.0.jar]]
-* [[http://sql-processor.org/plugins/model-releases/plugins/org.sqlproc.model_2.5.0.jar]]
-* [[http://sql-processor.org/plugins/model-releases/plugins/org.sqlproc.model.ui_2.5.0.jar]]
 
 The dropins directory is located in the STS/Eclipse main directory. For example is can be `~/sts-bundle/sts-3.7.2.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed, please see [[IDE Setup and Coding Standards]]).
 
