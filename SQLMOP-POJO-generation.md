@@ -266,20 +266,27 @@ Based on database foreign keys there can be a relationship between tables. Let's
 
 The table `PERSON_LIBRARY` is typically many-to-many table and represents in fact the association between the tables `PERSON` and `MEDIA`. The implicit generated POJOs only reflect one-to-many and many-to-one associations 
 
-    pojo Person {
-      id : java.lang.Long primaryKey
-      name : java.lang.String required
-      personLibraries : java.util.List <:PersonLibrary>
+    #Pojo Person {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required #Index
+      #Attr String name
+      #Attr java.util.List <PersonLibrary> personLibraries
     }
-    pojo PersonLibrary {
-      id : java.lang.Long primaryKey
-      person :: Person required
-      media :: Media required
+    #Pojo PersonLibrary {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required #Index #IsPojo
+      #Attr Person person
+      #Required #Index #IsPojo
+      #Attr Media media
     }
-    pojo Media {
-      id : java.lang.Long primaryKey
-      title : java.lang.String required
-      personLibraries : java.util.List <:PersonLibrary>
+    #Pojo Media {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required
+      #Attr String title
+      #Attr java.util.List <PersonLibrary> personLibraries
     }
  
 We must tell the SQLEP, that the table `PERSON_LIBRARY` is many-to-many table
