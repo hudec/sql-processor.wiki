@@ -192,75 +192,37 @@ or array
 
 Attributes can be accompanied with the modifiers (another META annotations)
 
-* `required` - in the case the related column in DB table is NOT NULL. This attribute becomes a parameter in the Java class constructor.
-* `discriminator` - the related column in DB table is discriminator
-* `primaryKey` - the related column in DB table is primary key
+* `#Required` - in the case the related column in DB table is NOT NULL. This attribute becomes a parameter in the Java class constructor.
+* `#PrimaryKey` - the related column in DB table is primary key
+* `#Index` - the related column in DB table is index
+
+There are much more META annotations, which can be used. They are described in more specific tutorials.
 
 For every attribute one getter and 2 setters are generated. For example for the attribute `id` in the POJO `Library`
 
-      pojo Library serializable 1  {
-        id : java.lang.Long primaryKey
-        ...
+    pojo Library serializable 1  {
+      id : java.lang.Long primaryKey
+      ...
 
 the following code is generated
 
-    private Long id;
-    public Long getId() {
-      return id;
-    }
-    public void setId(Long id) {
-      this.id = id;
-    }
-    public Library _setId(Long id) {
-      this.id = id;
-      return this;
-    }
+      private Long id;
+      public Long getId() {
+        return id;
+      }
+      public void setId(Long id) {
+        this.id = id;
+      }
+      public Library _setId(Long id) {
+        this.id = id;
+        return this;
+      }
 
 The setter `_setId` can be used in the Dutch style code
 
     Library library = new Library()._setId(1L)._setName("Mestska knihovna");
 
-###Methods
-Inside the POJO there can be also the next methods' definitions
-
-    equals ::: id
-    hashCode ::: id
-    toString ::: id name
-
-The related methods in the generated Java class are created. After the control characters `:::` there's a list of all attributes, which are utilized inside the method body. For example for the previous model snippet the following code is generated for the POJO `Library`
-
-    @Override
-    public boolean equals(Object obj) {
-      if (this == obj)
-        return true;
-      if (obj == null)
-        return false;
-      if (getClass() != obj.getClass())
-        return false;
-      Library other = (Library) obj;
-      if (id != other.id)
-        return false;
-      return true;
-    }  
-  
-    @Override
-    public int hashCode() {
-      final int prime = 31;
-      int result = 1;
-      result = prime * result + (int) (id ^ (id >>> 32));
-      return result;
-    }  
-  
-    @Override
-    public String toString() {
-      return "Library [id=" + id + ", name=" + name + "]";
-    }
-  
-    public String toStringFull() {
-      return "Library [id=" + id + ", name=" + name + "]";
-    }
-
-The difference between `toString` and `toStringFull` is that in the `toString` no referenced attributes are used. This is to prevent the circular references.
+The complete `pojo.model` sample can be find for example at https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-pojo/src/main/resources/pojo.model.
 
 ##POJO model generation based on DB model
 Please see [[SQLEP 1.1.x POJO generation]]
