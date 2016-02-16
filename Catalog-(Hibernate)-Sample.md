@@ -178,7 +178,7 @@ The persistence layer contains DAO class `ItemDao.java` with the next code:
 
       public List<ItemTO> find(SqlSession session, ItemForm criteria) {
         return sqlFactory.getCheckedQueryEngine("ITEMS").query(session, ItemTO.class, criteria, null,
-                SqlOrder.getOrder(criteria.getOrder()), 0, criteria.getCount(), criteria.getFirst());
+                OrderIds.getOrder(criteria.getOrder()), 0, criteria.getCount(), criteria.getFirst());
       }
 
       public int findCount(SqlSession session, ItemForm criteria) {
