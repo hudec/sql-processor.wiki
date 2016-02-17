@@ -4,7 +4,7 @@
 The more advanced feature of the SQLMOP are 
 
 * on the fly database
-* enhanced control directives
+* META SQL control directives
 * POJO methods enumInit and toInit
 * POJO methods enumDef and isDef
 * indexes and sorting
