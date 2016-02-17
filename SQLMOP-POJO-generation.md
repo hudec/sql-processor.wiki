@@ -401,11 +401,11 @@ We can model three methods in POJOs as is described in [[SQLMOP POJO modelling]]
 ### Interfaces
 All the generated Java classes can be forced to implement required interfaces as is described in [[SQLMOP POJO modelling]]. For example to force the SQLMOP to generate proper model utilizing interfaces `java.io.Reader` and `java.io.Serializable`, use
 
-    pojogen-implements-interfaces java.io.Serializable java.io.Reader;
+    pojogen-implements-interfaces java.io.Serializable java.io.Closeable;
 
 The interface java.io.Serializable` is handled in special, as it can be see in the sample [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]].
 
 ### Parent POJO
-All the generated Java classes can be forced to extend one Java class as is described in [[SQLEP 1.1.x POJO modelling]]. For example to force the SQLEP to generate proper model utilizing Java class `org.sqlproc.sample.simple.model.BasePojo`, use
+All the generated Java classes can be forced to extend one Java class as is described in [[SQLMOP POJO modelling]]. For example to force the SQLMOP to generate proper model utilizing Java class `org.sqlproc.sample.simple.model.BasePojo`, use
 
     pojogen-extends-class org.sqlproc.sample.simple.model.BasePojo;
