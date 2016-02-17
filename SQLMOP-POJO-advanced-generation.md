@@ -226,9 +226,18 @@ Another alternative is to have the attribute META annotation `#EnumIndex`, as ca
       ...
     }
 
-These constant values can be in turn used to control the ordering of the SELECT output. To achieve this goal, the META SQL statement should contain the appropriate ordering directives. For more information please see the Tutorial [[SQLEP 1.2.x META SQL generation]]. In the case the POJOs are generated based on DB model, all attributes have assigned indexes based on DB indexes. 
+In this case the following enumeration is created in the `Person` class
 
+    public enum Order {
+      ID,
+      LAST_NAME;
+    }
 
+The enum `Order` is automatically generated for all POJO attributes, which are indexes in DB in the case the following is in the `definition.model`:
+  
+    pojogen-generate-methods enumIndex;
+
+These constant values or enumeration can be in turn used to control the ordering of the SELECT output. To achieve this goal, the META SQL statement should contain the appropriate ordering directives. For more information please see the Tutorial [[SQLEP 1.2.x META SQL generation]]. In the case the POJOs are generated based on DB model, all attributes have assigned indexes based on DB indexes. 
 
 ###Optimistic locking
 There's a new attribute postfix `optLock` like in the following POJO snippet
