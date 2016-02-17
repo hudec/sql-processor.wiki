@@ -3,7 +3,7 @@
 ###Introduction
 The more advanced feature of the SQLMOP are 
 
-* on the fly database
+* On the fly database
 * META SQL control directives
 * META annotations #EnumInit and #ToInit
 * META annotations #EnumDef and #IsDef
