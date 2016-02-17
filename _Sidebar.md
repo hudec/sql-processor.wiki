@@ -42,7 +42,7 @@
     - [SQLMOP POJO modelling](https://github.com/hudec/sql-processor/wiki/SQLMOP-POJO-modelling)
     - [SQLMOP POJO generation](https://github.com/hudec/sql-processor/wiki/SQLMOP-POJO-generation)
     - [SQLMOP POJO advanced generation](https://github.com/hudec/sql-processor/wiki/SQLMOP-POJO-advanced-generation)
-    - [SQLEP 1.2.x META SQL gener.](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation)
+    - [SQLMEP META SQL generation](https://github.com/hudec/sql-processor/wiki/SQLMEP-META-SQL-generation)
     - [SQLEP 1.2.x DAO modelling](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-modelling)
     - [SQLEP 1.2.x DAO generation](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-generation)
     - [SQLP 2.0 and SQLEP 1.3 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-2.0-and-SQLEP-1.3-Tutorial)
