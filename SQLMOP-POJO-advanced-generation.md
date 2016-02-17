@@ -130,9 +130,14 @@ It can be activated like in the following snippet
     Person p = personDao.get(person);
 
 ###META annotations #EnumDef and #IsDef
-There is a new method `enumDef` in POJO models, like in the POJO `Person` in the following example:
+There is a new META annotation `#EnumDef` in POJO models, like in the POJO `Person` in the following example:
 
-    enumDef ::: dateOfBirth ssn passport
+    #EnumDef
+    #Attr java.util.Date dateOfBirth
+    #EnumDef
+    #Attr String ssn
+    #EnumDef
+    #Attr String passport
 
 The related enum in the generated Java class is created:
 
@@ -140,23 +145,28 @@ The related enum in the generated Java class is created:
       dateOfBirth, ssn, passport
     }
 
-The enum `Attribute` is automatically generated for all POJO attributes, which can have `NULL` value in DB (they are not required) in the case the following is in the `definition.qry`:
+The enum `Attribute` is automatically generated for all POJO attributes, which can have `NULL` value in DB (they are not required) in the case the following is in the `definition.model`:
   
     pojogen-generate-methods enumDef;
   
-Another alternative is to have the method `isDef`, as can be seen in [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/pojo.qry]]:
+Another alternative is to have the META annotation `isDef`, as can be seen in [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/pojo.qry]]:
 
-    isDef ::: dateOfBirth ssn passport
+    #IsDef
+    #Attr java.util.Date dateOfBirth
+    #IsDef
+    #Attr String ssn
+    #IsDef
+    #Attr String passport
 
 The related methods and enum are generated, as can be seen in the [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src-gen/org/sqlproc/sample/simple/model/Person.java]].
 
-The enum `Attribute` and methods `xxxNull` are automatically generated for all POJO attributes, which can have `NULL` value in DB (the are not required) in the case the following is in the `definition.qry`:
+The enum `Attribute` and methods `xxxNull()` are automatically generated for all POJO attributes, which can have `NULL` value in DB (the are not required) in the case the following is in the `definition.model`:
   
     pojogen-generate-methods isDef;
 
 The usage is the following - in the META SQL (which can be also generated) we can have
 
-    UPDATE_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
+    UPDATE_PERSON(CRUD,final=,in=Person,out=Person,tab=person)=
       update %%PERSON
       {= set
       { ,%FIRST_NAME = :firstName(call=isDef) }
@@ -168,7 +178,7 @@ The usage is the following - in the META SQL (which can be also generated) we ca
 
 It the case the attribute `firstName` is `null` in the POJO `Person`
 
-  * if the method `isDef` for value `firstName` returns `true`, the row in the table `PERSON` is updated with `NULL` value 
+  * if the method `isDef()` for value `firstName` returns `true`, the row in the table `PERSON` is updated with `NULL` value 
   * otherwise the SQLP ignores the update statement `{ ,%FIRST_NAME = :firstName(call=isDef) }`
 
 The same is true for the attributes `lastName` and `dateOfBirth`. It can be activated like in the following snippet
