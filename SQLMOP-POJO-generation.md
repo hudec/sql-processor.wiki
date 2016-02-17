@@ -295,19 +295,26 @@ We must tell the SQLEP, that the table `PERSON_LIBRARY` is many-to-many table
 
 The `ID` in this control directive is referenced primary key in the table `PERSON`. The `MEDIA` is the opposite table going to be referenced. And the `LIBRARY` is going to be the name of the new attribute in `PERSON`. The result effect is the next one
 
-    pojo Person {
-      id : java.lang.Long primaryKey
-      name : java.lang.String required
-      library : java.util.List <:Media>
+    #Pojo Person {
+      #PrimaryKey #Index 
+      #Attr Long id
+      #Required #Index
+      #Attr String name
+      #Attr java.util.List <Media> library
     }
-    pojo PersonLibrary {
-      id : java.lang.Long primaryKey
-      personId : java.lang.Long required
-      mediaId : java.lang.Long required
+    #Pojo PersonLibrary {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required #Index
+      #Attr Long personId
+      #Required #Index
+      #Attr Long mediaId
     }
-    pojo Media {
-      id : java.lang.Long primaryKey
-      title : java.lang.String required
+    #Pojo Media {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required
+      #Attr String title
     }
 
 The POJO `PersonLibrary` in this fashion is required in the SQLP runtime. The association many-to-many can be of course also bidirectional
@@ -317,7 +324,7 @@ The POJO `PersonLibrary` in this fashion is required in the SQLP runtime. The as
 
 In this case the POJO `Media` has a new attribute
 
-    owners : java.util.List <:Person>
+    #Attr java.util.List <Person> owners
 
 ### Handling inheritance
 There are two ways, how to model the inheritance. The first one is to have a table per subclass and is described in [[Inheritance Tutorial]]. Let's use the same tables. Automatically the POJOs reflecting the many-to-one associations are generated. To force the SQLEP to model the inheritance relationship instead of many-to-one, use
