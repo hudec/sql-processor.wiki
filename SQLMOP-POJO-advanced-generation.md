@@ -279,7 +279,7 @@ As it can be seen from the previous samples, the control directive `pojogen-gene
 * enumIndex
 * procId (will be described in more specific tutorial)
 
-The next control directives related to POJO generation are new in this SQLEP release
+The next control directives related to POJO generation can also be utilized
 
 * `pojogen-generate-wrappers` - all attributes of native types are generated as wrapper classes (`int` -> `Integer`, and so on)
 * `make-it-final` - all POJOS are generated with the `final` modifier. In this case the next POJO generation skip these final POJOs
