@@ -9,7 +9,7 @@ The more advanced feature of the SQLMOP are
 * META annotations #EnumDef and #IsDef
 * META annotations #Index and #EnumIndex
 * META annotation #Version
-* enhanced POJO generation
+* Enhanced POJO generation
 * compound indexes
 
 ###Samples
@@ -265,16 +265,19 @@ In the case in the `definitions.model` there is a control directive
 
 the generated POJOs attributes with the name `version` have assigned this META annotation `#Version`. 
 
-###POJO generation
+###Enhanced POJO generation
 As it can be seen from the previous samples, the control directive `pojogen-generate-methods` for methods generation can have now the next values
 
 * toString
-* equals
 * hashCode
+* equals
 * isDef
-* toInit
 * enumDef
+* toInit
+* index
 * enumInit
+* enumIndex
+* procId (will be described in more specific tutorial)
 
 The next control directives related to POJO generation are new in this SQLEP release
 
