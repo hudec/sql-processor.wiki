@@ -39,8 +39,9 @@ There's a new way how to write some control directives, namely
 These control directives have to be written alongside META SQL statements. This is the way, how the META SQL generator works. So in `definitions.meta` there's only:
 
     table person PERSON;
+    pojo Person org.sqlproc.sample.simple.model.Person;
 
-and in `statements.qry`:
+and in `statements.meta`:
 
     INSERT_PERSON(CRUD,final=,in=Person,out=Person,tab=person)=
       insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN, %VERSION)
@@ -61,20 +62,20 @@ In the case there are several tables in META SQL statement, the prefix can be us
       {= values (:id(seq=SEQ1), :firstName, :lastName, :dateOfBirth, :ssn, :version) }
     ;
 
-There are also prefixes
-* for columns `%` like `%ID`
-* for tables `%%` like `%%PERSON`
+There are also new META SQL prefixes
+* for DB columns `%` like `%ID`
+* for DB tables `%%` like `%%PERSON`
 
-These prefixes help SQLMEP to identify DB artifacts and enable their validation. All these validation (POJOs' columns, DB tables and columns) require the new control directives usage (in, out, const, tab, ix). 
+These prefixes help SQLMEP to identify DB artifacts. 
 
-In the META SQL header can be specified also an optional feature, which is in this case related only to this statement, like in the following snippet:
+All these new control directives in turn switch on the validation and content assist. The content assist can also help to establish the control directives itself (using `Ctrl+Space`).
+
+In the META SQL header there can be specified also an optional feature, which is in this case related only to this statement, like in the following snippet:
 
     SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,in=Person,out=Person,tab=person=p,tab=personLibrary=p1,tab=media=m...
       select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
 
 In this case the Boolean named optional feature `SURROUND_QUERY_LIKE_PARTIAL` is set to `true`. For more info please see the Tutorial [[SQLP 1.9.x Changes Tutorial]].
-
-All these control directives in turn switch on the validation and content assist. The content assist can also help to establish the control directives itself (using `Ctrl+Space`).
 
 ###POJO methods enumInit and toInit
 There is a new method `enumInit` in POJO models, like in the POJO `Person` in the following example:
