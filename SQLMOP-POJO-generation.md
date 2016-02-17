@@ -327,23 +327,28 @@ In this case the POJO `Media` has a new attribute
     #Attr java.util.List <Person> owners
 
 ### Handling inheritance
-There are two ways, how to model the inheritance. The first one is to have a table per subclass and is described in [[Inheritance Tutorial]]. Let's use the same tables. Automatically the POJOs reflecting the many-to-one associations are generated. To force the SQLEP to model the inheritance relationship instead of many-to-one, use
+There are two ways, how to model the inheritance. The first one is to have a table per subclass and is described in [[Inheritance Tutorial]]. Let's use the same tables. Automatically the POJOs reflecting the many-to-one associations are generated. To force the SQLMOP to model the inheritance relationship instead of many-to-one, use
 
     pojogen-inherit-many-to-one BOOK MEDIA_ID->MEDIA->ID;
     pojogen-inherit-many-to-one MOVIE MEDIA_ID->MEDIA->ID;
 
 In the first control directive the table `BOOK` (and so the related POJO `Book`) is going to be a child of the table `MEDIA` (and so the related POJO `Media`) using the foreign key `MEDIA_ID` in `BOOK` and the primary key `ID` in `MEDIA`. In the second control directive the table `MOVIE` (and so the related POJO `Movie`) is going to be a child of the table `MEDIA` (and so the related POJO `Media`) using the foreign key `MEDIA_ID` in `BOOK` and the primary key `ID` in `MEDIA`. The next POJOs are generated
 
-    pojo Book extends Media {
-      isbn : java.lang.String required
+    #Pojo Book extends Media {
+      #Required
+      #Attr String isbn
     }
-    pojo Movie extends Media {
-      urlimdb : java.lang.String required
-      playlength : java.lang.Long required
+    #Pojo Movie extends Media {
+      #Required
+      #Attr String urlimdb
+      #Required
+      #Attr Integer playlength
     }
-    abstract pojo Media {
-      id : java.lang.Long primaryKey
-      title : java.lang.String required
+    abstract #Pojo Media {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required
+      #Attr String title
     }
 
 You can see, that the POJO `Media` is now abstract, and the POJOs `Book` and `Movie` extends the POJO `Media`.
@@ -354,16 +359,17 @@ The second way is to have a table per class hierarchy utilizing the discriminato
 
 In this control directive the new table `BANK_ACCOUNT` (and so the related POJO `BankAccount`) is created for the discriminator value `BA` (discriminator column is `TYPE`). It is going to have the column `BA_ACCOUNT`. At the same time the new table `CREDIT_CARD` (and so the related POJO `CreditCard`) is created for the discriminator value `CC` (discriminator column is `TYPE`). It is going to have the column `CC_NUMBER`. The next POJOs are generated
 
-    abstract pojo BillingDetails {
-      id : java.lang.Long primaryKey
-      subscriber :: Subscriber required
-      type : java.lang.String discriminator required
+    abstract #Pojo BillingDetails {
+      #PrimaryKey #Index
+      #Attr Long id
+      #InheritanceDiscriminator #Required
+      #Attr String type
     }
-    pojo BankAccount extends BillingDetails discriminator BA {
-      baAccount : java.lang.String required
+    #Pojo BankAccount extends BillingDetails {
+      #Attr String baAccount
     }
-    pojo CreditCard extends BillingDetails discriminator CC {
-      ccNumber : java.lang.Long
+    #Pojo CreditCard extends BillingDetails {
+      #Attr Long ccNumber
     }
 
 You can see, that the POJO `BillingDetails` is now abstract, and the POJOs `BankAccount` and `CreditCard` extends the POJO `BillingDetails`.
