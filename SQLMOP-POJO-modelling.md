@@ -146,7 +146,7 @@ All the generated Java classes can be forced to implement required interfaces. I
 
     package org.sqlproc.sample.simple.model {
 
-      implements java.io.Reader
+      implements java.io.Closeable
       implements java.io.Serializable
 
       pojo Library  {
