@@ -5,8 +5,8 @@ The more advanced feature of the SQLMOP are
 
 * on the fly database
 * META SQL control directives
-* POJO methods enumInit and toInit
-* POJO methods enumDef and isDef
+* META annotations #EnumInit and #ToInit
+* META annotations #EnumDef and #IsDef
 * indexes and sorting
 * optimistic locking
 * enhanced POJO generation
@@ -77,10 +77,13 @@ In the META SQL header there can be specified also an optional feature, which is
 
 In this case the Boolean named optional feature `SURROUND_QUERY_LIKE_PARTIAL` is set to `true`. For more info please see the Tutorial [[SQLP 1.9.x Changes Tutorial]].
 
-###POJO methods enumInit and toInit
-There is a new method `enumInit` in POJO models, like in the POJO `Person` in the following example:
+###META annotations #EnumInit and #ToInit
+There is a new META annotation `#EnumInit` in POJO models, like in the POJO `Person` in the following example:
 
-    enumInit ::: library contacts
+    #EnumInit
+    #Attr java.util.List <Contact> contacts
+    #EnumInit
+    #Attr java.util.List <Media> library
 
 The related enum in the generated Java class is created:
 
@@ -88,23 +91,26 @@ The related enum in the generated Java class is created:
       library, contacts
     }
 
-The enum `Association` is automatically generated for all POJO associations (many-to-one and one-to-many) in the case the following is in the `definition.qry`:
+The enum `Association` is automatically generated for all POJO associations (many-to-one and one-to-many) in the case the following is in the `definition.model`:
   
     pojogen-generate-methods enumInit;
   
-Another alternative is to have the method `toInit`, as can be seen in [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/pojo.qry]]:
+Another alternative is to have the META annotation `#ToInit`, as can be seen in [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/pojo.model]]:
 
-    toInit ::: library contacts
+    #ToInit
+    #Attr java.util.List <Contact> contacts
+    #ToInit
+    #Attr java.util.List <Media> library
 
 The related methods and enum are generated, as can be seen in the [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src-gen/org/sqlproc/sample/simple/model/Person.java]].
 
-The enum `Association` and methods `xxxInit` are automatically generated for all POJO associations (many-to-one and one-to-many) in the case the following is in the `definition.qry`:
+The enum `Association` and methods `xxxInit()` are automatically generated for all POJO associations (many-to-one and one-to-many) in the case the following is in the `definition.model`:
   
     pojogen-generate-methods toInit;
 
 The usage is the following - in the META SQL (which can be also generated) we can have
 
-    GET_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person=p,tab=personLibrary=p1,tab=media=m,...
+    GET_PERSON(CRUD,final=,in=Person,out=Person,tab=person=p,tab=personLibrary=p1,tab=media=m,...
       select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
          {? :library(call=toInit) | , %m1.MEDIA_ID @library==movie.id(id), ...}
          {? :contacts(call=toInit) | , %c.ID @contacts.id(id), ...}
@@ -113,7 +119,7 @@ The usage is the following - in the META SQL (which can be also generated) we ca
       {? :contacts(call=toInit) | left join %%CONTACT c on %p.ID = %c.PERSON_ID ...}
     ...
 
-In the case the method `toInit` for value `library` returns `true`, the select of table `PERSON` is joined to the table `PERSON_LIBRARY`. In the case the method `toInit` for value `contacts` returns `true`, the select of table `PERSON` is joined to the table `CONTACT`.
+In the case the method `toInit()` for value `library` returns `true`, the select of table `PERSON` is joined to the table `PERSON_LIBRARY`. In the case the method `toInit()` for value `contacts` returns `true`, the select of table `PERSON` is joined to the table `CONTACT`.
 
 It can be activated like in the following snippet
 
@@ -123,7 +129,7 @@ It can be activated like in the following snippet
     person.setInit(Person.Association.library.name());
     Person p = personDao.get(person);
 
-###POJO methods enumDef and isDef
+###META annotations #EnumDef and #IsDef
 There is a new method `enumDef` in POJO models, like in the POJO `Person` in the following example:
 
     enumDef ::: dateOfBirth ssn passport
