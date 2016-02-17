@@ -50,9 +50,9 @@ and in `statements.qry`:
 It this statement the control directives are specified in the META SQL header and have the following meaning
 
 * `final=` is the indicator for the META SQL generator to not overwrite this statement (another tutorial)
-* `in=Person` - is a reference to POJO entity `Person`, in this case in `pojo.model`
-* `out=Person` - is a reference to POJO entity `Person`, in this case in `pojo.model`
-* `tab=person` - is a reference to `person` in `statements.meta`, which is DB table `PERSON`
+* `in=Person` - is a reference to POJO entity `Person` in `defintions.meta` (POJO itself is in pojo.model)
+* `out=Person` - is a reference to POJO entity `Person` in `defintions.meta` (POJO itself is in pojo.model)
+* `tab=person` - is a reference to `person` in `defintions.meta`, which is DB table `PERSON`
 
 In the case there are several tables in META SQL statement, the prefix can be used as in `tab=person=p`:
 
@@ -60,6 +60,12 @@ In the case there are several tables in META SQL statement, the prefix can be us
       insert into %%p.PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN, %VERSION)
       {= values (:id(seq=SEQ1), :firstName, :lastName, :dateOfBirth, :ssn, :version) }
     ;
+
+There are also prefixes
+* for columns `%` like `%ID`
+* for tables `%%` like `%%PERSON`
+
+These prefixes help SQLMEP to identify DB artifacts and enable their validation. All these validation (POJOs' columns, DB tables and columns) require the new control directives usage (in, out, const, tab, ix). 
 
 In the META SQL header can be specified also an optional feature, which is in this case related only to this statement, like in the following snippet:
 
