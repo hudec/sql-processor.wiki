@@ -25,36 +25,24 @@ Database can be created on the fly using the new control directive `database-ddl
     database-login-password "";
     database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.qry
 
-After the IDE restart and opening `definitions.qry` (or writing `database-is-offline`, saving, `database-is-online` and again saving) the DDL script `hsqldb.ddl` is executed. In the case of HSQLDB the whole database is created on the fly in the memory before any further usage. Next the POJO modelling or any other DB usage can be utilized.
+After the IDE restart and opening `definitions.model` and/or `definitions.meta` (or writing `database-is-offline`, saving, `database-is-online` and again saving) the DDL script `hsqldb.ddl` is executed. In the case of HSQLDB the whole database is created on the fly in the memory before any further usage. Next the POJO modelling or any other DB usage can be utilized.
 
 ###Control directives
 There's a new way how to write some control directives, namely
 
-* **in**, **inx** for dynamic input values identification (input forms)
-* **const**, **constx** for static input values identification (input forms)
-* **out**, **outx** for output values identification (result classes)
+* **in** for dynamic input values identification (input forms)
+* **const** for static input values identification (input forms)
+* **out** for output values identification (result classes)
 * **tab** for database tables/columns identification
+* **ix** for order identification
 
-The old way (**no more valid**) is to have for example in `definitions.qry`:
-
-    identx INSERT_PERSON Person;
-    table person PERSON;
-    dbcol INSERT_PERSON person;
-
-and in `statements.qry`:
-
-    INSERT_PERSON(CRUD)=
-      insert into %%PERSON (%ID, %NAME)
-      {= values (:id(type=long,seq=SEQ1), :name) }
-    ;
-
-The new way is to put these control directives alongside META SQL statements. This is the way, how the META SQL generator works. So in `definitions.qry` there's only:
+These control directives have to be written alongside META SQL statements. This is the way, how the META SQL generator works. So in `definitions.meta` there's only:
 
     table person PERSON;
 
 and in `statements.qry`:
 
-    INSERT_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
+    INSERT_PERSON(CRUD,final=,in=Person,out=Person,tab=person)=
       insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN, %VERSION)
       {= values (:id(seq=SEQ1), :firstName, :lastName, :dateOfBirth, :ssn, :version) }
     ;
@@ -62,20 +50,20 @@ and in `statements.qry`:
 It this statement the control directives are specified in the META SQL header and have the following meaning
 
 * `final=` is the indicator for the META SQL generator to not overwrite this statement (another tutorial)
-* `inx=Person` - is a reference to POJO entity `Person`, in this case in `pojo.qry`
-* `outx=Person` - is a reference to POJO entity `Person`, in this case in `pojo.qry`
-* `tab=person` - is a reference to `person` in `statements.qry`, which is DB table `PERSON`
+* `in=Person` - is a reference to POJO entity `Person`, in this case in `pojo.model`
+* `out=Person` - is a reference to POJO entity `Person`, in this case in `pojo.model`
+* `tab=person` - is a reference to `person` in `statements.meta`, which is DB table `PERSON`
 
 In the case there are several tables in META SQL statement, the prefix can be used as in `tab=person=p`:
 
-    INSERT_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person=p)=
+    INSERT_PERSON(CRUD,final=,in=Person,out=Person,tab=person=p)=
       insert into %%p.PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN, %VERSION)
       {= values (:id(seq=SEQ1), :firstName, :lastName, :dateOfBirth, :ssn, :version) }
     ;
 
 In the META SQL header can be specified also an optional feature, which is in this case related only to this statement, like in the following snippet:
 
-    SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,inx=Person,outx=Person,tab=person=p,tab=personLibrary=p1,tab=media=m...
+    SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,in=Person,out=Person,tab=person=p,tab=personLibrary=p1,tab=media=m...
       select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
 
 In this case the Boolean named optional feature `SURROUND_QUERY_LIKE_PARTIAL` is set to `true`. For more info please see the Tutorial [[SQLP 1.9.x Changes Tutorial]].
