@@ -1,7 +1,7 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+###The tutorial is updated for SQLP 3.1 and SQLMEP 2.5
 
 ###Introduction
-The new features of the SQL Processor Eclipse Plugin (SQLEP) version 1.2.0 are
+The more advanced feature of the SQLMOP are 
 
 * on the fly database
 * enhanced control directives
@@ -10,9 +10,6 @@ The new features of the SQL Processor Eclipse Plugin (SQLEP) version 1.2.0 are
 * indexes and sorting
 * optimistic locking
 * enhanced POJO generation
-
-The new features of the SQL Processor Eclipse Plugin (SQLEP) version 1.2.1 is
-
 * compound indexes
 
 ###Samples
