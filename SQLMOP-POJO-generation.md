@@ -381,23 +381,25 @@ Sometimes it's necessary to make a joined selection. The result class is going t
 
 Except the POJO `Person` two new POJOs are generated
 
-    pojo PersonLibraryPerson extends Person {
-      personId : java.lang.Long required
-      mediaId : java.lang.Long required
+    #Pojo PersonLibraryPerson extends Person {
+      #Required #Index
+      #Attr Long personId
+      #Required #Index
+      #Attr Long mediaId
     }
-    pojo LibraryPersonLibraryPerson extends PersonLibraryPerson {
-      subscribers : java.util.List <:Subscriber>
+    #Pojo LibraryPersonLibraryPerson extends PersonLibraryPerson {
+      #Attr java.util.List <Subscriber> subscribers
     }
   
 The result POJO has all the attributes from all the tables based on Java inheritance. This feature has one restriction - columns in all tables have to have unique names. In the case it's not true, we can rename the "non unique" columns using the control directive `pojogen-rename-columns`.
 
 ### Methods
-We can model three methods in POJOs as is described in [[SQLEP 1.1.x POJO modelling]]. To force to SQLEP to automatically generate all these methods (or any of them), use
+We can model three methods in POJOs as is described in [[SQLMOP POJO modelling]]. To force to SQLMOP to automatically generate all these methods (or any of them), use
 
     pojogen-generate-methods toString equals hashCode;
 
 ### Interfaces
-All the generated Java classes can be forced to implement required interfaces as is described in [[SQLEP 1.1.x POJO modelling]]. For example to force the SQLEP to generate proper model utilizing interfaces `java.io.Reader` and `java.io.Serializable`, use
+All the generated Java classes can be forced to implement required interfaces as is described in [[SQLMOP POJO modelling]]. For example to force the SQLMOP to generate proper model utilizing interfaces `java.io.Reader` and `java.io.Serializable`, use
 
     pojogen-implements-interfaces java.io.Serializable java.io.Reader;
 
