@@ -27,7 +27,7 @@ Database can be created on the fly using the new control directive `database-ddl
 
 After the IDE restart and opening `definitions.model` and/or `definitions.meta` (or writing `database-is-offline`, saving, `database-is-online` and again saving) the DDL script `hsqldb.ddl` is executed. In the case of HSQLDB the whole database is created on the fly in the memory before any further usage. Next the POJO modelling or any other DB usage can be utilized.
 
-###Control directives
+###META SQL control directives
 There's a new way how to write some control directives, namely
 
 * **in** for dynamic input values identification (input forms)
