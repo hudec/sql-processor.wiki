@@ -8,9 +8,9 @@ The more advanced feature of the SQLMOP are
 * META annotations #EnumInit and #ToInit
 * META annotations #EnumDef and #IsDef
 * META annotations #Index and #EnumIndex
+* Compound indexes
 * META annotation #Version
 * Enhanced POJO generation
-* Compound indexes
 
 ###Samples
 All new features are presented in the samples [[Advances Samples]].
@@ -258,6 +258,20 @@ The enum `Order` is automatically generated for all POJO attributes, which are i
 
 These constant values or enumeration can be in turn used to control the ordering of the SELECT output. To achieve this goal, the META SQL statement should contain the appropriate ordering directives. For more information please see the Tutorial [[SQLMEP META SQL generation]]. In the case the POJOs are generated based on DB model, all attributes have assigned indexes based on DB indexes. 
 
+###Compound indexes
+In the case are compound indexes in DB, the next control directive in `definitions.model` is required to correctly handle them
+
+pojogen-generate-methods index;
+
+For example we have a compound index on top of column FIRST_NAME and LAST_NAME. In this case the model generated is the next one
+
+    #Index(id) #Index(lastName)  #Index(firstName,lastName) ...
+    #Pojo Person {
+      #PrimaryKey
+      #Attr Long id
+      ...
+    }
+
 ###META annotation #Version
 There's a new attribute META annotation `#Version` like in the following POJO snippet
 
@@ -300,17 +314,3 @@ The next control directives related to POJO generation can also be utilized
 * `make-it-final` - all POJOS are generated with the `final` modifier. In this case the next POJO generation skip these final POJOs
 * `version-column` - assigns the name of DB column (= POJO attribute), which can be used for the optimistic locking. For more details please see the tutorial describing META SQL generation.
 * `not-abstract-tables` - suppress POJO to be abstract (for example for any kind of inheritance)
-
-###Compound indexes
-In the case are compound indexes in DB, the next control directive in `definitions.model` is required to correctly handle them
-
-pojogen-generate-methods index;
-
-For example we have a compound index on top of column FIRST_NAME and LAST_NAME. In this case the model generated is the next one
-
-    #Index(id) #Index(lastName)  #Index(firstName,lastName) ...
-    #Pojo Person {
-      #PrimaryKey
-      #Attr Long id
-      ...
-    }
