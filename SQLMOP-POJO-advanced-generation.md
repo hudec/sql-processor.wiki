@@ -7,7 +7,7 @@ The more advanced feature of the SQLMOP are
 * META SQL control directives
 * META annotations #EnumInit and #ToInit
 * META annotations #EnumDef and #IsDef
-* indexes and sorting
+* META annotations #Index and #EnumIndex
 * optimistic locking
 * enhanced POJO generation
 * compound indexes
@@ -78,7 +78,7 @@ In the META SQL header there can be specified also an optional feature, which is
 In this case the Boolean named optional feature `SURROUND_QUERY_LIKE_PARTIAL` is set to `true`. For more info please see the Tutorial [[SQLP 1.9.x Changes Tutorial]].
 
 ###META annotations #EnumInit and #ToInit
-There is a new META annotation `#EnumInit` in POJO models, like in the POJO `Person` in the following example:
+There is a new attribute META annotation `#EnumInit` in POJO models, like in the POJO `Person` in the following example:
 
     #EnumInit
     #Attr java.util.List <Contact> contacts
@@ -95,7 +95,7 @@ The enum `Association` is automatically generated for all POJO associations (man
   
     pojogen-generate-methods enumInit;
   
-Another alternative is to have the META annotation `#ToInit`, as can be seen in [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/pojo.model]]:
+Another alternative is to have the attribute META annotation `#ToInit`, as can be seen in [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/pojo.model]]:
 
     #ToInit
     #Attr java.util.List <Contact> contacts
@@ -130,7 +130,7 @@ It can be activated like in the following snippet
     Person p = personDao.get(person);
 
 ###META annotations #EnumDef and #IsDef
-There is a new META annotation `#EnumDef` in POJO models, like in the POJO `Person` in the following example:
+There is a new attribute META annotation `#EnumDef` in POJO models, like in the POJO `Person` in the following example:
 
     #EnumDef
     #Attr java.util.Date dateOfBirth
@@ -149,7 +149,7 @@ The enum `Attribute` is automatically generated for all POJO attributes, which c
   
     pojogen-generate-methods enumDef;
   
-Another alternative is to have the META annotation `isDef`, as can be seen in [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/pojo.qry]]:
+Another alternative is to have the attribute META annotation `#IsDef`, as can be seen in [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/pojo.model]]:
 
     #IsDef
     #Attr java.util.Date dateOfBirth
@@ -189,26 +189,46 @@ The same is true for the attributes `lastName` and `dateOfBirth`. It can be acti
     person.setNull(Person.Attribute.ssn);
     int count = personDao.update(person);
 
-###Indexes
-There's a new attribute postfix `index` like in the following POJO snippet
+###META annotations #Index and #EnumIndex
+There's a new attribute META annotation `#Index` like in the following POJO snippet
 
-    final pojo Person serializable 1  {
-      id : java.lang.Long primaryKey index 1
-      firstName : java.lang.String required
-      lastName : java.lang.String required index 2
-      dateOfBirth : java.util.Date
+    #Pojo Person {
+      #PrimaryKey #Index
+      #Attr Long id
+      #Required
+      #Attr String firstName
+      #Required #Index
+      #Attr String lastName
+      #IsDef
+      #Attr java.util.Date dateOfBirth
       ...
     }
 
 In this case the following constant values are created in the `Person` class
 
     public class Person extends BaseModelImpl implements Serializable {
-      public static final int ORDER_BY_ID = 1;
-      public static final int ORDER_BY_LAST_NAME = 2;
+      public final static String ORDER_BY_ID = "ID";
+      public final static String ORDER_BY_LAST_NAME = "LAST_NAME";
       ...
     }
 
-This constant values can be in turn used to control the ordering of the SELECT output. To achieve this goal, the META SQL statement should contain the appropriate ordering directives. For more information please see the Tutorial [[SQLEP 1.2.x META SQL generation]]. In the case the POJOs are generated based on DB model, all attributes have assigned indexes based on DB indexes. 
+Another alternative is to have the attribute META annotation `#EnumIndex`, as can be seen in [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/pojo.model]]:
+
+    #Pojo Person {
+      #PrimaryKey #EnumIndex
+      #Attr Long id
+      #Required
+      #Attr String firstName
+      #Required #EnumIndex
+      #Attr String lastName
+      #IsDef
+      #Attr java.util.Date dateOfBirth
+      ...
+    }
+
+These constant values can be in turn used to control the ordering of the SELECT output. To achieve this goal, the META SQL statement should contain the appropriate ordering directives. For more information please see the Tutorial [[SQLEP 1.2.x META SQL generation]]. In the case the POJOs are generated based on DB model, all attributes have assigned indexes based on DB indexes. 
+
+
 
 ###Optimistic locking
 There's a new attribute postfix `optLock` like in the following POJO snippet
