@@ -314,3 +314,5 @@ The next control directives related to POJO generation can also be utilized
 * `make-it-final` - all POJOS are generated with the `final` modifier. In this case the next POJO generation skip these final POJOs
 * `version-column` - assigns the name of DB column (= POJO attribute), which can be used for the optimistic locking. For more details please see the tutorial describing META SQL generation.
 * `not-abstract-tables` - suppress POJO to be abstract (for example for any kind of inheritance)
+* `database-index-types num1,num2,...` - in this case in the generated POJOs and META SQL statements (based on DB) there are indexes related artifacts of types num1,num2,.... For more information please see [[http://docs.oracle.com/javase/6/docs/api/java/sql/DatabaseMetaData.html#getIndexInfo%28java.lang.String,%20java.lang.String,%20java.lang.String,%20boolean,%20boolean%29]]. The standard processed types are 1 and 3.
+
