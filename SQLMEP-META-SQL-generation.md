@@ -157,48 +157,47 @@ For example there are the next indexes in table `PERSON`
 
 * primary key `ID`
 * for column `LAST_NAME`
+* for columns `FIRST_NAME` and `LAST_NAME`
 
 In the case there is a control directive
 
-    pojogen-generate-methods index=;
+    pojogen-generate-methods index;
 
 the generated POJO `Person` contains the following snippet 
 
-    final pojo Person serializable 1  {
-      id : java.lang.Long primaryKey
-      firstName : java.lang.String required
-      lastName : java.lang.String required
+    #Serializable(1) #Index(id) #Index(lastName) #Index(lastName,firstName) ...
+    #Pojo Person {
+      #PrimaryKey
+      #Attr Long id
       ...
-      index=1 ::: id
-      index=2 ::: lastName firstName
-      index=3 ::: lastName
     }
 
 otherwise the generated POJO `Person` contains the following snippet 
 
-    final pojo Person serializable 1  {
-      id : java.lang.Long primaryKey index 1
-      firstName : java.lang.String required
-      lastName : java.lang.String required index 2
-      dateOfBirth : java.util.Date
+    #Serializable(1) ...
+    #Pojo Person {
+      #PrimaryKey #Index
+      #Attr Long id
       ...
     }
 
 The created class `Person` contains the following snippet 
 
-    public class Person extends BaseModelImpl implements Serializable {
-      public static final int ORDER_BY_ID = 1;
-      public static final int ORDER_BY_LAST_NAME_FIRST_NAME = 2;
-      public static final int ORDER_BY_LAST_NAME = 3;
+    public class Person implements Serializable {
+      public final static String ORDER_BY_ID = "ID";
+      public final static String ORDER_BY_LAST_NAME = "LAST_NAME";
+      public final static String ORDER_BY_LAST_NAME_FIRST_NAME = "LAST_NAME_FIRST_NAME";
       ...
     }
 
 or
 
-    public class Person extends BaseModelImpl implements Serializable {
-      public static final int ORDER_BY_ID = 1;
-      public static final int ORDER_BY_LAST_NAME = 2;
-      ...
+    public class Person implements Serializable {
+      public enum Order {
+        ID,
+        LAST_NAME,
+        LAST_NAME_FIRST_NAME
+      }
     }
 
 The generated SELECT META SQL query contains the following snippet 
