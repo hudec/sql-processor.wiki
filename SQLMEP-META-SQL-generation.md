@@ -119,7 +119,7 @@ In this case one of the following statement is generated for the table `CONTACT`
     ;
 
 ###Final statements
-The statement can be assigned using the `final=` in the META SQL statement header (described in [[SQLEP 1.2.x Changes Tutorial]]). This is an indicator for the META SQL generator to not overwrite this statement in the next `metagen` template usage. To force SQLMEP to mark all generated statements as final, we can use
+The statement can be assigned using the `final=` in the META SQL statement header (described in [[SQLMEM META SQL generation]]). This is an indicator for the META SQL generator to not overwrite this statement in the next `metagen` template usage. To force SQLMEP to mark all generated statements as final, we can use
 
     metagen-make-it-final;
 
