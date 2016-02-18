@@ -208,21 +208,9 @@ The generated SELECT META SQL query contains the following snippet
       {= where
         ...
       }
-      {#1 order by %p.ID }
-      {#2 order by %p.LAST_NAME, %p.FIRST_NAME }
-      {#3 order by %p.LAST_NAME }
-    ;
-
-or
-
-    SELECT_PERSON(QRY,final=,in=Person,out=Person,tab=person=p,tab=personLibrary=p1,...)=
-      select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
-      from %%PERSON p
-      {= where
-        ...
-      }
-      {#1 order by %p.ID }
-      {#2 order by %p.LAST_NAME }
+      {#ID order by %p.ID }
+      {#LAST_NAME_FIRST_NAME order by %p.LAST_NAME, %p.FIRST_NAME }
+      {#LAST_NAME order by %p.LAST_NAME }
     ;
 
 To obtain the list of people sorted in descending order based on the last name, we can use
@@ -231,7 +219,7 @@ To obtain the list of people sorted in descending order based on the last name, 
       list = personDao.list(person, new SqlStandardControl().setDescOrder(Person.ORDER_BY_ID));
 
 ###Optimistic locking
-In the case in the `definitions.qry` there is a control directive
+In the case in the `definitions.meta` there is a control directive
 
     pojogen-version-column VERSION;
 
