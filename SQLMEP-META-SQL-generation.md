@@ -89,7 +89,7 @@ For not supported databases the identity SELECT definition should be defined in 
 In this case the following statement is generated for the table `PERSON`:
 
     INSERT_PERSON(CRUD,final=,in=Person,out=Person,tab=person)=
-      insert into %%PERSON (%FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
+      insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
       {= values (:id(idsel=IDSEL1), :firstName, :lastName, :dateOfBirth, :ssn) }
     ;
 
@@ -103,7 +103,7 @@ For supported databases we can have the default identity name `IDSEL` directly i
 There's a new approach based on ID generators, which unify both sequences and identities. For more info please see [[SQLMEP META SQL advanced generation]].
 
 ###META Types
-META types are described in [[Input values]] or [[Output values]]. To force SQLEP to use META type for some table and column, we can use
+META types are described in [[Input values]] or [[Output values]]. To force SQLMEP to use META type for some table and column, we can use
 
     metagen-column-meta-type CONTACT PHONE_NUMBER->phone;
 
@@ -114,12 +114,12 @@ This can be described also for the statement and column, like in the following s
 In this case one of the following statement is generated for the table `CONTACT`:
 
     INSERT_CONTACT(CRUD,final=,in=Contact,out=Contact,tab=contact)=
-      insert into %%CONTACT (%PERSON_ID, %ADDRESS, %PHONE_NUMBER)
-      {= values (:id(idsel=SEL1), :person.id, :address, :phoneNumber(type=phone)) }
+      insert into %%CONTACT (%ID, %PERSON_ID, %ADDRESS, %PHONE_NUMBER)
+      {= values (:id(idsel=IDSEL), :person.id, :address, :phoneNumber(type=phone)) }
     ;
 
 ###Final statements
-The statement can be assigned using the `final=` in the META SQL statement header (described in [[SQLEP 1.2.x Changes Tutorial]]). This is an indicator for the META SQL generator to not overwrite this statement in the next `metagen` template usage. To force SQLEP to mark all generated statements as final, we can use
+The statement can be assigned using the `final=` in the META SQL statement header (described in [[SQLEP 1.2.x Changes Tutorial]]). This is an indicator for the META SQL generator to not overwrite this statement in the next `metagen` template usage. To force SQLMEP to mark all generated statements as final, we can use
 
     metagen-make-it-final;
 
