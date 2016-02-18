@@ -45,7 +45,6 @@
     - [SQLMEP META SQL generation](https://github.com/hudec/sql-processor/wiki/SQLMEP-META-SQL-generation)
     - [SQLMOP DAO modelling](https://github.com/hudec/sql-processor/wiki/SQLMOP-DAO-modelling)
     - [SQLMOP DAO generation](https://github.com/hudec/sql-processor/wiki/SQLMOP-DAO-generation)
-    - [SQLEP 1.3.1 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLEP-1.3.1-Tutorial)
 
     - [SQLP 2.1 and SQLEP 1.4 Tut.](https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial)
     - [SQLP 2.1.1 and SQLEP 1.5 Tut.](https://github.com/hudec/sql-processor/wiki/SQLP-2.1.1-and-SQLEP-1.5-Tutorial)
