@@ -1,65 +1,68 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+###The tutorial is updated for SQLP 3.1 and SQLMOP 2.5
 
-###Introduction
-The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.2.0 are
+##Introduction
+The SQL Processor Eclipse Model plugin (SQLMOP) enables
 
+* DAO model generation based on DB model
 * DAO modelling and source code generation
-* DAO layer generation based on DB model
 
-The new features of the SQL Processor Eclipse plugin (SQLEP) version 1.2.1 is
-
-* SqlSession as an optional parameter for all generated DAO
-
-###Samples
-All new features are presented in the samples [[Advances Samples]].
-
-###Control directives location
-The best approach is to put all new control directives into a separate file `dao.qry`. It has to be located alongside the `statements.qry` (contains the runtime SQLP artifacts), `definitions.qry` (contains the control artifacts described in the tutorial [[SQLEP 1.1.x Basic Tutorial]]) and `pojo.qry` (contains the POJO model described in the tutorial [[SQLEP 1.1.x POJO modelling]]):
+It works in a very simple fashion. After the installation every file with the extension `model` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
 
 [[plugin12-dao.png]]
 
+The best approach is to use the next files  
+
+* `definitions.model` for SQLMOP contains only artifacts (**control artifacts**), which are used by the SQLMOP itself. In fact they are control directives, which help the Eclipse plugins to generate the POJO model from DB.
+* `dao.model` contains the DAO model itself. It is based on the [Xtext](http://www.eclipse.org/Xtext/) and offers all its advanced features, like syntax colloring, code completion, outline, validation and so on. Based on this file the Java classes are generated.
+
 ##DAO modelling and source code generation
-The SQLEP enables DAO definition using the Xtext grammar, like in the following snippet from the `dao.qry`:
+The SQLEP enables DAO definition using the Xtext grammar, like in the following snippet from the `dao.model`:
 
     package org.sqlproc.sample.simple.dao {
 
-      final dao LibraryDao :: Library {
-        scaffold
+      #CRUD(org.sqlproc.sample.simple.model.Library) #Query(org.sqlproc.sample.simple.model.Library)
+        #Dao LibraryDao {
       }
     }
 
-After saving the `dao.qry` - the DAO `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao`:
+After saving the `dao.model` - the DAO `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao`:
 
-    package org.sqlproc.sample.simple.dao;
+package org.sqlproc.sample.simple.dao;
 
-    import java.util.HashMap;
-    // other imports
+    import java.util.List;
+    ...
 
+    @SuppressWarnings("all")
     public class LibraryDao {
-      protected final Logger logger = LoggerFactory.getLogger(getClass());
-
-      private SqlEngineFactory sqlEngineFactory;
-      private SqlSessionFactory sqlSessionFactory;
-    	
-      public LibraryDao(SqlEngineFactory sqlEngineFactory, SqlSessionFactory sqlSessionFactory) {
+      protected final Logger logger = org.slf4j.LoggerFactory.getLogger(getClass());
+  
+      public LibraryDao() {
+      }
+  
+      public LibraryDao(final SqlEngineFactory sqlEngineFactory) {
+        this.sqlEngineFactory = sqlEngineFactory;
+      }
+  
+      public LibraryDao(final SqlEngineFactory sqlEngineFactory, final SqlSessionFactory sqlSessionFactory) {
         this.sqlEngineFactory = sqlEngineFactory;
         this.sqlSessionFactory = sqlSessionFactory;
       }
   
+      protected SqlEngineFactory sqlEngineFactory;
+      protected SqlSessionFactory sqlSessionFactory;
   
-      public Library insert(Library library, SqlControl sqlControl) {
+      public Library insert(final SqlSession sqlSession, final Library library, SqlControl sqlControl) {
         if (logger.isTraceEnabled()) {
-          logger.trace("insert library: " + library + " " + sqlControl);
+          logger.trace("sql insert library: " + library + " " + sqlControl);
         }
-        SqlCrudEngine sqlInsertLibrary = sqlEngineFactory.getCheckedCrudEngine("INSERT_LIBRARY");
-        int count = sqlInsertLibrary.insert(sqlSessionFactory.getSqlSession(), library);
+        org.sqlproc.engine.SqlCrudEngine sqlInsertLibrary = sqlEngineFactory.getCheckedCrudEngine("INSERT_LIBRARY");
+        int count = sqlInsertLibrary.insert(sqlSession, library, sqlControl);
         if (logger.isTraceEnabled()) {
-          logger.trace("insert library result: " + count + " " + library);
+          logger.trace("sql insert library result: " + count + " " + library);
         }
         return (count > 0) ? library : null;
       }
-
-      // other methods
+      ...
     }
 
 To force this feature in the IDE, the project has to be imported with the following snippet in the `pom.xml`:
