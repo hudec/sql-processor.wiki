@@ -71,7 +71,7 @@ For supported databases we can have the sequence name directly in META SQL
       {= values (:id(seq=SIMPLE_SEQUENCE), :firstName, :lastName, :dateOfBirth, :ssn) }
     ;
 
-There's a new approach based on ID generators, which unify both sequences and identities. For more info please see [SQLMEP META SQL advanced generation].
+There's a new approach based on ID generators, which unify both sequences and identities. For more info please see [[SQLMEP META SQL advanced generation]].
 
 ###Identities
 In some databases like HSQLDB, the identities (auto-generated identity columns) should/can be utilized in the INSERT statements. We must tell to SQLEP to use the identities, like in the following snippet
