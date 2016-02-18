@@ -113,20 +113,17 @@ In the previous example the package `org.sqlproc.sample.simple.model.impl` has a
 ###DAOs
 Inside the package there are DAOs' definitions
 
-      dao LibraryDao :: Library {
-        ...
+      #Dao LibraryDao {
       }
 
-      dao MovieDao :: Movie {
-        ...
+      #Dao MovieDao {
       }
 
-After the keyword `dao` there's a DAO name and the related POJO name. DAO can be accompanied with the modifiers
+All keywords that start with `#` are META annotations. The `#Dao` is label for the DAO itself. DAO can be accompanied with the modifiers (another META annotations) or keywords 
 
 * prefix `abstract` - the result Java class is abstract
 * prefix `final` - the DAO definition won't be overwritten in the case the DAOs are generated from DB model
 * postfix `extends AnotherDao` - the result Java class extends AnotherDao class
-* postfix `serializable someNumber` - the result Java class is serializable with the specific value of serialVersionUID
 
 All the generated Java classes can be forced to implement required interfaces. It can be done as in the following example
 
@@ -144,8 +141,8 @@ All the generated Java classes can be forced to extend one Java class. It can be
 
       extends org.sqlproc.sample.simple.dao.impl.BaseDaoImpl
 
-      dao LibraryDao :: Library {
-        ...
+      #Dao LibraryDao {
+      }
     }
 
 ###Methods
