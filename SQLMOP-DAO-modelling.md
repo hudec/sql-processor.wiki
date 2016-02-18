@@ -159,7 +159,7 @@ The next CRUD methods are generated (there's only a list with most complex metho
 * public int update(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
 * public int delete(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
 
-###Select
+###SELECT
 The META annotation `#Query` is used to trigger the DAO SELECT methods generation. It parameter is a complete POJO name, like in the next code snippet
 
     #Query(org.sqlproc.sample.simple.model.Library)
@@ -175,14 +175,13 @@ The next SELECT methods are generated (there's only a list with most complex met
 ###Inheritance
 In the case of any kind of supported POJO inheritance, there should be an indicator, which class have to be created as the result of the SQL statement execution. For the following snippet
 
-    dao PaymentDao :: Payment {
-      scaffold
-      billingDetails ::: BA ::BankAccount CC ::CreditCard
+    #InheritanceHandler(billingDetails,"BA"=org.sqlproc.sample.simple.model.BankAccount,"CC"=org.sqlproc.sample.simple.model.CreditCard) ...
+    #Dao PaymentDao {
     }
 
 the next code is created
 
-    public List<Payment> list(Payment payment, SqlControl sqlControl) {
+    public List<Payment> list(SqlSession sqlSession, Payment payment, SqlControl sqlControl) {
       ...
       sqlControl = getMoreResultClasses(payment, sqlControl);
       List<Payment> paymentList = sqlEnginePayment.query(sqlSessionFactory.getSqlSession(), Payment.class, payment, sqlControl);
