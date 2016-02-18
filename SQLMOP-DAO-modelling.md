@@ -145,25 +145,22 @@ All the generated Java classes can be forced to extend one Java class. It can be
       }
     }
 
-###Methods
-Inside the DAO there's an indicator `scaffold` (in this version of the SQLEP not required), that the basic methods have to be created
+###CRUD
+The META annotation `#CRUD` is used to trigger the DAO CRUD methods generation. It parameter is complete POJO name, like in the next code snippet
 
-    final dao LibraryDao :: Library {
-      scaffold
+    #CRUD(org.sqlproc.sample.simple.model.Library)
+    #Dao LibraryDao {
     }
 
-In generated code the following scaffold methods are created
+The next CRUD methods are generated (there's only a list with most complex method parameters)
 
-* public Pojo insert(Pojo pojo, SqlControl sqlControl)
-* public Pojo insert(Pojo pojo)
-* public Pojo get(Pojo pojo, SqlControl sqlControl)
-* public Pojo get(Pojo pojo)
-* public int update(Pojo pojo, SqlControl sqlControl)
-* public int update(Pojo pojo)
-* public int delete(Pojo pojo, SqlControl sqlControl)
-* public int delete(Pojo pojo)
-* public List&lt;Pojo&gt; list(Pojo pojo, SqlControl sqlControl)
-* public List&lt;Pojo&gt; list(Pojo pojo)
+* public Pojo insert(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
+* public Pojo get(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
+* public int update(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
+* public int delete(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
+* public List&lt;Pojo&gt; list(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
+* public int query(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl, SqlRowProcessor<&lt;Pojo&gt;> sqlRowProcessor)
+* public int count(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
 
 It means, that for every CRUD and SELECT statements there are a couple of methods. In the case the POJOs, META SQL statements and DAOs are generated based on DB model, all generated artifacts are created in a compatible fashion.
 
