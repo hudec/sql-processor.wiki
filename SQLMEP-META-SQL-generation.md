@@ -235,16 +235,16 @@ where `VERSION` is the DB column name, the generated UPDATE and DELETE META SQL 
         { ,%VERSION = %VERSION + 1 }
       }
       {= where
-        {& %ID = :id(notnull) }
-        {& %VERSION = :version(notnull) }
+        {& %ID = :id(!empty) }
+        {& %VERSION = :version(!empty) }
       }
     ;
 
     DELETE_PERSON(CRUD,final=,in=Person,out=Person,tab=person)=
       delete from %%PERSON
       {= where
-        {& %ID = :id(notnull) }
-        {& %VERSION = :version(notnull) }
+        {& %ID = :id(!empty) }
+        {& %VERSION = :version(!empty) }
       }
     ;
 
