@@ -1,15 +1,12 @@
 ###The tutorial is updated for SQLP 3.1 and SQLMEP 2.5
 
-###Samples
-All new features are presented in the samples [[Advances Samples]].
-
 ###Notice
 **All generated artefacts (POJO, META SQL, DAO) are created in a compatible fashion. For any generator to produce correct code, first the file `definitions.meta` and/or `definitions.model` should be opened in IDE. The best approach is to have `definitions.model` as a symbolic link to `definitions.meta`.** 
 
 ##META SQL generation based on DB model
 The next feature of the SQLMEP is the ability to generate the META SQL statements based on DB layout. It can significantly help to improve coding efficiency. The generated SQL can be taken as the first step in a new project, mainly for CRUD statements. Later the generated statements can be manually overwritten and improved.
 
-The usage is rather simple. Let's have the following control directives in the `definitions.meta/model`, as is described in [[SQLMOP POJO advanced generation]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]]):
+The usage is rather simple. Let's have the following control directives in the `definitions.meta/model`, as is described in [[SQLMOP POJO advanced generation]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]]):
 
     database-is-online;
     database-jdbc-driver org.hsqldb.jdbcDriver;
