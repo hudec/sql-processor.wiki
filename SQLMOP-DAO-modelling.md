@@ -146,7 +146,7 @@ All the generated Java classes can be forced to extend one Java class. It can be
     }
 
 ###CRUD
-The META annotation `#CRUD` is used to trigger the DAO CRUD methods generation. It parameter is complete POJO name, like in the next code snippet
+The META annotation `#CRUD` is used to trigger the DAO CRUD methods generation. It parameter is a complete POJO name, like in the next code snippet
 
     #CRUD(org.sqlproc.sample.simple.model.Library)
     #Dao LibraryDao {
@@ -158,11 +158,19 @@ The next CRUD methods are generated (there's only a list with most complex metho
 * public Pojo get(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
 * public int update(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
 * public int delete(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
-* public List&lt;Pojo&gt; list(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
-* public int query(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl, SqlRowProcessor<&lt;Pojo&gt;> sqlRowProcessor)
-* public int count(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
 
-It means, that for every CRUD and SELECT statements there are a couple of methods. In the case the POJOs, META SQL statements and DAOs are generated based on DB model, all generated artifacts are created in a compatible fashion.
+###Select
+The META annotation `#Query` is used to trigger the DAO SELECT methods generation. It parameter is a complete POJO name, like in the next code snippet
+
+    #Query(org.sqlproc.sample.simple.model.Library)
+    #Dao LibraryDao {
+    }
+
+The next SELECT methods are generated (there's only a list with most complex method parameters)
+
+* public List&lt;Pojo&gt; list(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
+* public int query(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl, SqlRowProcessor&lt;Pojo&gt; sqlRowProcessor)
+* public int count(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
 
 ###Inheritance
 In the case of any kind of supported POJO inheritance, there should be an indicator, which class have to be created as the result of the SQL statement execution. For the following snippet
