@@ -1,32 +1,32 @@
-###The tutorial is updated for SQLP 2 and SQLEP 1.3
+###The tutorial is updated for SQLP 3.1 and SQLMEP 2.5
 
 ###Samples
 All new features are presented in the samples [[Advances Samples]].
 
-###Important
+###Notice
 **All generated artefacts (POJO, META SQL, DAO) are created in a compatible fashion. For any generator to produce correct code, first the file `definitions.meta` and/or `definitions.model` should be opened in IDE.**
 
 ##META SQL generation based on DB model
 The next feature of the SQLMEP is the ability to generate the META SQL statements based on DB layout. It can significantly help to improve coding efficiency. The generated SQL can be taken as the first step in a new project, mainly for CRUD statements. Later the generated statements can be manually overwritten and improved.
 
-The usage is rather simple. Let's have the following control directives in the `definitions.meta`, as is described in [[SQLEP 1.2.x Changes Tutorial]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]]):
+The usage is rather simple. Let's have the following control directives in the `definitions.meta`, as is described in [[SQLMOP POJO advanced generation]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]]):
 
     database-is-online;
     database-jdbc-driver org.hsqldb.jdbcDriver;
     database-has-url jdbc:hsqldb:mem:sqlproc;
     database-login-username sa;
     database-login-password "";
-    database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.qry
+    database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.meta
 
-Next the template `tables` should be used to generate the following snippet in `definitions.qry` (it's described in [[SQLEP 1.1.x Basic Tutorial]]):
+Next the template `tables` should be used to generate the following snippet in `definitions.meta` (it's described in [[SQLMEP Basic Tutorial]]):
 
     table person PERSON;
     table personLibrary PERSON_LIBRARY;
     ...
 
-As a further step the POJOs should be generated. The steps are described in [[SQLEP 1.1.x POJO generation]].
+As a further step the POJOs should be generated. The steps are described in [[SQLMOP POJO generation]].
 
-As a final step the META SQL statements can be generated. There are several control directives `metagen-...`, which are devoted to this process. The initial content of the `statements.qry` can be for example
+As a final step the META SQL statements can be generated. There are several control directives `metagen-...`, which are devoted to this process. The initial content of the `statements.meta` can be for example
 
     SEQ1(OPT)=call NEXT VALUE FOR HIBERNATE_SEQUENCE;
     SEL1(OPT)=call identity(); 
