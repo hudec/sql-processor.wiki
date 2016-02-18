@@ -100,6 +100,8 @@ For supported databases we can have the default identity name `IDSEL` directly i
       {= values (:id(seq=IDSEL), :firstName, :lastName, :dateOfBirth, :ssn) }
     ;
 
+There's a new approach based on ID generators, which unify both sequences and identities. For more info please see [[SQLMEP META SQL advanced generation]].
+
 ###META Types
 META types are described in [[Input values]] or [[Output values]]. To force SQLEP to use META type for some table and column, we can use
 
