@@ -17,6 +17,8 @@ The usage is rather simple. Let's have the following control directives in the `
     database-login-username sa;
     database-login-password "";
     database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.meta
+    pojogen-generate-wrappers;
+    compress-meta-directives;
 
 Next the template `tables` should be used to generate the following snippet in `definitions.meta` (it's described in [[SQLMEP Basic Tutorial]]):
 
