@@ -4,7 +4,7 @@
 All new features are presented in the samples [[Advances Samples]].
 
 ###Notice
-**All generated artefacts (POJO, META SQL, DAO) are created in a compatible fashion. For any generator to produce correct code, first the file `definitions.meta` and/or `definitions.model` should be opened in IDE. The best approach is to have `definitions.model` a symbolic link to `definitions.meta`.** 
+**All generated artefacts (POJO, META SQL, DAO) are created in a compatible fashion. For any generator to produce correct code, first the file `definitions.meta` and/or `definitions.model` should be opened in IDE. The best approach is to have `definitions.model` as a symbolic link to `definitions.meta`.** 
 
 ##META SQL generation based on DB model
 The next feature of the SQLMEP is the ability to generate the META SQL statements based on DB layout. It can significantly help to improve coding efficiency. The generated SQL can be taken as the first step in a new project, mainly for CRUD statements. Later the generated statements can be manually overwritten and improved.
