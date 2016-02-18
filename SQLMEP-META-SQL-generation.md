@@ -26,9 +26,8 @@ Next the template `tables` should be used to generate the following snippet in `
     table personLibrary PERSON_LIBRARY;
     ...
 
-As a further step the POJOs should be generated. The steps are described in [[SQLMOP POJO generation]].
-
-Next the template `pojos` should be used to generate the following snippet in `definitions.meta/model`:
+As a further step the POJOs should be generated. The steps are described in [[SQLMOP POJO generation]]. 
+Now the template `pojos` should be used to generate the following snippet in `definitions.meta/model`:
 
     pojo Person org.sqlproc.sample.simple.model.Person;
     pojo PersonLibrary org.sqlproc.sample.simple.model.PersonLibrary;
