@@ -53,9 +53,9 @@ or
 
     metagen-table-sequence SEQ1 PERSON;
 
-The sequence definition should be of course defined in the `statements.qry`, like in the following snippet
+For not supported databases the sequence definition should be of course defined in the `statements.meta`, like in the following snippet (there should be sequence `SIMPLE_SEQUENCE` in DB)
 
-    SEQ1(OPT)=select RUIAN_SEQUENCE.nextval from dual;
+    SEQ1(OPT)=select SIMPLE_SEQUENCE.nextval from dual;
 
 In this case the following statement is generated for the table `PERSON`:
 
