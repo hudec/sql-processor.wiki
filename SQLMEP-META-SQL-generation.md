@@ -4,23 +4,23 @@
 All new features are presented in the samples [[Advances Samples]].
 
 ###Notice
-**All generated artefacts (POJO, META SQL, DAO) are created in a compatible fashion. For any generator to produce correct code, first the file `definitions.meta` and/or `definitions.model` should be opened in IDE.**
+**All generated artefacts (POJO, META SQL, DAO) are created in a compatible fashion. For any generator to produce correct code, first the file `definitions.meta` and/or `definitions.model` should be opened in IDE. The best approach is to have `definitions.model` a symbolic link to `definitions.meta`.** 
 
 ##META SQL generation based on DB model
 The next feature of the SQLMEP is the ability to generate the META SQL statements based on DB layout. It can significantly help to improve coding efficiency. The generated SQL can be taken as the first step in a new project, mainly for CRUD statements. Later the generated statements can be manually overwritten and improved.
 
-The usage is rather simple. Let's have the following control directives in the `definitions.meta`, as is described in [[SQLMOP POJO advanced generation]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]]):
+The usage is rather simple. Let's have the following control directives in the `definitions.meta/model`, as is described in [[SQLMOP POJO advanced generation]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-crud]]):
 
     database-is-online;
     database-jdbc-driver org.hsqldb.jdbcDriver;
     database-has-url jdbc:hsqldb:mem:sqlproc;
     database-login-username sa;
     database-login-password "";
-    database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.meta
+    database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.meta/model
     pojogen-generate-wrappers;
     compress-meta-directives;
 
-Next the template `tables` should be used to generate the following snippet in `definitions.meta` (it's described in [[SQLMEP Basic Tutorial]]):
+Next the template `tables` should be used to generate the following snippet in `definitions.meta/model` (it's described in [[SQLMEP Basic Tutorial]]):
 
     table person PERSON;
     table personLibrary PERSON_LIBRARY;
@@ -28,13 +28,13 @@ Next the template `tables` should be used to generate the following snippet in `
 
 As a further step the POJOs should be generated. The steps are described in [[SQLMOP POJO generation]].
 
-As a final step the META SQL statements can be generated. There are several control directives `metagen-...`, which are devoted to this process. The initial content of the `statements.meta` can be for example
+Next the template `pojos` should be used to generate the following snippet in `definitions.meta/model`:
 
-    SEQ1(OPT)=call NEXT VALUE FOR HIBERNATE_SEQUENCE;
-    SEL1(OPT)=call identity(); 
+    pojo Person org.sqlproc.sample.simple.model.Person;
+    pojo PersonLibrary org.sqlproc.sample.simple.model.PersonLibrary;
+    ...
 
-
-Put the cursor at the end of this file and press a Ctrl-Space. A content assist is activated and in the popup menu a couple of templates is offered. Select the new advanced template **metagen - Meta SQL generator**. A block of META SQL statements is generated based on the DB layout. For every database table the following artifacts are created
+As a final step the META SQL statements can be generated. There are several control directives `metagen-...`, which are devoted to this process. Put the cursor at the start of file `statements.meta` and press a Ctrl-Space. A content assist is activated and in the popup menu a couple of templates is offered. Select the new advanced template **metagen - Meta SQL generator**. A block of META SQL statements is generated based on the DB layout. For every database table the following artifacts are created
 
 * one INSERT statement
 * one GET statement
@@ -42,7 +42,7 @@ Put the cursor at the end of this file and press a Ctrl-Space. A content assist 
 * one DELETE statement
 * one SELECT query
 
-The sample of generated META SQL statements can be seen in the [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/statements.qry]].
+The sample of generated META SQL statements can be seen in the [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/statements.meta]].
 
 The process of the META SQL statements generation is controlled by the next control directives
 * `pojogen-*`
