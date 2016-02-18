@@ -4,7 +4,7 @@
 
 The advanced feature of the SQLMOP is the ability to generate the POJOs model based on DB layout. It can significantly help to improve coding efficiency. 
 
-The usage is rather simple. Let's have the following control directives in the `definitions.meta` to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]]):
+The usage is rather simple. Let's have the following control directives in the `definitions.meta` to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]]):
 
     database-is-online;
     database-jdbc-driver org.hsqldb.jdbcDriver;
@@ -403,7 +403,7 @@ All the generated Java classes can be forced to implement required interfaces as
 
     pojogen-implements-interfaces java.io.Serializable java.io.Closeable;
 
-The interface java.io.Serializable` is handled in special, as it can be see in the sample [[https://github.com/hudec/sql-processor/tree/master/sql-samples/simple-jdbc-pojo]].
+The interface java.io.Serializable` is handled in special, as it can be see in the sample [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]].
 
 ### Parent POJO
 All the generated Java classes can be forced to extend one Java class as is described in [[SQLMOP POJO modelling]]. For example to force the SQLMOP to generate proper model utilizing Java class `org.sqlproc.sample.simple.model.BasePojo`, use
