@@ -171,7 +171,7 @@ Next example, it can help with the META types proposing their possible values:
 Some types are synonyms for the basic types, for example `bool` is synonym to `boolean`.
 
 ##CRUD templates
-SQLEP has defined 5 CRUD templates for the basic CRUD operations - select, insert, update, optimistic update and delete. 
+SQLMEP has defined 5 CRUD templates for the basic CRUD operations - select, insert, update, optimistic update and delete. 
 
 Here is a simple CRUD example – let's have a database table `PERSON` with the next (ORACLE) layout.
 
@@ -267,7 +267,7 @@ Optimistic update is a special case, where the VERSION column (number) plays an 
     ;
 
 ##Advanced templates
-SQLEP has defined 2 more advanced templates to improve the coding efficiency:
+SQLMEP has defined 2 more advanced templates to improve the coding efficiency:
 
 * **pojos** - it loads the definitions of all POJO classes (the output classes or search forms) on the classpath. To enable the POJOs detection, these classes must be annotated with `org.sqlproc.engine.annotation.Pojo`.
 * **tables** - it loads the definitions of all database tables in the current schema
