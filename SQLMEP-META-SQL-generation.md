@@ -53,16 +53,18 @@ or
 
     metagen-table-sequence SEQ1 PERSON;
 
-For not supported databases the sequence definition should be of course defined in the `statements.meta`, like in the following snippet (there should be sequence `SIMPLE_SEQUENCE` in DB)
+For not supported databases the sequence definition should be defined in the `statements.meta`, like in the following snippet (there should be sequence `SIMPLE_SEQUENCE` in DB)
 
     SEQ1(OPT)=select SIMPLE_SEQUENCE.nextval from dual;
 
 In this case the following statement is generated for the table `PERSON`:
 
-    INSERT_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
+    INSERT_PERSON(CRUD,final=,in=Person,out=Person,tab=person)=
       insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
       {= values (:id(seq=SEQ1), :firstName, :lastName, :dateOfBirth, :ssn) }
     ;
+
+For supported databases we can hev the sequence name directly in META SQL
 
 ###Identities
 In some databases like HSQLDB, the identities (auto-generated identity columns) should/can be utilized in the INSERT statements. We must tell to SQLEP to use the identities, like in the following snippet
@@ -79,7 +81,7 @@ The identity SELECT definition should be of course defined in the `statements.qr
 
 In this case the following statement is generated for the table `PERSON`:
 
-    INSERT_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
+    INSERT_PERSON(CRUD,final=,in=Person,out=Person,tab=person)=
       insert into %%PERSON (%FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
       {= values (:id(idsel=SEL1), :firstName, :lastName, :dateOfBirth, :ssn) }
     ;
@@ -95,7 +97,7 @@ This can be described also for the statement and column, like in the following s
 
 In this case one of the following statement is generated for the table `CONTACT`:
 
-    INSERT_CONTACT(CRUD,final=,inx=Contact,outx=Contact,tab=contact)=
+    INSERT_CONTACT(CRUD,final=,in=Contact,out=Contact,tab=contact)=
       insert into %%CONTACT (%PERSON_ID, %ADDRESS, %PHONE_NUMBER)
       {= values (:id(idsel=SEL1), :person.id, :address, :phoneNumber(type=phone)) }
     ;
@@ -111,7 +113,7 @@ The generated META SQL statements (namely GET and SELECT) automatically contain 
 ###Inheritance
 The generated META SQL statements automatically reflect supported types of inheritance. For the inheritance **table per subclass** described in [[SQLEP 1.1.x POJO generation]] for example for the table `MOVIE` the following GET statement is generated
 
-    GET_MOVIE(CRUD,final=,inx=Movie,outx=Movie,tab=movie=m,tab=media=m1,tab=performer=p)=
+    GET_MOVIE(CRUD,final=,in=Movie,out=Movie,tab=movie=m,tab=media=m1,tab=performer=p)=
       select %m.MEDIA_ID @id(id), %m.URLIMDB @urlimdb, %m.PLAYLENGTH @playlength, %m1.TITLE @title, %m1.AUTHOR @author.id(id)
       ...
       from %%MOVIE m
@@ -120,7 +122,7 @@ The generated META SQL statements automatically reflect supported types of inher
 
 For the inheritance **table per class hierarchy utilizing the discriminator** described in [[SQLEP 1.1.x POJO generation]] for example for the table `BANK_ACCOUNT` the following GET statement is generated
 
-    GET_BANK_ACCOUNT(CRUD,final=,inx=BankAccount,outx=BankAccount,tab=billingDetails=b,tab=subscriber=s)=
+    GET_BANK_ACCOUNT(CRUD,final=,in=BankAccount,out=BankAccount,tab=billingDetails=b,tab=subscriber=s)=
       select %b.BA_ACCOUNT @baAccount, %b.ID @id(id), %b.SUBSCRIBER @subscriber.id(id), %b.TYPE @type
       from %%BILLING_DETAILS b
       ...
@@ -185,7 +187,7 @@ or
 
 The generated SELECT META SQL query contains the following snippet 
 
-    SELECT_PERSON(QRY,final=,inx=Person,outx=Person,tab=person=p,tab=personLibrary=p1,...)=
+    SELECT_PERSON(QRY,final=,in=Person,out=Person,tab=person=p,tab=personLibrary=p1,...)=
       select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
       from %%PERSON p
       {= where
@@ -198,7 +200,7 @@ The generated SELECT META SQL query contains the following snippet
 
 or
 
-    SELECT_PERSON(QRY,final=,inx=Person,outx=Person,tab=person=p,tab=personLibrary=p1,...)=
+    SELECT_PERSON(QRY,final=,in=Person,out=Person,tab=person=p,tab=personLibrary=p1,...)=
       select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
       from %%PERSON p
       {= where
@@ -220,7 +222,7 @@ In the case in the `definitions.qry` there is a control directive
 
 where `VERSION` is the DB column name, the generated UPDATE and DELETE META SQL statements are built in a special fashion. For example in the case the table `PERSON` contains the column `VERSION`, the META SQLs are
 
-    UPDATE_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
+    UPDATE_PERSON(CRUD,final=,in=Person,out=Person,tab=person)=
       update %%PERSON
       {= set
         { ,%FIRST_NAME = :firstName(call=isDef) }
@@ -235,7 +237,7 @@ where `VERSION` is the DB column name, the generated UPDATE and DELETE META SQL 
       }
     ;
 
-    DELETE_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
+    DELETE_PERSON(CRUD,final=,in=Person,out=Person,tab=person)=
       delete from %%PERSON
       {= where
         {& %ID = :id(notnull) }
