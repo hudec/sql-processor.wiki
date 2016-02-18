@@ -64,26 +64,38 @@ In this case the following statement is generated for the table `PERSON`:
       {= values (:id(seq=SEQ1), :firstName, :lastName, :dateOfBirth, :ssn) }
     ;
 
-For supported databases we can hev the sequence name directly in META SQL
+For supported databases we can have the sequence name directly in META SQL
+
+    INSERT_PERSON(CRUD,final=,in=Person,out=Person,tab=person)=
+      insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
+      {= values (:id(seq=SIMPLE_SEQUENCE), :firstName, :lastName, :dateOfBirth, :ssn) }
+    ;
 
 ###Identities
 In some databases like HSQLDB, the identities (auto-generated identity columns) should/can be utilized in the INSERT statements. We must tell to SQLEP to use the identities, like in the following snippet
 
-    metagen-global-identity SEL1;
+    metagen-global-identity IDSEL1;
 
 or 
 
-    metagen-table-identity SEL1 PERSON;
+    metagen-table-identity IDSEL1 PERSON;
 
-The identity SELECT definition should be of course defined in the `statements.qry`, like in the following snippet
+For not supported databases the identity SELECT definition should be defined in the `statements.meta`, like in the following snippet
 
-    SEL1(OPT)=call identity();
+    IDSEL1(OPT)=call identity();
 
 In this case the following statement is generated for the table `PERSON`:
 
     INSERT_PERSON(CRUD,final=,in=Person,out=Person,tab=person)=
       insert into %%PERSON (%FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
-      {= values (:id(idsel=SEL1), :firstName, :lastName, :dateOfBirth, :ssn) }
+      {= values (:id(idsel=IDSEL1), :firstName, :lastName, :dateOfBirth, :ssn) }
+    ;
+
+For supported databases we can have the default identity name `IDSEL` directly in META SQL
+
+    INSERT_PERSON(CRUD,final=,in=Person,out=Person,tab=person)=
+      insert into %%PERSON (%ID, %FIRST_NAME, %LAST_NAME, %DATE_OF_BIRTH, %SSN)
+      {= values (:id(seq=IDSEL), :firstName, :lastName, :dateOfBirth, :ssn) }
     ;
 
 ###META Types
