@@ -24,7 +24,7 @@ The simplest way to install the SQL Processor plugin is to copy the following ja
 
 The dropins directory is located in the STS/Eclipse main directory. For example it can be `~/sts-bundle/sts-3.7.2.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed, please see [[IDE Setup and Coding Standards]]).
 
-This tutorial is based on the sample project [https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model].
+This tutorial is based on the sample project https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model.
 
 ##POJO modelling and source code generation
 The SQLMOP enables POJO definition using the Xtext grammar, like in the following snippet from the `pojo.model`:
