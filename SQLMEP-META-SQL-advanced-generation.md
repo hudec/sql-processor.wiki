@@ -47,7 +47,7 @@ The sequences and identities usage is described in [[https://github.com/hudec/sq
 The updated SQLP is able to handle the sequences and identities automatically, without the necessity to specify the related statements. The main requirement is to define the database type in the runtime, like in the following example
 
     JdbcEngineFactory factory = new JdbcEngineFactory();
-    factory.setMetaFilesNames("statements.qry");
+    factory.setMetaFilesNames("statements.meta");
     factory.setFilter(SqlFeature.HSQLDB);
 
 In this case it's enough to use the real sequence name in the META SQL INSERT statement, like in the next HSQLDB sample
@@ -68,6 +68,7 @@ The supported databases are
 
 *   DB2
 *   HSQLDB
+*   H2
 *   Informix
 *   MS SQL (partially)
 *   MySQL
@@ -77,26 +78,61 @@ The supported databases are
 The excellent examples presenting these features are located at [[https://github.com/hudec/sql-processor/tree/master/simple-samples]].
 
 ###Improved sequences and identities statements generation
-The SQLEP is able to generate the sequences statements (described in [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#sequences]]) or identities statements (described in [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#identities]]).
+The SQLMEP is able to generate the sequences statements or identities statements (described in [[SQLMEP META SQL generation]]).
 There's a new way, how to force these artifacts generation using the control directive 
 
+    metagen-global-sequence SIMPLE_SEQUENCE;
     metagen-generate-sequences;
+
+the result is
+
+    SIMPLE_SEQUENCE(OPT)=call next value for SIMPLE_SEQUENCE;
+
+    INSERT_CONTACT(CRUD,in=Contact,out=Contact,tab=contact)=
+      insert into %%CONTACT (%ID, %PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
+      {= values (:id(seq=SIMPLE_SEQUENCE), :person.id, :type, :address, :phoneNumber, :xNote) }
+    ;
 
 or
 
     metagen-generate-identities;
 
-In this case the SQLEP is trying do the best, and the output can be used as the first step for the next manual optimization.
+the result is
 
-###10 minutes Tutorial update
-The [[10 minutes Tutorial]] is updated. The simple sample set-up is much simple. Also the transition from one database type to another one is very simple. At he same time at [[https://github.com/hudec/sql-processor/tree/master/simple-samples]] you can find the simple samples for the next databases
+    SIMPLE_IDSEL(OPT)=call identity();
 
-* DB2
-* HSQLDB
-* Informix
-* MySQL
-* Oracle
-* PostgreSQ
+    INSERT_CONTACT(CRUD,in=Contact,out=Contact,tab=contact)=
+      insert into %%CONTACT (%PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
+      {= values (:id(idsel=SIMPLE_IDSEL), :person.id, :type, :address, :phoneNumber, :xNote) }
+    ;
+
+We can unify META SQL statementsfor both the sequences or identities, only the modifier is different - `idgen=` or istead of `seq=` or `idsel=`
+
+    metagen-global-sequence SIMPLE_SEQUENCE;
+    metagen-generate-default-idgenerators;
+
+the result is
+
+    IDGEN=SIMPLE_SEQUENCE(OPT)=seq=SIMPLE_SEQUENCE;
+
+    INSERT_CONTACT(CRUD,in=Contact,out=Contact,tab=contact)=
+      insert into %%CONTACT (%ID, %PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
+      {= values (:id(idgen=SIMPLE_SEQUENCE,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
+    ;
+
+or
+
+    metagen-global-identity SIMPLE_IDSEL;
+    metagen-generate-default-idgenerators;
+
+the result is
+
+    IDGEN=SIMPLE_IDSEL(OPT)=idsel;
+
+    INSERT_CONTACT(CRUD,in=Contact,out=Contact,tab=contact)=
+      insert into %%CONTACT (%ID, %PERSON_ID, %TYPE, %ADDRESS, %PHONE_NUMBER, %X_NOTE)
+      {= values (:id(idgen=SIMPLE_IDSEL,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
+    ;
 
 ###Improved META SQL generation
 At [[https://github.com/hudec/sql-processor/wiki/Optional-features#search-based-on-text-fragments]] there's described the usage of **LIKE** in the META SQL statements. The standard fashion, how the SQLEP generates the META SQL statements is the next one
