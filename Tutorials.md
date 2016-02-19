@@ -18,7 +18,6 @@ Before any SQLP/SQLEP usage, the IDE should be prepared  as is described in [[ID
 * [[Advanced Catalog (Spring) Sample]] - a simple web application presents the second level cache usage and the SQL Processor execution statistics 
 
 ###The Reference Guide
-* [[Stacks Tutorial]] - overview of the SQL Processor collaborators (JDBC, Hibernate, Spring)
 * [[Basic META SQL]] -  the META SQL grammar and its usage
 * [[Advanced META SQL]] - more advanced META SQL usage
 * [[Input values]] - the dynamic/static input values and their META types
@@ -28,24 +27,26 @@ Before any SQLP/SQLEP usage, the IDE should be prepared  as is described in [[ID
 * [[Optional features]] - the optional features
 * [[Plugin mechanism]] - the plugins to alter the implementation
 * [[Meta SQL Statements]] - the artifacts definition in the meta statements file
+* [[Stacks Tutorial]] - overview of the SQL Processor collaborators (JDBC, Hibernate, Spring)
 * [[Using the API]] - the primary SQL Processor contracts
 * [[Validation API]] - the API for the input form validation
+* [[Dynamic SQL Statements and JMX API]]
+* [[Common processing cache]]
 * [[Perform a new release]] - HOWTO perform a new SQL Processor release
-* [[SQLP 1.9.x Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
 * [[SQLP Archetypes]] - Maven archetypes to speed up development
 
 ###The Eclipse Plugin (SQLEP) Tutorials
-* [[SQLEP 1.1.x Basic Tutorial]] - it enables smart artifacts definition/writing
-* [[SQLEP 1.1.x POJO modelling]] - POJO modelling and source code generation
-* [[SQLEP 1.1.x POJO generation]] - POJO model generation based on DB model
-* [[SQLEP 1.2.x Changes Tutorial]] - changes and improvements in SQLEP version 1.2.0
-* [[SQLEP 1.2.x META SQL generation]] - META SQL statements generation based on DB model
-* [[SQLEP 1.2.x DAO modelling]] - DAO modelling and source code generation
-* [[SQLEP 1.2.x DAO generation]] - DAO model generation based on DB model
-* [[SQLP 2.0 and SQLEP 1.3 Tutorial]] - new grammars (ANTLR and XText)
-* [[SQLEP 1.3.1 Tutorial]] - extended index generation handling, some fixes
-* [[SQLP 2.1 and SQLEP 1.4 Tutorial]] - improved DatabaseMetaData based directives
-* [[SQLP 2.1.1 and SQLEP 1.5 Tutorial]] - the artifacts generated based on DB procedures and functions
+* [[SQLMEP Basic Tutorial]] - it enables smart artifacts definition/writing
+* [[SQLMOP POJO modelling]] - POJO modelling and Java classes generation
+* [[SQLMOP POJO generation]] - POJO model generation based on DB
+* [[SQLMOP POJO generation II]] - POJO model generation based on DB, II
+* [[SQLMEP META SQL generation]] - META SQL generation based on DB
+* [[SQLMOP DAO modelling]] - DAO modelling and Java classes generation
+* [[SQLMOP DAO generation]] - DAO API generation based on DB
+* [[SQLMEP META SQL generation II]] - META SQL generation based on DB, II
+* [[SQLM*P Functions and Procedures]] - Procedures and function model generation
+
+###Improvements
 * [[SQLP 2.2.0 and SQLEP 1.6 Tutorial]] - the SQL operators, enumerations and annotations
 * [[SQLP 2.2.1 and SQLEP 1.7 Tutorial]] - improved annotations, modifiers and directives
 * [[SQLP 2.2.2 and SQLEP 1.7.1 Tutorial]] - optional features in the statement's execution scope, new SQLEP directives
@@ -54,4 +55,5 @@ Before any SQLP/SQLEP usage, the IDE should be prepared  as is described in [[ID
 * [[SQLEP 1.7.5 Tutorial]] - a possibility to restrict the processed tables list
 * [[SQLEP 1.7.6 Tutorial]] - new templates for definitions.qry
 * [[SQLEP 1.7.7 Tutorial]] - database artefacts upper/lowercase conversion
+* [[SQLP 1.9.x Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
 * [[SQLP 2.2.6 and SQLEP 1.7.8 Tutorial]] - references (REF) to another optional features, MAP based optional features
