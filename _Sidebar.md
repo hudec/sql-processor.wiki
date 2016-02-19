@@ -37,7 +37,7 @@
     - [Common processing cache](https://github.com/hudec/sql-processor/wiki/Common-Processing-Cache)
     - [Perform a new release](https://github.com/hudec/sql-processor/wiki/Perform-a-new-release)
     - [SQLP archetypes](https://github.com/hudec/sql-processor/wiki/SQLP-archetypes)
-- The Eclipse Plugin (SQLEP) Tutorials
+- The Eclipse Plugin Tutorials
     - [SQLMEP Basic Tutorial](https://github.com/hudec/sql-processor/wiki/SQLMEP-Basic-Tutorial)
     - [SQLMOP POJO modelling](https://github.com/hudec/sql-processor/wiki/SQLMOP-POJO-modelling)
     - [SQLMOP POJO generation](https://github.com/hudec/sql-processor/wiki/SQLMOP-POJO-generation)
