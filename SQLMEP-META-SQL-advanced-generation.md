@@ -95,6 +95,7 @@ the result is
 
 or
 
+    metagen-global-identity SIMPLE_IDSEL;
     metagen-generate-identities;
 
 the result is
