@@ -43,7 +43,7 @@ The selection can be a negative one - the tables `LIBRARY` and `MOVIE` are not p
     daogen-ignore-tables LIBRARY MOVIE;
 
 ### Interfaces
-All the generated DAO classes can be forced to implement required interfaces as is described in [[SQLEP 1.2.x DAO modelling]]. For example to force the SQLEP to generate proper DAO utilizing interfaces `org.sqlproc.sample.simple.dao.BaseDao` and `java.io.Serializable`, use in `definitions.model`
+All the generated DAO classes can be forced to implement required interfaces as is described in [[SQLMOP DAO modelling]]. For example to force the SQLMOP to generate proper DAO utilizing interfaces `org.sqlproc.sample.simple.dao.BaseDao` and `java.io.Serializable`, use in `definitions.model`
 
     daogen-implements-interfaces org.sqlproc.sample.simple.dao.BaseDao java.io.Serializable;
 
@@ -70,7 +70,7 @@ the DAO interface `LibraryDao.java` is automatically generated in the directory 
     daogen-implementation-package impl;
 
 ###Final DAOs
-The DAO can be assigned using the `final` in the DAO declaration (described in [[SQLMOP DAO modelling]]). This is an indicator for the DAO generator to not overwrite this class in the next `daogen` template usage. To force SQLEP to mark all generated DAOs as final, we can use
+The DAO can be assigned using the `final` in the DAO declaration (described in [[SQLMOP DAO modelling]]). This is an indicator for the DAO generator to not overwrite this class in the next `daogen` template usage. To force SQLMOP to mark all generated DAOs as final, we can use
 
     daogen-make-it-final;
 
