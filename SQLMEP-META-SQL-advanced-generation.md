@@ -9,7 +9,8 @@ The next new features of the SQLMEP are new control directives devoted to
 * The driver meta info
 * The DatabaseMetaData methods invocation
 * Improved sequences and identities handling
-* the 10 minutes Tutorial update
+* Combine both sequences and identities
+* Generate LIKE in QUERY statemets
 
 ###The catalog filter
 Alongside the control directive `database-active-schema` there's a new control directive `database-in-catalog`. It enables the determination of the catalog as the filter for the database objects selection (for more info please see [[http://docs.oracle.com/javase/6/docs/api/java/sql/DatabaseMetaData.html]]). 
@@ -135,7 +136,10 @@ the result is
       {= values (:id(idgen=SIMPLE_IDSEL,id=ID), :person.id, :type, :address, :phoneNumber, :xNote) }
     ;
 
-###Improved META SQL generation
+###Combine both sequences and identities
+TODO
+
+###Generate LIKE in QUERY statemets
 At [[https://github.com/hudec/sql-processor/wiki/Optional-features#search-based-on-text-fragments]] there's described the usage of **LIKE** in the META SQL statements. The standard fashion, how the SQLEP generates the META SQL statements is the next one
 
 * for all String base values the WHERE part of the generated statement contains the SQL fragment like in the next sample
