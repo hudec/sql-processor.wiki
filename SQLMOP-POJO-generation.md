@@ -409,3 +409,8 @@ The interface java.io.Serializable` is handled in special, as it can be see in t
 All the generated Java classes can be forced to extend one Java class as is described in [[SQLMOP POJO modelling]]. For example to force the SQLMOP to generate proper model utilizing Java class `org.sqlproc.sample.simple.model.BasePojo`, use
 
     pojogen-extends-class org.sqlproc.sample.simple.model.BasePojo;
+
+###Final POJOs
+The POJO can be assigned using the `final` in the DAO declaration (described in [[SQLMOP POJO modelling]]). This is an indicator for the POJO generator to not overwrite this class in the next `pojogen` template usage. To force SQLMOP to mark all generated POJOs as final, we can use
+
+    pojogen-make-it-final;
