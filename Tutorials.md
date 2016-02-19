@@ -44,7 +44,7 @@ Before any SQLP/SQLEP usage, the IDE should be prepared  as is described in [[ID
 * [[SQLMOP DAO modelling]] - DAO modelling and Java classes generation
 * [[SQLMOP DAO generation]] - DAO API generation based on DB
 * [[SQLMEP META SQL generation II]] - META SQL generation based on DB, II
-* [[SQLM*P Functions and Procedures]] - Procedures and function model generation
+* [[SQLMEP SQLMOP Functions and Procedures]] - Procedures and function model generation
 
 ###Improvements
 * [[SQLP 2.2.0 and SQLEP 1.6 Tutorial]] - the SQL operators, enumerations and annotations
