@@ -45,7 +45,7 @@ Before any SQLP/SQLMEP/SQLMOP usage, the IDE should be prepared  as is described
 * [[SQLMEP META SQL generation II]] - META SQL generation based on DB, II
 * [[SQLMEP SQLMOP Functions and Procedures]] - Procedures and function model generation
 
-###Improvements
+###The Improvements
 * [[SQLP 2.2.0 and SQLEP 1.6 Tutorial]] - the SQL operators, enumerations and annotations
 * [[SQLP 2.2.1 and SQLEP 1.7 Tutorial]] - improved annotations, modifiers and directives
 * [[SQLP 2.2.2 and SQLEP 1.7.1 Tutorial]] - optional features in the statement's execution scope, new SQLEP directives
