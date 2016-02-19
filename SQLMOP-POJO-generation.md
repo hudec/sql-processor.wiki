@@ -1,10 +1,9 @@
 ###The tutorial is updated for SQLP 3.1 and SQLMEP 2.5
 
 ##POJO model generation based on DB model
-
 The advanced feature of the SQLMOP is the ability to generate the POJOs model based on DB layout. It can significantly help to improve coding efficiency. 
 
-The usage is rather simple. Let's have the following control directives in the `definitions.meta` to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]]):
+The usage is rather simple. Let's have the following control directives in the `definitions.model` to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]]):
 
     database-is-online;
     database-jdbc-driver org.hsqldb.jdbcDriver;
@@ -13,6 +12,7 @@ The usage is rather simple. Let's have the following control directives in the `
     database-login-password "";
     database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.meta
     pojogen-generate-wrappers; // DB types are not converted to the Java native types 
+    compress-meta-directives;
 
 After the IDE restart (or writing `database-is-offline`, saving, `database-is-online` and again saving) the database is created on the fly in the memory.
 
