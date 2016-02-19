@@ -4,8 +4,8 @@
 - [SQL Processor News](https://github.com/hudec/sql-processor/wiki/SQL-Processor-News)
 - [SQL Processor Eclipse Plugin Home](https://github.com/hudec/sql-processor-eclipse/wiki)
 - [SQL Processor Eclipse Plugin News](https://github.com/hudec/sql-processor-eclipse/wiki/SQL-Processor-Eclipse-Plugin-News)
-- [All the Tutorials](https://github.com/hudec/sql-processor/wiki/Tutorials)
-- [SQLEP Control directives](https://github.com/hudec/sql-processor/wiki/SQLEP-Control-directives)
+- [SQLP and SQLM*P Tutorials](https://github.com/hudec/sql-processor/wiki/Tutorials)
+- [SQLM*P Control directives](https://github.com/hudec/sql-processor/wiki/SQLEP-Control-directives)
 - Basic Tutorials
     - [10 minutes Tutorial](https://github.com/hudec/sql-processor/wiki/10-minutes-tutorial)
     - [Simple Tutorial](https://github.com/hudec/sql-processor/wiki/Simple-Tutorial)
