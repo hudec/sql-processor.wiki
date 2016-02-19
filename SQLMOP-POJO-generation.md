@@ -289,7 +289,7 @@ The table `PERSON_LIBRARY` is typically many-to-many table and represents in fac
       #Attr java.util.List <PersonLibrary> personLibraries
     }
  
-We must tell the SQLEP, that the table `PERSON_LIBRARY` is many-to-many table
+We must tell the SQLMOP, that the table `PERSON_LIBRARY` is many-to-many table
 
     pojogen-table-many-to-many PERSON_LIBRARY ID->MEDIA->LIBRARY;
 
@@ -353,7 +353,7 @@ In the first control directive the table `BOOK` (and so the related POJO `Book`)
 
 You can see, that the POJO `Media` is now abstract, and the POJOs `Book` and `Movie` extends the POJO `Media`.
 
-The second way is to have a table per class hierarchy utilizing the discriminator column and is described in [[More inheritance tutorial]]. Let's use the same tables. Automatically only one POJO `BillingDetails` is generated. To force the SQLEP to model new POJOs for every discriminator value, use
+The second way is to have a table per class hierarchy utilizing the discriminator column and is described in [[More inheritance tutorial]]. Let's use the same tables. Automatically only one POJO `BillingDetails` is generated. To force the SQLMOP to model new POJOs for every discriminator value, use
 
     pojogen-inherit-discriminator BILLING_DETAILS TYPE BA->BANK_ACCOUNT->BA_ACCOUNT CC->CREDIT_CARD->CC_NUMBER;
 
@@ -375,7 +375,7 @@ In this control directive the new table `BANK_ACCOUNT` (and so the related POJO 
 You can see, that the POJO `BillingDetails` is now abstract, and the POJOs `BankAccount` and `CreditCard` extends the POJO `BillingDetails`.
 
 ### Handling SELECT JOIN
-Sometimes it's necessary to make a joined selection. The result class is going to have the columns (=attributes) from all tables used in the related `SELECT JOIN`. Let's say we use three tables in the select: `PERSON`, `PERSON_LIBRARY` and `LIBRARY`. We can force the SQLEP to generated a proper model
+Sometimes it's necessary to make a joined selection. The result class is going to have the columns (=attributes) from all tables used in the related `SELECT JOIN`. Let's say we use three tables in the select: `PERSON`, `PERSON_LIBRARY` and `LIBRARY`. We can force the SQLMOP to generated a proper model
 
     pojogen-join-tables LIBRARY->PERSON_LIBRARY->PERSON;
 
