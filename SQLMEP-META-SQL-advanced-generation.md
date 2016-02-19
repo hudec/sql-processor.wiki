@@ -107,7 +107,7 @@ the result is
       {= values (:id(idsel=SIMPLE_IDSEL), :person.id, :type, :address, :phoneNumber, :xNote) }
     ;
 
-We can unify META SQL statementsfor both the sequences or identities, only the modifier is different - `idgen=` or istead of `seq=` or `idsel=`
+We can unify META SQL statements for both the sequences or identities, only the modifier is different - `idgen=` instead of `seq=` or `idsel=`
 
     metagen-global-sequence SIMPLE_SEQUENCE;
     metagen-generate-default-idgenerators;
