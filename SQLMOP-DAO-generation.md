@@ -26,7 +26,7 @@ As a final step the DAO layer can be generated. There are several control direct
 
 Put the cursor inside the curly brackets and press a Ctrl-Space. A content assist is activated and in the popup menu a couple of templates is offered. Select the new advanced template **daogen - DAO generator**. A block of model code is generated based on the DB layout. For every database table (and so for every POJO) one DAO class is created. For every basic META SQL statement (INSERT, GET, UPDATE, DELETE, SELECT) a couple of methods are created.
 
-The sample of the generated DAO API can be seen in the [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/dao.model]].
+The sample of the generated DAO API can be seen at the [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/dao.model]].
 
 The process of the DAO layer generation is controlled by the next control directives
 
@@ -43,12 +43,12 @@ The selection can be a negative one - the tables `LIBRARY` and `MOVIE` are not p
     daogen-ignore-tables LIBRARY MOVIE;
 
 ### Interfaces
-All the generated DAO classes can be forced to implement required interfaces as is described in [[SQLEP 1.2.x DAO modelling]]. For example to force the SQLEP to generate proper DAO utilizing interfaces `org.sqlproc.sample.simple.dao.BaseDao` and `java.io.Serializable`, use in `definitions.qry`
+All the generated DAO classes can be forced to implement required interfaces as is described in [[SQLEP 1.2.x DAO modelling]]. For example to force the SQLEP to generate proper DAO utilizing interfaces `org.sqlproc.sample.simple.dao.BaseDao` and `java.io.Serializable`, use in `definitions.model`
 
-    daogen-implements-interfaces org.sqlproc.sample.simple.dao.BaseDao java.io.Serializable java.io.Reader;
+    daogen-implements-interfaces org.sqlproc.sample.simple.dao.BaseDao java.io.Serializable;
 
 ### Parent DAO
-All the generated Java classes can be forced to extend one Java class as is described in [[SQLEP 1.2.x DAO modelling]]. For example to force the SQLEP to generate proper DAO utilizing Java class `org.sqlproc.sample.simple.dao.impl.BaseDaoImpl`, use in `definitions.qry`
+All the generated Java classes can be forced to extend one Java class as is described in [[SQLMOP DAO modelling]]. For example to force the SQLMOP to generate proper DAO utilizing Java class `org.sqlproc.sample.simple.dao.impl.BaseDaoImpl`, use in `definitions.model`
 
     daogen-extends-class org.sqlproc.sample.simple.dao.impl.BaseDaoImpl;
 
@@ -56,10 +56,8 @@ All the generated Java classes can be forced to extend one Java class as is desc
 ###Implementation separated from interface
 The correct approach to DAO layer is to have the implementation separated from the interface. For example for the following snippet
 
+    #Implementation(impl)
     package org.sqlproc.sample.simple.dao {
-
-      implementation-package impl
-
       ...
       final dao LibraryDao :: Library {
         scaffold
@@ -67,12 +65,12 @@ The correct approach to DAO layer is to have the implementation separated from t
       ...
     }
 
-the DAO interface `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao` and the DAO implementation `LibraryDaoImpl.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao/impl`. The implementation subdirectory is controlled by the control directive `implementation-package impl`. To force the generator to create this control directive, use in `definitions.qry`
+the DAO interface `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao` and the DAO implementation `LibraryDaoImpl.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao/impl`. The implementation subdirectory is controlled by the control directive `implementation-package impl`. To force the generator to create this control directive, use in `definitions.model`
 
     daogen-implementation-package impl;
 
 ###Final DAOs
-The DAO can be assigned using the `final` in the DAO declaration (described in [[SQLEP 1.2.x DAO modelling]]). This is an indicator for the DAO generator to not overwrite this class in the next `daogen` template usage. To force SQLEP to mark all generated DAOs as final, we can use
+The DAO can be assigned using the `final` in the DAO declaration (described in [[SQLMOP DAO modelling]]). This is an indicator for the DAO generator to not overwrite this class in the next `daogen` template usage. To force SQLEP to mark all generated DAOs as final, we can use
 
     daogen-make-it-final;
 
