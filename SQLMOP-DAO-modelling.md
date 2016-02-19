@@ -204,30 +204,17 @@ For more information regarding inheritance, please see the Tutorials [[Inheritan
 ###Implementation separated from interface
 The correct approach to DAO layer is to have the implementation separated from the interface. For example for the following snippet
 
+    #Implementation(impl)
     package org.sqlproc.sample.simple.dao {
 
-      implementation-package impl
-
       ...
-      final dao LibraryDao :: Library {
-        scaffold
+      #CRUD(org.sqlproc.sample.simple.model.Library) #Query(org.sqlproc.sample.simple.model.Library)
+        #Dao LibraryDao {
       }
       ...
     }
 
-the DAO interface `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao` and the DAO implementation `LibraryDaoImpl.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao/impl`. The implementation subdirectory is controlled by the control directive `implementation-package impl`.
+the DAO interface `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao` and the DAO implementation `LibraryDaoImpl.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao/impl`. The implementation subdirectory is controlled by the control directive `daogen-implementation-package impl`.
 
-###SqlSession as an optional parameter
-All methods in created DAO classes have an alternative with `SqlSession` parameter. For example 
-in `PersonDao` there is
-
-    public List<Payment> list(Payment payment, SqlControl sqlControl)
-
-and also
-
-    public List<Payment> list(SqlSession sqlSession, Payment payment, SqlControl sqlControl)
-
-It enables to share one session for all DAO invocations in one transaction.
- 
 ##DAO generation based on DB model
 Please see [[SQLEP 1.2.x DAO generation]]
