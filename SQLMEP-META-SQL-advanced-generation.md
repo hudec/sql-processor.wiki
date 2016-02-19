@@ -137,10 +137,16 @@ the result is
     ;
 
 ###Combine both sequences and identities
-TODO
+Using positive list (starts with character `+`) and negative list (starts with character `-`) we can combine both sequences and identities, like in the next sample
+
+    metagen-global-identity SIMPLE_IDSEL - PERSON_DETAIL;
+    metagen-table-sequence CONTACT SIMPLE_SEQUENCE;
+    metagen-generate-idgenerators;
+
+In this way, for all tables the identity generator with the name `SIMPLE_IDSEL` is used. Only for the table `CONTACT` the sequence with the name `SIMPLE_SEQUENCE` is used. For the table `PERSON_DETAIL` nor identities nor sequences are used (Naturally, this table is one-to-one to the table `PERSON`).
 
 ###Generate LIKE in QUERY statemets
-At [[https://github.com/hudec/sql-processor/wiki/Optional-features#search-based-on-text-fragments]] there's described the usage of **LIKE** in the META SQL statements. The standard fashion, how the SQLEP generates the META SQL statements is the next one
+At [[https://github.com/hudec/sql-processor/wiki/Optional-features#search-based-on-text-fragments]] there's described the usage of **LIKE** in the META SQL statements. In the standard fashion, how the SQLMEP generates the META SQL statements is the next one
 
 * for all String base values the WHERE part of the generated statement contains the SQL fragment like in the next sample
 
