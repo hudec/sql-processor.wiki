@@ -1,12 +1,14 @@
-###The tutorial is updated for SQLP 2.1+ and SQLEP 1.4+
+###The tutorial is updated for SQLP 3.1 and SQLMEP 2.5
 
 ###Introduction
-The new features of the SQL Processor (SQLP) version 2.1.0 and the SQL Processor Eclipse Plugin (SQLEP) version 1.4.0 are
+The next new features of the SQLMEP are new control directives devoted to
 
-* the extended control directives
-* the direct DatabaseMetaData methods invocation
-* improved sequences and identities handling
-* extended simple samples for all kinds of databases
+* The catalog filter
+* The database type
+* The database meta info
+* The driver meta info
+* The DatabaseMetaData methods invocation
+* Improved sequences and identities handling
 * the 10 minutes Tutorial update
 
 ###The catalog filter
