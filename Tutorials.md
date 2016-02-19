@@ -1,5 +1,5 @@
 ###Important
-Before any SQLP/SQLEP usage, the IDE should be prepared  as is described in [[IDE Setup and Coding Standards]].
+Before any SQLP/SQLMEP/SQLMOP usage, the IDE should be prepared  as is described in [[IDE Setup and Coding Standards]].
 
 ###Basic Tutorials
 * [[10 minutes Tutorial]] - new SQLP 1.9.0 smart features
