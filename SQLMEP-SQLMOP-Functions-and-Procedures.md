@@ -1,7 +1,8 @@
 ###The tutorial is updated for SQLP 3.1 and SQLMOP 2.5
 
 ###Procedures and functions
-The next new features of the SQLMOP is the ability to generate POJOs and DAOs for procedures and functions. 
+The next new features of the SQLMOP is the ability to generate POJOs and DAOs for procedures and functions. First please see the tutorial [[Stored procedures tutorial]].
+
 We can use the advanced template **procedures**, which loads the definitions of all database procedures in the current schema. Let's have the database structure, as is used in the simple sample based for HSQLDB database [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/hsqldb.ddl]]. We should use the next control directives in the `definitions.model`, as is described in [[SQLMEP META SQL generation]], to establish connection to the target database:
 
     database-is-online;
