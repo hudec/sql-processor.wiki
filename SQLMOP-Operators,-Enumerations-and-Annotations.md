@@ -171,7 +171,7 @@ Inside the Enum there are attribute and values definitions. The attribute can be
 
 and the values 
 
-      #Values("F","M","0")
+    #Values(FEMALE = "F",MALE = "M",UNKNOWN = "0")
 
 or
 
@@ -179,7 +179,7 @@ or
 
 and the values 
 
-      #Values(2,1,0)
+    #Values(ABROAD = 2,BUSINESS = 1,HOME = 0)
 
 For every modelled Enum the SQLMOP generates one Java source file. In the runtime the SQLP automatically recognise the enumerations. More info can be found at [[Enumerations]].
 
@@ -197,7 +197,7 @@ Let say we have the next (HSQLDB) DDL
     ;
 The complete DDL can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/hsqldb.ddl]].
 
-The SQLEP automatically recognise these column check constraints. For every such constraint it generates one Enum definition in `pojo.qry`. The name of this enumeration is composed of the table name and the column name. We have only to assign the symbolic name for every enumeration value. This can be done in the following way
+The SQLMOP automatically recognise these column check constraints. For every such constraint it generates one Enum definition in `pojo.model`. The name of this enumeration is composed of the table name and the column name. We have only to assign the symbolic name for every enumeration value. This can be done in the following way
 
     pojogen-rename-columns CONTACT_TYPE I0->HOME I1->BUSSINESS I2->ABROAD; 
     pojogen-rename-columns PERSON_GENDER M->MALE F->FEMALE I0->UNKNOWN; 
@@ -206,23 +206,29 @@ We can utilize of course the content assist using the Ctrl-SPACE.
 
 For the presented DDL the enumeration are generated as it can be seen in the previous paragraph. The POJOs have the enumeration based attributes
 
-    pojo Contact serializable 1 operators {
-      id : java.lang.Long primaryKey index 1
-      type :: ContactType required
+    #Pojo Contact {
+      #PrimaryKey() #Index
+      #Attr Long id
+      #Required
+      #Attr ContactType type
       ...
     }
 
-    pojo Person serializable 1 operators {
-      id : java.lang.Long primaryKey index 1
-      gender :: PersonGender required
+    #Pojo Person {
+      #PrimaryKey() #Index
+      #Attr Long id
+      #Required
+      #Attr PersonGender gender
       ...
     }
 
 This feature is available for the next databases
 
 * DB2
+* H2
 * HSQLDB
 * Informix
+* MSSQL
 * MySQL
 * Oracle
 * PostgreSQL
