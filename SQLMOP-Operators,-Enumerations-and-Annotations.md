@@ -1,7 +1,7 @@
-###The tutorial is updated for SQLP 2.2.0+ and SQLEP 1.6+
+###The tutorial is updated for SQLP 3.1 and SQLMOP 2.5
 
 ###Introduction
-The new features of the SQL Processor (SQLP) version 2.2.0 and the SQL Processor Eclipse Plugin (SQLEP) version 1.6.0 are
+The more advanced feature of the SQLMOP are 
 
 * a new dynamic SQL operator `::=` in the runtime
 * a new static SQL operator `$$=` in the runtime
@@ -45,21 +45,21 @@ the static SQL operator is related to the dynamic input attribute `:type`. In th
  
 The `Op1` can be in fact any identifier. In this case the value of the input attribute `idOp1` is taken.
 
-We can force the SQLEP to generate SQL operators in `SELECT` queries using the next control directive 
+We can force the SQLMEP to generate SQL operators in `SELECT` queries using the next control directive 
 
     metagen-generate-operators;
 
-At the same time we can force the SQLEP to generate special attributes in POJOs for SQL operators using the next control directive
+At the same time we can force the SQLMOP to generate special attributes in POJOs for SQL operators using the next control directive
 
     pojogen-generate-operators Op;
 
-After POJOs generation we can see in `pojo.qry` that new modifier `operators` is used with the value `Op`
+After POJOs generation we can see in `pojo.model` that new modifier `operators` is used with the value `Op`
 
-    pojo Contact serializable 1 operators Op {
-      id : java.lang.Long primaryKey index 1
-      person :: Person required index 2
-      phoneNumber : java.lang.String
-    ...
+    #Operators(Op) #Serializable(1) ...
+    #Pojo Contact {
+        #PrimaryKey() #Index
+        #Attr Long id
+        ...
 
 In the generated JAVA source file we can see, that for every attribute `id`, `firstName` (,...) there are also STRING attributes `idOp`, `firstNameOp`, and so on. The usage in the runtime is rather straightforward
 
@@ -92,13 +92,13 @@ To prevent bloating POJOs with lot of attributes, special Map based attribute ca
 
     pojogen-generate-operators;
 
-After POJOs generation we can see in `pojo.qry` that new modifier `operators` is used 
+After POJOs generation we can see in `pojo.model` that new modifier `operators` is used 
 
-    pojo Contact serializable 1 operators {
-      id : java.lang.Long primaryKey index 1
-      person :: Person required index 2
-      phoneNumber : java.lang.String
-    ...
+    #Operators #Serializable(1) ...
+    #Pojo Contact {
+        #PrimaryKey() #Index
+        #Attr Long id
+        ...
 
 In the generated JAVA source file we can see the new enumeration `OpAttribute`, which defines values for every attribute
 
@@ -141,18 +141,16 @@ For more usage please see the sample [[https://github.com/hudec/sql-processor/bl
 ###Enumerations
 The Xtext grammar has been extended to enable enumerations modelling. The Enum definition is simple
 
-    enum ContactType serializable 1  {
-      value : java.lang.Integer
-      HOME ::: 0
-      BUSSINESS ::: 1
-      ABROAD ::: 2
+    #Serializable(1)
+    #Enum ContactType {
+        #Values(ABROAD = 2,BUSINESS = 1,HOME = 0)
+        #Attr Integer value
     }
 
-    enum PersonGender serializable 1  {
-      value : java.lang.String
-      MALE ::: "M"
-      FEMALE ::: "F"
-      UNKNOWN ::: "0"
+    #Serializable(1)
+    #Enum PersonGender {
+        #Values(FEMALE = "F",MALE = "M",UNKNOWN = "0")
+        #Attr String value
     }
 
 So inside the package there are enums' definitions
