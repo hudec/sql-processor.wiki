@@ -6,7 +6,7 @@
 ##META SQL generation based on DB model
 The next feature of the SQLMEP is the ability to generate the META SQL statements based on DB layout. It can significantly help to improve coding efficiency. The generated SQL can be taken as the first step in a new project, mainly for CRUD statements. Later the generated statements can be manually overwritten and improved.
 
-The usage is rather simple. Let's have the following control directives in the `definitions.meta/model`, as is described in [[SQLMOP POJO advanced generation]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]]):
+The usage is rather simple. Let's have the following control directives in the `definitions.meta/model`, as is described in [[SQLMOP POJO generation II]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]]):
 
     database-is-online;
     database-jdbc-driver org.hsqldb.jdbcDriver;
