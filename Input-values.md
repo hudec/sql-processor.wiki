@@ -195,38 +195,10 @@ There's also a modifier, which can be used only with negation prefix - `!empty`.
 
 This prevents the deletion of all records in database in the case the input attribute `id` is empty (null, or the String with length = 0).
 
-The new `anyset` is used with the collections input values. Let's say we have the next META SQL statement for database rows deletion
-
-    DELETE_CONTACT(CRUD)=
-      delete from CONTACT
-      {= where
-        {& %ID in :ids }
-      }
-    ;
-
-The standard SQLP behaviour is 
-* in the case the attribute ids (of any collection type) is null, the condition won't become a part of the final SQL statement. As a consequence, all rows are in this case deleted.
-* in the case the attribute ids (of any collection type) is empty, the condition won't become a part of the final SQL statement. As a consequence, all rows are in this case deleted.
-
-To prevent this accidental deletion, the next modifiers can be used
-
-    DELETE_CONTACT(CRUD)=
-      delete from CONTACT
-      {= where
-        {& %ID in :ids(anyset,notnull) }
-      }
-    ;
-
-The standard SQLP behaviour in this case is 
-* in the case the attribute ids (of any collection type) is null, the Exception is raised due to `notnull` modifier usage
-* in the case the attribute ids (of any collection type) is empty, the condition `ID in (null)` will become a part of the final SQL statement. As a consequence, no rows are in this case deleted. 
-
-The only exception is DB2, for which `(null)` isn't a valid SQL condition.
-
 Another set of input modifiers are
 
-* **call=isDef** - to invoke POJO method `isDef`. For the usage please see the tutorial [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#pojo-methods-enumdef-and-isdef]].
-* **call=toInit** - to invoke POJO method `toInit`. For the usage please see the tutorial [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#pojo-methods-enuminit-and-toinit]].
+* **call=isDef** - to invoke POJO method `isDef`. For the usage please see the tutorial [[https://github.com/hudec/sql-processor/wiki/SQLMOP-POJO-generation-II#meta-annotations-enumdef-and-isdef]].
+* **call=toInit** - to invoke POJO method `toInit`. For the usage please see the tutorial [[https://github.com/hudec/sql-processor/wiki/SQLMOP-POJO-generation-II#meta-annotations-enuminit-and-toinit]].
 
 <a name="custom-types"/>
 ###Custom types
