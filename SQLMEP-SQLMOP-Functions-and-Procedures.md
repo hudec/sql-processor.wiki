@@ -1,9 +1,7 @@
 ###The tutorial is updated for SQLP 3.1 and SQLMOP 2.5
 
-###Introduction
-The next new features of the SQLMOP is the ability to generate POJOs and DAOs for procedures and functions.
-
 ###Procedures and functions
+The next new features of the SQLMOP is the ability to generate POJOs and DAOs for procedures and functions. 
 We can use the advanced template **procedures**, which loads the definitions of all database procedures in the current schema. Let's have the database structure, as is used in the simple sample based for HSQLDB database [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/hsqldb.ddl]]. We should use the next control directives in the `definitions.model`, as is described in [[SQLMEP META SQL generation]], to establish connection to the target database:
 
     database-is-online;
@@ -81,18 +79,24 @@ The final step is a pleasure - just used the generated code
 The complete code can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java]].
 
 ###Extended DAO modelling
-The basic DAO modelling can be found at [[SQLEP 1.2.x DAO modelling]]. To support the procedures and functions, this grammar has been enhanced, as it can be seen in the next model
+The basic DAO modelling can be found at [[SQLMOP DAO modelling]]. To support the procedures and functions, this grammar has been enhanced, as it can be seen in the next model
 
-    final dao ProceduresDao {
-      callUpdate newPerson _void ::: newPerson ::NewPerson
-      callQuery newPersonRetRs :java.util.List<:Person> ::: newPersonRetRs ::NewPersonRetRs
+    package org.sample.dao {
+    ...
+        #ProcedureUpdate(int,org.sample.model.NewPerson)
+        #Dao NewPersonDao {
+        }
+
+        #ProcedureCallQuery(java.util.List<org.sample.model.NewPersonRetRsResult>,org.sample.model.NewPersonRetRs)
+        #Dao NewPersonRetRsDao {
+        }
+
+        #FunctionCall(java.sql.Timestamp,org.sample.model.AnHourBefore)
+        #Dao AnHourBeforeDao {
+        }
     }
 
-    final dao FunctionsDao {
-      callFunction anHourBefore :java.sql.Timestamp ::: anHourBefore ::AnHourBefore
-    }
-
-The method `newPerson` has the modifier `callUpdate`, which is in fact the method used in the SQLP runtime (for more info please see the `SqlProcedureEngine`). Next there's a result type. In this case it's `_void`, so the procedure doesn't return any value. After the `:::` there's a list of procedure/method parameters. For the generated DAO there's only one parameter - the generated POJO for procedure or function. This POJO holds all real input/output parameters. In this case it's a POJO `NewPerson`.
+The DAO `NewPersonDao` has the modifier (META annotation) `#ProcedureUpdate`. This is the indicator, which method is used in the SQLP runtime (for more info please see the [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java)). Next there's a result type. In this case it's `_void`, so the procedure doesn't return any value. After the `:::` there's a list of procedure/method parameters. For the generated DAO there's only one parameter - the generated POJO for procedure or function. This POJO holds all real input/output parameters. In this case it's a POJO `NewPerson`.
 
 The method `newPersonRetRs` has the modifier `callQuery`, which is in fact the method used in the SQLP runtime (for more info please see the `SqlProcedureEngine`). Next there's a result type. In this case it's `java.util.List<:Person>`, so the procedure returns a list of POJO `Person`. After the `:::` there's a list of procedure/method parameters. For the generated DAO there's only one parameter - the generated POJO for procedure or function. This POJO holds all real input/output parameters. In this case it's a POJO `NewPersonRetRs`.
 
