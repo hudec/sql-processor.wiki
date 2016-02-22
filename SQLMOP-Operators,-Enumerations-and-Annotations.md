@@ -153,9 +153,9 @@ The Xtext grammar has been extended to enable enumerations modelling. The Enum d
         #Attr String value
     }
 
-So inside the package there are enums' definitions
+So inside the package there are enums' definitions (the META annotation `#Enum`)
 
-      enum PersonGender {
+      #Enum PersonGender {
         ...
       }
 
@@ -163,18 +163,25 @@ Enum can be accompanied with the modifiers
 
 * prefix `final` - the Enum definition won't be overwritten in the case the pojos are generated from DB model
 * postfix `extends AnotherPojo` - the result Java class extends AnotherPojo class
-* postfix `serializable someNumber` - the result Java class is serializable with the specific value of serialVersionUID
+* META annotations `#Serializable(someNumber)` - the result Java class is serializable with the specific value of serialVersionUID
 
 Inside the Enum there are attribute and values definitions. The attribute can be of type `String` or `Integer`
 
-    value : java.lang.String
+    #Attr String value
 
-The values follow one of the next patterns
+and the values 
 
-      SYMBOLIC_NAME ::: "String value"
-      SYMBOLIC_NAME ::: IntegerValue
+      #Values("F","M","0")
 
-For every modelled Enum the SQLEP generates one Java source file. In the runtime the SQLP automatically recognise the enumerations. More info can be found at [[Enumerations]].
+or
+
+    #Attr Integer value
+
+and the values 
+
+      #Values(2,1,0)
+
+For every modelled Enum the SQLMOP generates one Java source file. In the runtime the SQLP automatically recognise the enumerations. More info can be found at [[Enumerations]].
 
 ###Enumerations based on constraints
 Let say we have the next (HSQLDB) DDL
