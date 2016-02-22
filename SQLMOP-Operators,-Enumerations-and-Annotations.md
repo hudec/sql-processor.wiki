@@ -246,20 +246,20 @@ To enable modelling POJOs, which can be used for example in JPA based frameworks
       import javax.persistence.Table
       ...
 
-    final @Entity
-    final @Table(name = "ITEM")
-    final @SequenceGenerator(name = "seq:item", sequenceName = "ITEM:SEQ", initialValue = 100)
-    #Serializable(1) ...
-    #Pojo Item {
-      #Attribute
-      final @Id
-      #Attribute
-      final @GeneratedValue(strategy = GenerationType.AUTO, generator = "seq:item")
-      #Attribute
-      final @Column(name = "ITEMID")
-      #PrimaryKey #Index(1)
-      #Attr Long itemid
-      ...
+      final @Entity
+      final @Table(name = "ITEM")
+      final @SequenceGenerator(name = "seq:item", sequenceName = "ITEM:SEQ", initialValue = 100)
+      #Serializable(1) ...
+      #Pojo Item {
+        #Attribute
+        final @Id
+        #Attribute
+        final @GeneratedValue(strategy = GenerationType.AUTO, generator = "seq:item")
+        #Attribute
+        final @Column(name = "ITEMID")
+        #PrimaryKey #Index(1)
+        #Attr Long itemid
+        ...
 
 The full sample can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/catalog-jpa/business/src/main/resources/pojo.model]].
 
@@ -277,6 +277,6 @@ The annotations can be itself annotated with META annotations
 
 Neither SQLP nor SQLMOP internally works with annotations. So their definition is rather orthogonal for them. To preserve their definitions in `pojo.model` in the case the POJOs are generated from DB, the next approach is recommended
 
-* do not make POJOs definitions final (so delete this modifier in the case it's used)
+* do not make POJOs definitions final (so delete this modifier in the case it's used). On the other side make all annotations final.
 * generate POJOs based on DB using the template pojogen. All annotations already defined for the generated POJOs are automatically taken into new POJOs definitions.
 * delete old POJOs definitions
