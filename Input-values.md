@@ -252,7 +252,7 @@ The standard behaviour of the next META SQL statement
 
 is to update the column `FIRST_NAME` regardless of the `firstName` attribute value. So also in the case the value of the attribute is `null`, the DB column is updated with `NULL` value.
 
-Much more sophisticated way is to control, when the `null` value can be updated. There are several ways, how to reach this functionality. The most advanced way is described in the Tutorial [[SQLEP 1.2.x Changes Tutorial]]. The META SQL statement is in this case
+Much more sophisticated way is to control, when the `null` value can be updated. There are several ways, how to reach this functionality. The most advanced way is described in the Tutorial [[SQLMOP POJO generation II]]. The META SQL statement is in this case
 
     UPDATE_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
       update %%PERSON
