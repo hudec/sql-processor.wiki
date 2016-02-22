@@ -194,8 +194,10 @@ The username/password/schema should be modified to reflect the real values in yo
 At [[https://github.com/hudec/sql-processor/tree/master/simple-samples]] you can find the same simple samples for the next databases
 
 * DB2
+* H2
 * HSQLDB
 * Informix
+* MSSQL
 * MySQL
 * Oracle
 * PostgreSQL
