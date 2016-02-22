@@ -96,6 +96,7 @@ The basic DAO modelling can be found at [[SQLMOP DAO modelling]]. To support the
         }
     }
 
+###ProcedureUpdate
 The DAO `NewPersonDao` has the modifier (a META annotation) `#ProcedureUpdate`. This is the indicator, which method is used in the SQLP runtime (for more info please see the [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java)) - in this case it's
 
     int callUpdate(final SqlSession session, final Object dynamicInputValues, final SqlControl sqlControl)
@@ -103,35 +104,32 @@ The DAO `NewPersonDao` has the modifier (a META annotation) `#ProcedureUpdate`. 
 There are two parameters for `#ProcedureUpdate` 
 
 * `int` - the procedure invocation returns the number of affected database rows 
-* `NewPerson` - this POJO holds all real input/output parameters
+* `NewPerson` - this POJO holds all real input parameters or output values
 
-The DAO `NewPersonRetRsDao` has the modifier (a META annotation) `ProcedureCallQuery`. This is the indicator, which method is used in the SQLP runtime (for more info please see the [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java)) - in this case it's
+###NewPersonRetRsDao
+The DAO `NewPersonRetRsDao` has the modifier (a META annotation) `#ProcedureCallQuery`. This is the indicator, which method is used in the SQLP runtime (for more info please see the [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java)) - in this case it's
 
     public <E> List<E> callQuery(final SqlSession session, final Class<E> resultClass, final Object dynamicInputValues, final SqlControl sqlControl)
  
-
 There are two parameters for `#ProcedureCallQuery` 
 
-* `java.util.List<org.sample.model.NewPersonRetRsResult>` - the POJO list holds all real output parameters
+* `java.util.List<org.sample.model.NewPersonRetRsResult>` - the POJO list holds all real output values
 * `org.sample.model.NewPersonRetRs` - this POJO holds all real input parameters 
 
+###FunctionCall
+The DAO `AnHourBeforeDao` has the modifier (a META annotation) `#FunctionCall`. This is the indicator, which method is used in the SQLP runtime (for more info please see the [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java)) - in this case it's
+
+    public Object callFunction(final SqlSession session, final Object dynamicInputValues, final SqlControl sqlControl)
+ 
+There are two parameters for `#ProcedureCallQuery` 
+
+* `java.sql.Timestamp` - the POJO holds all real output values
+* `org.sample.model.AnHourBefore` - this POJO holds all real input parameters 
 
 
 
 
 
- which is in fact the method used in the SQLP runtime (for more info please see the `SqlProcedureEngine`). Next there's a result type. In this case it's `java.util.List<:Person>`, so the procedure returns a list of POJO `Person`. After the `:::` there's a list of procedure/method parameters. For the generated DAO there's only one parameter - the generated POJO for procedure or function. This POJO holds all real input/output parameters. In this case it's a POJO `NewPersonRetRs`.
-
-The method `anHourBefore` has the modifier `callFunction`, which is in fact the method used in the SQLP runtime (for more info please see the `SqlProcedureEngine`). Next there's a result type. In this case it's `java.sql.Timestamp`, so the function returns a timestamp. After the `:::` there's a list of procedure/method parameters. For the generated DAO there's only one parameter - the generated POJO for procedure or function. This POJO holds all real input/output parameters. In this case it's a POJO `AnHourBefore`.
-
-As it can bee seen, all every procedure there's a one method in `ProceduresDao` and for every function there's a one method in `FunctionsDao`.
-
-###New generated DAO method count()
-The basic generated DAO scaffold methods are described at [[https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-modelling#methods]]. The SQLEP 1.5 generates also the next methods used to count the database rows based on some criteria
-* public int count(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
-* public int count(Pojo pojo)
-
-The parameters are the same as for `list()` methods, but instead of returning the rows, it returns the count of rows. The search criteria for the rows selection are provided in `pojo` parameter.
  
 ###New SQLP modifier anyset
 Basic modifiers for SQLP input values are described at [[https://github.com/hudec/sql-processor/wiki/Input-values#more-modifiers]]. The new modifier `anyset` is used with the collections input values. Let's say we have the next META SQL statement for database rows deletion
