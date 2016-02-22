@@ -79,7 +79,7 @@ The final step is a pleasure - just used the generated code
 The complete code can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java]].
 
 ###Extended DAO modelling
-The basic DAO modelling can be found at [[SQLMOP DAO modelling]]. To support the procedures and functions, this grammar has been enhanced, as it can be seen in the next model
+The basic DAO modelling can be found at [[SQLMOP DAO modelling]]. To support the procedures and functions, this grammar has been enhanced, as it can be seen in the next model `dao.model`
 
     package org.sample.dao {
         ...
@@ -106,7 +106,7 @@ There are two parameters for `#ProcedureUpdate`
 * `int` - the procedure invocation returns the number of affected database rows 
 * `NewPerson` - this POJO holds all real input parameters or output values
 
-###NewPersonRetRsDao
+###ProcedureCallQuery
 The DAO `NewPersonRetRsDao` has the modifier (a META annotation) `#ProcedureCallQuery`. This is the indicator, which method is used in the SQLP runtime (for more info please see the [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java)) - in this case it's
 
     public <E> List<E> callQuery(final SqlSession session, final Class<E> resultClass, final Object dynamicInputValues, final SqlControl sqlControl)
@@ -126,9 +126,14 @@ There are two parameters for `#ProcedureCallQuery`
 * `java.sql.Timestamp` - the POJO holds all real output values
 * `org.sample.model.AnHourBefore` - this POJO holds all real input parameters 
 
+###FunctionCallQuery
+In Oracle devoted sample at https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-oracle/src/main/resources/dao.model we can see yet another template
 
+    #FunctionCallQuery(java.util.List<org.sample.model.Person>,org.sample.model.NewPersonRetRs)
+    #Dao NewPersonRetRsDao {
+    }
 
-
+This is the same, as `#ProcedureCallQuery` - just it's used for database function instead of database procedure.
 
  
 ###New SQLP modifier anyset
