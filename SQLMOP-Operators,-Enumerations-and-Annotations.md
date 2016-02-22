@@ -246,21 +246,36 @@ To enable modelling POJOs, which can be used for example in JPA based frameworks
       import javax.persistence.Table
       ...
 
-      @Entity
-      @Table ::: name "ITEM"
-      @SequenceGenerator ::: name "seq_item", sequenceName "ITEM_SEQ", initialValue 100
-      pojo Item serializable 1 {
-        @Id
-        @GeneratedValue ::: strategy :GenerationType AUTO, generator "seq_item"
-        @Column ::: name "ITEMID"
-        itemid : java.lang.Long primaryKey index 1
-        ...
+    final @Entity
+    final @Table(name = "ITEM")
+    final @SequenceGenerator(name = "seq:item", sequenceName = "ITEM:SEQ", initialValue = 100)
+    #Serializable(1) ...
+    #Pojo Item {
+      #Attribute
+      final @Id
+      #Attribute
+      final @GeneratedValue(strategy = GenerationType.AUTO, generator = "seq:item")
+      #Attribute
+      final @Column(name = "ITEMID")
+      #PrimaryKey #Index(1)
+      #Attr Long itemid
+      ...
 
-The full sample can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/catalog-jpa/business/src/main/resources/pojo.qry]].
+The full sample can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/catalog-jpa/business/src/main/resources/pojo.model]].
 
-For every **POJO** there can be a couple of annotations using the prefix `@`. For every POJO attribute there can be a couple of annotations using the prefix `@`. For every POJO **getter** there can be a couple of annotations using the prefix `@@`. Finally for every POJO **setter** there can be a couple of annotations using the prefix `@@@`. Of course these annotations are going to be in the generated Java source files. 
+For every **POJO** there can be a couple of annotations using the prefix `@` like `@Entity`. For every POJO attribute there can be a couple of annotations using the prefix `@` like `@Id`.
 
-Neither SQLP nor SQLEP internally works with annotations. So their definition is rather orthogonal for them. To preserve their definitions in `pojo.qry` in the case the POJOs are generated from DB, the next approach is recommended
+The annotations can be itself annotated with META annotations
+
+* `#Standard` - this is the default annotation devoted to annotated class
+* `#Constructor` - this annotation is devoted to class constructors
+* `#Static` - this annotation is devoted to class static attributes
+* `#Getter` - this annotation is devoted to class getters
+* `#Setter` - this annotation is devoted to class setters
+* `#Attribute` - this annotation is devoted to selected attribute
+* `#Conflict` - a special kind of annotations 
+
+Neither SQLP nor SQLMOP internally works with annotations. So their definition is rather orthogonal for them. To preserve their definitions in `pojo.model` in the case the POJOs are generated from DB, the next approach is recommended
 
 * do not make POJOs definitions final (so delete this modifier in the case it's used)
 * generate POJOs based on DB using the template pojogen. All annotations already defined for the generated POJOs are automatically taken into new POJOs definitions.
