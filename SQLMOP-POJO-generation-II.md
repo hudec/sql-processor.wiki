@@ -1,4 +1,4 @@
-###The tutorial is updated for SQLP 3.1 and SQLMEP 2.5
+###The tutorial is updated for SQLP 3.1 and SQLMOP 2.5
 
 ###Introduction
 The more advanced feature of the SQLMOP are 
