@@ -96,9 +96,17 @@ The basic DAO modelling can be found at [[SQLMOP DAO modelling]]. To support the
         }
     }
 
-The DAO `NewPersonDao` has the modifier (META annotation) `#ProcedureUpdate`. This is the indicator, which method is used in the SQLP runtime (for more info please see the [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java)). Next there's a result type. In this case it's `_void`, so the procedure doesn't return any value. After the `:::` there's a list of procedure/method parameters. For the generated DAO there's only one parameter - the generated POJO for procedure or function. This POJO holds all real input/output parameters. In this case it's a POJO `NewPerson`.
+The DAO `NewPersonDao` has the modifier (a META annotation) `#ProcedureUpdate`. This is the indicator, which method is used in the SQLP runtime (for more info please see the [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java)) - in this case it's
 
-The method `newPersonRetRs` has the modifier `callQuery`, which is in fact the method used in the SQLP runtime (for more info please see the `SqlProcedureEngine`). Next there's a result type. In this case it's `java.util.List<:Person>`, so the procedure returns a list of POJO `Person`. After the `:::` there's a list of procedure/method parameters. For the generated DAO there's only one parameter - the generated POJO for procedure or function. This POJO holds all real input/output parameters. In this case it's a POJO `NewPersonRetRs`.
+    int callUpdate(final SqlSession session, final Object dynamicInputValues, final SqlControl sqlControl)
+
+There are two parameters for `#ProcedureUpdate` 
+
+* `int` - the procedure invocation returns the number of affected database rows 
+* `NewPerson` - this POJO holds all real input/output parameters. 
+
+The DAO `NewPersonRetRsDao` has the modifier `ProcedureCallQuery`. This is the indicator, which method is used in the SQLP runtime (for more info please see the [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java)). 
+ which is in fact the method used in the SQLP runtime (for more info please see the `SqlProcedureEngine`). Next there's a result type. In this case it's `java.util.List<:Person>`, so the procedure returns a list of POJO `Person`. After the `:::` there's a list of procedure/method parameters. For the generated DAO there's only one parameter - the generated POJO for procedure or function. This POJO holds all real input/output parameters. In this case it's a POJO `NewPersonRetRs`.
 
 The method `anHourBefore` has the modifier `callFunction`, which is in fact the method used in the SQLP runtime (for more info please see the `SqlProcedureEngine`). Next there's a result type. In this case it's `java.sql.Timestamp`, so the function returns a timestamp. After the `:::` there's a list of procedure/method parameters. For the generated DAO there's only one parameter - the generated POJO for procedure or function. This POJO holds all real input/output parameters. In this case it's a POJO `AnHourBefore`.
 
