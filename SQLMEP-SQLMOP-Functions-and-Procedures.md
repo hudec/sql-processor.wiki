@@ -39,9 +39,9 @@ In the case the procedure or function returns result set, we have to use the con
 
 Or we can construct new synthetic table (several databases are able to return the meta info required)
 
-pojogen-create-tables NEW_PERSON_RET_RS_RESULT;
-pojogen-create-columns NEW_PERSON_RET_RS_RESULT ID->java.lang.Long FIRST_NAME->java.lang.String 
-LAST_NAME->java.lang.String DATE_OF_BIRTH->java.util.Date GENDER->::org.sample.model.PersonGender SSN->java.lang.String;
+    pojogen-create-tables NEW_PERSON_RET_RS_RESULT;
+    pojogen-create-columns NEW_PERSON_RET_RS_RESULT ID->java.lang.Long FIRST_NAME->java.lang.String 
+    LAST_NAME->java.lang.String DATE_OF_BIRTH->java.util.Date GENDER->::org.sample.model.PersonGender SSN->java.lang.String;
  
 and assign this table to the procedure
 
