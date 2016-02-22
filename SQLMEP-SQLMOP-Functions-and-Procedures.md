@@ -1,11 +1,10 @@
-###The tutorial is updated for SQLP 3.1 and SQLMEP 2.5
+###The tutorial is updated for SQLP 3.1 and SQLMOP 2.5
 
 ###Introduction
-The next new features of the SQLMEP are new control directives devoted to
-
+The next new features of the SQLMOP is the ability to generate POJOs and DAOs for procedures and functions.
 
 ###Procedures and functions
-We can use the advanced template **procedures**, which loads the definitions of all database procedures in the current schema. Let's have the database structure, as is used in the simple sample based for HSQLDB database [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/hsqldb.ddl]]. We should use the next control directives in the `definitions.qry`, as is described in [[SQLEP 1.2.x Changes Tutorial]], to establish connection to the target database:
+We can use the advanced template **procedures**, which loads the definitions of all database procedures in the current schema. Let's have the database structure, as is used in the simple sample based for HSQLDB database [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/hsqldb.ddl]]. We should use the next control directives in the `definitions.model`, as is described in [[SQLMEP META SQL generation]], to establish connection to the target database:
 
     database-is-online;
     database-jdbc-driver org.hsqldb.jdbcDriver;
@@ -14,15 +13,15 @@ We can use the advanced template **procedures**, which loads the definitions of 
     database-login-password "";
     database-ddl-create hsqldb.ddl; // should be located in the same directory as definitions.qry
 
-The complete `definitions.qry` can be found at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/definitions.qry]].
+The complete `definitions.meta` can be found at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/definitions.model]].
 
-Next the template **procedures** should be used to generate the following snippet in `definitions.qry`. Just put the cursor anywhere in the `definitions.qry`, press CTRL-Space and pick up the **procedures**:
+Next the template **procedures** should be used to generate the following snippet in `definitions.model`. Just put the cursor anywhere in the `definitions.model`, press CTRL-Space and pick up the **procedures**:
 
     procedure anHourBefore AN_HOUR_BEFORE;
     procedure newPerson NEW_PERSON;
     procedure newPersonRetRs NEW_PERSON_RET_RS;
 
-Some of the procedures are in fact functions, like `AN_HOUR_BEFORE` in this sample. Unfortunately the JDBC class `DatabaseMetaData` for every database returns another set of meta data, and mostly these data are not complete or correct. So we can used another advanced template **functions**, which is used to correct the definitions of some database procedures in the current schema. Just put the cursor anywhere in the `definitions.qry`, press CTRL-Space and pick up the **functions**:
+Some of the procedures are in fact functions, like `AN_HOUR_BEFORE` in this sample. Unfortunately the JDBC class `DatabaseMetaData` for every database returns another set of meta data, and mostly these data are not complete or correct. So we can used another advanced template **functions**, which is used to correct the definitions of some database procedures in the current schema. Just put the cursor anywhere in the `definitions.model`, press CTRL-Space and pick up the **functions**:
 
     function anHourBefore AN_HOUR_BEFORE;
 
@@ -38,9 +37,19 @@ In the case the procedure or function returns result set, we have to use the con
 
     metagen-procedure-result-set NEW_PERSON_RET_RS PERSON;
 
-Next delete in `pojo.qry` everything between `package org.sample.model {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **pojogen** to recreate POJOs. All related Java classes in `src-gen` are recreated. We can see that for every procedure or function a new POJO is created. This POJO holds all input/output parameters used to invoke the procedure or function. The re-created `pojo.qry` can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/pojo.qry]]. 
+Or we can construct new synthetic table (several databases are able to return the meta info required)
 
-Similarly delete in `dao.qry` everything between `package org.sample.dao {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **daogen** to recreate POJOs.  All related Java classes in `src-gen` are recreated. The re-created `dao.qry` can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/dao.qry]]. 
+pojogen-create-tables NEW_PERSON_RET_RS_RESULT;
+pojogen-create-columns NEW_PERSON_RET_RS_RESULT ID->java.lang.Long FIRST_NAME->java.lang.String 
+LAST_NAME->java.lang.String DATE_OF_BIRTH->java.util.Date GENDER->::org.sample.model.PersonGender SSN->java.lang.String;
+ 
+and assign this table to the procedure
+
+    metagen-procedure-result-set NEW_PERSON_RET_RS NEW_PERSON_RET_RS_RESULT;
+
+Next delete in `pojo.model` everything between `package org.sample.model {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **pojogen** to recreate POJOs. All related Java classes in `src-gen` are recreated. We can see that for every procedure or function a new POJO is created. This POJO holds all input/output parameters used to invoke the procedure or function. The re-created `pojo.model` can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/pojo.model]]. 
+
+Similarly delete in `dao.model` everything between `package org.sample.dao {` and the final `}`, put the cursor before the final `}`, press CRTL-SPACE and use the template **daogen** to recreate POJOs.  All related Java classes in `src-gen` are recreated. The re-created `dao.model` can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/dao.model]]. 
 
 Finally delete in `statements.qry` all the content, press CRTL-SPACE and use the template **metagen** to recreate META SQL statements.  The re-created `statements.qry` can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/statements.qry]]. 
 
