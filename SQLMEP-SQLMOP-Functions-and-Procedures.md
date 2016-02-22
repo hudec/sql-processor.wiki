@@ -1,17 +1,8 @@
-###The tutorial is updated for SQLP 2.1.1+ and SQLEP 1.5+
+###The tutorial is updated for SQLP 3.1 and SQLMEP 2.5
 
 ###Introduction
-The new features of the SQL Processor (SQLP) version 2.1.1 and the SQL Processor Eclipse Plugin (SQLEP) version 1.5.0 are
+The next new features of the SQLMEP are new control directives devoted to
 
-* the pojogen generates POJOs based on DB procedures and functions
-* the metagen generates META SQL statements based on DB procedures and functions
-* the daogen generates DAOs based on DB procedures and functions
-* supported databases: Oracle, HSQLDB, MySQL, PostgreSQL, Informix, DB2
-* extended DAO modelling grammar
-* new generated DAO method `count()`
-* Archetypes updated, JDBC and Spring stack
-* Simple samples updated for all supported databases
-* new SQLP modifier `anyset`
 
 ###Procedures and functions
 We can use the advanced template **procedures**, which loads the definitions of all database procedures in the current schema. Let's have the database structure, as is used in the simple sample based for HSQLDB database [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/hsqldb.ddl]]. We should use the next control directives in the `definitions.qry`, as is described in [[SQLEP 1.2.x Changes Tutorial]], to establish connection to the target database:
