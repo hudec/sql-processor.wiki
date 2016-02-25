@@ -100,7 +100,7 @@ For supported databases we can have the default identity name `IDSEL` directly i
       {= values (:id(seq=IDSEL), :firstName, :lastName, :dateOfBirth, :ssn) }
     ;
 
-There's a new approach based on ID generators, which unify both sequences and identities. For more info please see [[SQLMEP META SQL advanced generation]].
+There's a new approach based on ID generators, which unify both sequences and identities. For more info please see [[SQLMEP META SQL generation II]].
 
 ###META Types
 META types are described in [[Input values]] or [[Output values]]. To force SQLMEP to use META type for some table and column, we can use
@@ -124,7 +124,7 @@ The statement can be assigned using the `final=` in the META SQL statement heade
     metagen-make-it-final;
 
 ###Associations
-The generated META SQL statements (namely GET and SELECT) automatically contain first level JOINs for all one-to-many, many-to-one and many-to-many associations. These JOINs can be activated in the runtime using the methods `enumInit` and `toInit`. More details can be found in [[SQLMOP POJO advanced generation]].
+The generated META SQL statements (namely GET and SELECT) automatically contain first level JOINs for all one-to-many, many-to-one and many-to-many associations. These JOINs can be activated in the runtime using the methods `enumInit` and `toInit`. More details can be found in [[SQLMOP POJO generation II]].
 
 ###Inheritance
 The generated META SQL statements automatically reflect supported types of inheritance. For the inheritance **table per subclass** described in [[SQLMOP POJO generation]] for example for the table `MOVIE` the following GET statement is generated
@@ -144,13 +144,13 @@ For the inheritance **table per class hierarchy utilizing the discriminator** de
       ...
 
 ###NULL values update
-The generated META SQL statements (namely UPDATE) contain code to enable update DB columns with `NULL` values. This feature can be activated in the runtime using the methods `enumDef` and `isDef`. More details can be found in [[SQLMOP POJO advanced generation]].
+The generated META SQL statements (namely UPDATE) contain code to enable update DB columns with `NULL` values. This feature can be activated in the runtime using the methods `enumDef` and `isDef`. More details can be found in [[SQLMOP POJO generation II]].
 
 ###Ordering in SELECT
 Ordering is described in the Tutorial [[Basic META SQL]]. In the case the POJOs are generated based on DB model, the next artefacts are generated for all one column based indexes (including primary keys)
 
-* all POJO attributes have assigned META annotations `#Index` or `#EnumIndex` (described in [[SQLMOP POJO advanced generation]])
-* all POJO classes have related constants or enumeration (described in [[SQLMOP POJO advanced generation]])
+* all POJO attributes have assigned META annotations `#Index` or `#EnumIndex` (described in [[SQLMOP POJO generation II]])
+* all POJO classes have related constants or enumeration (described in [[SQLMOP POJO generation II]])
 * all SELECT META SQL queries have ordering directives
 
 For example there are the next indexes in table `PERSON`
