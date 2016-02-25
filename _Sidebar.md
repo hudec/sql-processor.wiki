@@ -49,7 +49,6 @@
     - [SQLM*P Functions and Procedures](https://github.com/hudec/sql-processor/wiki/SQLMEP-SQLMOP-Functions-and-Procedures)
     - [SQLMOP Operators, Enumerations and Annotations.md](https://github.com/hudec/sql-processor/wiki/SQLMOP-Operators,-Enumerations-and-Annotations)
 - The Improvements
-    - [SQLP 2.2.1 and SQLEP 1.7 Tut.](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.1-and-SQLEP-1.7-Tutorial)
     - [SQLP 2.2.2 and SQLEP 1.7.1 Tut.](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.2-and-SQLEP-1.7.1-Tutorial)
     - [SQLEP 1.7.3 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLEP-1.7.3-Tutorial)
     - [SQLEP 1.7.4 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLEP-1.7.4-Tutorial)
