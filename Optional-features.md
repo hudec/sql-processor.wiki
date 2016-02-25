@@ -9,13 +9,14 @@ The **optional feature**s can alter the behaviour of the SQL Processor engine ru
 
 <a name="search-based-on-text-fragments"/>
 ###Search based on text fragments
-Right now there are 5 supported optional features, which are used for the special searching feature based on text fragments
+There are many supported optional features, which are used for the special searching feature based on text fragments, mainly
 
 * `SURROUND_QUERY_LIKE_FULL(BOPT)=true` – this activates this feature (a full scan of the DB table), so every new instance of `SqlQueryEngine` supports this behaviour. The SQL Processor artifact of type `BOPT` means this is an optional feature with a boolean value.
 * `SURROUND_QUERY_LIKE_PARTIAL(BOPT)=true` – this activates this feature (a search based on the index), so every new instance of `SqlQueryEngine` supports this behaviour. The SQL Processor artifact of type `BOPT` means this is an optional feature with a boolean value.
 * `LIKE_STRING(OPT)=like` – in every SQL query with the keyword `like` the input values are treated in a special way. The SQL Processor artifact of type `OPT` means this is an optional feature with a String value.
 * `SURROUND_QUERY_MIN_LEN(IOPT)=2` – the minimal length of the input values to participate in this special treatment. The SQL Processor artifact if type `IOPT` means this is an optional feature with an integer value.
 * `WILDCARD_CHARACTER(OPT)=%` - the SQL query wild-card character. This character is added to the related input values as a prefix and/or suffix for all queries with the like command. The SQL Processor artifact of type `OPT` means this is an optional feature with a boolean value.
+* `LOG_SQL_COMMAND_FOR_EXCEPTION` - in the case of any SQLP exception in the runtime the `SqlProcessorException` can contain the failed ANSI SQL command
 
 For example, lets have a table `PERSON` with two columns - `ID` and `NAME`. 
 In `statements.qry` there are the following definitions: 
