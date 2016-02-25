@@ -263,17 +263,17 @@ To enable modelling POJOs, which can be used for example in JPA based frameworks
 
 The full sample can be seen at [[https://github.com/hudec/sql-processor/blob/master/sql-samples/catalog-jpa/business/src/main/resources/pojo.model]].
 
-For every **POJO** there can be a couple of annotations using the prefix `@` like `@Entity`. For every POJO attribute there can be a couple of annotations using the prefix `@` like `@Id`.
-
-The annotations can be itself annotated with META annotations
+For every **POJO** there can be a couple of annotations using the prefix `@` like `@Entity`. The annotations can be itself annotated with META annotations
 
 * `#Standard` - this is the default annotation devoted to annotated class
 * `#Constructor` - this annotation is devoted to class constructors
 * `#Static` - this annotation is devoted to class static attributes
-* `#Getter` - this annotation is devoted to class getters
-* `#Setter` - this annotation is devoted to class setters
-* `#Attribute` - this annotation is devoted to selected attribute
-* `#Conflict` - a special kind of annotations 
+* `#Conflict` - a special kind of annotations for overloaded methods
+
+For every POJO attribute there can be a couple of annotations using the prefix `@` like `@Id`.  The annotations can be itself annotated with META annotations
+* `#Attribute` - this annotation is devoted to attribute itself
+* `#Getter` - this annotation is devoted to attribute getter
+* `#Setter` - this annotation is devoted to attribute setter
 
 Neither SQLP nor SQLMOP internally works with annotations. So their definition is rather orthogonal for them. To preserve their definitions in `pojo.model` in the case the POJOs are generated from DB, the next approach is recommended
 
