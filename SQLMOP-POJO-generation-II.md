@@ -11,6 +11,7 @@ The more advanced feature of the SQLMOP are
 * Compound indexes
 * META annotation #Version
 * Enhanced POJO generation
+* Foreign keys preservation in POJO
 
 ###Samples
 All new features are presented in the samples [[Advances Samples]].
@@ -316,3 +317,60 @@ The next control directives related to POJO generation can also be utilized
 * `not-abstract-tables` - suppress POJO to be abstract (for example for any kind of inheritance)
 * `database-index-types num1,num2,...` - in this case in the generated POJOs and META SQL statements (based on DB) there are indexes related artifacts of types num1,num2,.... For more information please see [[http://docs.oracle.com/javase/6/docs/api/java/sql/DatabaseMetaData.html#getIndexInfo%28java.lang.String,%20java.lang.String,%20java.lang.String,%20boolean,%20boolean%29]]. The standard processed types are 1 and 3.
 
+###The foreign keys preservation in POJO
+For the association **many-to-one** in the POJO the attribute is of related class type. In some cases we want to establish also the attribute, which is in fact the foreign key. For example in the `definitions.model` we have
+
+    pojogen-preserve-foreign-keys CONTACT;
+
+In the generated `pojo.mode` we have 
+
+    #Pojo Contact {
+      ...
+      #ToInit #Required #Index #IsPojo #UpdateCol(id,personId)
+      #Attr Person person
+      ...
+      #CreateCol(person,id)
+      #Attr Long personId
+    }
+
+And in the generated Java class we have the following code
+
+    private Person person;
+  
+    public Person getPerson() {
+      return person;
+    }
+  
+    public void setPerson(Person person) {
+      this.person = person;
+      if (this.person != null)
+        this.personId = this.person.getId();
+    }
+  
+    public Contact _setPerson(Person person) {
+      this.person = person;
+      if (this.person != null)
+        this.personId = this.person.getId();
+      return this;
+    }
+
+    private Long personId;
+  
+    public Long getPersonId() {
+      return personId;
+    }
+  
+    public void setPersonId(Long personId) {
+      this.personId = personId;
+      if (this.person == null)
+          this.person = new Person();
+      this.person.setId(personId);
+    }
+  
+    public Contact _setPersonId(Long personId) {
+      this.personId = personId;
+      if (this.person == null)
+          this.person = new Person();
+      this.person.setId(personId);
+      return this;
+    }
