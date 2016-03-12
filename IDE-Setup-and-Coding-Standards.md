@@ -12,7 +12,7 @@
 ###STS for the SQLMOP/SQLMEP 2.6.0+
 The best IDE for the new version of the SQL Processor development should be **STS**, this time in version **3.7.3.RELEASE**
 
-* http://dist.springsource.com/release/STS/3.7.3.RELEASE/dist/e4.5/spring-tool-suite-3.7.3.RELEASE-e4.5.2-linux-gtk-x86_64.tar.gz
+* http://dist.springsource.com/release/STS/3.7.3.RELEASE/dist/e4.6/spring-tool-suite-3.7.3.RELEASE-e4.6-linux-gtk-x86_64.tar.gz
 * http://dist.springsource.com/release/STS/3.7.3.RELEASE/dist/e4.6/spring-tool-suite-3.7.3.RELEASE-e4.6-macosx-cocoa-x86_64.tar.gz
 * http://dist.springsource.com/release/STS/3.7.3.RELEASE/dist/e4.6/spring-tool-suite-3.7.3.RELEASE-e4.6-win32-x86_64.zip
 
