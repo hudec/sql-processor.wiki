@@ -1,5 +1,9 @@
 ## News
 
+### March 26th, 2016 - Version 3.1.7
+
+This release is aligned with the upcoming SQLMEP/SQLMOP 2.6.0.
+
 ### February 21th, 2016 - Version 3.1.6
 
 The new SQLP 3.1.6 is ready. In this release all samples have been consolidated. Also the new database H2 is supported. The new sample can be found at https://github.com/hudec/sql-processor/tree/master/simple-samples/simple-h2.
@@ -10,7 +14,7 @@ This SQLP is aligned with SQLMEP/SQLMOP 2.5.1.
 
 The new SQLP 3.1.5 is ready. In this release the cache processing id has been improved. For this purposes there's a new plugin [SqlProcessingIdPlugin](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/SqlProcessingIdPlugin.java).
 
-This realease is aligned with the upcoming SQLMEP/SQLMOP 2.5.0. For more info please see [SQLP 3.1.5 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-3.1.5-Tutorial).
+This release is aligned with the upcoming SQLMEP/SQLMOP 2.5.0. For more info please see [SQLP 3.1.5 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-3.1.5-Tutorial).
 
 ### January 18th, 2016 - Version 3.1.3
 
@@ -36,7 +40,7 @@ The SQLP version 3.1.0 is available.
 
 In this release the [SqlStandardControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/impl/SqlStandardControl.java) has a new attribute dynamicUpdateValues. This attribute can hold input values for the SET fragment of the SQL Update statement (in this case the dynamicInputValues hold the input values for the WHERE fragment of the SQL Update statement). Next new feature is the {#ID order by ...} META SQL fragment can use identifier instead of number. 
 
-This realease is aligned with the SQLMEP/SQLMOP 2.4.0. For more info please see [SQLP 3.1.0 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-3.1.0-Tutorial).
+This release is aligned with the SQLMEP/SQLMOP 2.4.0. For more info please see [SQLP 3.1.0 Tutorial](https://github.com/hudec/sql-processor/wiki/SQLP-3.1.0-Tutorial).
 
 ### August 14th, 2015 - Version 3.0.0
 
