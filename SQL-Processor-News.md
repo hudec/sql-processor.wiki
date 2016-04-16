@@ -1,6 +1,6 @@
 ## News
 
-### March 26th, 2016 - Version 3.1.7
+### April 16th, 2016 - Version 3.1.8
 
 This release is aligned with the upcoming SQLMEP/SQLMOP 2.6.0.
 
