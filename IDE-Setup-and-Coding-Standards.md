@@ -18,11 +18,11 @@ The best IDE for the new version of the SQL Processor development should be **ST
 
  For the SQL Processor Eclipse plugins (SQLMEP and SQLMOP) usage or development (as it is based on **Xtext 2.10**), the next installation is also required: 
 
-* Xtext SDK 2.10.0
+* Xtext Complete SDK 2.10.0
 * MWE 2 language SDK 2.9.0
 * MWE 2 runtime SDK 2.9.0
 * EMF Eclipse Modeling Framework SDK 2.12.0
-* **and finally Java 7**
+* **and finally Java 8**
 
 For the release management the Buckminster is the best choice. The P2 repository is at	http://download.eclipse.org/tools/buckminster/updates-4.6 
 
