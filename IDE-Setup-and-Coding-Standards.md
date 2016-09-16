@@ -1,4 +1,4 @@
-####The tutorial is updated for SQLP 3, SQLMEP/SQLMOP 2.4
+####The tutorial is updated for SQLP 3, SQLMEP/SQLMOP 2.6
 
 #### Table of Contents
 [Eclipse / STS](#eclipse/sts)<br>
@@ -24,7 +24,7 @@ The best IDE for the new version of the SQL Processor development should be **ST
 * EMF Eclipse Modeling Framework SDK 2.12.0
 * **and finally Java 8**
 
-For the release management the Buckminster is the best choice. The P2 repository is at	http://download.eclipse.org/tools/buckminster/updates-4.6 
+For the release management the Buckminster is the best choice. The P2 repository is at	http://download.eclipse.org/tools/buckminster/updates-4.5 
 
 ###STS for the SQLMOP/SQLMEP 2.4.3+
 The best IDE for the new version of the SQL Processor development should be **STS**, this time in version **3.7.2.RELEASE**
