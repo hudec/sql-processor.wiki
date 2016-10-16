@@ -19,11 +19,10 @@ The best approach is to use the next files
 ##Installation
 The simplest way to install the SQL Processor plugin is to copy the following jars into dropins directory:
 
-* [[http://sql-processor.org/plugins/model-releases/plugins/org.sqlproc.model_2.5.0.jar]]
-* [[http://sql-processor.org/plugins/model-releases/plugins/org.sqlproc.model.ui_2.5.0.jar]]
-* [[http://sql-processor.org/plugins/model-releases/plugins/org.sqlproc.plugin.lib_2.5.0.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.model-2.6.0-SNAPSHOT.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.model.ui-2.6.0-SNAPSHOT.jar]]
 
-The dropins directory is located in the STS/Eclipse main directory. For example it can be `~/sts-bundle/sts-3.7.2.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed, please see [[IDE Setup and Coding Standards]]).
+The dropins directory is located in the STS/Eclipse main directory. For example it can be `~/sts-bundle/sts-3.8.1.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed, please see [[IDE Setup and Coding Standards]]).
 
 This tutorial is based on the sample project https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model.
 
@@ -150,7 +149,7 @@ All the generated Java classes can be forced to implement required interfaces. I
       implements java.io.Closeable
       implements java.io.Serializable
 
-      pojo Library  {
+      #Pojo Library  {
         #PrimaryKey #Index
         #Attr Long id
       ...
@@ -162,7 +161,7 @@ All the generated Java classes can be forced to extend one Java class. It can be
 
       extends org.sqlproc.sample.simple.model.BasePojo
 
-      pojo Library  {
+      #Pojo Library  {
         #PrimaryKey #Index
         #Attr Long id
       ...
@@ -201,7 +200,7 @@ There are much more META annotations, which can be used. They are described in m
 
 For every attribute one getter and 2 setters are generated. For example for the attribute `id` in the POJO `Library`
 
-    pojo Library serializable 1  {
+    #Pojo Library serializable 1  {
       id : java.lang.Long primaryKey
       ...
 
