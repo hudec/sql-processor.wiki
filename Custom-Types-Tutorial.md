@@ -88,7 +88,8 @@ For this purposes the SQL Processor enables, in version 1.3, the registration of
     * `query` - the SQL Engine query, an adapter or proxy to the internal JDBC or ORM staff
     * `paramName` - the name of the parameter for the query/statement execution
     * `inputValue` - the input value, which will be put into the query/statement parameter
-    * `ingoreError` - in the case of any problem an `SqlRuntimeException` can be thrown, or only the error log can     * `inputTypes` - the Java types of the input value. This can help in the case the input value is null.
+    * `ingoreError` - in the case of any problem an `SqlRuntimeException` can be thrown, or only the error log can
+    * `inputTypes` - the Java types of the input value. This can help in the case the input value is null.
 be done 
 
 The example of the custom META type for the phone number is the next one:
