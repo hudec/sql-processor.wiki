@@ -1,4 +1,5 @@
-###The tutorial is updated for SQLP 3.1 and SQLMEP 2.5
+###The tutorial is updated for SQLP 3.1 and SQLMEP 2.6
+**The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
 ###Notice
 **All generated artefacts (POJO, META SQL, DAO) are created in a compatible fashion. For any generator to produce correct code, first the file `definitions.meta` and/or `definitions.model` should be opened in IDE. The best approach is to have `definitions.model` as a symbolic link to `definitions.meta`.** 
@@ -19,15 +20,15 @@ The usage is rather simple. Let's have the following control directives in the `
 
 Next the template `tables` should be used to generate the following snippet in `definitions.meta/model` (it's described in [[SQLMEP Basic Tutorial]]):
 
-    table person PERSON;
-    table personLibrary PERSON_LIBRARY;
+    is-table person PERSON;
+    is-table personLibrary PERSON_LIBRARY;
     ...
 
 As a further step the POJOs should be generated. This step is described in [[SQLMOP POJO generation]]. 
 Next the template `pojos` should be used to generate the following snippet in `definitions.meta/model`:
 
-    pojo Person org.sqlproc.sample.simple.model.Person;
-    pojo PersonLibrary org.sqlproc.sample.simple.model.PersonLibrary;
+    is-pojo Person org.sqlproc.sample.simple.model.Person;
+    is-pojo PersonLibrary org.sqlproc.sample.simple.model.PersonLibrary;
     ...
 
 As a final step the META SQL statements can be generated. There are several control directives `metagen-...`, which are devoted to this process. Put the cursor at the start of file `statements.meta` and press a Ctrl-Space. A content assist is activated and in the popup menu a couple of templates is offered. Select the new advanced template **metagen - Meta SQL generator**. A block of META SQL statements is generated based on the DB layout. For every database table the following artifacts are created
