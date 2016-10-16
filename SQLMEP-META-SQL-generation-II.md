@@ -1,4 +1,5 @@
-###The tutorial is updated for SQLP 3.1 and SQLMEP 2.5
+###The tutorial is updated for SQLP 3.1 and SQLMEP 2.6
+**The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
 ###Introduction
 The next new features of the SQLMEP are new control directives devoted to
