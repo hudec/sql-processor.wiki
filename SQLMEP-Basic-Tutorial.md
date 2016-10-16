@@ -15,11 +15,10 @@ The Xtext based grammar is more advanced compared to the ANTLR based grammar use
 ##Installation
 The simplest way to install the SQL Processor plugin is to copy the following jars into dropins directory:
 
-* [[http://sql-processor.org/plugins/meta-releases/plugins/org.sqlproc.meta_2.5.0.jar]]
-* [[http://sql-processor.org/plugins/meta-releases/plugins/org.sqlproc.meta.ui_2.5.0.jar]]
-* [[http://sql-processor.org/plugins/meta-releases/plugins/org.sqlproc.plugin.lib_2.5.0.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.meta-2.6.0.jar]]
+* [[http://sql-processor.org/plugins/org.sqlproc.meta.ui-2.6.0.jar]]
 
-The dropins directory is located in the STS/Eclipse main directory. For example it can be `~/sts-bundle/sts-3.7.2.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed, please see [[IDE Setup and Coding Standards]]).
+The dropins directory is located in the STS/Eclipse main directory. For example it can be `~/sts-bundle/sts-3.8.1.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed, please see [[IDE Setup and Coding Standards]]).
 
 ##POJOs 
 The POJO beans (input forms or result classes) used in the runtime artifacts can be processed in a couple of ways:
@@ -40,14 +39,14 @@ To enable these features, the following directive should be declared in `stateme
 Next, all input forms and result classes should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]]). The following snippet lists all POJO beans used in this sample (in `statements.meta):
 
 
-    pojo Person org.sqlproc.sample.simple.model.Person;
-    pojo Contact org.sqlproc.sample.simple.model.Contact;
-    pojo Media org.sqlproc.sample.simple.model.Media;
+    is-pojo Person org.sqlproc.sample.simple.model.Person;
+    is-pojo Contact org.sqlproc.sample.simple.model.Contact;
+    is-pojo Media org.sqlproc.sample.simple.model.Media;
     ...
 
 These definitions contain 3 columns
 
-* `pojo` is a keyword
+* `is-pojo` is a keyword
 * the symbolic name of the POJO used in the next definitions
 * the full Java class name of the POJO. All the classes should be on the classpath of any project opened in the Eclipse/STS IDE.
 
@@ -93,14 +92,14 @@ The `database-...` are keywords. Of course, the declared JDBC driver has to be o
 
 The following snippet lists all database tables used in this sample:
 
-    table person PERSON;
-    table contact CONTACT;
-    table media MEDIA;
+    is-table person PERSON;
+    is-table contact CONTACT;
+    is-table media MEDIA;
     ...
 
 These definitions contain 3 columns
 
-* `table` is a keyword
+* `is-table` is a keyword
 * the symbolic name of the table
 * the table name in the database
 
