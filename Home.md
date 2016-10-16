@@ -30,4 +30,4 @@ The SQL Processor Javadoc is available at
 ###More resources
 * The primary SQL Processor site can be found at [[http://sql-processor.org/]]
 * All the Tutorials and the Reference Guide can be found at [[Tutorials]]
-* Continuous integration at [[https://buildhive.cloudbees.com/job/hudec/job/sql-processor/]]
+
