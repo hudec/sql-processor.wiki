@@ -74,21 +74,21 @@ For this purposes the SQL Processor enables, in version 1.3, the registration of
 * `getProviderSqlType` - returns the type provided by the stack on top of which the SQL Processor works. In the previous example it's the meta type instance.
 * `addScalar` - declares a scalar query result, which is an SQL query execution output value. Here are the next parameters:
     * `typeFactory` - the SQL Type factory, like the `JdbcTypeFactory`
-* * `query` - the SQL Engine query, an adapter or proxy to the internal JDBC or ORM staff
-* * `dbName` - the name of a database query output, which can be the column name or the alias name
-* * `attributeTypes` - the Java types of the attribute in the result class 
+    * `query` - the SQL Engine query, an adapter or proxy to the internal JDBC or ORM staff
+    * `dbName` - the name of a database query output, which can be the column name or the alias name
+    * `attributeTypes` - the Java types of the attribute in the result class 
 * `setResult` - provides the transformation from a database value to an output value. Here are the next parameters:
-* * `runtimeCtx` - the public SQLP runtime context
-* * `resultInstance` - the instance of the result class, from which the output attribute is taken
-* * `attributeName` - the name of the output attribute, which will hold the output value
-* * `resultValue` - the output value from the SQL query or the statement execution
-* * `ingoreError` - in the case of any problem an `SqlRuntimeException` can be thrown, or only the error log can be done 
+    * `runtimeCtx` - the public SQLP runtime context
+    * `resultInstance` - the instance of the result class, from which the output attribute is taken
+    * `attributeName` - the name of the output attribute, which will hold the output value
+    * `resultValue` - the output value from the SQL query or the statement execution
+    * `ingoreError` - in the case of any problem an `SqlRuntimeException` can be thrown, or only the error log can be done 
 * `setParameter` - provides the transformation from an input value to a database value. Here are the next parameters:
-* * `runtimeCtx` - the public SQLP runtime context
-* * `query` - the SQL Engine query, an adapter or proxy to the internal JDBC or ORM staff
-* * `paramName` - the name of the parameter for the query/statement execution
-* * `inputValue` - the input value, which will be put into the query/statement parameter
-* * `ingoreError` - in the case of any problem an `SqlRuntimeException` can be thrown, or only the error log can * * * `inputTypes` - the Java types of the input value. This can help in the case the input value is null.
+    * `runtimeCtx` - the public SQLP runtime context
+    * `query` - the SQL Engine query, an adapter or proxy to the internal JDBC or ORM staff
+    * `paramName` - the name of the parameter for the query/statement execution
+    * `inputValue` - the input value, which will be put into the query/statement parameter
+    * `ingoreError` - in the case of any problem an `SqlRuntimeException` can be thrown, or only the error log can     * `inputTypes` - the Java types of the input value. This can help in the case the input value is null.
 be done 
 
 The example of the custom META type for the phone number is the next one:
