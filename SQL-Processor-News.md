@@ -1,5 +1,9 @@
 ## News
 
+### October 16th, 2016 - Version 3.2.0
+
+The new SQLP 3.2.0 is ready. Due to support NoSQL databases (mainly Cassandra), the `SqlMetaType` has been completely refactored.
+
 ### June 23th, 2016 - Version 3.1.9
 
 The new SQLP 3.1.9 is ready. In this release there's a new attribute `skipEmptyStatement` in [SqlControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java). It can be used for INSERT and UPDATE statements to skip SQL execution in the case there are no bounded input values.
