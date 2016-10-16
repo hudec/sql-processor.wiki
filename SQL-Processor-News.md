@@ -2,7 +2,7 @@
 
 ### October 16th, 2016 - Version 3.2.0
 
-The new SQLP 3.2.0 is ready. Due to support NoSQL databases (mainly Cassandra), the `SqlMetaType` has been completely refactored.
+The new SQLP 3.2.0 is ready. Due to support NoSQL databases (mainly Cassandra), the `SqlMetaType` has been completely refactored. For custome type example please see [Custom-Types-Tutorial](https://github.com/hudec/sql-processor/wiki/Custom-Types-Tutorial)
 
 ### June 23th, 2016 - Version 3.1.9
 
