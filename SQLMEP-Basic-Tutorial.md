@@ -1,4 +1,5 @@
-###The tutorial is updated for SQLP 3.1 and SQLMEP 2.5
+###The tutorial is updated for SQLP 3.1 and SQLMEP 2.6
+**The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
 ##Introduction
 The SQL Processor Eclipse META plugin (SQLMEP) enables smart edition of the SQL Processor (SQLP) artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation every file with the extension `meta` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
