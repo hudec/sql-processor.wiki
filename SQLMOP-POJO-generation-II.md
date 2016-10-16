@@ -1,4 +1,5 @@
-###The tutorial is updated for SQLP 3.1 and SQLMOP 2.5
+###The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
+**The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
 ###Introduction
 The more advanced feature of the SQLMOP are 
@@ -39,8 +40,8 @@ There's a new way how to write some control directives, namely
 
 These control directives have to be written alongside META SQL statements. This is the way, how the META SQL generator works. So in `definitions.meta` there's only:
 
-    table person PERSON;
-    pojo Person org.sqlproc.sample.simple.model.Person;
+    is-table person PERSON;
+    is-pojo Person org.sqlproc.sample.simple.model.Person;
 
 and in `statements.meta`:
 
