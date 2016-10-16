@@ -156,18 +156,18 @@ After all these changes the best approach is to restart the IDE. The basic layou
 
 Just to verify the DB layout is established, delete the next two rows from `definitions.model`
 
-    table contact CONTACT;
-    table person PERSON;
+    is-table contact CONTACT;
+    is-table person PERSON;
 
 and press CRTL-SPACE and use the template **tables** to re-create both lines. 
 
 Due to another procedures and functions treatment, the next control directives should replace the original ones in `definitions.model`
 
-    procedure anHourBefore AN_HOUR_BEFORE;
-    procedure newPerson NEW_PERSON;
-    procedure newPersonRetRs NEW_PERSON_RET_RS;
-    function anHourBefore AN_HOUR_BEFORE;
-    function newPersonRetRs NEW_PERSON_RET_RS;
+    is-procedure anHourBefore AN_HOUR_BEFORE;
+    is-procedure newPerson NEW_PERSON;
+    is-procedure newPersonRetRs NEW_PERSON_RET_RS;
+    is-function anHourBefore AN_HOUR_BEFORE;
+    is-function newPersonRetRs NEW_PERSON_RET_RS;
 
     metagen-function-result AN_HOUR_BEFORE stamp;
     metagen-function-result-set NEW_PERSON_RET_RS PERSON;
