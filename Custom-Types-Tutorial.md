@@ -67,31 +67,34 @@ Sometimes the internal META types can't handle all types of possible transformat
 
 On the other side, these phone numbers are stored in the database in the format _aaa-bbb-cccc_, where _aaa_ is the three digit area code, _bbb_ is the three digit exchange and _cccc_ is the four digit extension. In all queries or CRUD statements there must be special Java plumbing code, which provides the transformation between the Java class based phone numbers, and the phone numbers stored in the database.
 
-For this purposes the SQL Processor enables, in version 1.3, the registration of custom META types. The custom META type is any Java class, which extends `SqlInternalType`. There are the next methods, which can be overriden:
+For this purposes the SQL Processor enables, in version 1.3, the registration of custom META types. The custom META type is any Java class, which extends `SqlTaggedMetaType`. There are the next methods, which can be overriden:
 
 * `getClassTypes` - returns the list of Java classes, which can hold the custom data types. In the previous example it's PhoneNumber.class.
 * `getMetaTypes` - returns the list of names, which are assigned to this META type, and can be used in the META SQL queries or statements. In the previous example it's phone.
+* `getProviderSqlType` - returns the type provided by the stack on top of which the SQL Processor works. In the previous example it's the meta type instance.
 * `addScalar` - declares a scalar query result, which is an SQL query execution output value. Here are the next parameters:
+* * `typeFactory` - the SQL Type factory, like the `JdbcTypeFactory`
 * * `query` - the SQL Engine query, an adapter or proxy to the internal JDBC or ORM staff
 * * `dbName` - the name of a database query output, which can be the column name or the alias name
-* * `attributeType` - the Java type of the attribute in the result class 
+* * `attributeTypes` - the Java types of the attribute in the result class 
 * `setResult` - provides the transformation from a database value to an output value. Here are the next parameters:
+* * `runtimeCtx` - the public SQLP runtime context
 * * `resultInstance` - the instance of the result class, from which the output attribute is taken
 * * `attributeName` - the name of the output attribute, which will hold the output value
 * * `resultValue` - the output value from the SQL query or the statement execution
 * * `ingoreError` - in the case of any problem an `SqlRuntimeException` can be thrown, or only the error log can be done 
 * `setParameter` - provides the transformation from an input value to a database value. Here are the next parameters:
+* * `runtimeCtx` - the public SQLP runtime context
 * * `query` - the SQL Engine query, an adapter or proxy to the internal JDBC or ORM staff
 * * `paramName` - the name of the parameter for the query/statement execution
 * * `inputValue` - the input value, which will be put into the query/statement parameter
-* * `inputType` - the Java type of the input value. This can help in the case the input value is null.
-* * `ingoreError` - in the case of any problem an `SqlRuntimeException` can be thrown, or only the error log can be done 
+* * `ingoreError` - in the case of any problem an `SqlRuntimeException` can be thrown, or only the error log can * * * `inputTypes` - the Java types of the input value. This can help in the case the input value is null.
+be done 
 
 The example of the custom META type for the phone number is the next one:
 
     package org.sqlproc.engine.type;
 
-    import java.lang.reflect.Method;
     import java.sql.Types;
     import java.util.ArrayList;
     import java.util.Collection;
@@ -100,17 +103,23 @@ The example of the custom META type for the phone number is the next one:
     import java.util.regex.Matcher;
     import java.util.regex.Pattern;
 
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
     import org.sqlproc.engine.SqlQuery;
+    import org.sqlproc.engine.SqlRuntimeContext;
     import org.sqlproc.engine.SqlRuntimeException;
-    import org.sqlproc.engine.impl.BeanUtils;
-    import org.sqlproc.engine.model.PhoneNumber;
+    import org.sqlproc.engine.type.SqlTaggedMetaType;
+    import org.sqlproc.engine.type.SqlTypeFactory;
+    import org.sqlproc.sample.simple.model.PhoneNumber;
 
-    public class PhoneNumberType extends SqlInternalType {
+    public class PhoneNumberType implements SqlTaggedMetaType {
 
-        // in the of the Hibernate stack Types.VARCHAR
-        // should be replace with Hibernate.STRING
+        /**
+         * The internal slf4j logger.
+         */
+        final Logger logger = LoggerFactory.getLogger(getClass());
 
-        static Pattern pattern = Pattern.compile("^\\(?(\\d{3} )\\)?[- ]?(\\d{3})[- ]?(\\d{4})$");
+        static Pattern pattern = Pattern.compile("^\\(?(\\d{3})\\)?[- ]?(\\d{3})[- ]?(\\d{4})$");
 
         @Override
         public Class<?>[] getClassTypes() {
@@ -122,32 +131,31 @@ The example of the custom META type for the phone number is the next one:
             return new String[] { "phone" };
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public void addScalar(SqlQuery query, String dbName, Class<?> attributeType) {
+        @Override
+        public Object getProviderSqlType() {
+            return this;
+        }
+
+        @Override
+        public void addScalar(SqlTypeFactory typeFactory, SqlQuery query, String dbName, Class<?>... attributeTypes) {
             query.addScalar(dbName, Types.VARCHAR);
         }
 
         @Override
-        public void setResult(Object resultInstance, String attributeName, Object resultValue, boolean ingoreError)
-                throws SqlRuntimeException {
+        public void setResult(SqlRuntimeContext runtimeCtx, Object resultInstance, String attributeName, Object resultValue,
+            boolean ingoreError) throws SqlRuntimeException {
 
-            Method m = BeanUtils.getSetter(resultInstance, attributeName, PhoneNumber.class);
-            if (m == null) {
+            if (resultValue == null) {
+                if (runtimeCtx.simpleSetAttribute(resultInstance, attributeName, null, PhoneNumber.class))
+                    return;
                 if (ingoreError) {
                     logger.error("There's no getter for " + attributeName + " in " + resultInstance
-                            + ", META type is PhoneNumberType");
+                        + ", META type is PhoneNumberType");
                     return;
                 } else {
                     throw new SqlRuntimeException("There's no setter for " + attributeName + " in " + resultInstance
-                            + ", META type is PhoneNumberType");
+                        + ", META type is PhoneNumberType");
                 }
-            }
-
-            if (resultValue == null) {
-                BeanUtils.simpleInvokeMethod(m, resultInstance, null);
-                return;
             }
 
             if (!(resultValue instanceof String)) {
@@ -169,17 +177,27 @@ The example of the custom META type for the phone number is the next one:
                     throw new SqlRuntimeException("Incorrect result phone number format '" + sPhoneNumber + "'");
                 }
             }
-
             int area = Integer.parseInt(matcher.group(1));
             int exch = Integer.parseInt(matcher.group(2));
             int ext = Integer.parseInt(matcher.group(3));
-            BeanUtils.simpleInvokeMethod(m, resultInstance, new PhoneNumber(area, exch, ext));
+
+            if (runtimeCtx.simpleSetAttribute(resultInstance, attributeName, new PhoneNumber(area, exch, ext),
+                PhoneNumber.class))
+                return;
+            if (ingoreError) {
+                logger.error("There's no getter for " + attributeName + " in " + resultInstance
+                    + ", META type is PhoneNumberType");
+                return;
+            } else {
+                throw new SqlRuntimeException("There's no setter for " + attributeName + " in " + resultInstance
+                    + ", META type is PhoneNumberType");
+            }
         }
 
         @Override
-        public void setParameter(SqlQuery query, String paramName, Object inputValue, Class<?> inputType,
-                boolean ingoreError) throws SqlRuntimeException {
-    
+        public void setParameter(SqlRuntimeContext runtimeCtx, SqlQuery query, String paramName, Object inputValue,
+            boolean ingoreError, Class<?>... inputTypes) throws SqlRuntimeException {
+
             if (inputValue == null) {
                 query.setParameter(paramName, inputValue, Types.VARCHAR);
             } else {
@@ -193,8 +211,8 @@ The example of the custom META type for the phone number is the next one:
                                     logger.error("Incorrect input value type " + o + ", it should be a PhoneNumber");
                                     continue;
                                 } else {
-                                    throw new SqlRuntimeException("Incorrect input value type " + o
-                                            + ", it should be a PhoneNumber");
+                                throw new SqlRuntimeException(
+                                        "Incorrect input value type " + o + ", it should be a PhoneNumber");
                                 }
                             }
                             String sPhoneNumber = ((PhoneNumber) o).toString();
@@ -207,13 +225,13 @@ The example of the custom META type for the phone number is the next one:
                             logger.error("Incorrect input value type " + inputValue + ", it should be a PhoneNumber");
                             return;
                         } else {
-                            throw new SqlRuntimeException("Incorrect input value type " + inputValue
-                                    + ", it should be a PhoneNumber");
+                            throw new SqlRuntimeException(
+                                "Incorrect input value type " + inputValue + ", it should be a PhoneNumber");
                         }
                     }
                     PhoneNumber phoneNumber = (PhoneNumber) inputValue;
                     String sPhoneNumber = String.format("%03d-%03d-%04d", phoneNumber.getArea(), phoneNumber.getExch(),
-                            phoneNumber.getExt());
+                        phoneNumber.getExt());
                     query.setParameter(paramName, sPhoneNumber, Types.VARCHAR);
                 }
             }
