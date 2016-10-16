@@ -1,4 +1,5 @@
-###The tutorial is updated for SQLP 3.1 and SQLMOP 2.5
+###The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
+**The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
 ##POJO model generation based on DB model
 The advanced feature of the SQLMOP is the ability to generate the POJOs model based on DB layout. It can significantly help to improve coding efficiency. 
