@@ -215,12 +215,12 @@ The related model is the Java class `Person`, which can be used also as a search
         ...
     }
 
-We'd like to have a person data in this table (=one database row). The result class is again the Java class `Person`. The META SQL query is going to be named `GET_PERSON`. First we write an empty statement in the meta statements file `statements.qry`:
+We'd like to have a person data in this table (=one database row). The result class is again the Java class `Person`. The META SQL query is going to be named `GET_PERSON`. First we write an empty statement in the meta statements file `statements.meta`:
 
     GET_PERSON(CRUD)=
     ;
 
-Now we define the next control directives in `definitions.qry`:
+Now we define the next control directives in `definitions.meta`:
 
     resolve-pojo-on;
     database-is-online;
@@ -237,7 +237,7 @@ When the definition file is actually finished, we can switch to the meta stateme
 
 [[plugin-template.png]]
 
-Some POJO attributes' names can be invalid as they are derived from the the names of the database columns using the camel case algorithm. We can utilize again the content assist to fix them based on the real attributes names. The result `statemets.qry` is the next one:
+Some POJO attributes' names can be invalid as they are derived from the the names of the database columns using the camel case algorithm. We can utilize again the content assist to fix them based on the real attributes names. The result `statemets.meta` is the next one:
 
     GET_PERSON(CRUD,in=person,out=person,tab=person)=
         select %ID @id, %BIRTHDATE @birthDate, %CREATEDDATE @createdDate, %CREATEDBY @createdBy, %LASTUPDATED @lastUpdated, %LASTUPDATEDBY @lastUpdatedBy, %VERSION @version, %NAME_FIRST @first, %NAME_LAST @last
