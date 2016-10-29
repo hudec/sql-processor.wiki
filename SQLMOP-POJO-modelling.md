@@ -225,4 +225,4 @@ The setter `_setId` can be used in the Dutch style code
 The complete `pojo.model` sample can be find for example at [https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model].
 
 ##POJO model generation based on DB model
-Please see [[SQLEP 1.1.x POJO generation]]
+Please see [[SQLMOP POJO generation]]
