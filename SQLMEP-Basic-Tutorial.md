@@ -88,7 +88,7 @@ Moreover, the connection to the database should be established, like in the foll
     database-login-password sqlsample;
     database-active-schema SQLSAMPLE;
 
-The `database-...` are keywords. Of course, the declared JDBC driver has to be on the classpath. Next, all used tables should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.meta]]). 
+The `database-...` are keywords. Of course, the declared JDBC driver has to be on the classpath. Next, all used tables should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]]). 
 
 The following snippet lists all database tables used in this sample:
 
