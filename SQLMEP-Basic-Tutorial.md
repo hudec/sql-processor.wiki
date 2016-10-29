@@ -128,7 +128,7 @@ In the runtime, the control character sequence `%%` is ignored. It is only recog
 
 [[plugin-table-validation-2.png]]
 
-Also all the database columns usages are validated and the content assist can be utilized. In the META SQL statements all database columns names can be declared with the prefix `%`. For example in the statement `ALL_ALL_PEOPLE_AND_CONTACTS` there's a usage `%c.ID`:
+Also all the database columns usages are validated and the content assist can be utilized. In the META SQL statements all database columns names can be declared with the prefix `%`. For example in the statement `ALL_PEOPLE_AND_CONTACTS` there's a usage `%c.ID`:
 
     ALL_PEOPLE_AND_CONTACTS(QRY,tab=person)=
       select %p.ID @id(id), %p.NAME @name, %c.ID @contacts.id(id), %p.ID @contacts.personId, %c.ADDRESS @contacts.address
