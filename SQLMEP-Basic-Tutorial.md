@@ -36,7 +36,7 @@ To enable these features, the following directive should be declared in `stateme
 
     resolve-pojo-on;
 
-Next, all input forms and result classes should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]]). The following snippet lists all POJO beans used in this sample (in `statements.meta):
+Next, all input forms and result classes should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-spring/src/main/resources/definitions.meta]]). The following snippet lists all POJO beans used in this sample (in `definitions.meta):
 
 
     is-pojo Person org.sqlproc.sample.simple.model.Person;
