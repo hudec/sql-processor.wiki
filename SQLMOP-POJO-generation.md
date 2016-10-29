@@ -23,7 +23,7 @@ Next in `pojo.model` lets model package
     
     }
 
-Put the cursor inside the curly brackets and press a Ctrl-Space. A content assist is activated and in the popup menu a couple of templates is offered. Select the advanced template **pojogen - Pojo generator**. A block of model code is generated based on the DB layout. For every database table one POJO is created. For every database column one attribute is created. The type of the attribute is related to the SQL type of database column based on internal rules (built in the SQLMOP). The database names are translated to Java names based on CamelCase.
+Put the cursor inside the curly brackets and press a Ctrl-Space. A content assist is activated and in the popup menu a couple of templates is offered. Select the advanced template **pojogen - Pojo generator**. A block of model code is generated based on the DB layout. For every database table one POJO is created. For every database column one attribute is created. The type of the attribute is related to the SQL type of database column based on internal rules (built in the SQLMOP). The database names are transformed to Java names based on CamelCase.
 
 For example let's have the following Oracle tables:
 
@@ -63,7 +63,7 @@ For these tables the next POJOs are created:
 
 After saving this modified `pojo.mode`, also the related Java classes are generated, as is described in [[SQLMOP POJO modelling]].
 
-Of course there's a gap between the relation model of DB and the object model of Java. The primary goal of the SLQMOP is to make the translation process from DB to Java as simple as possible. Still there is a lot of directives (`pojogen-*`), which can have an influence on this translation process.
+Of course there's a gap between the relation model of DB and the object model of Java. The primary goal of the SLQMOP is to make the transformation process from DB to Java as simple as possible. Still there is a lot of directives (`pojogen-*`), which can have an influence on this transformation process.
 
 In the case the connection to the target database is established, in all these directives again the content assist can be utilized. Everywhere the name of the database table is to be used, a list of all database tables can be presented in the popup window. Also everywhere the name of the database column is to be used, a list of all database columns can be presented in the popup window. 
 
@@ -83,7 +83,7 @@ We can model only selected columns in the target database. The selection can be 
 
     pojogen-ignore-columns SUBSCRIBER NAME CONTACT;
 
-We can inject new columns into the tables (and so into the POJOs). In the following example we added new attributes `homePhone` and `businessPhone` to the POJO `Subscriber` related to table `SUBSCRIBER` (don't forget to name translation based on CamelCase)
+We can inject new columns into the tables (and so into the POJOs). In the following example we added new attributes `homePhone` and `businessPhone` to the POJO `Subscriber` related to table `SUBSCRIBER` (don't forget to name transformation based on CamelCase)
 
     pojogen-create-columns SUBSCRIBER HOME_PHONE->java.lang.String BUSINESS_PHONE->java.lang.String;
 
@@ -97,7 +97,7 @@ Wen can change the name of the database columns (and so attributes). In the foll
     pojogen-rename-columns SUBSCRIBER NAME->SUBSCRIBER_NAME CONTACT->SUBSCRIBER_CONTACT;
 
 ### Types modification
-Wen can change the attribute type. It can be done globally in the prescription, how to translate SQL type to Java type. In the following example every column with the type `VARCHAR(2)` is going to be an attribute of type java.lang.Character
+Wen can change the attribute type. It can be done globally in the prescription, how to transform SQL type to Java type. In the following example every column with the type `VARCHAR(2)` is going to be an attribute of type java.lang.Character
 
     pojogen-types-sqltypes VARCHAR2(1)->java.lang.Character;
 
@@ -148,7 +148,7 @@ Based on database foreign keys there can be a relationship between tables. Let's
       #Attr String address
     }
  
-The attribute `person` represents this many-to-one association. It's type is a reference to POJO `Person`. You can see, that the name translation is also done `PERSON_ID` -> `person`. The suffix `_ID` is cut.
+The attribute `person` represents this many-to-one association. It's type is a reference to POJO `Person`. You can see, that the name transformation is also done `PERSON_ID` -> `person`. The suffix `_ID` is cut.
 
 This association can be suppressed, like in the following example
 
