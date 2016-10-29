@@ -36,7 +36,7 @@ To enable these features, the following directive should be declared in `stateme
 
     resolve-pojo-on;
 
-Next, all input forms and result classes should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-spring/src/main/resources/definitions.meta]]). The following snippet lists all POJO beans used in this sample (in `definitions.meta):
+Next, all input forms and result classes should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.meta]]). The following snippet lists all POJO beans used in this sample (in `statements.meta):
 
 
     is-pojo Person org.sqlproc.sample.simple.model.Person;
@@ -88,7 +88,7 @@ Moreover, the connection to the database should be established, like in the foll
     database-login-password sqlsample;
     database-active-schema SQLSAMPLE;
 
-The `database-...` are keywords. Of course, the declared JDBC driver has to be on the classpath. Next, all used tables should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]]). 
+The `database-...` are keywords. Of course, the declared JDBC driver has to be on the classpath. Next, all used tables should be defined. For example, let's take the sample used in the Wiki tutorials ([[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.meta]]). 
 
 The following snippet lists all database tables used in this sample:
 
