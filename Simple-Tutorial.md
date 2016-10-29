@@ -11,7 +11,7 @@
 <a name="introduction"/>
 ## Introduction
 
-The **SQL Processor** (SQLP) is an engine producing the ANSI SQL statements and providing their execution without the necessity to write Java plumbing code related to the ORM or JDBC API. The result is less code, reduced time for development and increased productivity.
+The **SQL Processor** (SQLP) is an engine producing the ANSI SQL statements and providing their execution without the necessity to write any Java plumbing code related to the ORM or JDBC API. The result is less code, reduced time for development and increased productivity.
 
 At the same time a lot of conversion and service related processes are treated generically behind the surface. Again, the result is less error rate and a more reliable application. The similar features are offered by a lot of ORM technologies. The uniqueness of the SQL Processor is in fact, that ANSI SQL is the central focus. A well written SQL query or statement is still better than any over-designed Java code, mainly for the enterprise databases with a high number of transactions. A lot of databases are still not normalized and SQL is certainly an advantage.
 
