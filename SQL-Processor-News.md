@@ -1,8 +1,16 @@
 ## News
 
+### November 7th, 2016 - Version 3.2.2
+
+The new SQLP 3.2.2 is ready. There is new low level callback handler of type `LowLevelSqlCallback` in [SqlControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java). For the usage please see the sample [simple-hsqldb](https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java).
+
+### October 30th, 2016 - Version 3.2.1
+
+The new SQLP 3.2.1 is ready. Due to support NoSQL databases (mainly Cassandra), the `SqlFeature` has been extended. There are two new optional features `COLLECTIONS_ARE_STANDARD_TYPES` and `SKIP_ALIASES_IN_SQL_COMMAND`.
+
 ### October 16th, 2016 - Version 3.2.0
 
-The new SQLP 3.2.0 is ready. Due to support NoSQL databases (mainly Cassandra), the `SqlMetaType` has been completely refactored. For a custome type example please see [Custom-Types-Tutorial](https://github.com/hudec/sql-processor/wiki/Custom-Types-Tutorial)
+The new SQLP 3.2.0 is ready. Due to support NoSQL databases (mainly Cassandra), the `SqlMetaType` has been completely refactored. For a custome type example please see [Custom-Types-Tutorial](https://github.com/hudec/sql-processor/wiki/Custom-Types-Tutorial).
 
 ### June 23th, 2016 - Version 3.1.9
 
