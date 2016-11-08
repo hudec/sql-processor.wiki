@@ -1,8 +1,12 @@
 ## News
 
+### November 8th, 2016 - Version 3.2.2
+
+The new SQLP 3.2.3 is ready. There is a new sql command execution callback handler of type `SqlExecutionCallback` in [SqlControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java).
+
 ### November 7th, 2016 - Version 3.2.2
 
-The new SQLP 3.2.2 is ready. There is new low level callback handler of type `LowLevelSqlCallback` in [SqlControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java). For the usage please see the sample [simple-hsqldb](https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java).
+The new SQLP 3.2.2 is ready. There is a new low level callback handler of type `LowLevelSqlCallback` in [SqlControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java). For the usage please see the sample [simple-hsqldb](https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java).
 
 ### October 30th, 2016 - Version 3.2.1
 
