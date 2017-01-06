@@ -12,9 +12,9 @@
 ###STS for the SQLMOP/SQLMEP 2.6.0+
 The best IDE for the new version of the SQL Processor development should be **STS**, this time in version **3.8.3.RELEASE**
 
-* http://dist.springsource.com/release/STS/3.8.1.RELEASE/dist/e4.6/spring-tool-suite-3.8.3.RELEASE-e4.6-linux-gtk-x86_64.tar.gz
-* http://dist.springsource.com/release/STS/3.8.1.RELEASE/dist/e4.6/spring-tool-suite-3.8.3.RELEASE-e4.6-macosx-cocoa-x86_64.tar.gz
-* http://dist.springsource.com/release/STS/3.8.1.RELEASE/dist/e4.6/spring-tool-suite-3.8.3.RELEASE-e4.6-win32-x86_64.zip
+* http://dist.springsource.com/release/STS/3.8.3.RELEASE/dist/e4.6/spring-tool-suite-3.8.3.RELEASE-e4.6-linux-gtk-x86_64.tar.gz
+* http://dist.springsource.com/release/STS/3.8.3.RELEASE/dist/e4.6/spring-tool-suite-3.8.3.RELEASE-e4.6-macosx-cocoa-x86_64.tar.gz
+* http://dist.springsource.com/release/STS/3.8.3.RELEASE/dist/e4.6/spring-tool-suite-3.8.3.RELEASE-e4.6-win32-x86_64.zip
 
  For the SQL Processor Eclipse plugins (SQLMEP and SQLMOP) usage or development (as it is based on **Xtext 2.10**), the next installation is also required: 
 
