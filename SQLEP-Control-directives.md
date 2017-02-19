@@ -1,5 +1,5 @@
 ###General directives
-*  case-format-library caseFormatLibrary;
+*  `case-format-library caseFormatLibrary;`
 *  compress-meta-directives;
 *  generate-from-to;
 *  new-pojo-validator;
