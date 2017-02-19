@@ -1,177 +1,135 @@
-###POJO directives
-* resolve-pojo-off;
-    * [POJO validation inactive](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-Basic-Tutorial#pojos)
-* resolve-pojo-on;
-    * [POJO validation active](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-Basic-Tutorial#pojos)
+###General directives
+*  resolve-pojo-on;
+*  resolve-pojo-off;
+*  replace-all-regex replaceId toReplaceRegex;
+*  replace-all-replacement replaceId replacementText;
+*  replace-text toReplaceRegex replacementText;
+*  validate-resources + resourceToValidate - resourceToNotValidate
+*  compress-meta-directives;
+*  generate-from-to;
+*  case-format-library caseFormatLibrary;
+*  new-pojo-validator;
+*  old-pojo-validator;
 
 ###Database directives
-* database-active-schema SCHEMA_NAME;
-    * [Database active schema](https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#the-catalog-filter)
-* database-ddl-create DDL_SCRIPT_NAME;
-    * [DDL for on the fly database](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#on-the-fly-database)
-* database-ddl-drop DDL_SCRIPT_NAME;
-    * [DDL for on the fly database](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#on-the-fly-database)
-* database-debug-level [OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE];
-    * SQLEP can produce debug info on the console
-* database-has-url URL_STRING;
-    * [Database URL to establish connection](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-Basic-Tutorial#database-objects)
-* database-in-catalog CATALOG_NAME;
-    * [Database avtive catalog](https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#the-catalog-filter)
-* database-index-types INDEX_TYPE_NUMBER+;
-    * [For DatabaseMetaData getIndexInfo method usage](https://github.com/hudec/sql-processor/wiki/SQLEP-1.3.1-Tutorial#indexes)
-* database-is-offline;
-    * [Tables / columns validation inactive](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-Basic-Tutorial#database-objects)
-* database-is-of-type [ORACLE | MY_SQL | HSQLDB | POSTGRESQL | INFORMIX | DB2 | MS_SQL];
-    * [One of supported database types, a generated info](https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#the-database-type)
-* database-is-online;
-    * [Tables / columns validation active](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-Basic-Tutorial#database-objects)
-* database-jdbc-driver [:JAVA_TYPE | DRIVER_STRING];
-    * [Database JDBC Driver to establish connection](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-Basic-Tutorial#database-objects)
-* database-login-password PASSWORD_STRING;
-    * [Database user password to establish connection](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-Basic-Tutorial#database-objects)
-* database-login-username USERNAME_STRING;
-    * [Database user login to establish connection](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-Basic-Tutorial#database-objects)
-* database-show-database-info GENERATED_STRING;
-    * [Database meta info, generated value](https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#the-database-meta-info)
-* database-show-driver-info GENERATED_STRING;
-    * [JDBC Driver info, generated value](https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#the-driver-meta-info)
-* database-show-driver-output [METHOD_NAME GENERATED_STRING]+;
-    * [DatabaseMetaData methods invocation output, generated values](https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#the-databasemetadata-methods-invocation)
-* database-skip-check-constraints;
-    * [Skip columns check constraints in the generated artefacts (no enumerations)](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.0-and-SQLEP-1.6-Tutorial#enumerations-based-on-constraints)
-* database-skip-functions-procedures;
-    * [Skip functions and procedures in the generated artefacts](https://github.com/hudec/sql-processor/wiki/SQLP-2.1.1-and-SQLEP-1.5-Tutorial#procedures-and-functions)
-* database-skip-indexes;
-    * [Skip indexes in the generated POJOs and META SQL statements](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-Basic-Tutorial#database-objects)
+*  database-is-online;
+*  database-is-offline;
+*  database-has-url dbUrl;
+*  database-login-username dbUsername;
+*  database-login-password dbPassword;
+*  database-in-catalog dbCatalog;
+*  database-active-schema dbSchema;
+*  database-jdbc-driver dbDriver;
+*  database-ddl-create ddlFileName;
+*  database-ddl-drop ddlFileName;
+*  database-index-types dbIndexTypes;
+*  database-skip-indexes;
+*  database-skip-functions-procedures;
+*  database-skip-check-constraints;
+*  database-is-of-type dbType;
+*  database-show-database-info dbMetaInfo;
+*  database-show-driver-info dbDriverInfo;
+*  database-show-driver-output dbDriverOutput;
+*  database-debug-level (OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE);
+*  database-take-comments;
+*  database-lowercase-names;
+*  database-uppercase-names;
 
-###POJO generation directives
-* pojogen-create-columns TABLE_NAME [COLUMN_NAME->TYPE_NAME]+;
-    * [Columns positive selection](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#columns-selection)
-* pojogen-create-many-to-one TABLE_NAME [COLUMN_NAME->PRIMARY_TABLE_NAME->PRIMARY_COLUMN_NAME]+;
-    * [Handling many-to-one association](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#handling-many-to-one)
-* pojogen-create-one-to-many TABLE_NAME [COLUMN_NAME->FOREIGN_TABLE_NAME->FOREIGN_COLUMN_NAME]+;
-    * [Handling one-to-many association](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#handling-one-to-many)
-* pojogen-debug-level [OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE];
-    * SQLEP can produce debug info on the console
-* pojogen-extends-class JAVA_TYPE;
-    * [Parent POJO](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#parent-pojo)
-* pojogen-generate-methods [toString | hashCode | equals | isDef | enumDef | toInit | index= | enumInit]+;
-    * [POJO basic methods](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#methods)
-    * [POJO methods for associations](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#pojo-methods-enuminit-and-toinit)
-    * [POJO methods for null handling](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#pojo-methods-enumdef-and-isdef)
-    * [POJO methods overview](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#pojo-generation)
-    * [POJO methods for indexes](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#ordering-in-select)
-* pojogen-generate-operators [OPERATOR_NAME]?;
-    * [Dynamic/Static SQL operators](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.0-and-SQLEP-1.6-Tutorial#dynamicstatic-sql-operators)
-* pojogen-generate-wrappers;
-    * [Generate wrapper atrtributes in POJO](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#pojo-generation)
-* pojogen-ignore-columns TABLE_NAME [COLUMN_NAME]+;
-    * [Columns negative selection](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#columns-selection)
-* pojogen-ignore-many-to-one TABLE_NAME [COLUMN_NAME->PRIMARY_TABLE_NAME-?PRIMARY_COLUMN_NAME]+;
-    * [Handling many-to-one association](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#handling-many-to-one)
-* pojogen-ignore-one-to-many TABLE_NAME [COLUMN_NAME->FOREIGN_TABLE_NAME->FOREIGN_COLUMN_NAME]+;
-    * [Handling one-to-many association](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#handling-one-to-many)
-* pojogen-ignore-tables [TABLE_NAME]+;
-    * [Tables negative selection](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#tables-selection)
-* pojogen-implementation-package PACKAGE;
-    * Not used
-* pojogen-implements-interfaces [JAVA_TYPE]+;
-    * [POJO interfaces](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#interfaces)
-* pojogen-inherit-discriminator TABLE_NAME COLUMN_NAME [DISCRIMINATOR->TABLE_NAME[->COLUMN_NAME]+]+;
-    * [Handling inheritance](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#handling-inheritance)
-* pojogen-inherit-many-to-one TABLE_NAME [COLUMN_NAME->PRIMARY_TABLE_NAME->PRIMARY_COLUMN_NAME]+;
-    * [Handling inheritance](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#handling-inheritance)
-* pojogen-join-tables [TABLE_NAME[->TABLE_NAME]+]+;
-    * [Handling SELECT join](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#handling-select-join)
-* pojogen-make-it-final;
-    * [Do not overwritte in generation](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#pojo-generation)
-* pojogen-not-abstract-tables [TABLE_NAME]+;
-    * [Suppress POJO to be abstract ](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-Changes-Tutorial#pojo-generation)
-* pojogen-not-required-columns TABLE_NAME [COLUMN_NAME]+;
-    * [Requirements modification](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#requirements-modification)
-* pojogen-only-tables [TABLE_NAME]+;
-    * [Tables positive selection](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#tables-selection)
-* pojogen-pojos-for-procedures [PROCEDURE_NAME POJO_NAME]+
-* pojogen-pojos-for-functions [FUNCTION_NAME POJO_NAME]+
-* pojogen-preserve-foreign-keys [TABLE_NAME]*;
-    * [The foreign keys in POJO](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.1-and-SQLEP-1.7-Tutorial#the-foreign-key-in-pojo)
-* pojogen-rename-columns TABLE_NAME [COLUMN_NAME->NEW_COLUMN_NAME]+;
-    * [Columns name modification](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#names-modification)
-* pojogen-rename-tables [TABLE_NAME->NEW_ TABLE_NAME]+;
-    * [Tables name modification](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#names-modification)
-* pojogen-required-columns TABLE_NAME [COLUMN_NAME]+;
-    * [Requirements modification](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#requirements-modification)
-* pojogen-show-type-for-column TABLE_NAME COLUMN_NAME->GENERATED_JAVA_TYPE;
-    * [Asking for database column type, generated value](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#types-modification)
-* pojogen-table-many-to-many TABLE_NAME [PRIMARY_COLUMN_NAME->PRIMARY_ TABLE_NAME[->FOREIGN_COLUMN_NAME]?]+;
-    * [Handling many-to-many association](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#handling-many-to-many)
-* pojogen-types-for-columns TABLE_NAME [COLUMN_NAME->TYPE]+;
-    * [Columns global type modification](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#types-modification)
-* pojogen-types-in-table TABLE_NAME [TYPE[(SIZE)]?->JAVA_TYPE]+;
-    * [Columns type modification in table](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#types-modification)
-* pojogen-types-for-procedure [PROCEDURE_NAME PARAMETER_NAME->TYPE]+
-* pojogen-types-for-function [FUNCTION_NAME PARAMETER_NAME->TYPE]+
-* pojogen-types-sqltypes [TYPE_NAME[(SIZE)]?->JAVA_TYPE]+;
-    * [Types modification](https://github.com/hudec/sql-processor/wiki/SQLEP-1.1.x-POJO-generation#types-modification)
-* pojogen-version-column VERSION_COLUMN_NAME [TABLE_NAME]*;
-    * [Optimistic locking](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#optimistic-locking)
+###POJO directives
+*  pojogen-types-sqltypes (sqlTypes+=SqlTypeAssignement)+
+*  pojogen-types-in-table dbTable (sqlTypes+=SqlTypeAssignement)+
+*  pojogen-types-for-columns dbTable (columnTypes+=ColumnTypeAssignement)+
+*  pojogen-types-for-procedure dbProcedure (columnTypes+=ColumnTypeAssignement)+
+*  pojogen-types-for-function dbFunction (columnTypes+=ColumnTypeAssignement)+
+*  pojogen-show-type-for-column dbTable columnType=ShowColumnTypeAssignement
+*  pojogen-show-type-for-procedure dbProcedure columnType=ShowColumnTypeAssignement
+*  pojogen-show-type-for-function dbFunction columnType=ShowColumnTypeAssignement
+*  pojogen-ignore-tables (dbTables+)+
+*  pojogen-only-tables (dbTables+)+
+*  pojogen-not-abstract-tables (dbTables+)+
+*  pojogen-create-tables (dbTables+)+
+*  pojogen-join-tables (joinTables+=JoinTableAssignement)+
+*  pojogen-ignore-columns dbTable (dbColumns+)+
+*  pojogen-required-columns dbTable (dbColumns+)+
+*  pojogen-not-required-columns dbTable (dbColumns+)+
+*  pojogen-create-columns dbTable (columnTypes+=ColumnTypeAssignement)+
+*  pojogen-rename-tables (tables+=TableAssignement)+
+*  pojogen-rename-columns dbTable (columns+=ColumnAssignement)+
+*  pojogen-ignore-one-to-many dbTable (exports+=ExportAssignement)+ // exports
+*  pojogen-ignore-many-to-one dbTable (imports+=ImportAssignement)+ // imports
+*  pojogen-inherit-many-to-one dbTable (imports+=ImportAssignement)+ // imports
+*  pojogen-create-one-to-many dbTable (exports+=ExportAssignement)+ // exports
+*  pojogen-create-many-to-one dbTable (imports+=ImportAssignement)+ // imports
+*  pojogen-association-one-to-one dbTable (imports+=ImportAssignement)+ // imports
+*  pojogen-table-many-to-many dbTable (many2s+=ManyToManyAssignement)+
+*  pojogen-inherit-discriminator dbTable dbColumn (inheritance+=InheritanceAssignement)+
+*  pojogen-generate-methods (methods+)+
+*  pojogen-generate-operators (operatorsSuffix)?
+*  pojogen-implements-interfaces toImplements=ImplementsAssignement 
+*  pojogen-extends-class toExtends=ExtendsAssignement
+*  pojogen-implements-interfaces-generics toImplementsGenerics=ImplementsAssignementGenerics 
+*  pojogen-extends-class-generics toExtendsGenerics=ExtendsAssignementGenerics
+*  pojogen-generate-wrappers;
+*  pojogen-generate-validation-annotations;
+*  pojogen-preserve-foreign-keys (dbTables+)*
+*  pojogen-make-it-final;
+*  pojogen-version-column version (PLUS (dbTables+)+)? (MINUS (dbNotTables+)+)?
+*  pojogen-debug-level (OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE);
+*  pojogen-pojos-for-procedures (procPojos+=ProcedurePojoAssignement)+
+*  pojogen-pojos-for-functions (funPojos+=FunctionPojoAssignement)+
+*  pojogen-active-filter activeFilter
+*  pojogen-package packageQualifiedName;
+*  pojogen-enum-for-check-constraints enumName (dbCheckConstraints+)+
+*  pojogen-column-annotations dbColumn annotations (+ dbTables)? (- dbTables)?;
+*  pojogen-getter-annotations dbColumn annotations (+ dbTables)? (- dbTables)?;
+*  pojogen-setter-annotations dbColumn annotations (+ dbTables)? (- dbTables)?;
+*  pojogen-conflict-annotations annotations (+ dbTables)? (- dbTables)?;
+*  pojogen-static-annotations annotations (+ dbTables)? (- dbTables)?;
+*  pojogen-constructor-annotations annotations (+ dbTables)? (- dbTables)?;
+*  pojogen-pojo-annotations annotations (+ dbTables)? (- dbTables)?;
 
-###META SQL generation directives
-* metagen-column-meta-type TABLE_NAME [COLUMN_NAME->META_TYPE_NAME[->EXTENSION_VALUE)+;
-    * [Meta types](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#meta-types)
-* metagen-debug-level [OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE];
-    * SQLEP can produce debug info on the console
-* metagen-function-result-set FUNCTION_NAME TABLE_NAME;
-    * [Procedures and functions handling](https://github.com/hudec/sql-processor/wiki/SQLP-2.1.1-and-SQLEP-1.5-Tutorial#procedures-and-functions)
-* metagen-function-result FUNCTION_NAME TYPE_NAME;
-    * [Procedures and functions handling](https://github.com/hudec/sql-processor/wiki/SQLP-2.1.1-and-SQLEP-1.5-Tutorial#procedures-and-functions)
-* metagen-generate-identities;
-    * [Improved identities statements generation](https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#improved-sequences-and-identities-statements-generation)
-* metagen-generate-operators;
-    * [Dynamic/Static SQL operators](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.0-and-SQLEP-1.6-Tutorial#dynamicstatic-sql-operators)
-* metagen-generate-sequences;
-    * [Improved sequences statements generation](https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#improved-sequences-and-identities-statements-generation)
-* metagen-global-identity IDENTITY_NAME [TYPE_NAME]?;
-    * [Identities](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#identities)
-* metagen-global-sequence SEQUENCE_NAME [TYPE_NAME]?;
-    * [Sequences](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#sequences)
-* metagen-like-columns TABLE_NAME [COLUMN_NAME]+;
-    * [SELECT like handling](https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#improved-meta-sql-generation)
-* metagen-make-it-final;
-    * [Do not overwritte in generation](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#final-statements)
-* metagen-not-like-columns TABLE_NAME [COLUMN_NAME]+;
-    * [SELECT like handling](https://github.com/hudec/sql-processor/wiki/SQLP-2.1-and-SQLEP-1.4-Tutorial#improved-meta-sql-generation)
-* metagen-optimize-insert [TABLE_NAME]*;
-    * [Not yet implemented](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.2-and-SQLEP-1.7.1-Tutorial)
-* metagen-optional-features STATEMENT_NAME [OPTIONAL_FEATURE]+;
-    * [Put optional features into generated META SQL](https://github.com/hudec/sql-processor/wiki/SQLP-2.2.2-and-SQLEP-1.7.1-Tutorial)
-* metagen-procedure-result-set PROCEDURE_NAME TABLE_NAME;
-    * [Procedures and functions](https://github.com/hudec/sql-processor/wiki/SQLP-2.1.1-and-SQLEP-1.5-Tutorial#procedures-and-functions)
-* metagen-statement-meta-type STATEMENT_NAME [COLUMN_NAME->META_TYPE_NAME[->EXTENSION_VALUE)+;
-    * [META types](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#meta-types)
-* metagen-table-identity TABLE_NAME IDENTITY_NAME [TYPE_NAME]?;
-    * [Table identities](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#identities)
-* metagen-table-sequence TABLE_NAME SEQUENCE_NAME [TYPE_NAME]?;
-    * [Table sequences](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-META-SQL-generation#sequences)
+###META SQL directives
+*  metagen-global-sequence dbSequence metaType? (+ dbTables)? (- dbTables)?;
+*  metagen-table-sequence dbTable dbSequence metaType?;
+*  metagen-global-identity dbIdentity metaType? (+ dbTables)? (- dbTables)?;
+*  metagen-table-identity dbTable dbIdentity metaType;
+*  metagen-sqltype-meta-type (sqlType->metaType(->extType)?)+;
+*  metagen-column-meta-type dbTable (sqlType->metaType(->extType)?)+;
+*  metagen-statement-meta-type dbStatement (sqlType->metaType(->extType)?)+;
+*  metagen-make-it-final;
+*  metagen-like-columns (dbTable dbColumns)?;
+*  metagen-not-like-columns (dbTable dbColumns)?;
+*  metagen-generate-sequences;
+*  metagen-generate-identities;
+*  metagen-generate-idgenerators;
+*  metagen-generate-default-idgenerators;
+*  metagen-function-result dbFunction type
+*  metagen-function-result-set dbFunction dbTableName
+*  metagen-procedure-result-set dbProcedure dbTableName
+*  metagen-debug-level (OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE);
+*  metagen-generate-operators;
+*  metagen-optimize-insert (dbTables+)?;
+*  metagen-optional-features dbStatement (optionalFeatures+)+
+*  metagen-active-filter activeFilter
+*  metagen-insert-skip-default-values (PLUS (dbTables+)+)? (MINUS (dbNotTables+)+)?
 
-###DAO generation directives
-* daogen-debug-level [OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE];
-    * SQLEP can produce debug info on the console
-* daogen-extends-class JAVA_TYPE;
-    * [Parent DAO](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-generation#parent-dao)
-* daogen-function-result FUNCTION_NAME JAVA_TYPE;
-    * Not used
-* daogen-ignore-tables [TABLE_NAME]+;
-    * [Tables/POJOs negative selection](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-generation#tablespojos-selection)
-* daogen-implementation-package PACKAGE;
-    * [Implementation separated from interface](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-generation#implementation-separated-from-interface)
-* daogen-implements-interfaces [JAVA_TYPE]+;
-    * [DAO interfaces](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-generation#interfaces)
-* daogen-make-it-final;
-    * [Do not overwritte in generation](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-generation#final-daos)
-* daogen-only-tables [TABLE_NAME]*;
-    * [Tables/POJOs positive selection](https://github.com/hudec/sql-processor/wiki/SQLEP-1.2.x-DAO-generation#tablespojos-selection)
+###DAO directives
+*  daogen-ignore-tables dbTablesNames;
+*  daogen-only-tables dbTablesNames;
+*  daogen-implements-interfaces toImplements=ImplementsAssignement
+*  daogen-extends-class toExtends=ExtendsAssignement
+*  daogen-implements-interfaces-generics toImplementsGenerics=ImplementsAssignementGenerics 
+*  daogen-extends-class-generics toExtendsGenerics=ExtendsAssignementGenerics
+*  daogen-make-it-final;
+*  daogen-function-result dbFunction resultType=PojoType
+*  daogen-debug-level (OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE);
+*  daogen-active-filter activeFilter
+*  daogen-package packageQualifiedName;
+*  daogen-implementation-package packageQualifiedName;
 
-###General directives
-* replace-all-regex ID_REL SUBSTITUTED_STRING;
-* eplace-all-replacement ID_REL SUBSTITUTION_STRING;
+###Primary objects' symbolic names
+*  is-pojo pojo (: classSimpleName | classQualifiedName);
+*  is-annotation annotation (: classSimpleName | classQualifiedName);
+*  is-table table dbTable;
+*  is-procedure procedure dbProcedure;
+*  is-function function dbFunction;
