@@ -34,7 +34,7 @@ Before any SQLP/SQLMEP/SQLMOP usage, the IDE should be prepared  as is described
 * [[Perform a new release]] - HOWTO perform a new SQL Processor release
 * [[SQLP Archetypes]] - Maven archetypes to speed up development
 
-###The Eclipse Plugin (SQLEP) Tutorials
+###The Eclipse Plugin (SQLM*P) Tutorials
 * [[SQLMEP Basic Tutorial]] - it enables smart artifacts definition/writing
 * [[SQLMOP POJO modelling]] - POJO modelling and Java classes generation
 * [[SQLMOP POJO generation]] - POJO model generation based on DB
