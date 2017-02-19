@@ -1,135 +1,140 @@
 ###General directives
-*  resolve-pojo-on;
-*  resolve-pojo-off;
+*  case-format-library caseFormatLibrary;
+*  compress-meta-directives;
+*  generate-from-to;
+*  new-pojo-validator;
+*  old-pojo-validator;
 *  replace-all-regex replaceId toReplaceRegex;
 *  replace-all-replacement replaceId replacementText;
 *  replace-text toReplaceRegex replacementText;
+*  resolve-pojo-off;
+*  resolve-pojo-on;
 *  validate-resources + resourceToValidate - resourceToNotValidate
-*  compress-meta-directives;
-*  generate-from-to;
-*  case-format-library caseFormatLibrary;
-*  new-pojo-validator;
-*  old-pojo-validator;
 
 ###Database directives
-*  database-is-online;
-*  database-is-offline;
-*  database-has-url dbUrl;
-*  database-login-username dbUsername;
-*  database-login-password dbPassword;
-*  database-in-catalog dbCatalog;
 *  database-active-schema dbSchema;
-*  database-jdbc-driver dbDriver;
 *  database-ddl-create ddlFileName;
 *  database-ddl-drop ddlFileName;
+*  database-debug-level (OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE);
+*  database-has-url dbUrl;
+*  database-in-catalog dbCatalog;
 *  database-index-types dbIndexTypes;
-*  database-skip-indexes;
-*  database-skip-functions-procedures;
-*  database-skip-check-constraints;
+*  database-is-offline;
 *  database-is-of-type dbType;
+*  database-is-online;
+*  database-jdbc-driver dbDriver;
+*  database-login-password dbPassword;
+*  database-login-username dbUsername;
+*  database-lowercase-names;
 *  database-show-database-info dbMetaInfo;
 *  database-show-driver-info dbDriverInfo;
 *  database-show-driver-output dbDriverOutput;
-*  database-debug-level (OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE);
+*  database-skip-check-constraints;
+*  database-skip-functions-procedures;
+*  database-skip-indexes;
 *  database-take-comments;
-*  database-lowercase-names;
 *  database-uppercase-names;
 
 ###POJO directives
-*  pojogen-types-sqltypes (sqlTypes+=SqlTypeAssignement)+
-*  pojogen-types-in-table dbTable (sqlTypes+=SqlTypeAssignement)+
-*  pojogen-types-for-columns dbTable (columnTypes+=ColumnTypeAssignement)+
-*  pojogen-types-for-procedure dbProcedure (columnTypes+=ColumnTypeAssignement)+
-*  pojogen-types-for-function dbFunction (columnTypes+=ColumnTypeAssignement)+
-*  pojogen-show-type-for-column dbTable columnType=ShowColumnTypeAssignement
-*  pojogen-show-type-for-procedure dbProcedure columnType=ShowColumnTypeAssignement
-*  pojogen-show-type-for-function dbFunction columnType=ShowColumnTypeAssignement
-*  pojogen-ignore-tables (dbTables+)+
-*  pojogen-only-tables (dbTables+)+
-*  pojogen-not-abstract-tables (dbTables+)+
-*  pojogen-create-tables (dbTables+)+
-*  pojogen-join-tables (joinTables+=JoinTableAssignement)+
-*  pojogen-ignore-columns dbTable (dbColumns+)+
-*  pojogen-required-columns dbTable (dbColumns+)+
-*  pojogen-not-required-columns dbTable (dbColumns+)+
-*  pojogen-create-columns dbTable (columnTypes+=ColumnTypeAssignement)+
-*  pojogen-rename-tables (tables+=TableAssignement)+
-*  pojogen-rename-columns dbTable (columns+=ColumnAssignement)+
-*  pojogen-ignore-one-to-many dbTable (exports+=ExportAssignement)+ // exports
-*  pojogen-ignore-many-to-one dbTable (imports+=ImportAssignement)+ // imports
-*  pojogen-inherit-many-to-one dbTable (imports+=ImportAssignement)+ // imports
-*  pojogen-create-one-to-many dbTable (exports+=ExportAssignement)+ // exports
-*  pojogen-create-many-to-one dbTable (imports+=ImportAssignement)+ // imports
-*  pojogen-association-one-to-one dbTable (imports+=ImportAssignement)+ // imports
-*  pojogen-table-many-to-many dbTable (many2s+=ManyToManyAssignement)+
-*  pojogen-inherit-discriminator dbTable dbColumn (inheritance+=InheritanceAssignement)+
-*  pojogen-generate-methods (methods+)+
-*  pojogen-generate-operators (operatorsSuffix)?
-*  pojogen-implements-interfaces toImplements=ImplementsAssignement 
-*  pojogen-extends-class toExtends=ExtendsAssignement
-*  pojogen-implements-interfaces-generics toImplementsGenerics=ImplementsAssignementGenerics 
-*  pojogen-extends-class-generics toExtendsGenerics=ExtendsAssignementGenerics
-*  pojogen-generate-wrappers;
-*  pojogen-generate-validation-annotations;
-*  pojogen-preserve-foreign-keys (dbTables+)*
-*  pojogen-make-it-final;
-*  pojogen-version-column version (PLUS (dbTables+)+)? (MINUS (dbNotTables+)+)?
+*  pojogen-active-filter activeFilter;
+*  pojogen-association-one-to-one dbTable (dbColumn->pkTable(->pkColumn)?)+;
+*  pojogen-column-annotations dbColumn annotations+ (+ dbTables+)? (- dbTables+)?;
+*  pojogen-conflict-annotations annotations+ (+ dbTables+)? (- dbTables+)?;
+*  pojogen-constructor-annotations annotations+ (+ dbTables+)? (- dbTables+)?;
+*  pojogen-create-columns dbTable (dbColumn->pojoType)+;
+*  pojogen-create-many-to-one dbTable (dbColumn->pkTable(->pkColumn)?)+;
+*  pojogen-create-one-to-many dbTable (dbColumn->fkTable(->fkColumn=IDENT)?)+;
+*  pojogen-create-tables dbTables+;
 *  pojogen-debug-level (OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE);
-*  pojogen-pojos-for-procedures (procPojos+=ProcedurePojoAssignement)+
-*  pojogen-pojos-for-functions (funPojos+=FunctionPojoAssignement)+
-*  pojogen-active-filter activeFilter
+*  pojogen-enum-for-check-constraints enumName dbCheckConstraints+;
+*  pojogen-extends-class-generics pojoType (+ dbTables+)? (- dbTables+)?;
+*  pojogen-extends-class pojoType (+ dbTables+)? (- dbTables+)?;
+*  pojogen-generate-methods (toString | hashCode | equals | isDef | enumDef | toInit | index | enumInit | procId | enumIndex)+;
+*  pojogen-generate-operators (operatorsSuffix)?;
+*  pojogen-generate-validation-annotations;
+*  pojogen-generate-wrappers;
+*  pojogen-getter-annotations dbColumn annotations+ (+ dbTables+)? (- dbTables+)?;
+*  pojogen-ignore-columns dbTable dbColumns+;
+*  pojogen-ignore-many-to-one dbTable (dbColumn->pkTable(->pkColumn)?)+;
+*  pojogen-ignore-one-to-many dbTable (dbColumn->fkTable(->fkColumn=IDENT)?)+;
+*  pojogen-ignore-tables dbTables+;
+*  pojogen-implements-interfaces-generics pojoType (+ dbTables+)? (- dbTables+)?;
+*  pojogen-implements-interfaces pojoType (+ dbTables+)? (- dbTables+)?;
+*  pojogen-inherit-discriminator dbTable dbColumn (discriminator->dbTable(->dbColumns)+)+;
+*  pojogen-inherit-many-to-one dbTable (dbColumn->pkTable(->pkColumn)?);
+*  pojogen-join-tables (dbTable(->dbTables)+)+;
+*  pojogen-make-it-final;
+*  pojogen-not-abstract-tables dbTables+;
+*  pojogen-not-required-columns dbTable dbColumns+;
+*  pojogen-only-tables dbTables+;
 *  pojogen-package packageQualifiedName;
-*  pojogen-enum-for-check-constraints enumName (dbCheckConstraints+)+
-*  pojogen-column-annotations dbColumn annotations (+ dbTables)? (- dbTables)?;
-*  pojogen-getter-annotations dbColumn annotations (+ dbTables)? (- dbTables)?;
-*  pojogen-setter-annotations dbColumn annotations (+ dbTables)? (- dbTables)?;
-*  pojogen-conflict-annotations annotations (+ dbTables)? (- dbTables)?;
-*  pojogen-static-annotations annotations (+ dbTables)? (- dbTables)?;
-*  pojogen-constructor-annotations annotations (+ dbTables)? (- dbTables)?;
-*  pojogen-pojo-annotations annotations (+ dbTables)? (- dbTables)?;
+*  pojogen-pojo-annotations annotations+ (+ dbTables+)? (- dbTables+)?;
+*  pojogen-pojos-for-functions (dbFunction+=pojoType)+;
+*  pojogen-pojos-for-procedures (dbProcedure->pojoType)+;
+*  pojogen-preserve-foreign-keys (dbTables+)?;
+*  pojogen-rename-columns dbTable (dbColumn->newName)+;
+*  pojogen-rename-tables (dbTable->newName)+;
+*  pojogen-required-columns dbTable dbColumns+;
+*  pojogen-setter-annotations dbColumn annotations+ (+ dbTables+)? (- dbTables+)?;
+*  pojogen-show-type-for-column dbTable dbColumn->dbType;
+*  pojogen-show-type-for-function dbFunction dbColumn->dbType;
+*  pojogen-show-type-for-procedure dbProcedure dbColumn->dbType;
+*  pojogen-static-annotations annotations+ (+ dbTables+)? (- dbTables+)?;
+*  pojogen-table-many-to-many dbTable (pkColumn->pkTable->fkColumn)?)+;
+*  pojogen-types-for-columns dbTable (dbColumn->pojoType)+;
+*  pojogen-types-for-function dbFunction (dbColumn->pojoType)+;
+*  pojogen-types-for-procedure dbProcedure (dbColumn->pojoType)+;
+*  pojogen-types-in-table dbTable (dbType=ValueType(sqlSize)?->pojoType)+;
+*  pojogen-types-sqltypes (dbType=ValueType(sqlSize)?->pojoType)+;
+*  pojogen-version-column version (+ dbTables+)? (- dbTables+)?;
 
 ###META SQL directives
-*  metagen-global-sequence dbSequence metaType? (+ dbTables)? (- dbTables)?;
-*  metagen-table-sequence dbTable dbSequence metaType?;
-*  metagen-global-identity dbIdentity metaType? (+ dbTables)? (- dbTables)?;
-*  metagen-table-identity dbTable dbIdentity metaType;
-*  metagen-sqltype-meta-type (sqlType->metaType(->extType)?)+;
-*  metagen-column-meta-type dbTable (sqlType->metaType(->extType)?)+;
-*  metagen-statement-meta-type dbStatement (sqlType->metaType(->extType)?)+;
-*  metagen-make-it-final;
-*  metagen-like-columns (dbTable dbColumns)?;
-*  metagen-not-like-columns (dbTable dbColumns)?;
-*  metagen-generate-sequences;
+*  metagen-active-filter activeFilter;
+*  metagen-column-meta-type dbTable (dbType->metaType(->extType)?)+;
+*  metagen-debug-level (OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE);
+*  metagen-function-result dbFunction metaType;
+*  metagen-function-result-set dbFunction dbTable;
+*  metagen-generate-default-idgenerators;
 *  metagen-generate-identities;
 *  metagen-generate-idgenerators;
-*  metagen-generate-default-idgenerators;
-*  metagen-function-result dbFunction type
-*  metagen-function-result-set dbFunction dbTableName
-*  metagen-procedure-result-set dbProcedure dbTableName
-*  metagen-debug-level (OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE);
 *  metagen-generate-operators;
+*  metagen-generate-sequences;
+*  metagen-global-identity dbIdentity metaType? (+ dbTables+)? (- dbTables+)?;
+*  metagen-global-sequence dbSequence metaType? (+ dbTables+)? (- dbTables+)?;
+*  metagen-insert-skip-default-values (+ dbTables+)? (- dbTables+)?;
+*  metagen-like-columns (dbTable dbColumns+)?;
+*  metagen-make-it-final;
+*  metagen-not-like-columns (dbTable dbColumns+)?;
 *  metagen-optimize-insert (dbTables+)?;
-*  metagen-optional-features dbStatement (optionalFeatures+)+
-*  metagen-active-filter activeFilter
-*  metagen-insert-skip-default-values (PLUS (dbTables+)+)? (MINUS (dbNotTables+)+)?
+*  metagen-optional-features dbStatement optionalFeatures+;
+*  metagen-procedure-result-set dbProcedure dbTable;
+*  metagen-sqltype-meta-type (dnType->metaType(->extType)?)+;
+*  metagen-statement-meta-type dbStatement (dbType->metaType(->extType)?)+;
+*  metagen-table-identity dbTable dbIdentity metaType;
+*  metagen-table-sequence dbTable dbSequence metaType?;
 
 ###DAO directives
-*  daogen-ignore-tables dbTablesNames;
-*  daogen-only-tables dbTablesNames;
-*  daogen-implements-interfaces toImplements=ImplementsAssignement
-*  daogen-extends-class toExtends=ExtendsAssignement
-*  daogen-implements-interfaces-generics toImplementsGenerics=ImplementsAssignementGenerics 
-*  daogen-extends-class-generics toExtendsGenerics=ExtendsAssignementGenerics
-*  daogen-make-it-final;
-*  daogen-function-result dbFunction resultType=PojoType
+*  daogen-active-filter activeFilter;
 *  daogen-debug-level (OFF | FATAL | ERROR | WANR | INFO | DEBUG | TRACE);
-*  daogen-active-filter activeFilter
-*  daogen-package packageQualifiedName;
+*  daogen-extends-class-generics pojoType (+ dbTables+)? (- dbTables+)?;
+*  daogen-extends-class pojoType (+ dbTables+)? (- dbTables+)?;
+*  daogen-function-result dbFunction pojoType;
+*  daogen-ignore-tables dbTables+;
 *  daogen-implementation-package packageQualifiedName;
+*  daogen-implements-interfaces-generics pojoType (+ dbTables+)? (- dbTables+)?;
+*  daogen-implements-interfaces pojoType (+ dbTables+)? (- dbTables+)?;
+*  daogen-make-it-final;
+*  daogen-only-tables dbTables+;
+*  daogen-package packageQualifiedName;
 
 ###Primary objects' symbolic names
-*  is-pojo pojo (: classSimpleName | classQualifiedName);
 *  is-annotation annotation (: classSimpleName | classQualifiedName);
-*  is-table table dbTable;
-*  is-procedure procedure dbProcedure;
 *  is-function function dbFunction;
+*  is-pojo pojo (: classSimpleName | classQualifiedName);
+*  is-procedure procedure dbProcedure;
+*  is-table table dbTable;
+
+###Types
+*  metaType
+*  optionalFeature
+*  pojoType :: name | : pojo | classQualifiedName (<classQualifiedName>)? ([])?
