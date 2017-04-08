@@ -1,4 +1,4 @@
-####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
+#### The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
 #### Table of Contents
@@ -6,13 +6,15 @@
 [Custom META types](#custom-META-types)<br>
 
 <a name="introduction"/>
-##Introduction
+
+## Introduction
 
 In the version 1.3 the SQL Processor engine can also handle custom META types.
 For the basic Simple Sample Tutorial, please see the [[Simple Tutorial]]. For the basic Simple CRUD Tutorial, please see the [[CRUD Tutorial]]. Next only the custom META types are described.
 
 <a name="custom-META-types"/>
-##Custom META types
+
+## Custom META types
 
 Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For example we can have a special Java class to hold phone numbers, like the next one:
 
