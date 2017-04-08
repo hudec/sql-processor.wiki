@@ -1,7 +1,7 @@
-###The tutorial is updated for SQLP 3.1 and SQLMEP 2.6
+### The tutorial is updated for SQLP 3.1 and SQLMEP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
-##Introduction
+## Introduction
 The SQL Processor Eclipse META plugin (SQLMEP) enables smart edition of the SQL Processor (SQLP) artifacts (the META SQL statements and so on). It works in a very simple fashion. After the installation every file with the extension `meta` is associated with this smart editor. The basic picture of this editor activated in STS is the next one:
 
 [[plugin11-overview.png]]
@@ -12,7 +12,7 @@ The Xtext based grammar is more advanced compared to the ANTLR based grammar use
 * `definitions.meta` for SQLMEP contains only artifacts (**control artifacts**), which are used by the SQLMEP itself. In fact they are control directives, which help the Eclipse plugins to model the relationships between the runtime artifacts.
 * `statements.meta` contains the standard SQLP artifacts (**runtime artifacts**), as they are described in [[Basic-META-SQL]]. This file is used in the runtime, as it's described in [[Simple Tutorial]] for example.
 
-##Installation
+## Installation
 The simplest way to install the SQL Processor plugin is to copy the following jars into dropins directory:
 
 * [[http://sql-processor.org/plugins/org.sqlproc.meta_2.6.0.jar]]
@@ -20,7 +20,7 @@ The simplest way to install the SQL Processor plugin is to copy the following ja
 
 The dropins directory is located in the STS/Eclipse main directory. For example it can be `~/sts-bundle/sts-3.8.1.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed, please see [[IDE Setup and Coding Standards]]).
 
-##POJOs 
+## POJOs 
 The POJO beans (input forms or result classes) used in the runtime artifacts can be processed in a couple of ways:
 
 * the dynamic input values validation
@@ -68,7 +68,7 @@ The next picture presents the content assist in action. When you press a Ctrl-Sp
 
 **In fact, everywhere, where the POJO attribute is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identify all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect POJO objects usage.**
 
-##Database objects 
+## Database objects 
 The database columns and tables used in the runtime artifacts can be processed in a couple of ways:
 
 * the database tables validation
@@ -150,14 +150,14 @@ The `%p.NAME1` is not a valid column in the table `PERSON` identified with the p
 
 **In fact, everywhere, where the database table (view) or column is used, the content assist can help to quickly pick up the correct one. Also the validation helps to identify all incorrect usage of them. This can speed up the process of the SQL Processor artifacts definition significantly. Also it prevents the exceptions in the runtime due to incorrect database objects usage.**
 
-##Outline
+## Outline
 Plugin provides an outline view to help you navigate your models. By default, it provides a hierarchical view on your SQL Processor runtime artifacts and allows you to sort tree elements alphabetically. Selecting an element in the outline highlights the corresponding element in the text editor. You can choose to synchronize the outline with the editor by clicking the Link with Editor button. 
 
 [[plugin-outline.png]]
 
 There are 3 types of the SQLP runtime artifacts - optional features (OPT), meta statements (SQL) and mapping rules (OUT). In the outline view there's also a possibility to filter these artifacts by types (OPT, SQL, OUT). 
 
-##General content assist
+## General content assist
 The Content assist can help with the code completion not only for the SQL columns and POJO attributes. It covers all Xtext grammar keywords and a couple of enumerations.
 
 For example, it can help with the SQL Processor artifacts types proposing their possible values:
@@ -170,7 +170,7 @@ Next example, it can help with the META types proposing their possible values:
 
 Some types are synonyms for the basic types, for example `bool` is synonym to `boolean`.
 
-##CRUD templates
+## CRUD templates
 SQLMEP has defined 5 CRUD templates for the basic CRUD operations - select, insert, update, optimistic update and delete. 
 
 Here is a simple CRUD example – let's have a database table `PERSON` with the next (ORACLE) layout.
@@ -266,7 +266,7 @@ Optimistic update is a special case, where the VERSION column (number) plays an 
       }
     ;
 
-##Advanced templates
+## Advanced templates
 SQLMEP has defined 2 more advanced templates to improve the coding efficiency:
 
 * **pojos** - it loads the definitions of all POJO classes (the output classes or search forms) on the classpath. To enable the POJOs detection, these classes must be annotated with `org.sqlproc.engine.annotation.Pojo`.
