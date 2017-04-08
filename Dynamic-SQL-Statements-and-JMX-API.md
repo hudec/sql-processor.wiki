@@ -1,4 +1,4 @@
-###Introduction
+### Introduction
 The new features of the SQL Processor (SQLP) version **2.3.3** are
 
 * [dynamic META SQL statements (redefinition of static ones in the runtime)](#dynamic-meta-sql)<br>
@@ -6,7 +6,8 @@ The new features of the SQL Processor (SQLP) version **2.3.3** are
 
 
 <a name="dynamic-meta-sql"/> 
-###Dynamic META SQL statements
+
+### Dynamic META SQL statements
 All META SQL statements in `statements.qry` or other META statements files are loaded into SQLP during the application start-up. These statements are static ones. In the runtime they can't be changed. The part of their initialization is the parsing process (using the ANTLR grammar) and instances of the [SQL Engines](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlEngine.java) establishment. The responsible class for this is the [SQL Engine Factory](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlEngineFactory.java), mainly the methods
 
     SqlQueryEngine getQueryEngine(String name)
@@ -39,7 +40,8 @@ Here the method
 is used to redefine the META SQL statement `SQL_UPDATE_PERSON`. In this redefined statement the birth day is set to NULL.
 
 <a name="simple-jmx-api"/> 
-###Simple JMX interface
+
+### Simple JMX interface
 To use this advanced feature in the runtime, the best approach is to use the JMX API. In this way we can change the running web application using the application server provided JMX interface.
 
 For this purposed a new interface [SqlSimpleFactoryMXBean](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jmx/SqlSimpleFactoryMXBean.java) is providing the next API
