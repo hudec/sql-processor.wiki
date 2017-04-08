@@ -4,7 +4,7 @@
 - [SQL Processor News](https://github.com/hudec/sql-processor/wiki/SQL-Processor-News)
 - [SQL Processor Eclipse Plugin Home](https://github.com/hudec/sql-processor-eclipse/wiki)
 - [SQL Processor Eclipse Plugin News](https://github.com/hudec/sql-processor-eclipse/wiki/SQL-Processor-Eclipse-Plugin-News)
-- [SQL Processor Architecture](https://github.com/hudec/sql-processor/wiki/SQL Processor Architecture)
+- [SQL Processor Architecture](https://github.com/hudec/sql-processor/wiki/SQL-Processor-Architecture)
 - [SQLP and SQLM*P Tutorials](https://github.com/hudec/sql-processor/wiki/Tutorials)
 - [SQLM*P Control directives](https://github.com/hudec/sql-processor/wiki/SQLEP-Control-directives)
 - Basic Tutorials
