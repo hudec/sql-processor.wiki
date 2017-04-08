@@ -1,7 +1,7 @@
-###The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
+### The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
-##POJO model generation based on DB model
+## POJO model generation based on DB model
 The advanced feature of the SQLMOP is the ability to generate the POJOs model based on DB layout. It can significantly help to improve coding efficiency. 
 
 The usage is rather simple. Let's have the following control directives in the `definitions.model` to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]]):
@@ -411,7 +411,7 @@ All the generated Java classes can be forced to extend one Java class as is desc
 
     pojogen-extends-class org.sqlproc.sample.simple.model.BasePojo;
 
-###Final POJOs
+### Final POJOs
 The POJO can be assigned using the `final` in the DAO declaration (described in [[SQLMOP POJO modelling]]). This is an indicator for the POJO generator to not overwrite this class in the next `pojogen` template usage. To force SQLMOP to mark all generated POJOs as final, we can use
 
     pojogen-make-it-final;
