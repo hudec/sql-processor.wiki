@@ -6,7 +6,8 @@ The **mapping rules** are a prescription how to fill the instances of the result
 The mapping rules can be defined explicitly or implicitly. The implicit mapping rules are embedded in the META SQL queries. The explicit mapping rules are defined separately using the SQL Processor artifact type `OUT`. 
 
 <a name="explicit-mapping-rules"/>
-###Explicit mapping rules
+
+### Explicit mapping rules
 Let's have a query
 
     QRY(QRY)=
@@ -65,7 +66,8 @@ So the query also must have all output columns regardless of the value of `condX
 The solution to this problem is to use the implicit mapping rules.
 
 <a name="implicit-mapping-rules"/>
-###Implicit mapping rules
+
+### Implicit mapping rules
 Let's look at a query with embedded mapping rules
 
     QUERY(QRY)=
