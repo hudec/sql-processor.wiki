@@ -1,7 +1,7 @@
-###The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
+### The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
-##Introduction
+## Introduction
 The SQL Processor Eclipse Model plugin (SQLMOP) enables
 
 * POJO model generation based on DB model
@@ -16,7 +16,7 @@ The best approach is to use the next files
 * `definitions.model` for SQLMOP contains only artifacts (**control artifacts**), which are used by the SQLMOP itself. In fact they are control directives, which help the Eclipse plugins to generate the POJO model from DB.
 * `pojo.model` contains the POJO model itself. It is based on the [Xtext](http://www.eclipse.org/Xtext/) and offers all its advanced features, like syntax colloring, code completion, outline, validation and so on. Based on this file the Java classes are generated.
 
-##Installation
+## Installation
 The simplest way to install the SQL Processor plugin is to copy the following jars into dropins directory:
 
 * [[http://sql-processor.org/plugins/org.sqlproc.model_2.6.0.jar]]
@@ -26,7 +26,7 @@ The dropins directory is located in the STS/Eclipse main directory. For example 
 
 This tutorial is based on the sample project https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model.
 
-##POJO modelling and source code generation
+## POJO modelling and source code generation
 The SQLMOP enables POJO definition using the Xtext grammar, like in the following snippet from the `pojo.model`:
 
     package org.sqlproc.sample.simple.model {
@@ -105,7 +105,7 @@ To force this feature in the IDE, the project has to be imported with the follow
             ....
     </build>
 
-###Packages
+### Packages
 The top level element in the POJO modelling is the package:
 
     package org.sqlproc.sample.simple.model {
@@ -123,7 +123,7 @@ There can be a couple of packages
       ...
     }
 
-###POJOs
+### POJOs
 Inside the package there are POJOs' definitions
 
     #Pojo Library {
@@ -167,7 +167,7 @@ All the generated Java classes can be forced to extend one Java class. It can be
       ...
     }
 
-###Attributes
+### Attributes
 Inside the POJO there are attributes' definitions. The label for them is `#Attr`. The attribute can be native
 
     #Attr int id
@@ -224,5 +224,5 @@ The setter `_setId` can be used in the Dutch style code
 
 The complete `pojo.model` sample can be find for example at [https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model].
 
-##POJO model generation based on DB model
+## POJO model generation based on DB model
 Please see [[SQLMOP POJO generation]]
