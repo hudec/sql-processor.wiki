@@ -11,6 +11,7 @@
 The SQL Processor (SQLP) is the runtime engine processing the META SQL statements. The SQL Processor Meta Plugin (SQLMEP) enables smart edition of the SQLP primary artifacts, the META SQL statements. The SQL Processor Model Plugin (SQLMOP) enables smart edition of the POJO and DAO models and the Java code generation. Next you can find a tutorial, how to setup a simple JDBC application using SQLP, SQLMEP and SQLMOP in a couple of minutes. 
 
 <a name="ide-setup"/>
+
 ### IDE Setup
 How to setup the IDE can be found at [[IDE Setup and Coding Standards]].
 
