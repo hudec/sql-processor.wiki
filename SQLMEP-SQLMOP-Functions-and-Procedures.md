@@ -1,7 +1,7 @@
-###The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
+### The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
-###Procedures and functions
+### Procedures and functions
 The next new features of the SQLMOP is the ability to generate POJOs and DAOs for procedures and functions. First please see the tutorial [[Stored procedures tutorial]].
 
 We can use the advanced template **procedures**, which loads the definitions of all database procedures in the current schema. Let's have the database structure, as is used in the simple sample based for HSQLDB database [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/resources/hsqldb.ddl]]. We should use the next control directives in the `definitions.model`, as is described in [[SQLMEP META SQL generation]], to establish connection to the target database:
@@ -80,7 +80,7 @@ The final step is a pleasure - just used the generated code
 
 The complete code can be seen at [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java]].
 
-###Extended DAO modelling
+### Extended DAO modelling
 The basic DAO modelling can be found at [[SQLMOP DAO modelling]]. To support the procedures and functions, this grammar has been enhanced, as it can be seen in the next model `dao.model`
 
     package org.sample.dao {
@@ -98,7 +98,7 @@ The basic DAO modelling can be found at [[SQLMOP DAO modelling]]. To support the
         }
     }
 
-###ProcedureUpdate
+### ProcedureUpdate
 The DAO `NewPersonDao` has the modifier (a META annotation) `#ProcedureUpdate`. This is the indicator, which method is used in the SQLP runtime (for more info please see the [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java)) - in this case it's
 
     int callUpdate(final SqlSession session, final Object dynamicInputValues, final SqlControl sqlControl)
@@ -108,7 +108,7 @@ There are two parameters for `#ProcedureUpdate`
 * `int` - the procedure invocation returns the number of affected database rows 
 * `NewPerson` - this POJO holds all real input parameters or output values
 
-###ProcedureCallQuery
+### ProcedureCallQuery
 The DAO `NewPersonRetRsDao` has the modifier (a META annotation) `#ProcedureCallQuery`. This is the indicator, which method is used in the SQLP runtime (for more info please see the [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java)) - in this case it's
 
     public <E> List<E> callQuery(final SqlSession session, final Class<E> resultClass, final Object dynamicInputValues, final SqlControl sqlControl)
@@ -118,7 +118,7 @@ There are two parameters for `#ProcedureCallQuery`
 * `java.util.List<org.sample.model.NewPersonRetRsResult>` - the POJO list holds all real output values
 * `org.sample.model.NewPersonRetRs` - this POJO holds all real input parameters 
 
-###FunctionCall
+### FunctionCall
 The DAO `AnHourBeforeDao` has the modifier (a META annotation) `#FunctionCall`. This is the indicator, which method is used in the SQLP runtime (for more info please see the [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java)) - in this case it's
 
     public Object callFunction(final SqlSession session, final Object dynamicInputValues, final SqlControl sqlControl)
@@ -128,7 +128,7 @@ There are two parameters for `#ProcedureCallQuery`
 * `java.sql.Timestamp` - the POJO holds all real output values
 * `org.sample.model.AnHourBefore` - this POJO holds all real input parameters 
 
-###FunctionCallQuery
+### FunctionCallQuery
 In Oracle devoted sample at https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-oracle/src/main/resources/dao.model we can see yet another template
 
     #FunctionCallQuery(java.util.List<org.sample.model.Person>,org.sample.model.NewPersonRetRs)
