@@ -1,4 +1,4 @@
-### The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
+#### The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
 #### Table of Contents  
@@ -12,10 +12,11 @@ The SQL Processor (SQLP) is the runtime engine processing the META SQL statement
 
 <a name="ide-setup"/>
 
-### IDE Setup
+### 1. IDE Setup
 How to setup the IDE can be found at [[IDE Setup and Coding Standards]].
 
 <a name="project-creation"/>
+
 ### 2. Project creation
 There are two Maven archetypes, we can use to establish the basic application infrastructure - one for JDBC stack and one for Spring stack (for more info please see [[Stacks Tutorial]]). Next we are going to create the simple JDBC application:
 
@@ -24,6 +25,7 @@ There are two Maven archetypes, we can use to establish the basic application in
 Of course, the supplied values can be changed based on the target application. For more info regarding the Maven archetypes, please see [[http://maven.apache.org/archetype/maven-archetype-plugin/]].
 
 <a name="ide-usage"/>
+
 ### 3. IDE usage
 Next we should import the created **simple** application as a Maven Project into IDE (STS). The basic layout is the next one
 
@@ -44,6 +46,7 @@ The rest artifacts are generated from this DB model
 So the only manually written code is Java class `Main`. All artifacts are described in the Wiki Tutorials located at [[Tutorials]].
 
 <a name="change-database-type"/>
+
 ### 4. Change the database type
 We'd like to use the same simple DB layout, but this time in Oracle. The DDL script `oracle.ddl` should be located in the same directory, as `definitions.model`:
 
