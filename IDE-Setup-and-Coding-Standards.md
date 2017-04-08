@@ -1,4 +1,4 @@
-####The tutorial is updated for SQLP 3, SQLMEP/SQLMOP 2.6
+#### The tutorial is updated for SQLP 3, SQLMEP/SQLMOP 2.6
 
 #### Table of Contents
 [Eclipse / STS](#eclipse/sts)<br>
@@ -7,9 +7,10 @@
 [Build the Eclipse Plugin (SQLEP)](#sqlep)<br>
 
 <a name="eclipse/sts"/>
-##Eclipse / STS
 
-###STS for the SQLMOP/SQLMEP 2.6.0+
+## Eclipse / STS
+
+### STS for the SQLMOP/SQLMEP 2.6.0+
 The best IDE for the new version of the SQL Processor development should be **STS**, this time in version **3.8.3.RELEASE**
 
 * http://download.springsource.com/release/STS/3.8.3.RELEASE/dist/e4.6/spring-tool-suite-3.8.3.RELEASE-e4.6.2-linux-gtk-x86_64.tar.gz
@@ -26,7 +27,7 @@ The best IDE for the new version of the SQL Processor development should be **ST
 
 For the release management the Buckminster is the best choice. The P2 repository is at	http://download.eclipse.org/tools/buckminster/updates-4.5 
 
-###STS for the SQLMOP/SQLMEP 2.4.3+
+### STS for the SQLMOP/SQLMEP 2.4.3+
 The best IDE for the new version of the SQL Processor development should be **STS**, this time in version **3.7.2.RELEASE**
 
 * http://dist.springsource.com/release/STS/3.7.2.RELEASE/dist/e4.5/spring-tool-suite-3.7.2.RELEASE-e4.5.1-linux-gtk-x86_64.tar.gz
@@ -43,7 +44,7 @@ The best IDE for the new version of the SQL Processor development should be **ST
 
 For the release management the Buckminster is the best choice. The P2 repository is at	http://download.eclipse.org/tools/buckminster/updates-4.5 
 
-###STS for the SQLMOP/SQLMEP 2.2.1+
+### STS for the SQLMOP/SQLMEP 2.2.1+
 The best IDE for the new version of the SQL Processor development should be **STS**, this time in version **3.6.4.RELEASE**
 
 * http://dist.springsource.com/release/STS/3.6.4.RELEASE/dist/e4.4/spring-tool-suite-3.6.4.RELEASE-e4.4.2-win32-x86_64.zip
@@ -58,7 +59,7 @@ The best IDE for the new version of the SQL Processor development should be **ST
 * EMF Eclipse Modeling Framework SDK 2.10.2
 * **and finally Java 7**
 
-###STS for the SQLEP 2.0.0+ and SQLMOP/SQLMEP 2.1.0 up to 2.2.0
+### STS for the SQLEP 2.0.0+ and SQLMOP/SQLMEP 2.1.0 up to 2.2.0
 The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.6.3.RELEASE**
 
 * http://download.springsource.com/release/STS/3.6.3.SR1/dist/e4.4/spring-tool-suite-3.6.3.SR1-e4.4.1-macosx-cocoa-x86_64.tar.gz
@@ -73,7 +74,7 @@ The best IDE for the new version of the SQL Processor development is **STS**, th
 * EMF Eclipse Modeling Framework SDK 2.10.2
 * **and finally Java 7**
 
-###STS for the SQLP 2.3.2+ and SQLEP 1.9.1+
+### STS for the SQLP 2.3.2+ and SQLEP 1.9.1+
 The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.6.0.RELEASE**
 
 * http://download.springsource.com/release/STS/3.6.0/dist/e4.4/spring-tool-suite-3.6.0.RELEASE-e4.4-linux-gtk-x86_64.tar.gz
@@ -90,7 +91,7 @@ The best IDE for the new version of the SQL Processor development is **STS**, th
 
 [[sqlep191sts.png]]
 
-###STS for the SQLP 2.2.9+ and SQLEP 1.8.0+
+### STS for the SQLP 2.2.9+ and SQLEP 1.8.0+
 The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.5.1.RELEASE**
 
 * http://dist.springsource.com/release/STS/3.5.1/dist/e4.3/spring-tool-suite-3.5.1.RELEASE-e4.3.2-linux-gtk-installer.sh
@@ -107,7 +108,7 @@ The best IDE for the new version of the SQL Processor development is **STS**, th
 
 [[sqlep19xsts.png]]
 
-###STS for the SQLP 2.1.1+ and SQLEP 1.5.0+
+### STS for the SQLP 2.1.1+ and SQLEP 1.5.0+
 The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.2.0.RELEASE**. For the SQL Processor Eclipse plugin (SQLEP) usage or development (as it is based on **Xtext 2.3**), the next installation is also required: 
 
 * Ecore Tools SDK	1.1.0
@@ -119,7 +120,7 @@ The best IDE for the new version of the SQL Processor development is **STS**, th
 
 * Until it's distributed in Juno release.
 
-###STS for the SQLP 1.9.0+ and SQLEP 1.2.0+
+### STS for the SQLP 1.9.0+ and SQLEP 1.2.0+
 The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.1.0.RELEASE**.  For the SQL Processor Eclipse plugin (SQLEP) usage or development (as it is based on **Xtext 2.3**), the next installation is also required: 
 
 * Ecore Tools SDK	1.1.0
@@ -131,7 +132,7 @@ The best IDE for the new version of the SQL Processor development is **STS**, th
 
 **The SQLEP itself can be installed using the P2 repository [[http://sql-processor.org/plugins/releases/]]**.
 
-###STS for the SQLP 1.8.0 and newer
+### STS for the SQLP 1.8.0 and newer
 The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.0.0.RELEASE**.  For the SQL Processor Eclipse plugin usage or development (as it is based on **Xtext 2.3**), the next installation is also required: 
 
 * Ecore Tools SDK	1.1.0
@@ -141,7 +142,7 @@ The best IDE for the new version of the SQL Processor development is **STS**, th
 * Xpand SDK	1.2.1
 * Xtext SDK	2.3.0
 
-###STS for the SQLP 1.7.1 and older
+### STS for the SQLP 1.7.1 and older
 The best IDE for the older version of the SQL Processor development is **STS**, this time in version **2.8.1.RELEASE**.  For the SQL Processor Eclipse plugin usage or development (as it is based on **Xtext 2.0**), the next installation is also required: 
 
 * Ecore Tools SDK	1.0.0
@@ -151,7 +152,7 @@ The best IDE for the older version of the SQL Processor development is **STS**, 
 * Xpand SDK	1.1.1
 * Xtext SDK	2.0.1
 
-###Eclipse for the SQLP 1.7.1 and older
+### Eclipse for the SQLP 1.7.1 and older
 Another possibility is to use the **Eclipse 3.7.1 (Indigo)**. For the SQL Processor Eclipse plugin usage or development (as it is based on **Xtext 2.0**), the next installation is recommended:
 
 * eclipse-SDK-3.7.1-linux-gtk.tar.gz
@@ -169,7 +170,8 @@ and the plugins:
 * Xtext SDK	2.0.1
 
 <a name="eclipse-settings"/>
-##Details of Eclipse settings
+
+## Details of Eclipse settings
 
 * General/Workspace
     * Text File Encoding = UTF-8
@@ -199,7 +201,8 @@ and the plugins:
              */
 
 <a name="sqlp"/>
-##Build the SQL Processor (SQLP)
+
+## Build the SQL Processor (SQLP)
 All the SQL Processor projects are based on the Maven
 
 * Maven 3 for the SQLP 1.8.0 and newer
@@ -213,7 +216,8 @@ The import of type "Maven/Existing Maven Projects" into the STS/Eclipse has to b
     mvn clean install
 
 <a name="sqlep"/>
-##Build the Eclipse Plugin (SQLEP)
+
+## Build the Eclipse Plugin (SQLEP)
 To edit/modify the Eclipse Plugin, the import of type "General/Existing Projects into Worskpace" into the STS/Eclipse has to be used. Of course, also the standard command line build can be used. In this case the Maven 3 is required. For example the commands can be used
 
     cd sql-processor/sql-processor-eclipse
