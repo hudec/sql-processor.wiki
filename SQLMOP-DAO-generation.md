@@ -1,7 +1,7 @@
-###The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
+### The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
-##DAO API generation based on DB model
+## DAO API generation based on DB model
 The advanced feature of the SQLMOP is the ability to generate the DAO API based on DB layout. It can significantly help to improve coding efficiency. The generated code can be taken as the first step in a new project, mainly for CRUD statements. Later the generated classes can be manually overwritten and improved.
 
 The usage is rather simple. Let's have the following control directives in the `definitions.model` to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]]):
@@ -54,7 +54,7 @@ All the generated Java classes can be forced to extend one Java class as is desc
     daogen-extends-class org.sqlproc.sample.simple.dao.impl.BaseDaoImpl;
 
 
-###Implementation separated from interface
+### Implementation separated from interface
 The correct approach to DAO layer is to have the implementation separated from the interface. For example for the following snippet
 
     #Implementation(impl)
@@ -70,7 +70,7 @@ the DAO interface `LibraryDao.java` is automatically generated in the directory 
 
     daogen-implementation-package impl;
 
-###Final DAOs
+### Final DAOs
 The DAO can be assigned using the `final` in the DAO declaration (described in [[SQLMOP DAO modelling]]). This is an indicator for the DAO generator to not overwrite this class in the next `daogen` template usage. To force SQLMOP to mark all generated DAOs as final, we can use
 
     daogen-make-it-final;
