@@ -11,11 +11,11 @@
 The SQL Processor (SQLP) is the runtime engine processing the META SQL statements. The SQL Processor Meta Plugin (SQLMEP) enables smart edition of the SQLP primary artifacts, the META SQL statements. The SQL Processor Model Plugin (SQLMOP) enables smart edition of the POJO and DAO models and the Java code generation. Next you can find a tutorial, how to setup a simple JDBC application using SQLP, SQLMEP and SQLMOP in a couple of minutes. 
 
 <a name="ide-setup"/>
-###1. IDE Setup
+### 1. IDE Setup
 How to setup the IDE can be found at [[IDE Setup and Coding Standards]].
 
 <a name="project-creation"/>
-###2. Project creation
+### 2. Project creation
 There are two Maven archetypes, we can use to establish the basic application infrastructure - one for JDBC stack and one for Spring stack (for more info please see [[Stacks Tutorial]]). Next we are going to create the simple JDBC application:
 
     mvn archetype:generate -DarchetypeGroupId=org.sqlproc -DarchetypeArtifactId=sqlproc-archetype-simple-jdbc -DgroupId=org.sample -DartifactId=simple -Dversion=1.0-SNAPSHOT -Dpackage=org.sample -DarchetypeVersion=3.1.5 
@@ -23,7 +23,7 @@ There are two Maven archetypes, we can use to establish the basic application in
 Of course, the supplied values can be changed based on the target application. For more info regarding the Maven archetypes, please see [[http://maven.apache.org/archetype/maven-archetype-plugin/]].
 
 <a name="ide-usage"/>
-###3. IDE usage
+### 3. IDE usage
 Next we should import the created **simple** application as a Maven Project into IDE (STS). The basic layout is the next one
 
 [[10min-1c.png]]
@@ -43,7 +43,7 @@ The rest artifacts are generated from this DB model
 So the only manually written code is Java class `Main`. All artifacts are described in the Wiki Tutorials located at [[Tutorials]].
 
 <a name="change-database-type"/>
-###4. Change the database type
+### 4. Change the database type
 We'd like to use the same simple DB layout, but this time in Oracle. The DDL script `oracle.ddl` should be located in the same directory, as `definitions.model`:
 
     DROP SEQUENCE SIMPLE_SEQUENCE
