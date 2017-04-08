@@ -1,7 +1,7 @@
-###The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
+### The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
-##Introduction
+## Introduction
 The SQL Processor Eclipse Model plugin (SQLMOP) enables
 
 * DAO model generation based on DB model
@@ -16,7 +16,7 @@ The best approach is to use the next files
 * `definitions.model` for SQLMOP contains only artifacts (**control artifacts**), which are used by the SQLMOP itself. In fact they are control directives, which help the Eclipse plugins to generate the POJO model from DB.
 * `dao.model` contains the DAO model itself. It is based on the [Xtext](http://www.eclipse.org/Xtext/) and offers all its advanced features, like syntax colloring, code completion, outline, validation and so on. Based on this file the Java classes are generated.
 
-##DAO modelling and source code generation
+## DAO modelling and source code generation
 The SQLEP enables DAO definition using the Xtext grammar, like in the following snippet from the `dao.model`:
 
     package org.sqlproc.sample.simple.dao {
@@ -92,7 +92,7 @@ To force this feature in the IDE, the project has to be imported with the follow
             ....
     </build>
 
-###Packages
+### Packages
 The top level element in the DAO modelling is the package:
 
     package org.sqlproc.sample.simple.dao {
@@ -111,7 +111,7 @@ There can be a couple of packages and any package can have a suffix
 
 In the previous example the package `org.sqlproc.sample.simple.model.impl` has a suffix `Impl`. The result effect is that every generated Java class has a name suffix of the same value.
  
-###DAOs
+### DAOs
 Inside the package there are DAOs' definitions
 
       #Dao LibraryDao {
@@ -146,7 +146,7 @@ All the generated Java classes can be forced to extend one Java class. It can be
       }
     }
 
-###CRUD
+### CRUD
 The META annotation `#CRUD` is used to trigger the DAO CRUD methods generation. It parameter is a complete POJO name, like in the next code snippet
 
     #CRUD(org.sqlproc.sample.simple.model.Library)
@@ -160,7 +160,7 @@ The next CRUD methods are generated (there's only a list with most complex metho
 * public int update(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
 * public int delete(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
 
-###SELECT
+### SELECT
 The META annotation `#Query` is used to trigger the DAO SELECT methods generation. It parameter is a complete POJO name, like in the next code snippet
 
     #Query(org.sqlproc.sample.simple.model.Library)
@@ -173,7 +173,7 @@ The next SELECT methods are generated (there's only a list with most complex met
 * public int query(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl, SqlRowProcessor&lt;Pojo&gt; sqlRowProcessor)
 * public int count(SqlSession sqlSession, Pojo pojo, SqlControl sqlControl)
 
-###Inheritance
+### Inheritance
 In the case of any kind of supported POJO inheritance, there should be an indicator, which class have to be created as the result of the SQL statement execution. For the following snippet
 
     #InheritanceHandler(billingDetails,"BA"=org.sqlproc.sample.simple.model.BankAccount,"CC"=org.sqlproc.sample.simple.model.CreditCard) ...
@@ -202,7 +202,7 @@ the next code is created
 
 For more information regarding inheritance, please see the Tutorials [[Inheritance Tutorial]] and [[More Inheritance Tutorial]].
 
-###Implementation separated from interface
+### Implementation separated from interface
 The correct approach to DAO layer is to have the implementation separated from the interface. For example for the following snippet
 
     #Implementation(impl)
@@ -217,5 +217,5 @@ The correct approach to DAO layer is to have the implementation separated from t
 
 the DAO interface `LibraryDao.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao` and the DAO implementation `LibraryDaoImpl.java` is automatically generated in the directory `src-gen/org/sqlproc/sample/simple/dao/impl`. The implementation subdirectory is controlled by the control directive `daogen-implementation-package impl`.
 
-##DAO generation based on DB model
+## DAO generation based on DB model
 Please see [[SQLMOP DAO generation]]
