@@ -1,4 +1,4 @@
-##Table of Contents
+## Table of Contents
 
 - [SQL Processor Home](https://github.com/hudec/sql-processor/wiki)
 - [SQL Processor News](https://github.com/hudec/sql-processor/wiki/SQL-Processor-News)
