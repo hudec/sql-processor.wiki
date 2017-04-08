@@ -1,7 +1,7 @@
-###Important
+###I mportant
 Before any SQLP/SQLMEP/SQLMOP usage, the IDE should be prepared  as is described in [[IDE Setup and Coding Standards]].
 
-###Basic Tutorials
+### Basic Tutorials
 * [[10 minutes Tutorial]] - new SQLP 1.9.0 smart features
 * [[Simple Tutorial]] - an introduction to the SQL Processor and a simple usage demo
 * [[CRUD Tutorial]] - a simple CRUD usage demo
@@ -16,7 +16,7 @@ Before any SQLP/SQLMEP/SQLMOP usage, the IDE should be prepared  as is described
 * [[Catalog (Spring) Sample]] - a simple web application on top of Spring DAO
 * [[Advanced Catalog (Spring) Sample]] - a simple web application presents the second level cache usage and the SQL Processor execution statistics 
 
-###The Reference Guide
+### The Reference Guide
 * [[Basic META SQL]] -  the META SQL grammar and its usage
 * [[Advanced META SQL]] - more advanced META SQL usage
 * [[Input values]] - the dynamic/static input values and their META types
@@ -34,7 +34,7 @@ Before any SQLP/SQLMEP/SQLMOP usage, the IDE should be prepared  as is described
 * [[Perform a new release]] - HOWTO perform a new SQL Processor release
 * [[SQLP Archetypes]] - Maven archetypes to speed up development
 
-###The Eclipse Plugin (SQLM*P) Tutorials
+### The Eclipse Plugin (SQLM*P) Tutorials
 * [[SQLMEP Basic Tutorial]] - it enables smart artifacts definition/writing
 * [[SQLMOP POJO modelling]] - POJO modelling and Java classes generation
 * [[SQLMOP POJO generation]] - POJO model generation based on DB
@@ -45,7 +45,7 @@ Before any SQLP/SQLMEP/SQLMOP usage, the IDE should be prepared  as is described
 * [[SQLMEP META SQL generation II]] - META SQL generation based on DB, II
 * [[SQLMEP SQLMOP Functions and Procedures]] - Procedures and function model generation
 
-###The Improvements
+### The Improvements
 * [[SQLP 2.2.0 and SQLEP 1.6 Tutorial]] - the SQL operators, enumerations and annotations
 * [[SQLP 2.2.1 and SQLEP 1.7 Tutorial]] - improved annotations, modifiers and directives
 * [[SQLP 2.2.2 and SQLEP 1.7.1 Tutorial]] - optional features in the statement's execution scope, new SQLEP directives
