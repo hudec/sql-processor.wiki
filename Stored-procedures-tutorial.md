@@ -1,4 +1,4 @@
-####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
+#### The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
 #### Table of Contents
@@ -8,14 +8,16 @@
 [Advanced stored procedures](#advanced-stored-functions)<br>
 
 <a name="introduction"/> 
-##Introduction
+
+## Introduction
 
 In the version 1.5 the SQL Processor engine can also handle the stored procedures invocation,
 right now only for the JDBC or Spring stack. This example is based on the [[Simple Tutorial]] 
 with the model established in that sample.
 
 <a name="stored-functions"/> 
-##Stored functions
+
+## Stored functions
 
 The first possibility is to call the function, which returns a simple value. It means, this result value isn't a result set. 
 
@@ -111,7 +113,8 @@ In this case the function result is settled into the attribute `time2` of the in
 and the result value is in the attribute `time2` of the input form instance `f`.
 
 <a name="simple-stored-functions"/> 
-##Simple stored procedures
+
+## Simple stored procedures
 
 The second possibility is to call the procedure, which doesn't return a result set in any form. 
 
@@ -173,7 +176,8 @@ As you can see, the primary class `SqlProcedureEngine` is used for the stored pr
 In this case the result identity of the new row is in the attribute `id` of the input form instance `p`.
 
 <a name="advanced-stored-functions"/> 
-##Advanced stored procedures
+
+## Advanced stored procedures
 
 The third possibility is to call the procedure, which returns a result set in some form.
 
