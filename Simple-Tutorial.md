@@ -193,6 +193,7 @@ In the runtime the next ANSI SQL query is generated and executed:
     select p.ID id, p.NAME name from PERSON p where UPPER(name) like ? order by NAME ASC
 
 <a name="meta-sql"/>
+
 ## META SQL
 
 **META SQL** is an extension of ANSI SQL. Extended query elements begin with a curly bracket `{`. The input values from a search form begin with a character `:` or `$`. The mapping rules for the output values (implicitly defined) begin with a character `@`. In the previously used META SQL query `ALL_PEOPLE(QRY)`:
