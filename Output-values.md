@@ -6,7 +6,8 @@
 [Custom types](#custom-types)<br>
 
 <a name="output-values-attributes"/>
-###Output values (attributes)
+
+### Output values (attributes)
 An output value can be accompanied with  a list of **modifiers** enclosed in parenthesis. The schema of an output value in implicit mapping rule (=column) with a list of modifiers is shown here: 
 
 [[column3.png]]
@@ -50,7 +51,8 @@ The transformation from an JDBC datatype is done in two steps
 In most cases it's not necessary to define a META type. A Java type of an output value attribute (of a result class) is enough for this transformation. It's required only in special cases, like binary data, enumeration based output values and so on.
 
 <a name="jdbc-meta-types"/>
-###JDBC META types
+
+### JDBC META types
 The SQL Processor has defined a list of already provided JDBC META types. These types are used in the case the SQL Processor works on top of the JDBC stack or the Spring DAO stack.
 
 Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the JDBC type. These types are inside the package `org.sqlproc.engine.jdbc.type` and they have to implement the contracts `SqlProviderType` and `JdbcSqlType`. The repository of all JDBC META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/type/JdbcTypeFactory.java]], where you can see the actual list of these types.
@@ -85,7 +87,8 @@ The example with a mapping rule based on the explicitly defined META types
     ;
 
 <a name="hibernate-meta-types"/>
-###Hibernate META types
+
+### Hibernate META types
 The SQL Processor has defined a list of already provided Hibernate META types. These types are used in the case the SQL Processor works on top of the Hibernate stack.
 
 Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the Hibernate type. These types are inside the package `org.sqlproc.engine.hibernate.type` and they have to implement the contract `SqlProviderType`. The repository of all Hibernate META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor-hibernate/src/main/java/org/sqlproc/engine/hibernate/type/HibernateTypeFactory.java]], where you can see the actual list of these types.
@@ -128,7 +131,8 @@ The example with a mapping rule based mainly on explicitly defined Hibernate typ
 For more detailed definitions of the related db table structure and the related result class definition for this example please see Junit tests for the SQL Processor.
 
 <a name="output-modifiers"/>
-###Output modifiers
+
+### Output modifiers
 More modifiers can be specified for the output values. The treatment of these modifiers depends on the context in which they are used.
 
 In this version of the SQL Processor mainly the next modifiers are supported
@@ -144,9 +148,10 @@ Another set of input-output modifiers are
 * **idsel** - to identify the database auto-generated identity used in the INSERT statement. For the usage please see the tutorial [[CRUD Tutorial]].
 
 <a name="custom-types"/>
-###Custom types
+
+### Custom types
 Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For this case it's possible to register custom META types.
 
 For the explanation and the usage example please see the tutorial [[Custom Types Tutorial]].
 
-###The tutorial is updated for SQLP 2.2
+### The tutorial is updated for SQLP 2.2
