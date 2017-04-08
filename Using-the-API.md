@@ -8,7 +8,8 @@
 [Database row processing](#sql-row-processor)<br>
 
 <a name="sql-queries"/>
-###SQL queries
+
+### SQL queries
 The primary SQL Processor class for the META SQL query execution is [SqlQueryEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlQueryEngine.java). The instance of this class holds one META SQL query, one optional explicit mapping rule and possibly a set of optional features. This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader`). 
 The class `SqlQueryEngine` has a couple of overridden methods for
 
@@ -74,7 +75,8 @@ There are also the ordering directives as convenient constants
     public static final SqlOrder DESC_ORDER = SqlOrder.getDescOrder(1);
 
 <a name="crud-statements"/>
-###CRUD statements
+
+### CRUD statements
 The primary SQL Processor class for the META SQL CRUD statement execution is [SqlCrudEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlCrudEngine.java). The instance of this class holds one META SQL statement and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader`).
 The class `SqlCrudEngine` has a couple of overridden methods for
 
@@ -131,7 +133,8 @@ The primary and the most complex SQL Processor engine execution methods are show
 The insert/update/delete methods return the number of affected rows in the target database. In the case of any problem the exception `SqlProcessorException` or `SqlRuntimeException` can be thrown. The method execution is thread safe. The execution context is inside an instance of `SqlContext` and in an SQL Engine session.
 
 <a name="stored-procedures"/>
-###Stored procedures
+
+### Stored procedures
 The primary SQL Processor class for the stored procedures execution is [SqlProcedureEngine](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlProcedureEngine.java). The instance of this class holds one META SQL statement, one optional explicit mapping rule and possibly a set of optional features.  This class can be created using an instance of `SqlEngineFactory` (or more low level `SqlProcessorLoader`).
 The class `SqlProcedureEngine` has a couple of overridden methods for
 
@@ -174,7 +177,8 @@ The primary and the most complex SQL Processor engine execution methods are show
 In the case of any problem the exception `SqlProcessorException` or `SqlRuntimeException` can be thrown. The method execution is thread safe. The execution context is inside an instance of `SqlContext` and in an SQL Engine session.
 
 <a name="compound-parameters"/>
-###Compound parameters
+
+### Compound parameters
 All principal methods have an alternative with compound parameters in [SqlControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java). This interface includes the following getters 
 
 * `staticInputValues`
@@ -202,7 +206,8 @@ For example the primary  SQL Processor engine query execution method is the next
     throws SqlProcessorException, SqlRuntimeException
 
 <a name="ddl-loader"/>
-###How to load DDL statements
+
+### How to load DDL statements
 There's a new helper class `DDLLoader`, which can help to load DDL statements (the supported grammar for the DDL file is simplified). The usage is simple
 
     List<String> ddls = DDLLoader.getDDLs(this.getClass(), "hsqldb.ddl");
@@ -210,7 +215,8 @@ There's a new helper class `DDLLoader`, which can help to load DDL statements (t
 To execute the loaded DDL statements, a batch API can be utilized.
 
 <a name="simple-batches"/>
-###Simple batches
+
+### Simple batches
 The usage is straightforward. Let's say we have a DDL HSQLDB script `hsqldb.ddl`. To load these DDL statements and execute them, we can use the next code (for the JDBC stack)
 
     List<String> ddls = DDLLoader.getDDLs(this.getClass(), "hsqldb.ddl");
@@ -221,7 +227,8 @@ The usage is straightforward. Let's say we have a DDL HSQLDB script `hsqldb.ddl`
     sqlSession.executeBatch(ddls.toArray(new String[0]));
 
 <a name="sql-row-processor"/>
-###Database row processing
+
+### Database row processing
 Unlike the query method 
 
     public <E> List<E> query(
@@ -257,4 +264,4 @@ The return value - `true` to continue processing, `false` to stop.
 The `query()` return value - the total number of processed database rows.
  
 
-###The tutorial is updated for SQLP 2.6
+### The tutorial is updated for SQLP 2.6
