@@ -1,4 +1,4 @@
-####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
+#### The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
 #### Table of Contents
@@ -6,13 +6,15 @@
 [Inheritance](#inheritance)<br>
 
 <a name="introduction"/> 
-##Introduction
+
+## Introduction
 
 In the version 1.5 the SQL Processor engine can also handle the next inheritance strategy.
 This example is based on the [[Associations Tutorial]] with the model established in that sample.
 
 <a name="inheritance"/> 
-##Inheritance
+
+## Inheritance
 
 The inheritance can be achieved in a couple of ways. In the previous version the SQL Processor engine supports only one possibility – table per subclass. It represents **is a** (=inheritance) relationship as **has a** (=foreign key) relationship. This is presented in the [[Inheritance Tutorial]]. <br>
 Now the SQL Processor supports a new possibility - table per class hierarchy. It enables polymorphism by denormalizing the SQL schema, and utilizing a **discriminator column** that holds type information.
