@@ -5,7 +5,8 @@
 The new features of the SQL Processor (SQLP) version 2.2.5 is the API for the input form validation, devoted for the CRUD statements (INSERT ant UPDATE)
 
 <a name="second-level-cache"/> 
-###Validation API
+
+### Validation API
 The input data validation is the most common approach, how prevent DB from incorrect data seeding. There is lot of validation libraries, for example from Hibernate.
 
 The SQLP doesn't have a goal to bring a new validator. Rather, using a smart API, it gives us a possibility to reuse any validation library. The SQLP knows, when the input value should be validated. On the other side, it delegates the validation process to the third library.
@@ -21,7 +22,8 @@ The validation API is
 The complete [Javadoc](http://sql-processor.org/javadoc/2.2.5/core/org/sqlproc/engine/validation/package-summary.html)
 
 <a name="sample-validator"/> 
-###Sample validator
+
+### Sample validator
 The sample presented this feature is the [Simple HSQLDB](https://github.com/hudec/sql-processor/tree/master/simple-samples/simple-hsqldb). We are going to use the library `hibernate-validator`, so the next fragment should be located in [pom.xml](https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/pom.xml):
 
             <dependency>
