@@ -1,7 +1,7 @@
-###The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
+### The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
-###Introduction
+### Introduction
 The more advanced feature of the SQLMOP are 
 
 * a new dynamic SQL operator `::=` in the runtime
@@ -14,7 +14,7 @@ The more advanced feature of the SQLMOP are
 * updated simple samples for dynamic SQL operator usage
 * updated simple samples for enumerations usage
 
-###Dynamic/Static SQL operators
+### Dynamic/Static SQL operators
 The WHERE part of the META SQL query can be written in the next fashion
 
     {= where
@@ -139,7 +139,7 @@ In this case the value of the attribute `phoneNumber` is ignored and the SQL fra
 
 For more usage please see the sample [[https://github.com/hudec/sql-processor/blob/master/simple-samples/simple-hsqldb/src/main/java/org/sample/Main.java]].
 
-###Enumerations
+### Enumerations
 The Xtext grammar has been extended to enable enumerations modelling. The Enum definition is simple
 
     #Serializable(1)
@@ -184,7 +184,7 @@ and the values
 
 For every modelled Enum the SQLMOP generates one Java source file. In the runtime the SQLP automatically recognise the enumerations. More info can be found at [[Enumerations]].
 
-###Enumerations based on constraints
+### Enumerations based on constraints
 Let say we have the next (HSQLDB) DDL
 
     CREATE TABLE PERSON
@@ -238,7 +238,7 @@ In the case of any problem this behaviour can be disabled using the control dire
 
     pojogen-skip-check-constraints;
 
-###Annotations
+### Annotations
 To enable modelling POJOs, which can be used for example in JPA based frameworks, the Xtext grammar has been extended. This is rather experimental feature. The best approach is to see an example
 
     package org.sqlproc.sample.catalog.model {
