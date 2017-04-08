@@ -8,7 +8,8 @@ All conditional SQL fragments can be embedded. The basic rule is that there must
 In the following paragraph is one example for it.
 
 <a name="embedded-conditional-sql-fragment-if"/>
-###Embedded conditional SQL fragment IF
+
+### Embedded conditional SQL fragment IF
 Logical expressions can be embedded. It means the alternative SQL fragments can be itself META SQL statements.
 
 Let's have a query
@@ -44,7 +45,8 @@ Let's have a query
 * in the case where both the input values `:media` and `:fname` are false, only the basic join of several tables (`LIBRARY, PHYSICALMEDIA`) is used to obtain basic information (`l.ID, l.NAME, pm.LOCATION`)
 
 <a name="escaped-control-characters"/>
-###Escaped control characters
+
+### Escaped control characters
 To prevent special control characters treatment, they can be escaped. In this case they have their literal value. The next characters can be escaped: 
 
 * _COLON_ `:` 
@@ -60,7 +62,8 @@ To prevent special control characters treatment, they can be escaped. In this ca
 * _SLASH_ `/` 
 
 <a name="collections-of-input-values"/>
-###Collections of input values
+
+### Collections of input values
 Dynamic or static input values can also be an instances of any collection.
 
 Let's have a query
@@ -80,7 +83,8 @@ In this example `:nameSet` and `$idSet` are collections. The next fragments `p.I
 This behaviour can be changed using the modifiers `any` and `anyset`. For their description please see the tutorial [[Input values]].
 
 <a name="dynamicstatic-sql-operators"/>
-###Dynamic/Static SQL operators
+
+### Dynamic/Static SQL operators
 The WHERE part of the META SQL query can be written in the next fashion
 
     {= where
@@ -112,4 +116,4 @@ the static SQL operator is related to the dynamic input attribute `:type`. In th
  
 The `Op1` can be in fact any identifier. In this case the value of the input attribute `idOp1` is taken.
 
-###The tutorial is updated for SQLP 2.2
+### The tutorial is updated for SQLP 2.2
