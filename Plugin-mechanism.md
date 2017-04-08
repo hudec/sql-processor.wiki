@@ -3,7 +3,8 @@
 [Simple usage](#simple-usage)<br>
 
 <a name="plugin-mechanism"/>
-###Plugin mechanism
+
+### Plugin mechanism
 The **plugins** are used to alter the behaviour of the SQL Processor. They are defined for the most volatile behaviour of the SQL Processor runtime. Every database has a specific features and sometimes it's not possible to find a unique common solution for all of them. The plugins can be taken as an extension of the SQL Processor optional features. 
 
 The next plugins' contracts are defined:
@@ -18,7 +19,8 @@ The next plugins' contracts are defined:
 The standard implementation of the SQL Processor plugins is [DefaultSqlPlugins](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/plugin/DefaultSqlPlugins.java). This implementation can be overridden partially for any plugin using the factory mechanism.
 
 <a name="simple-usage"/>
-###Simple usage
+
+### Simple usage
 Let's have a table `PERSON` and a POJO `Person` as in the [[Simple Tutorial]]. We'd like to have a list of all people in this table, which were created by some end user. We want to ignore all records, which we created by `SYSTEM`. The META SQL query can be for example:
 
     ALL_PEOPLE_CREATED_BY(QRY)=
@@ -102,4 +104,4 @@ The rest is simple:
     person.setCreatedBy("Jan");
     List<Person> list = sqlEngine.query(session, Person.class, person, SqlQueryEngine.ASC_ORDER);
 
-###The tutorial is updated for SQLP 2.2
+### The tutorial is updated for SQLP 2.2
