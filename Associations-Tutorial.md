@@ -1,4 +1,4 @@
-####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
+#### The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
 #### Table of Contents
@@ -7,13 +7,15 @@
 [Collections](#collections)<br>
 
 <a name="introduction"/> 
-##Introduction
+
+## Introduction
 
 In the version 1.3 the SQL Processor engine can also handle associations **one-to-one**, **one-to-many** and **many-to-many**.
 For the basic Simple Tutorial, please see [[Simple Tutorial]]. For the basic Simple CRUD Tutorial, please see [[CRUD Tutorial]]. Next only the associations are described.
 
 <a name="associations"/> 
-##Associations
+
+## Associations
 
 The association deals with a **has-one** or a **has-many** type relationship. It can be provided by the SQL Processor engine right now only in one way – using **left joins** with the repeating subsets of joined results. To distinguish repeating subsets in the output values, the knowledge of **identifiers** is required. To enable identifications of identifiers, the output values modifiers can be utilized.
 
@@ -166,7 +168,8 @@ The runtime usage is standard, like the next one (for the case the SQL Processor
     List<Person> list = sqlEngine.query(session, Person.class);
 
 <a name="collections"/> 
-##Collections
+
+## Collections
 
 An association one-to-many is related to the attribute, which is in fact a collection. In the previous example it was the attribute `contacts` in the class `Person`. The type of this attribute is an abstract interface `java.util.List`. The SQL Processor is trying to instantiate an adequate class, which implements this interface. The standard behaviour is the next one
 
