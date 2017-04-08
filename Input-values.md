@@ -8,7 +8,8 @@
 [Null values handling](#null-values-handling)<br>
 
 <a name="input-values-attributes"/>
-###Input values (attributes)
+
+### Input values (attributes)
 A dynamic or static input value can be accompanied with  a list of **modifiers** enclosed in parenthesis. The schema of a dynamic input value (=identifier) with a list of modifiers is shown here: 
 
 [[identifier4.jpg]]
@@ -44,7 +45,8 @@ So as it can be seen, one type of the modifier is an information about the type.
 In most cases it's not necessary to define a META type. A Java type of an input value attribute (of a search form) is enough for this transformation. It's required only in special cases, like binary data.
 
 <a name="jdbc-meta-types"/>
-###JDBC META types
+
+### JDBC META types
 The SQL Processor has defined a list of already provided JDBC META types. These types are used in the case the SQL Processor works on top of the JDBC stack or the Spring DAO stack.
 
 Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the JDBC type. These types are inside the package `org.sqlproc.engine.jdbc.type` and they have to implement the contracts `SqlProviderType` and `JdbcSqlType`. The repository of all JDBC META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/jdbc/type/JdbcTypeFactory.java]], where you can see the actual list of these types.
@@ -85,7 +87,8 @@ Here is a simple example with the explicitly defined types of input values:
     ;
 
 <a name="hibernate-meta-types"/>
-###Hibernate META types
+
+### Hibernate META types
 The SQL Processor has defined a list of already provided Hibernate META types. These types are used in the case the SQL Processor works on top of the Hibernate stack.
 
 Every META type has the name(s) (=IDENT in the previous schema), the related Java type(s) and the Hibernate type. These types are inside the package `org.sqlproc.engine.hibernate.type` and they have to implement the contract `SqlProviderType`. The repository of all Hibernate META types is implemented in the class [[https://github.com/hudec/sql-processor/blob/master/sql-processor-hibernate/src/main/java/org/sqlproc/engine/hibernate/type/HibernateTypeFactory.java]], where you can see the actual list of these types.
@@ -129,7 +132,8 @@ Here is another simple example with the explicitly defined Hibernate types of in
     ;
 
 <a name="input-modifiers"/>
-###Input modifiers
+
+### Input modifiers
 More modifiers can be specified for the input values. The treatment of these modifiers depends on the context in which they are used.
 
 In this version of the SQL Processor mainly the next modifiers are supported
@@ -201,13 +205,15 @@ Another set of input modifiers are
 * **call=toInit** - to invoke POJO method `toInit`. For the usage please see the tutorial [[https://github.com/hudec/sql-processor/wiki/SQLMOP-POJO-generation-II#meta-annotations-enuminit-and-toinit]].
 
 <a name="custom-types"/>
-###Custom types
+
+### Custom types
 Sometimes the internal META types can't handle all types of possible transformations between the input/output values and database column types. For this case it's possible to register custom META types.
 
 For the explanation and the usage example please see the tutorial [[Custom Types Tutorial]].
 
 <a name="collections"/>
-###Collections
+
+### Collections
 The new modifier `anyset` (in the new SQLP also `any`) is used with the collections input values. Let's say we have the next META SQL statement for database rows deletion
 
     DELETE_CONTACT(CRUD)=
@@ -237,7 +243,8 @@ The standard SQLP behaviour in this case is
 The only exception is DB2, for which `(null)` isn't a valid SQL condition.
 
 <a name="null-values-handling"/>
-###Extended null values handling in the update statements
+
+### Extended null values handling in the update statements
 The standard behaviour of the next META SQL statement
 
     UPDATE_PERSON(CRUD,final=,inx=Person,outx=Person,tab=person)=
@@ -284,4 +291,4 @@ The last possibility is to specify, that the all `null` values are treated as em
 
     EMPTY_FOR_NULL(BOPT)=true;
 
-###The tutorial is updated for SQLP 2.2
+### The tutorial is updated for SQLP 2.2
