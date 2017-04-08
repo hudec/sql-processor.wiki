@@ -8,7 +8,8 @@
 The **optional feature**s can alter the behaviour of the SQL Processor engine runtime.
 
 <a name="search-based-on-text-fragments"/>
-###Search based on text fragments
+
+### Search based on text fragments
 There are many supported optional features, which are used for the special searching feature based on text fragments, mainly
 
 * `SURROUND_QUERY_LIKE_FULL(BOPT)=true` – this activates this feature (a full scan of the DB table), so every new instance of `SqlQueryEngine` supports this behaviour. The SQL Processor artifact of type `BOPT` means this is an optional feature with a boolean value.
@@ -61,15 +62,16 @@ In the result list there are all table rows with column `name`, which contains t
 Or in the result list there are all table rows with column `name`, which begins with the text fragment `jan` (case insensitive) for the case of `SURROUND_QUERY_LIKE_PARTIAL`. Behind is the search based on the index (`SELECT ... WHERE :name LIKE 'PER%'`).
  
 <a name="optional-features-scope"/>
-###Optional features scope
+
+### Optional features scope
 Optional features can be defined in the global scope or in the statement scope. In the previous sample the optional features have been defined in the global scope (so they are valid for all META SQL statements). To define them in the statement scope, we can 
 
-#####use the API, for example
+##### use the API, for example
 
     SqlQueryEngine sqlEnginePerson = sqlEngineFactory.getCheckedQueryEngine("SELECT_PERSON");
     sqlEnginePerson.setFeature("SURROUND_QUERY_LIKE_PARTIAL", Boolean.TRUE);
 
-#####declare in the header of the META SQL statement, for example
+##### declare in the header of the META SQL statement, for example
 
     SELECT_PERSON(QRY,BOPT=SURROUND_QUERY_LIKE_PARTIAL=true,final=,inx=Person,outx=Person,...
       select %p.ID @id(id), %p.FIRST_NAME @firstName, %p.LAST_NAME @lastName, ...
@@ -83,14 +85,16 @@ Another possibility is to define the optional feature in the statement's executi
     List<Person> list = sqlEngine.query(session, Person.class, pf, sqlControl);
  
 <a name="enumerations-and-database-columns"/>
-###Enumerations and database columns
+
+### Enumerations and database columns
 In the case an input value is enumeration based, the relation between a database value and an input value needn't be straightforward, as is explained in [[Enumerations]]. The list of methods used in the conversion of enumeration based input values to database columns values can be configured using the optional feature `METHODS_ENUM_IN`. The standard value is `getCode`, `getValue`, `getName`, `name`.
 
 In the case an output value is enumeration based, the relation between a database value and an output value needn't be straightforward, as is explained [[Enumerations]]. The list of methods used in the conversion of database columns values to enumeration based output values can be configured using the optional feature `METHODS_ENUM_OUT`. The standard value is `fromCode`, `fromValue`, `valueOf`.
 
 <a name="more-optional-features"/>
-###More optional features
+
+### More optional features
 All optional features are defined in [[https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlFeature.java]], where you can find their description. More detail description can be found throughout all tutorials.
 Some advanced optional features are described at [[SQLP 2.2.6 and SQLEP 1.7.8 Tutorial]]. 
 
-###The tutorial is updated for SQLP 2.2.6 
+### The tutorial is updated for SQLP 2.2.6 
