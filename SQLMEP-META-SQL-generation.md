@@ -1,10 +1,10 @@
-###The tutorial is updated for SQLP 3.1 and SQLMEP 2.6
+### The tutorial is updated for SQLP 3.1 and SQLMEP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
-###Notice
+### Notice
 **All generated artefacts (POJO, META SQL, DAO) are created in a compatible fashion. For any generator to produce correct code, first the file `definitions.meta` and/or `definitions.model` should be opened in IDE. The best approach is to have `definitions.model` as a symbolic link to `definitions.meta`.** 
 
-##META SQL generation based on DB model
+## META SQL generation based on DB model
 The next feature of the SQLMEP is the ability to generate the META SQL statements based on DB layout. It can significantly help to improve coding efficiency. The generated SQL can be taken as the first step in a new project, mainly for CRUD statements. Later the generated statements can be manually overwritten and improved.
 
 The usage is rather simple. Let's have the following control directives in the `definitions.meta/model`, as is described in [[SQLMOP POJO generation II]], to establish connection to the target database (this tutorial is based on the sample project [[https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model]]):
@@ -74,7 +74,7 @@ For supported databases we can have the sequence name directly in META SQL
 
 There's a new approach based on ID generators, which unify both sequences and identities. For more info please see [[SQLMEP META SQL generation II]].
 
-###Identities
+### Identities
 In some databases like HSQLDB, the identities (auto-generated identity columns) should/can be utilized in the INSERT statements. We must tell to SQLEP to use the identities, like in the following snippet
 
     metagen-global-identity IDSEL1;
@@ -103,7 +103,7 @@ For supported databases we can have the default identity name `IDSEL` directly i
 
 There's a new approach based on ID generators, which unify both sequences and identities. For more info please see [[SQLMEP META SQL generation II]].
 
-###META Types
+### META Types
 META types are described in [[Input values]] or [[Output values]]. To force SQLMEP to use META type for some table and column, we can use
 
     metagen-column-meta-type CONTACT PHONE_NUMBER->phone;
@@ -119,15 +119,15 @@ In this case one of the following statement is generated for the table `CONTACT`
       {= values (:id(idsel=IDSEL), :person.id, :address, :phoneNumber(type=phone)) }
     ;
 
-###Final statements
+### Final statements
 The statement can be assigned using the `final=` in the META SQL statement header. This is an indicator for the META SQL generator to not overwrite this statement in the next `metagen` template usage. To force SQLMEP to mark all generated statements as final, we can use
 
     metagen-make-it-final;
 
-###Associations
+### Associations
 The generated META SQL statements (namely GET and SELECT) automatically contain first level JOINs for all one-to-many, many-to-one and many-to-many associations. These JOINs can be activated in the runtime using the methods `enumInit` and `toInit`. More details can be found in [[SQLMOP POJO generation II]].
 
-###Inheritance
+### Inheritance
 The generated META SQL statements automatically reflect supported types of inheritance. For the inheritance **table per subclass** described in [[SQLMOP POJO generation]] for example for the table `MOVIE` the following GET statement is generated
 
     GET_MOVIE(CRUD,final=,in=Movie,out=Movie,tab=movie=m,tab=media=m1,tab=performer=p)=
@@ -144,7 +144,7 @@ For the inheritance **table per class hierarchy utilizing the discriminator** de
       from %%BILLING_DETAILS b
       ...
 
-###NULL values update
+### NULL values update
 The generated META SQL statements (namely UPDATE) contain code to enable update DB columns with `NULL` values. This feature can be activated in the runtime using the methods `enumDef` and `isDef`. More details can be found in [[SQLMOP POJO generation II]].
 
 ###Ordering in SELECT
@@ -219,7 +219,7 @@ To obtain the list of people sorted in descending order based on the last name, 
       person = new Person(); // no WHERE conditions
       list = personDao.list(person, new SqlStandardControl().setDescOrder(Person.ORDER_BY_ID));
 
-###Optimistic locking
+### Optimistic locking
 In the case in the `definitions.meta` there is a control directive
 
     pojogen-version-column VERSION;
