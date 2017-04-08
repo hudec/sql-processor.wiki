@@ -4,7 +4,8 @@
 [Enumeration based output values](#enumeration-based-output-values)<br>
 
 <a name="enumeration-based-input-values"/>
-###Enumeration based input values
+
+### Enumeration based input values
 In the case an input value is enumeration based, the relation between a database value and an input value needn't be straightforward. For the usage of such input values two special modifiers (META enumeration types) have been introduced
 
 * `estring` for the case that a database column is of type _VARCHAR_ (or a similar one)
@@ -88,7 +89,8 @@ Input values can also be collections of enumerations. In this case the usage is
 **The explicit declaration** of `estring` and `eint` isn't required. The SQL Processor can derive these META enumerations types (modifiers) based on the type of input value related attribute.
 
 <a name="conditional-query-if"/>
-###Conditional query IF
+
+### Conditional query IF
 An enumeration based input value in a boolean expression can be evaluated in the following way
 
 * if there's a value modifier alongside the META enumeration type, the value of an input value is compared to this value modifier
@@ -111,7 +113,8 @@ Let's look at a query
 * in the case the input value `$clothesSize` is an enumeration instance `MIDDLE` , the condition `AND p.CLOTHES_SIZE = 1` will become a part of the final _WHERE_
 
 <a name="enumeration-based-output-values"/>
-###Enumeration based output values
+
+### Enumeration based output values
 In the case an output value is enumeration based, the relation between a database value and an output value needn't be straightforward. For the usage of such an output value two special modifiers (META enumeration types) have been introduced
 
 * `ENUM_STRING` for the case a database column is of type _VARCHAR_ (or a similar one)
@@ -178,4 +181,4 @@ So in this example the following definition of the enumeration class `Gender` is
 
 In this class the method `fromValue` is used to relate database column values to output values.
 
-###The tutorial is updated for SQLP 2.2
+### The tutorial is updated for SQLP 2.2
