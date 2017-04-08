@@ -1,4 +1,4 @@
-####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
+#### The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
 #### Table of Contents
@@ -9,6 +9,7 @@
 [Optional features](#optional-features)<br>
 
 <a name="introduction"/>
+
 ## Introduction
 
 The **SQL Processor** (SQLP) is an engine producing the ANSI SQL statements and providing their execution without the necessity to write any Java plumbing code related to the ORM or JDBC API. The result is less code, reduced time for development and increased productivity.
@@ -38,6 +39,7 @@ Based on the inputs the final SQL query/statement is generated. The parameters a
 * a list of **result class** instances (or data transfer objects or the **output values**). Each result class instance is created using the Reflection API, again without any Java plumbing code. 
 
 <a name="simple-usage"/>
+
 ## A simple usage
 
 Here is a simple example – we have a database table `PERSON` with the next (HSQLDB) layout
@@ -203,6 +205,7 @@ In the runtime the next ANSI SQL query is generated and executed:
 * `{#ORD2 order by NAME}` is an ordering SQL fragment with the ordering identifier `ORD2`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDescOrder("ORD2")`, the final SQL query will contain a fragment `order by NAME DESC`. In the case the method `query()` has as a parameter ordering directive `SqlOrder.getDescOrder("ORD2").addAscOrder("ORD1")`, the final SQL query will contain a fragment `order by NAME DESC, ID ASC`.
 
 <a name="mapping-rules"/>
+
 ## Mapping rules
 
 The **mapping rule** is a prescription, how to fill the instances of the result class with the output values from an SQL query execution. In fact it's a list of database columns or aliases, values of which are seeded into the instances of the result class. The names of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe a mapping between them. The types of the result class attributes and the database columns/aliases do not have to be the same. The mapping rule can describe also a translation between them. In the previously used mapping rule `ALL_PEOPLE(OUT)`:
@@ -213,6 +216,7 @@ The **mapping rule** is a prescription, how to fill the instances of the result 
 In the case of embedded mapping rule, there's no `ALL_PEOPLE(OUT)`, but in the META SQL query `ALL_PEOPLE(QRY)` all aliases with prefix `@` have the same role.
 
 <a name="optional-features"/>
+
 ## Optional features
 
 The **optional features** can alter the behaviour of the SQL Processor Engine. They can be defined in the meta statements file. For example the SQL Processor supports the special searching feature based on text fragments. This feature is used in the previously presented META SQL query `LIKE_PEOPLE(QRY)`:
