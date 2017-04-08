@@ -19,7 +19,8 @@
 [Ordering SQL fragment](#ordering-sql-fragment)<br>
 
 <a name="meta-sql"/>
-###META SQL
+
+### META SQL
 **META SQL** is an **ANSI SQL** extension based on **ANTLR** defined **grammar**. Based on data provided by a user (or an application) the final SQL statement is generated. From the point of view of SQL Processor the SQL statement is a stream of text. In this text special patterns are identified and processed.
 A META SQL statement definition itself begins with a left curly bracket `{` and ends with a right curly bracket `}`. The input values are identified in a text stream with a colon character `:` or a dollar sign `$`. The output mapping rules are identified in a text stream with an at sign `@`. In the SQL Processor 1.6 there are two more control characters - `%` and `%%`. These are use by the SQL Processor Eclipse plugin. In the runtime they are ignored. In the SQL Processor 2.2 there are two more control characters - `::` and `$$`. These are used for SQL operators.
 
@@ -56,7 +57,8 @@ So the **SQL Processor statement** is an extended ANSI SQL statement. This enhan
 * `from PERSON p` is a query fragment
 
 <a name="dynamic-input-values"/>
-###Dynamic input values
+
+### Dynamic input values
 A **dynamic input value** is simply a value of an attribute from a search form. This value is  bounded to a JDBC prepared statement, which is created from the final SQL statement. The input value can have an influence, how the final SQL statement is generated. 
 In the case its occurrence is outside of a META SQL statement (so outside of a text between curly brackets), it must be non-empty and
 
@@ -84,7 +86,8 @@ Special characters and tokens are:
 * _IDENT_DOT_ is a complex Java identifier. It's the name of the embedded attribute in a search form.  
 
 <a name="static-input-values"/>
-###Static input values
+
+### Static input values
 A **static input value** is simply a value of an attribute from a search form. This value is embedded directly into the final SQL statement. All the SQL Processor Engine main methods can have one search form for dynamic input values and one search form for static input values as parameters. Obviously a search form for static input values can't be filled by an end user (to protect a database against SQL query injection). So this form is used mainly by an application layer in a web application for example. 
 In the case its occurrence is outside of a META SQL statement (so outside of a text between curly brackets), it must be _non-empty_ and
 
@@ -112,11 +115,13 @@ Special characters and tokens are:
 * _IDENT_DOT_ is a complex Java identifier. It's the name of the embedded attribute in a search form. 
 
 <a name="embedded-mapping-rules"/>
-###Embedded mapping rules
+
+### Embedded mapping rules
 The **mapping rules** are a prescription how to fill the instances of the result class with the output values from an SQL query execution. In fact, it's a list of database columns or aliases, values of which are seeded into the instances of the result class. These rules can be defined explicitly or implicitly. In the second case they are identified in the META SQL query with the prefix `@` followed by the alias/attribute name. More on mapping rules is shown in the separate tutorial.
 
 <a name="meta-sql-statements"/>
-###META SQL statements
+
+### META SQL statements
 A META SQL statement is a text between curly brackets, which is treated in a special way. There are several types of META SQL statements. The schema is the next one: 
 
 [[metaSql2.png]]
@@ -134,7 +139,8 @@ Special characters and tokens are the next ones:
 * all other ASCII characters except the characters defined above – in this case it's one of several possible conditional SQL fragments of type **OPT** (optional query). These alternative fragments can be separated with a _BOR_ (a vertical bar).
 
 <a name="conditional-sql-fragment-if"/>
-###Conditional SQL fragment IF
+
+### Conditional SQL fragment IF
 A **logical expression** consists of a **boolean expression** and one or two **alternative SQL** fragments separated with a _BOR_ (a vertical bar). 
 
 A **boolean expression** is an expression of input values with the following operands between them:
@@ -175,14 +181,16 @@ Let's have a query
 * otherwise in the case the input value `:lname` is false, the condition `AND UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
 <a name="advanced-conditional-sql-fragment-if"/>
-###Advanced conditional SQL fragment IF
+
+### Advanced conditional SQL fragment IF
 Every alternative SQL fragment is itself a META SQL conditional fragment (of type _OPT_). So it's treated based on input values in this META SQL fragment. In the previous example there was the next alternative SQL fragment `AND UPPER(p.NAME_FIRST) = :+fname`. It contains the input value identified by `+fname`. If the value is empty, this SQL fragment won't become a part of the final SQL query regardless the value of the related boolean expression. So the last _WHERE_ fragment in this example has these conditions
 
 * in the case the input value `:lname` is non empty text, the condition `AND UPPER(p.NAME_LAST) = :+lname` will become a part of the final _WHERE_
 * otherwise in the case the input value `:fname` is non empty text, the condition `AND UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
 <a name="conditional-sql-fragment-and"/>
-###Conditional SQL fragment AND
+
+### Conditional SQL fragment AND
 An SQL fragment conjunction is an ANSI SQL fragment with embedded input values (static or dynamic ones). It's treated based on the emptiness of these input values. This fragment is divided into segments. Each segment is finished with one input value. If this input value is _non-empty_, the related segment will become a part of the final SQL statement. The conditional fragment itself is embedded into the final SQL statement with the prefix _AND_. So this fragment can only be embedded into the _WHERE_ part of the final SQL statement.
 Let's have a query
 
@@ -200,7 +208,8 @@ Let's have a query
 * in the case the input value `:fname` is not empty, the condition `AND UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
 <a name="advanced-conditional-sql-fragment-and"/>
-###Advanced conditional SQL fragment AND
+
+### Advanced conditional SQL fragment AND
 An SQL fragment conjunction can consists from several alternative fragments separated with a _BOR_ (a vertical bar). In this case, the first fragment, which has at least one input value _non-empty_, will be embedded in the final SQL statement.
 Let's have a query
 
@@ -217,7 +226,8 @@ Let's have a query
 * otherwise in the case the input value `:fname` is not empty, the condition `AND UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
 <a name="conditional-sql-fragment-or"/>
-###Conditional SQL fragment OR
+
+### Conditional SQL fragment OR
 An SQL fragment disjunction is an ANSI SQL query fragment with embedded input values (static or dynamic ones). It's treated based on the emptiness of these input values. This fragment is divided into segments. Each segment is finished with one input value. If this input value is non-empty, the related segment will become a part of the final SQL statement. The conditional fragment itself is embedded into the final SQL statement with the prefix _OR_. So this fragment can only be embedded into the _WHERE_ part of the final SQL statement.
 
 Let's have a query
@@ -236,7 +246,8 @@ Let's have a query
 * in the case the input value `:fname` is not empty, the condition `OR UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
 <a name="advanced-conditional-sql-fragment-or"/>
-###Advanced conditional SQL fragment OR
+
+### Advanced conditional SQL fragment OR
 A SQL fragment disjunction can consists from several alternative fragments separated with a _BOR_ (a vertical bar). In this case, the first fragment, which has at least one input value _non-empty_, will be embedded in the final SQL statement.
 
 Let's have a query
@@ -254,7 +265,8 @@ Let's have a query
 * otherwise in the case the input value `:fname` is not empty, the condition `OR UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_
 
 <a name="conditional-sql-fragment-opt"/>
-###Conditional SQL fragment OPT
+
+### Conditional SQL fragment OPT
 An optional SQL fragment is an ANSI SQL fragment with embedded input values (static or dynamic ones). It's treated based on the emptiness of these input values. This fragment is divided into segments. Each segment is finished with one input value. If this input value is _non-empty_, the related segment will become a part of the final SQL statement. This fragment can be embedded into the _SELECT_, _WHERE_ or any other part of the final SQL statement.
 
 Let's have a query
@@ -269,7 +281,8 @@ Let's have a query
 * in the case the input value `:lname` is not empty, the _WHERE_ part of the final query will become `UPPER(p.NAME_LAST) = :+lname`
 
 <a name="advanced-conditional-fragment-opt"/>
-###Advanced conditional fragment OPT
+
+### Advanced conditional fragment OPT
 An optional SQL fragment can consists from several alternative fragments separated with a _BOR_ (a vertical bar). In this case, the first fragment, which has at least one input value _non-empty_, will be embedded in the final SQL statement.
 
 Let's have a query
@@ -286,7 +299,8 @@ Let's have a query
 * otherwise there's no _WHERE_ fragment in the final query
 
 <a name="special-fragment-where"/>
-###Special fragment WHERE
+
+### Special fragment WHERE
 Special fragment **WHERE** is used to delimit an SQL command _WHERE_ and switch a special handling of input values in it. At the same time the keyword _WHERE_ will become a prefix of this fragment, and potential leading _AND/OR_ keywords will be stripped. This can help for example with the embedded conditional fragments of type **AND** and **OR**. 
 
 Let's have a query
@@ -305,7 +319,8 @@ Let's have a query
 * in the case the input value `:fname` is not empty, the condition `AND UPPER(p.NAME_FIRST) = :+fname` will become a part of the final _WHERE_. In the case  `:lname` is empty and without being embedding in `{= where … }`, the _AND_ follows immediately after the command _WHERE_. 
 
 <a name="special-fragment-values"/>
-###Special fragment VALUES
+
+### Special fragment VALUES
 Special fragment **VALUES** is used to delimit an SQL command _VALUES_ for the _INSERT_ SQL command and switches a special handling of the input values in it. At the same time the keyword _VALUES_ will become a prefix of this fragment, and potential leading and trailing commas will be stripped. The special handling of the input values means the emptiness of the input values is suppressed. In this way also null input values can be bounded to the final SQL prepared statement.
 
 Let's have a statement
@@ -319,7 +334,8 @@ Let's have a statement
 * the input value `:name` is inserted into column `name` regardless if it's empty or not. 
 
 <a name="special-fragment-columns"/>
-###Special fragment COLUMNS
+
+### Special fragment COLUMNS
 Special fragment **COLUMNS** is used for the _INSERT_ SQL command and switches a special handling of the input values in it. A typical usage is the next one
 
     INSERT_PERSON(CRUD)=
@@ -337,7 +353,8 @@ Special fragment **COLUMNS** is used for the _INSERT_ SQL command and switches a
 * the input value `:name` is inserted into column `name` only **in the case it's not null**. 
 
 <a name="special-fragment-set"/>
-###Special fragment SET
+
+### Special fragment SET
 Special fragment **SET** is used to delimit an SQL command _SET_ for the _UPDATE_ SQL command and switches a special handling of the input values in it. At the same time the keyword _SET_ will become a prefix of this fragment, and potential leading and trailing commas will be stripped. The special handling of the input values means the emptiness of the input values is suppressed. In this way also null input values can be bounded to the final SQL prepared statement.
 
 Let's have a statement
@@ -351,7 +368,8 @@ Let's have a statement
 * the input value `:name` is updated the column `name`' regardless if it's empty or not. 
 
 <a name="ordering-sql-fragment"/>
-###Ordering SQL fragment
+
+### Ordering SQL fragment
 An ordering query fragment is identified with the number, which is at the begin of it. If this number is used in ordering directives (as a parameter to the SQL Processor Engine), the related ordering fragment will become a part of the final SQL query.  The ordering directives can be
 
 * `SqlOrder.getAscOrder(number)` – the related ordering query fragment will be embedded into the final SQL query with a suffix _ASC_
@@ -370,4 +388,4 @@ Let's have a query
 * in the case the ordering directive is (for example) `SqlOrder.getDescOrder(2)`, the ordering command `order by p. NAME_LAST DESC` will become a part of the final SQL query
 * in the case the ordering directives are combined (for example) `SqlOrder.getDescOrder(2).addAscOrder(1)`, the ordering command `order by p. NAME_LAST DESC, p.ID ASC` will become a part of the final SQL query
 
-###The tutorial is updated for SQLP 2.2
+### The tutorial is updated for SQLP 2.2
