@@ -1,4 +1,4 @@
-####The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
+#### The tutorial is updated for SQLP 3.1, SQLMEP/SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
 #### Table of Contents
@@ -12,7 +12,8 @@ This simple web application is used to present the very basic features of the SQ
 So this version of the Catalog sample presents **the coexistence of the Hibernate ORM and the SQL Processor**.
 
 <a name="hsqldb-sample"/> 
-###To run this sample on HSQLDB
+
+### To run this sample on HSQLDB
 
 1. checkout the code
 
@@ -31,7 +32,8 @@ So this version of the Catalog sample presents **the coexistence of the Hibernat
 4. access the web application on the URL [[http://localhost:8080/catalog]]
 
 <a name="oracle-sample"/> 
-###To run this sample on Oracle
+
+### To run this sample on Oracle
 
 1. checkout the code
 
@@ -67,7 +69,8 @@ you can use the SQL Developer from [[http://www.oracle.com/technetwork/developer
 9. access web application on the URL [[http://localhost:8080/catalog]]
 
 <a name="sqlp-usage"/> 
-###The SQL Processor usage
+
+### The SQL Processor usage
 
 The Meta SQL query is defined in the meta statements file `statements.meta`:
 
