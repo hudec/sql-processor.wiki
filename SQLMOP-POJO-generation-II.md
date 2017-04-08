@@ -1,7 +1,7 @@
-###The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
+### The tutorial is updated for SQLP 3.1 and SQLMOP 2.6
 **The next control directives have been changed: `pojo` to `is-pojo`, `table` to `is-table`, `procedure` to `is-procedure`, `function` to `is-function`.**
 
-###Introduction
+### Introduction
 The more advanced feature of the SQLMOP are 
 
 * On the fly database
@@ -14,7 +14,7 @@ The more advanced feature of the SQLMOP are
 * Enhanced POJO generation
 * Foreign keys preservation in POJO
 
-###Samples
+### Samples
 All new features are presented in the samples [[Advances Samples]].
 
 ###On the fly database
@@ -29,7 +29,7 @@ Database can be created on the fly using the new control directive `database-ddl
 
 After the IDE restart and opening `definitions.model` and/or `definitions.meta` (or writing `database-is-offline`, saving, `database-is-online` and again saving) the DDL script `hsqldb.ddl` is executed. In the case of HSQLDB the whole database is created on the fly in the memory before any further usage. Next the POJO modelling or any other DB usage can be utilized.
 
-###META SQL control directives
+### META SQL control directives
 There's a new way how to write some control directives, namely
 
 * **in** for dynamic input values identification (input forms)
@@ -79,7 +79,7 @@ In the META SQL header there can be specified also an optional feature, which is
 
 In this case the Boolean named optional feature `SURROUND_QUERY_LIKE_PARTIAL` is set to `true`. For more info please see the Tutorial [[SQLP 1.9.x Changes Tutorial]].
 
-###META annotations #EnumInit and #ToInit
+### META annotations #EnumInit and #ToInit
 There is a new attribute META annotation `#EnumInit` in POJO models, like in the POJO `Person` in the following example:
 
     #EnumInit
@@ -131,7 +131,7 @@ It can be activated like in the following snippet
     person.setInit(Person.Association.library.name());
     Person p = personDao.get(person);
 
-###META annotations #EnumDef and #IsDef
+### META annotations #EnumDef and #IsDef
 There is a new attribute META annotation `#EnumDef` in POJO models, like in the POJO `Person` in the following example:
 
     #EnumDef
@@ -191,7 +191,7 @@ The same is true for the attributes `lastName` and `dateOfBirth`. It can be acti
     person.setNull(Person.Attribute.ssn);
     int count = personDao.update(person);
 
-###META annotations #Index and #EnumIndex
+### META annotations #Index and #EnumIndex
 There's a new attribute META annotation `#Index` like in the following POJO snippet
 
     #Pojo Person {
@@ -260,7 +260,7 @@ The enum `Order` is automatically generated for all POJO attributes, which are i
 
 These constant values or enumeration can be in turn used to control the ordering of the SELECT output. To achieve this goal, the META SQL statement should contain the appropriate ordering directives. For more information please see the Tutorial [[SQLMEP META SQL generation]]. In the case the POJOs are generated based on DB model, all attributes have assigned indexes based on DB indexes. 
 
-###Compound indexes
+### Compound indexes
 In the case are compound indexes in DB, the next control directive in `definitions.model` is required to correctly handle them
 
 pojogen-generate-methods index;
@@ -274,7 +274,7 @@ For example we have a compound index on top of column FIRST_NAME and LAST_NAME. 
       ...
     }
 
-###META annotation #Version
+### META annotation #Version
 There's a new attribute META annotation `#Version` like in the following POJO snippet
 
     #Pojo Person {
@@ -296,7 +296,7 @@ In the case in the `definitions.model` there is a control directive
 
 the generated POJOs attributes with the name `version` have assigned this META annotation `#Version`. 
 
-###Enhanced POJO generation
+### Enhanced POJO generation
 As it can be seen from the previous samples, the control directive `pojogen-generate-methods` for methods generation can have now the next values
 
 * toString
@@ -318,7 +318,7 @@ The next control directives related to POJO generation can also be utilized
 * `not-abstract-tables` - suppress POJO to be abstract (for example for any kind of inheritance)
 * `database-index-types num1,num2,...` - in this case in the generated POJOs and META SQL statements (based on DB) there are indexes related artifacts of types num1,num2,.... For more information please see [[http://docs.oracle.com/javase/6/docs/api/java/sql/DatabaseMetaData.html#getIndexInfo%28java.lang.String,%20java.lang.String,%20java.lang.String,%20boolean,%20boolean%29]]. The standard processed types are 1 and 3.
 
-###The foreign keys preservation in POJO
+### The foreign keys preservation in POJO
 For the association **many-to-one** in the POJO the attribute is of related class type. In some cases we want to establish also the attribute, which is in fact the foreign key. For example in the `definitions.model` we have
 
     pojogen-preserve-foreign-keys CONTACT;
