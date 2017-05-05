@@ -1,5 +1,9 @@
 ## News
 
+### May 5th, 2017 - Version 3.3.0
+
+The new SQLP 3.3.0 is ready. This is the first version for Java 8 (Java 7 is not supported). Also new Java 8 date/time types are natively supported (LocalDate, LocalTime, LocalDateTime and Instant).
+
 ### November 8th, 2016 - Version 3.2.2
 
 The new SQLP 3.2.3 is ready. There is a new sql command execution callback handler of type `SqlExecutionCallback` in [SqlControl](https://github.com/hudec/sql-processor/blob/master/sql-processor/src/main/java/org/sqlproc/engine/SqlControl.java).
