@@ -76,7 +76,7 @@ And in the generated Java class we have the following code
         this.personId = this.person.getId();
     }
   
-    public Contact _setPerson(Person person) {
+    public Contact withPerson(Person person) {
       this.person = person;
       if (this.person != null)
         this.personId = this.person.getId();
@@ -96,7 +96,7 @@ And in the generated Java class we have the following code
       this.person.setId(personId);
     }
   
-    public Contact _setPersonId(Long personId) {
+    public Contact withPersonId(Long personId) {
       this.personId = personId;
       if (this.person == null)
           this.person = new Person();

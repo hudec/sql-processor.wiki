@@ -72,7 +72,7 @@ After saving the `pojo.model` - the POJO `Library.java` is automatically generat
         this.id = id;
       }
   
-      public Library _setId(final Long id) {
+      public Library withId(final Long id) {
         this.id = id;
         return this;
       }
@@ -213,14 +213,14 @@ the following code is generated
       public void setId(Long id) {
         this.id = id;
       }
-      public Library _setId(Long id) {
+      public Library withId(Long id) {
         this.id = id;
         return this;
       }
 
-The setter `_setId` can be used in the Dutch style code
+The setter `withId` can be used in the Dutch style code
 
-    Library library = new Library()._setId(1L)._setName("Mestska knihovna");
+    Library library = new Library().withId(1L).withName("Mestska knihovna");
 
 The complete `pojo.model` sample can be find for example at [https://github.com/hudec/sql-processor/blob/master/sql-samples/simple-jdbc-crud/src/main/resources/definitions.model].
 
