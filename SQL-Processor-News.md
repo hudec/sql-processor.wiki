@@ -1,8 +1,8 @@
 ## News
 
-### May 7th, 2017 - Version 3.3.1
+### May 9th, 2017 - Version 3.3.2
 
-The new SQLP 3.3.1 is ready. This is the first version for Java 8 (Java 7 is not supported). Also new Java 8 date/time types are natively supported (LocalDate, LocalTime, LocalDateTime and Instant).
+The new SQLP 3.3.2 is ready. This is the first version for Java 8 (Java 7 is not supported). Also new Java 8 date/time types are natively supported (LocalDate, LocalTime, LocalDateTime and Instant).
 
 ### November 8th, 2016 - Version 3.2.2
 
