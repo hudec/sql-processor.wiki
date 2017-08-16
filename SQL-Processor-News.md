@@ -1,5 +1,9 @@
 ## News
 
+### August 16th, 2017 - Version 3.3.3
+
+The new SQLP 3.3.3 is ready. There's one minority change - a new attribute `sqlName` in `SqlControl`.
+
 ### May 9th, 2017 - Version 3.3.2
 
 The new SQLP 3.3.2 is ready. This is the first version for Java 8 (Java 7 is not supported). Also new Java 8 date/time types are natively supported (LocalDate, LocalTime, LocalDateTime and Instant).
