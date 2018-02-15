@@ -18,7 +18,7 @@ The **SQLEP** has been split into 2 specialized plugins
 
 **This site is primarily dedicated to the SQLP. The SQLEP can found at https://github.com/hudec/sql-processor-eclipse/wiki.**
 
-###Available resources
+### Available resources
 The SQL Processor is available from the next Maven repos:
 
 * [[https://oss.sonatype.org/content/groups/public/org/sqlproc/]]
@@ -31,7 +31,7 @@ The SQL Processor Javadoc is available at
 * [[http://sql-processor.org/javadoc/3.3.3/spring/index.html]]
 * [[http://sql-processor.org/javadoc/3.3.3/beans/index.html]]
 
-###More resources
+### More resources
 * The primary SQL Processor site can be found at [[http://sql-processor.org/]]
 * All the Tutorials and the Reference Guide can be found at [[Tutorials]]
 
