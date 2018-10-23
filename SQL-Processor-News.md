@@ -1,5 +1,9 @@
 ## News
 
+### October 23th, 2018 - Version 3.3.5
+
+The new SQLP 3.3.5 is ready. Spring part is base on new Spring 5.
+
 ### August 16th, 2017 - Version 3.3.3
 
 The new SQLP 3.3.3 is ready. There's one minority change - a new attribute `sqlName` in `SqlControl`.
