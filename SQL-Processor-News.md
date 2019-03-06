@@ -1,8 +1,12 @@
 ## News
 
+### January 6th, 2019 - Version 3.3.6
+
+The new SQLP 3.3.6 is ready. Some minority bugs are fixed.
+
 ### October 23th, 2018 - Version 3.3.5
 
-The new SQLP 3.3.5 is ready. Spring part is base on new Spring 5.
+The new SQLP 3.3.5 is ready. Spring part is based on new Spring 5.
 
 ### August 16th, 2017 - Version 3.3.3
 
