@@ -49,7 +49,7 @@ and
 ### Maven usage
 The usage is presented for the same sample. First we should download and install SQLEP standalone into Maven repository
 
-    curl -O http://sql-processor.org/sqlep.jar
+    curl -O http://sql-processor.eu/sqlep.jar
     mvn install:install-file -Dfile=sqlep.jar -DgroupId=org.sqlproc.dsl -DartifactId=sqlep -Dversion=1.9.2 -Dpackaging=jar
 
 Next we can modify pom.xml - we'll add two profiles

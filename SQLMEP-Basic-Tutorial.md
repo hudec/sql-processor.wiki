@@ -15,8 +15,8 @@ The Xtext based grammar is more advanced compared to the ANTLR based grammar use
 ## Installation
 The simplest way to install the SQL Processor plugin is to copy the following jars into dropins directory:
 
-* [[http://sql-processor.org/plugins/org.sqlproc.meta_2.6.0.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.meta.ui_2.6.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.meta_2.6.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.meta.ui_2.6.0.jar]]
 
 The dropins directory is located in the STS/Eclipse main directory. For example it can be `~/sts-bundle/sts-3.8.1.RELEASE/dropins/` for STS. After that, it's necessary to restart the IDE. (Also the modelling plugins like Xtext should be installed, please see [[IDE Setup and Coding Standards]]).
 

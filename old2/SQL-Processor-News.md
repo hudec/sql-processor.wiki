@@ -237,15 +237,15 @@ The SQLP 2.1.0 and SQLEP 1.4.0 are ready. More details can be found in the upcom
 
 The SQLEP can be downloaded from P2 repository or directly from 
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.4.0.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.4.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl-1.4.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.ui-1.4.0.jar]]
 
 ### February 16th, 2013 - new SQLEP 1.3.1
 
 The SQLEP 1.3.1 is ready. More details can be found in [[SQLEP 1.3.1 Tutorial]]. The SQLEP can be downloaded from P2 repository or directly from 
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.3.1.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.3.1.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl-1.3.1.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.ui-1.3.1.jar]]
 
 ### February 3rd, 2013 - Version 2.0.0
 
@@ -253,8 +253,8 @@ The SQLP 2.0.0 and SQLEP 1.3.0 are ready. This version is not backward compatibl
 
 The SQLEP can be downloaded from P2 repository or directly from 
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.3.0.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.3.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl-1.3.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.ui-1.3.0.jar]]
 
 ### January 26th, 2013 - new SQLEP and SQLP snapshots
 
@@ -265,8 +265,8 @@ The SQLP 2.0.0 and SQLEP 1.3.0 snapshots are ready. This version is not backward
 
 The SQLEP can be downloaded directly from 
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.3.0-SNAPSHOT.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.3.0-SNAPSHOT.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl-1.3.0-SNAPSHOT.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.ui-1.3.0-SNAPSHOT.jar]]
 
 More details can be found in [[SQLP 2.0 and SQLEP 1.3 Tutorial]]. 
 
@@ -277,14 +277,14 @@ More details can be found in [[SQLP 2.0 and SQLEP 1.3 Tutorial]].
 * [[SQLEP 1.2.x DAO modelling]] - DAO modelling and source code generation
 * [[SQLP 1.9.x Changes Tutorial]] - changes and improvements in SQLP version 1.9.0
 
-The SQLEP version 1.2.2 is ready and can be for **the first time installed from P2 repository** [[http://sql-processor.org/plugins/releases/]].
+The SQLEP version 1.2.2 is ready and can be for **the first time installed from P2 repository** [[http://sql-processor.eu/plugins/releases/]].
 
 ### January 11th, 2013 - Version 1.9.1
 
 The SQLP version 1.9.1 is ready and released. At the same time the SQLEP version 1.2.1 is ready and released. The plugin can be downloaded from 
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.2.1.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.2.1.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl-1.2.1.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.ui-1.2.1.jar]]
 
 New features
 
@@ -306,8 +306,8 @@ This is primarily a fix release. Minor changes are going to be described in upco
 
 The SQLP version 1.9.0 is ready and released. At the same time the SQLEP version 1.2.0 is ready and released. The plugin can be downloaded from 
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.2.0.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.2.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl-1.2.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.ui-1.2.0.jar]]
 
 The key new features are
 
@@ -336,8 +336,8 @@ The new features can be seen in the sample [[https://github.com/hudec/sql-proces
 
 The upcoming SQL Processor Eclipse plugin 1.2.0 can be downloaded as binaries from
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.2.0-SNAPSHOT.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.2.0-SNAPSHOT.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl-1.2.0-SNAPSHOT.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.ui-1.2.0-SNAPSHOT.jar]]
 
 This new plugin is going to be released as the SQL Processor 1.8.1. The new features are:
 

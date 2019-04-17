@@ -59,14 +59,14 @@ SQLP
  * http://repo2.maven.org/maven2/org/sqlproc/
  * https://oss.sonatype.org/content/groups/public/org/sqlproc/ 
 * Javadoc
- * http://sql-processor.org/javadoc/3.1.0/core/index.html
- * http://sql-processor.org/javadoc/3.1.0/spring/index.html
- * http://sql-processor.org/javadoc/3.1.0/hibernate/index.html
- * http://sql-processor.org/javadoc/3.1.0/beans/index.html
+ * http://sql-processor.eu/javadoc/3.1.0/core/index.html
+ * http://sql-processor.eu/javadoc/3.1.0/spring/index.html
+ * http://sql-processor.eu/javadoc/3.1.0/hibernate/index.html
+ * http://sql-processor.eu/javadoc/3.1.0/beans/index.html
 
 SQLMEP/SQLMOP
 * Wiki https://github.com/hudec/sql-processor-eclipse/wiki
 * Code https://github.com/hudec/sql-processor-eclipse.wiki.git
 * P2 repositories
- * http://sql-processor.org/plugins/model-releases/
- * http://sql-processor.org/plugins/meta-releases/
+ * http://sql-processor.eu/plugins/model-releases/
+ * http://sql-processor.eu/plugins/meta-releases/

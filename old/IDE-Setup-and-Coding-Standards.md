@@ -94,7 +94,7 @@ The best IDE for the new version of the SQL Processor development is **STS**, th
 * Xpand SDK	1.2.1
 * Xtext SDK	2.3.1
 
-**The SQLEP itself can be installed using the P2 repository [[http://sql-processor.org/plugins/releases/]]**.
+**The SQLEP itself can be installed using the P2 repository [[http://sql-processor.eu/plugins/releases/]]**.
 
 ###STS for the SQLP 1.8.0 and newer
 The best IDE for the new version of the SQL Processor development is **STS**, this time in version **3.0.0.RELEASE**.  For the SQL Processor Eclipse plugin usage or development (as it is based on **Xtext 2.3**), the next installation is also required: 

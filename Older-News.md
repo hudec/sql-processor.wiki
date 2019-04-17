@@ -23,8 +23,8 @@ The version 1.8.0 is ready and released. The reasons to release it:
 
 The new SQL Processor Eclipse plugin 1.1.0 can be downloaded as binaries from
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.1.0.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.1.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl-1.1.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.ui-1.1.0.jar]]
 
 For the new features please see [[SQLEP 1.1.x POJO modelling]]
 
@@ -32,8 +32,8 @@ For the new features please see [[SQLEP 1.1.x POJO modelling]]
 
 The upcoming SQL Processor Eclipse plugin 1.1.0 can be downloaded as binaries from
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl-1.1.0-SNAPSHOT.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.1.0-SNAPSHOT.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl-1.1.0-SNAPSHOT.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.ui-1.1.0-SNAPSHOT.jar]]
 
 For it's requirements please see [[IDE Setup and Coding Standards]]. This new plugin is going to be released as the SQL Processor 1.8.0. The new features are:
 
@@ -68,8 +68,8 @@ The version 1.7.0 is ready and released. The new features are:
 
 The SQL Processor Eclipse plugin 1.0.0 can be downloaded as binaries from
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-1.0.0.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.0.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.grammar-1.0.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.ui-1.0.0.jar]]
 
 The new features are:
 
@@ -90,8 +90,8 @@ The version 1.7.0 is ready and released. The new features are:
 
 The SQL Processor Eclipse plugin 1.0.0 can be downloaded as binaries from
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-1.0.0.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-1.0.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.grammar-1.0.0.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.ui-1.0.0.jar]]
 
 The new features are:
 
@@ -116,15 +116,15 @@ The version 1.6.1 is ready and released. The new features are:
 
 The SQL Processor Eclipse plugin BETA-2 can be downloaded as binaries from
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-0.9.2-SNAPSHOT.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-0.9.2-SNAPSHOT.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.grammar-0.9.2-SNAPSHOT.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.ui-0.9.2-SNAPSHOT.jar]]
 
 ### July 13th, 2011 - Eclipse plugin BETA-1
 
 The SQL Processor Eclipse plugin BETA-1 can be downloaded as binaries from
 
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.grammar-0.9.1-SNAPSHOT.jar]]
-* [[http://sql-processor.org/plugins/org.sqlproc.dsl.ui-0.9.1-SNAPSHOT.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.grammar-0.9.1-SNAPSHOT.jar]]
+* [[http://sql-processor.eu/plugins/org.sqlproc.dsl.ui-0.9.1-SNAPSHOT.jar]]
 
 Regarding the tutorial please see [[SQLEP 1.1.x Basic Tutorial]].
 
