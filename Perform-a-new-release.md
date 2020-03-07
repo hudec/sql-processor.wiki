@@ -56,7 +56,7 @@ release it<br>
 at<br>
 https://oss.sonatype.org/content/groups/public/org/sqlproc/<br>
 after cca 8 hours check it at<br>
-http://repo2.maven.org/maven2/org/sqlproc/<br>
+https://repo1.maven.org/maven2/org/sqlproc/<br>
 
 <a name="6"/>
 
