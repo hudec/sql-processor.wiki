@@ -22,7 +22,7 @@ The **SQLEP** has been split into 2 specialized plugins
 The SQL Processor is available from the next Maven repos:
 
 * [[https://oss.sonatype.org/content/groups/public/org/sqlproc/]]
-* [[http://repo2.maven.org/maven2/org/sqlproc/]]
+* [[https://repo1.maven.org/maven2/org/sqlproc/]]
 
 The SQL Processor Javadoc is available at
 
