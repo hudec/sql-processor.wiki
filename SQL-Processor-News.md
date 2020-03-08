@@ -1,5 +1,9 @@
 ## News
 
+### March 8th, 2020 - Version 3.5.0
+
+JDK 11
+
 ### January 6th, 2019 - Version 3.3.6
 
 The new SQLP 3.3.6 is ready. Some minority bugs are fixed.
