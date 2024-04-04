@@ -1,5 +1,9 @@
 ## News
 
+### April 4th, 2024 - Version 3.6.1
+
+JDK 21
+
 ### March 8th, 2020 - Version 3.5.0
 
 JDK 11
