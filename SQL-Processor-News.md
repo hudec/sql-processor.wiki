@@ -2,7 +2,7 @@
 
 ### April 4th, 2024 - Version 3.6.1
 
-JDK 21
+**JDK 21**
 
 MSSQL, Informix and DB2 are no more supported.
 
