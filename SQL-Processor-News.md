@@ -3,6 +3,8 @@
 ### April 4th, 2024 - Version 3.6.1
 
 JDK 21
+MSSQL, Informix and DB2 are no more supported.
+Hibernate is also no more supported.
 
 ### March 8th, 2020 - Version 3.5.0
 
