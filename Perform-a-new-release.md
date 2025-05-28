@@ -44,6 +44,7 @@ mvn release:perform<br>
 
 ### Do Sonatype release
 go to https://oss.sonatype.org/index.html#welcome<br>
+https://central.sonatype.com/<br>
 user xxx<br>
 go to the staging directories<br>
 check the required artifact and control it<br>
