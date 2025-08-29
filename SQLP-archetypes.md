@@ -28,6 +28,6 @@ It requires the SQLP to be installed in the local M2 repository.
 mvn archetype:generate -DarchetypeGroupId=org.sqlproc -DarchetypeArtifactId=sqlproc-archetype-simple-jdbc -DgroupId=org.sample -DartifactId=simple -Dversion=1.0-SNAPSHOT -Dpackage=org.sample -DarchetypeVersion=3.6.2-SNAPSHOT -DarchetypeCatalog=local
 
 #### To create a simple Spring application
-mvn archetype:generate -DarchetypeGroupId=org.sqlproc -DarchetypeArtifactId=sqlproc-archetype-simple-spring -DgroupId=org.sample -DartifactId=simple2 -Dversion=1.0-SNAPSHOT -Dpackage=org.sample -DarchetypeVersion=3.6.0-SNAPSHOT -DarchetypeCatalog=localhost
+mvn archetype:generate -DarchetypeGroupId=org.sqlproc -DarchetypeArtifactId=sqlproc-archetype-simple-spring -DgroupId=org.sample -DartifactId=simple2 -Dversion=1.0-SNAPSHOT -Dpackage=org.sample -DarchetypeVersion=3.6.2-SNAPSHOT -DarchetypeCatalog=local
 
 ### The tutorial is updated for SQLP 3.6.0
